@@ -1267,6 +1267,42 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Anemone",
+    "fel_confirmed": true,
+    "release_date": "2025-10-02",
+    "studio": "Universal Studios",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/anemone-2025-2160p-uhd-blu-ray-remux-dv-hevc-truehd-7-1-atmos-sicfoi-56-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1364608",
+    "media_type": "movie",
+    "imdb_id": "tt33549447",
+    "poster_path": "data/posters/1364608.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1364608",
+    "bluray_url": "https://www.blu-ray.com/movies/Anemone-4K-Blu-ray/398851/",
+    "bluray_release_date": "2025-11-25",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/anemone-2025-2160p-uhd-blu-ray-remux-dv-hevc-truehd-7-1-atmos-sicfoi-56-0-gb/",
+      "quote": "Color primaries: BT.2020 - Dolby Vision / HDR10, Dolby TrueHD 7.1 Atmos audio",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
+  },
+  {
     "movie_title": "Good Boy",
     "fel_confirmed": true,
     "release_date": "2025-10-01",
@@ -16138,6 +16174,42 @@
     "collected_at": "2026-05-22T23:06:02+00:00"
   },
   {
+    "movie_title": "Interstellar",
+    "fel_confirmed": true,
+    "release_date": "2014-11-05",
+    "studio": "Paramount Pictures",
+    "audio_formats": [
+      "DTS-HD Master Audio 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/interstellar-2014-2160p-uhd-bluray-hybrid-remux-dv-hdr-hevc-dts-hd-ma-5-1-triton-66-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "157336",
+    "media_type": "movie",
+    "imdb_id": "tt0816692",
+    "poster_path": "data/posters/157336.jpg",
+    "release_url": "https://www.themoviedb.org/movie/157336",
+    "bluray_url": "https://www.blu-ray.com/movies/Interstellar-4K-Blu-ray/372779/",
+    "bluray_release_date": "2024-12-10",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/interstellar-2014-2160p-uhd-bluray-hybrid-remux-dv-hdr-hevc-dts-hd-ma-5-1-triton-66-7-gb/",
+      "quote": "Interstellar.2014.2160p.UHD.BluRay.Hybrid.REMUX.DV.HDR.HEVC.DTS-HD.MA.5.1-TRiToN",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
+  },
+  {
     "movie_title": "Ouija",
     "fel_confirmed": true,
     "release_date": "2014-10-24",
@@ -25177,6 +25249,44 @@
     "collected_at": "2026-05-23T00:01:49+00:00"
   },
   {
+    "movie_title": "The Lord of the Rings The Fellowship of the Ring",
+    "fel_confirmed": true,
+    "release_date": "2001-12-18",
+    "studio": "Warner Bros.",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/the-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-edition-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-hdt-114-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "120",
+    "media_type": "movie",
+    "imdb_id": "tt0120737",
+    "poster_path": "data/posters/120.jpg",
+    "release_url": "https://www.themoviedb.org/movie/120",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Lord-of-the-Rings-The-Fellowship-of-the-Ring-4K-Blu-ray/281232/",
+    "bluray_release_date": "2020-12-01",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/the-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-edition-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-hdt-114-5-gb/",
+      "quote": "Color primaries: BT.2020 - Dolby Vision / HDR10 (UHD Blu-ray Remux sourced from disc)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
+  },
+  {
     "movie_title": "A Beautiful Mind",
     "fel_confirmed": true,
     "release_date": "2001-12-14",
@@ -26226,6 +26336,44 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-23T00:01:49+00:00"
+  },
+  {
+    "movie_title": "The Patriot",
+    "fel_confirmed": true,
+    "release_date": "2000-06-28",
+    "studio": "Sony Pictures",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD Master Audio 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-patriot-2000-extended-cut-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-blochead-86-9-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "2024",
+    "media_type": "movie",
+    "imdb_id": "tt0187393",
+    "poster_path": "data/posters/2024.jpg",
+    "release_url": "https://www.themoviedb.org/movie/2024",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Patriot-4K-Blu-ray/200193/",
+    "bluray_release_date": "2018-05-22",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-patriot-2000-extended-cut-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-blochead-86-9-gb/",
+      "quote": "MPEG-H HEVC Video 2160p / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020, with a secondary Dolby Vision layer at 1080p / Main 10 @ Level 5.1 @ High / 10 bits / BT.2020",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
   },
   {
     "movie_title": "Amores Perros",
@@ -27814,6 +27962,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Pleasantville",
+    "fel_confirmed": true,
+    "release_date": "1998-09-17",
+    "studio": "Shout Factory",
+    "audio_formats": [
+      "DTS-HD Master Audio 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdpleasantville-1998-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tmt-85-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "2657",
+    "media_type": "movie",
+    "imdb_id": "tt0120789",
+    "poster_path": "data/posters/2657.jpg",
+    "release_url": "https://www.themoviedb.org/movie/2657",
+    "bluray_url": "https://www.blu-ray.com/movies/Pleasantville-4K-Blu-ray/412018/",
+    "bluray_release_date": "2026-07-21",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Spanish (Latin American)",
+      "Spanish (Castilian)"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdpleasantville-1998-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tmt-85-0-gb/",
+      "quote": "Disc Label: Pleasantville.1998.2160p.USA.UHD.Blu-ray.DV.HDR.HEVC.DTS-HD.MA.5.1-TMT",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
   },
   {
     "movie_title": "Blade",
@@ -31113,6 +31297,44 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "The Shawshank Redemption",
+    "fel_confirmed": true,
+    "release_date": "1994-09-23",
+    "studio": "Warner Bros.",
+    "audio_formats": [
+      "DTS-HD Master Audio 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/the-shawshank-redemption-1994-hybrid-2160p-uhd-blu-ray-remux-hevc-dv-hdr-dts-hd-ma-5-1-hdt-53-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "278",
+    "media_type": "movie",
+    "imdb_id": "tt0111161",
+    "poster_path": "data/posters/278.jpg",
+    "release_url": "https://www.themoviedb.org/movie/278",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Shawshank-Redemption-4K-Blu-ray/294847/",
+    "bluray_release_date": "2021-09-14",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/the-shawshank-redemption-1994-hybrid-2160p-uhd-blu-ray-remux-hevc-dv-hdr-dts-hd-ma-5-1-hdt-53-3-gb/",
+      "quote": "Dolby Vision HDR 4K ULTRA HD ... HEVC Main 10@Level5.1@High ... Color primaries: BT.2020 - HDR10",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
   },
   {
     "movie_title": "Timecop",
@@ -36833,6 +37055,40 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Salaam Bombay",
+    "fel_confirmed": true,
+    "release_date": "1988-08-24",
+    "studio": "Criterion Collection",
+    "audio_formats": [
+      "LPCM Mono"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdsalaam-bombay-1988-2160p-usa-uhd-blu-ray-dv-hdr-hevc-lpcm-1-0-tmt-83-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "45129",
+    "media_type": "movie",
+    "imdb_id": "tt0096028",
+    "poster_path": "data/posters/45129.jpg",
+    "release_url": "https://www.themoviedb.org/movie/45129",
+    "bluray_url": "https://www.blu-ray.com/movies/Salaam-Bombay-4K-Blu-ray/396917/",
+    "bluray_release_date": "2025-12-09",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Hindi"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdsalaam-bombay-1988-2160p-usa-uhd-blu-ray-dv-hdr-hevc-lpcm-1-0-tmt-83-1-gb/",
+      "quote": "Disc Label: Salaam.Bombay.1988.2160p.USA.UHD.Blu-ray.DV.HDR.HEVC.LPCM.1.0-TMT",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
+  },
+  {
     "movie_title": "Crossing Delancey",
     "fel_confirmed": true,
     "release_date": "1988-08-17",
@@ -41083,6 +41339,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Krull",
+    "fel_confirmed": true,
+    "release_date": "1983-07-29",
+    "studio": "Sony Pictures",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD Master Audio 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/krull-1983-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-63-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "849",
+    "media_type": "movie",
+    "imdb_id": "tt0085811",
+    "poster_path": "data/posters/849.jpg",
+    "release_url": "https://www.themoviedb.org/movie/849",
+    "bluray_url": "https://www.blu-ray.com/movies/Krull-4K-Blu-ray/390253/",
+    "bluray_release_date": "2025-09-16",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/krull-1983-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-63-5-gb/",
+      "quote": "Color primaries: BT.2020 - Dolby Vision / HDR10",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
   },
   {
     "movie_title": "Detective Story",
@@ -45528,6 +45819,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "The Return of the Pink Panther",
+    "fel_confirmed": true,
+    "release_date": "1975-05-21",
+    "studio": "Kino Lorber",
+    "audio_formats": [
+      "DTS-HD Master Audio 5.1",
+      "DTS-HD Master Audio 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-return-of-the-pink-panther-1975-2160p-complete-uhd-bluray-b0mbardiers-85-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "11843",
+    "media_type": "movie",
+    "imdb_id": "tt0072081",
+    "poster_path": "data/posters/11843.jpg",
+    "release_url": "https://www.themoviedb.org/movie/11843",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Return-of-the-Pink-Panther-4K-Blu-ray/396367/",
+    "bluray_release_date": "2026-03-31",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-return-of-the-pink-panther-1975-2160p-complete-uhd-bluray-b0mbardiers-85-5-gb/",
+      "quote": "MPEG-H HEVC Video 18041 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
   },
   {
     "movie_title": "Tommy",
