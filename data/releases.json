@@ -9175,7 +9175,7 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://hdencode.org/",
+    "source_url": "https://thegioiblu-ray.com/phim-4k/4kuhd-713.aspx",
     "source_label": "hdencode",
     "tmdb_id": "436969",
     "media_type": "movie",
@@ -9201,9 +9201,9 @@
       "Telugu"
     ],
     "fel_evidence": {
-      "source_url": "https://hdencode.org/",
-      "quote": "No explicit dvhe.07/FEL BDInfo tag located on hdencode.org after retries; disc-vendor listing (thegioiblu-ray.com, 4KUHD-713) independently labels this release 'TRUE-HD 7.1 - DOLBY ATMOS - DOLBY VISION FEL'",
-      "evidence_type": "hdencode-post",
+      "source_url": "https://thegioiblu-ray.com/phim-4k/4kuhd-713.aspx",
+      "quote": "4KUHD-713.The Suicide Squad 2021 (TRUE-HD 7.1 - DOLBY ATMOS - DOLBY VISION FEL) USA",
+      "evidence_type": "disc-vendor-listing",
       "location": "Unknown"
     },
     "collected_at": "2026-07-24T21:00:00+00:00"
@@ -37062,7 +37062,7 @@
     "audio_formats": [
       "LPCM Mono"
     ],
-    "english_audio": "Yes",
+    "english_audio": "No",
     "additional_characteristics": {},
     "source_url": "https://hdencode.org/bdsalaam-bombay-1988-2160p-usa-uhd-blu-ray-dv-hdr-hevc-lpcm-1-0-tmt-83-1-gb/",
     "source_label": "hdencode",
