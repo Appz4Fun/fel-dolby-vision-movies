@@ -29371,7 +29371,7 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://hdencode.org/",
+    "source_url": "https://hdencode.org/?s=Daylight+1996",
     "source_label": "hdencode",
     "tmdb_id": "11228",
     "media_type": "movie",
@@ -29388,9 +29388,9 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://hdencode.org/",
-      "quote": "Daylight.1996.COMPLETE.UHD.BLURAY-B0MBARDiERS (maintainer-verified FEL release; not the CiNEPHiLES REPACK build, which is MEL)",
-      "evidence_type": "hdencode-post",
+      "source_url": "https://hdencode.org/?s=Daylight+1996",
+      "quote": "Daylight.1996.COMPLETE.UHD.BLURAY-B0MBARDiERS (maintainer-verified FEL release, not currently locatable as a standalone hdencode.org post; explicitly distinct from the CiNEPHiLES REPACK build at https://hdencode.org/daylight-1996-repack-2160p-uhd-blu-ray-remux-dv-hdr-hevc-truehd-atmos-7-1-cinephiles-71-0-gb/, which the maintainer confirmed is MEL, not FEL)",
+      "evidence_type": "maintainer-attestation",
       "location": "Unknown"
     },
     "collected_at": "2026-07-25T04:30:00+00:00"
