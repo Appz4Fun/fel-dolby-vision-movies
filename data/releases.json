@@ -1,5 +1,40 @@
 [
   {
+    "movie_title": "Pressure",
+    "fel_confirmed": true,
+    "release_date": "2026-05-25",
+    "studio": "Universal Studios",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdpressure-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-59-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1318413",
+    "media_type": "movie",
+    "imdb_id": "tt32547691",
+    "poster_path": "data/posters/1318413.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1318413",
+    "bluray_url": "https://www.blu-ray.com/movies/Pressure-4K-Blu-ray/413832/",
+    "bluray_release_date": "2026-07-28",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdpressure-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-59-6-gb/",
+      "quote": "MPEG-H HEVC Video 6868 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary enhancement-layer stream alongside 2160p HDR10 base layer)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
+  },
+  {
     "movie_title": "Obsession",
     "fel_confirmed": true,
     "release_date": "2026-05-13",
@@ -20474,6 +20509,40 @@
     "collected_at": "2026-05-22T12:36:04+00:00"
   },
   {
+    "movie_title": "Madagascar Escape 2 Africa",
+    "fel_confirmed": true,
+    "release_date": "2008-10-30",
+    "studio": "Universal Studios",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/madagascar-escape-2-africa-2008-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-45-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "10527",
+    "media_type": "movie",
+    "imdb_id": "tt0479952",
+    "poster_path": "data/posters/10527.jpg",
+    "release_url": "https://www.themoviedb.org/movie/10527",
+    "bluray_url": "https://www.blu-ray.com/movies/Madagascar-Escape-2-Africa-4K-Blu-ray/413486/",
+    "bluray_release_date": "2026-07-21",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/madagascar-escape-2-africa-2008-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-45-7-gb/",
+      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
+  },
+  {
     "movie_title": "The Hurt Locker",
     "fel_confirmed": true,
     "release_date": "2008-10-10",
@@ -29291,6 +29360,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "Daylight",
+    "fel_confirmed": true,
+    "release_date": "1996-12-06",
+    "studio": "Kino Lorber",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/",
+    "source_label": "hdencode",
+    "tmdb_id": "11228",
+    "media_type": "movie",
+    "imdb_id": "tt0116040",
+    "poster_path": "data/posters/11228.jpg",
+    "release_url": "https://www.themoviedb.org/movie/11228",
+    "bluray_url": "https://www.blu-ray.com/movies/Daylight-4K-Blu-ray/372528/",
+    "bluray_release_date": "2025-03-11",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/",
+      "quote": "Daylight.1996.COMPLETE.UHD.BLURAY-B0MBARDiERS (maintainer-verified FEL release; not the CiNEPHiLES REPACK build, which is MEL)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
   },
   {
     "movie_title": "Star Trek: First Contact",
@@ -43746,6 +43849,40 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Humanoids from the Deep",
+    "fel_confirmed": true,
+    "release_date": "1980-05-01",
+    "studio": "Shout Factory",
+    "audio_formats": [
+      "DTS-HD Master Audio 2.0 Mono"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/humanoids-from-the-deep-1980-uncut-uhd-bluray-2160p-flac-2-0-dv-hevc-remux-framestor-43-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "29343",
+    "media_type": "movie",
+    "imdb_id": "tt0080904",
+    "poster_path": "data/posters/29343.jpg",
+    "release_url": "https://www.themoviedb.org/movie/29343",
+    "bluray_url": "https://www.blu-ray.com/movies/Humanoids-from-the-Deep-4K-Blu-ray/376979/",
+    "bluray_release_date": "2025-02-18",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/humanoids-from-the-deep-1980-uncut-uhd-bluray-2160p-flac-2-0-dv-hevc-remux-framestor-43-4-gb/",
+      "quote": "Humanoids.from.the.Deep.1980.Uncut.UHD.BluRay.2160p.FLAC.2.0.DV.HEVC.REMUX-FraMeSToR (maintainer-verified FEL; all 4 known releases of this title are FEL)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
+  },
+  {
     "movie_title": "Coal Miner's Daughter",
     "fel_confirmed": true,
     "release_date": "1980-03-07",
@@ -49116,6 +49253,43 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "Pillow Talk",
+    "fel_confirmed": true,
+    "release_date": "1959-10-07",
+    "studio": "Universal Studios",
+    "audio_formats": [
+      "DTS-HD Master Audio 2.0 Mono"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdpillow-talk-1959-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-61-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "4952",
+    "media_type": "movie",
+    "imdb_id": "tt0053172",
+    "poster_path": "data/posters/4952.jpg",
+    "release_url": "https://www.themoviedb.org/movie/4952",
+    "bluray_url": "https://www.blu-ray.com/movies/Pillow-Talk-4K-Blu-ray/406808/",
+    "bluray_release_date": "2026-07-28",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "German",
+      "Italian",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdpillow-talk-1959-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-61-1-gb/",
+      "quote": "MPEG-H HEVC Video 6460 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary enhancement-layer stream alongside 2160p HDR10 base layer)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
+  },
+  {
     "movie_title": "The 400 Blows",
     "fel_confirmed": true,
     "release_date": "1959-06-03",
@@ -49697,6 +49871,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Abbott and Costello Meet the Mummy",
+    "fel_confirmed": true,
+    "release_date": "1955-04-16",
+    "studio": "Kino Lorber",
+    "audio_formats": [
+      "DTS-HD Master Audio 2.0 Mono"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdabbott-and-costello-meet-the-mummy-1955-2160p-complete-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-2-0-bloz-57-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "26661",
+    "media_type": "movie",
+    "imdb_id": "tt0047795",
+    "poster_path": "data/posters/26661.jpg",
+    "release_url": "https://www.themoviedb.org/movie/26661",
+    "bluray_url": "https://www.blu-ray.com/movies/Abbott-and-Costello-Meet-the-Mummy-4K-Blu-ray/382819/",
+    "bluray_release_date": "2025-11-25",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdabbott-and-costello-meet-the-mummy-1955-2160p-complete-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-2-0-bloz-57-0-gb/",
+      "quote": "MPEG-H HEVC Video 18034 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary enhancement-layer stream alongside 2160p HDR10 base layer)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
   },
   {
     "movie_title": "White Christmas",
