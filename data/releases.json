@@ -317,40 +317,6 @@
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
   },
   {
-    "movie_title": "Crime 101",
-    "fel_confirmed": true,
-    "release_date": "2026-02-11",
-    "studio": "Amazon MGM Studios",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://hdencode.org/bdcrime-101-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-83-9-gb/",
-    "source_label": "hdencode",
-    "tmdb_id": "1171145",
-    "media_type": "movie",
-    "imdb_id": "tt32430579",
-    "poster_path": "data/posters/1171145.jpg",
-    "release_url": "https://www.themoviedb.org/movie/1171145",
-    "bluray_url": "https://www.blu-ray.com/movies/Crime-101-4K-Blu-ray/410529/",
-    "bluray_release_date": "2026-06-30",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://hdencode.org/bdcrime-101-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-83-9-gb/",
-      "quote": "MPEG-H HEVC Video 2106 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary enhancement-layer video track alongside the primary 2160p track)",
-      "evidence_type": "hdencode-post",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-07-24T21:00:00+00:00"
-  },
-  {
     "movie_title": "Send Help",
     "fel_confirmed": true,
     "release_date": "2026-01-22",
@@ -2210,44 +2176,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-23T00:01:49+00:00"
-  },
-  {
-    "movie_title": "Karate Kid Legends",
-    "fel_confirmed": true,
-    "release_date": "2025-05-08",
-    "studio": "Sony Pictures",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DTS-HD Master Audio 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://hdencode.org/bdkarate-kid-legends-2025-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-67-5-gb/",
-    "source_label": "hdencode",
-    "tmdb_id": "1011477",
-    "media_type": "movie",
-    "imdb_id": "tt1674782",
-    "poster_path": "data/posters/1011477.jpg",
-    "release_url": "https://www.themoviedb.org/movie/1011477",
-    "bluray_url": "https://www.blu-ray.com/movies/Karate-Kid-Legends-4K-Blu-ray/389211/",
-    "bluray_release_date": "2025-08-26",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "French (Canadian)",
-      "Spanish",
-      "Thai"
-    ],
-    "fel_evidence": {
-      "source_url": "https://hdencode.org/bdkarate-kid-legends-2025-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-67-5-gb/",
-      "quote": "MPEG-H HEVC Video 2097 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary enhancement-layer stream, alongside 77068 kbps 2160p HDR10 base layer)",
-      "evidence_type": "hdencode-post",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-07-24T21:00:00+00:00"
   },
   {
     "movie_title": "Thunderbolts*",
@@ -27267,41 +27195,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
-  },
-  {
-    "movie_title": "Deep Blue Sea",
-    "fel_confirmed": true,
-    "release_date": "1999-07-28",
-    "studio": "Arrow Video",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DTS-HD Master Audio 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://hdencode.org/bddeep-blue-sea-1999-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-junglist-82-0-gb/",
-    "source_label": "hdencode",
-    "tmdb_id": "8914",
-    "media_type": "movie",
-    "imdb_id": "tt0149261",
-    "poster_path": "data/posters/8914.jpg",
-    "release_url": "https://www.themoviedb.org/movie/8914",
-    "bluray_url": "https://www.blu-ray.com/movies/Deep-Blue-Sea-4K-Blu-ray/378441/",
-    "bluray_release_date": "2025-03-18",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://hdencode.org/bddeep-blue-sea-1999-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-junglist-82-0-gb/",
-      "quote": "MPEG-H HEVC Video 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary enhancement-layer video stream alongside the 84,347 kbps HDR10 base layer)",
-      "evidence_type": "hdencode-post",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-07-24T21:00:00+00:00"
   },
   {
     "movie_title": "The Haunting",
