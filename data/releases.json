@@ -3,7 +3,7 @@
     "movie_title": "Pressure",
     "fel_confirmed": true,
     "release_date": "2026-05-25",
-    "studio": "Universal Studios",
+    "studio": "Working Title Films",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1"
     ],
@@ -1271,7 +1271,7 @@
     "movie_title": "Anemone",
     "fel_confirmed": true,
     "release_date": "2025-10-02",
-    "studio": "Universal Studios",
+    "studio": "Focus Features",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1"
     ],
@@ -9131,10 +9131,10 @@
     "movie_title": "The Suicide Squad",
     "fel_confirmed": true,
     "release_date": "2021-07-28",
-    "studio": "Warner Bros.",
+    "studio": "DC Films",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
-      "Dolby Digital 5.1"
+      "DD 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -16140,9 +16140,9 @@
     "movie_title": "Interstellar",
     "fel_confirmed": true,
     "release_date": "2014-11-05",
-    "studio": "Paramount Pictures",
+    "studio": "Legendary Pictures",
     "audio_formats": [
-      "DTS-HD Master Audio 5.1"
+      "DTS-HD MA 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -18871,9 +18871,9 @@
     "movie_title": "Kill Bill: The Whole Bloody Affair",
     "fel_confirmed": true,
     "release_date": "2011-03-27",
-    "studio": "Lionsgate",
+    "studio": "Miramax",
     "audio_formats": [
-      "DTS-HD Master Audio 5.1"
+      "DTS-HD MA 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -19553,10 +19553,10 @@
     "movie_title": "The Crazies",
     "fel_confirmed": true,
     "release_date": "2010-02-26",
-    "studio": "Lionsgate Limited",
+    "studio": "Penn Station Entertainment",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
-      "DTS-HD Master Audio 5.1"
+      "DTS-HD MA 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -20512,7 +20512,7 @@
     "movie_title": "Madagascar Escape 2 Africa",
     "fel_confirmed": true,
     "release_date": "2008-10-30",
-    "studio": "Universal Studios",
+    "studio": "DreamWorks Animation",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1"
     ],
@@ -22051,10 +22051,10 @@
     "movie_title": "The Da Vinci Code",
     "fel_confirmed": true,
     "release_date": "2006-05-17",
-    "studio": "Sony Pictures",
+    "studio": "Imagine Entertainment",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
-      "DTS-HD Master Audio 5.1"
+      "DTS-HD MA 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -25249,7 +25249,7 @@
     "movie_title": "The Lord of the Rings The Fellowship of the Ring",
     "fel_confirmed": true,
     "release_date": "2001-12-18",
-    "studio": "Warner Bros.",
+    "studio": "New Line Cinema",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1"
     ],
@@ -25855,7 +25855,7 @@
     "movie_title": "Battle Royale",
     "fel_confirmed": true,
     "release_date": "2000-12-16",
-    "studio": "Lionsgate Films",
+    "studio": "Toei Company",
     "audio_formats": [
       "Dolby TrueHD 5.1 (Japanese, both cuts)",
       "Dolby TrueHD 5.1 (English, Director's Cut)"
@@ -26338,10 +26338,10 @@
     "movie_title": "The Patriot",
     "fel_confirmed": true,
     "release_date": "2000-06-28",
-    "studio": "Sony Pictures",
+    "studio": "Columbia Pictures",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
-      "DTS-HD Master Audio 5.1"
+      "DTS-HD MA 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -27929,9 +27929,9 @@
     "movie_title": "Pleasantville",
     "fel_confirmed": true,
     "release_date": "1998-09-17",
-    "studio": "Shout Factory",
+    "studio": "New Line Cinema",
     "audio_formats": [
-      "DTS-HD Master Audio 5.1"
+      "DTS-HD MA 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -29278,9 +29278,9 @@
     "movie_title": "The People vs Larry Flynt",
     "fel_confirmed": true,
     "release_date": "1996-12-25",
-    "studio": "Arrow Video",
+    "studio": "Columbia Pictures",
     "audio_formats": [
-      "DTS-HD Master Audio 5.1",
+      "DTS-HD MA 5.1",
       "LPCM 2.0"
     ],
     "english_audio": "Yes",
@@ -29365,7 +29365,7 @@
     "movie_title": "Daylight",
     "fel_confirmed": true,
     "release_date": "1996-12-06",
-    "studio": "Kino Lorber",
+    "studio": "Davis Entertainment",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1"
     ],
@@ -29935,7 +29935,7 @@
     "movie_title": "The Substitute",
     "fel_confirmed": true,
     "release_date": "1996-04-19",
-    "studio": "Lionsgate (Vestron Collector's Series)",
+    "studio": "Live Entertainment",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1"
     ],
@@ -31298,9 +31298,9 @@
     "movie_title": "The Shawshank Redemption",
     "fel_confirmed": true,
     "release_date": "1994-09-23",
-    "studio": "Warner Bros.",
+    "studio": "Castle Rock Entertainment",
     "audio_formats": [
-      "DTS-HD Master Audio 5.1"
+      "DTS-HD MA 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -32425,10 +32425,10 @@
     "movie_title": "Coneheads",
     "fel_confirmed": true,
     "release_date": "1993-07-23",
-    "studio": "Kino Lorber",
+    "studio": "Paramount Pictures",
     "audio_formats": [
-      "DTS-HD Master Audio 5.1",
-      "DTS-HD Master Audio 2.0"
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -33180,10 +33180,10 @@
     "movie_title": "Full Contact",
     "fel_confirmed": true,
     "release_date": "1992-07-23",
-    "studio": "Shout Factory (Hong Kong Cinema Classics)",
+    "studio": "Silver Medal Presentations",
     "audio_formats": [
-      "DTS-HD Master Audio 2.0 Mono (English)",
-      "DTS-HD Master Audio 2.0 Mono (Cantonese)"
+      "DTS-HD MA 2.0 Mono (English)",
+      "DTS-HD MA 2.0 Mono (Cantonese)"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -33262,10 +33262,10 @@
     "movie_title": "Unlawful Entry",
     "fel_confirmed": true,
     "release_date": "1992-06-26",
-    "studio": "Shout Factory",
+    "studio": "Largo Entertainment",
     "audio_formats": [
-      "DTS-HD Master Audio 5.1",
-      "DTS-HD Master Audio 2.0"
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -37054,7 +37054,7 @@
     "movie_title": "Salaam Bombay",
     "fel_confirmed": true,
     "release_date": "1988-08-24",
-    "studio": "Criterion Collection",
+    "studio": "Doordarshan",
     "audio_formats": [
       "LPCM Mono"
     ],
@@ -41340,10 +41340,10 @@
     "movie_title": "Krull",
     "fel_confirmed": true,
     "release_date": "1983-07-29",
-    "studio": "Sony Pictures",
+    "studio": "Barclays Mercantile Industrial Finance",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
-      "DTS-HD Master Audio 5.1"
+      "DTS-HD MA 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -42733,10 +42733,10 @@
     "movie_title": "Deadly Blessing",
     "fel_confirmed": true,
     "release_date": "1981-08-14",
-    "studio": "Kino Lorber",
+    "studio": "United Artists",
     "audio_formats": [
-      "DTS-HD Master Audio 5.1",
-      "DTS-HD Master Audio 2.0"
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -43852,9 +43852,9 @@
     "movie_title": "Humanoids from the Deep",
     "fel_confirmed": true,
     "release_date": "1980-05-01",
-    "studio": "Shout Factory",
+    "studio": "New World Pictures",
     "audio_formats": [
-      "DTS-HD Master Audio 2.0 Mono"
+      "DTS-HD MA 2.0 Mono"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -43877,7 +43877,7 @@
     "fel_evidence": {
       "source_url": "https://hdencode.org/humanoids-from-the-deep-1980-uncut-uhd-bluray-2160p-flac-2-0-dv-hevc-remux-framestor-43-4-gb/",
       "quote": "Humanoids.from.the.Deep.1980.Uncut.UHD.BluRay.2160p.FLAC.2.0.DV.HEVC.REMUX-FraMeSToR (maintainer-verified FEL; all 4 known releases of this title are FEL)",
-      "evidence_type": "hdencode-post",
+      "evidence_type": "maintainer-attestation",
       "location": "Unknown"
     },
     "collected_at": "2026-07-25T04:30:00+00:00"
@@ -45854,10 +45854,10 @@
     "movie_title": "The Return of the Pink Panther",
     "fel_confirmed": true,
     "release_date": "1975-05-21",
-    "studio": "Kino Lorber",
+    "studio": "Jewel Productions",
     "audio_formats": [
-      "DTS-HD Master Audio 5.1",
-      "DTS-HD Master Audio 2.0"
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -49256,9 +49256,9 @@
     "movie_title": "Pillow Talk",
     "fel_confirmed": true,
     "release_date": "1959-10-07",
-    "studio": "Universal Studios",
+    "studio": "Arwin Productions",
     "audio_formats": [
-      "DTS-HD Master Audio 2.0 Mono"
+      "DTS-HD MA 2.0 Mono"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -49876,9 +49876,9 @@
     "movie_title": "Abbott and Costello Meet the Mummy",
     "fel_confirmed": true,
     "release_date": "1955-04-16",
-    "studio": "Kino Lorber",
+    "studio": "Universal Pictures",
     "audio_formats": [
-      "DTS-HD Master Audio 2.0 Mono"
+      "DTS-HD MA 2.0 Mono"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
