@@ -9149,8 +9149,7 @@
     "bluray_release_date": "2021-10-26",
     "hdr_formats": [
       "Dolby Vision",
-      "HDR10+",
-      "HDR10"
+      "HDR10+"
     ],
     "audio_languages": [
       "English",
@@ -16135,42 +16134,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T23:06:02+00:00"
-  },
-  {
-    "movie_title": "Interstellar",
-    "fel_confirmed": true,
-    "release_date": "2014-11-05",
-    "studio": "Legendary Pictures",
-    "audio_formats": [
-      "DTS-HD MA 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://hdencode.org/interstellar-2014-2160p-uhd-bluray-hybrid-remux-dv-hdr-hevc-dts-hd-ma-5-1-triton-66-7-gb/",
-    "source_label": "hdencode",
-    "tmdb_id": "157336",
-    "media_type": "movie",
-    "imdb_id": "tt0816692",
-    "poster_path": "data/posters/157336.jpg",
-    "release_url": "https://www.themoviedb.org/movie/157336",
-    "bluray_url": "https://www.blu-ray.com/movies/Interstellar-4K-Blu-ray/372779/",
-    "bluray_release_date": "2024-12-10",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "French",
-      "Spanish"
-    ],
-    "fel_evidence": {
-      "source_url": "https://hdencode.org/interstellar-2014-2160p-uhd-bluray-hybrid-remux-dv-hdr-hevc-dts-hd-ma-5-1-triton-66-7-gb/",
-      "quote": "Interstellar.2014.2160p.UHD.BluRay.Hybrid.REMUX.DV.HDR.HEVC.DTS-HD.MA.5.1-TRiToN",
-      "evidence_type": "hdencode-post",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-07-24T21:30:00+00:00"
   },
   {
     "movie_title": "Ouija",
@@ -25262,7 +25225,7 @@
     "imdb_id": "tt0120737",
     "poster_path": "data/posters/120.jpg",
     "release_url": "https://www.themoviedb.org/movie/120",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Lord-of-the-Rings-The-Fellowship-of-the-Ring-4K-Blu-ray/281232/",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Lord-of-the-Rings-The-Fellowship-of-the-Ring-4K-Blu-ray/262476/",
     "bluray_release_date": "2020-12-01",
     "hdr_formats": [
       "Dolby Vision",
@@ -25273,7 +25236,8 @@
       "French",
       "German",
       "Italian",
-      "Spanish"
+      "Spanish",
+      "Japanese"
     ],
     "fel_evidence": {
       "source_url": "https://hdencode.org/the-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-edition-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-hdt-114-5-gb/",
@@ -26352,17 +26316,15 @@
     "imdb_id": "tt0187393",
     "poster_path": "data/posters/2024.jpg",
     "release_url": "https://www.themoviedb.org/movie/2024",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Patriot-4K-Blu-ray/200193/",
-    "bluray_release_date": "2018-05-22",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Patriot-4K-Blu-ray/407397/",
+    "bluray_release_date": "2026-06-09",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
     ],
     "audio_languages": [
       "English",
-      "French",
-      "German",
-      "Spanish"
+      "French"
     ],
     "fel_evidence": {
       "source_url": "https://hdencode.org/bdthe-patriot-2000-extended-cut-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-blochead-86-9-gb/",
@@ -31295,44 +31257,6 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
-    "movie_title": "The Shawshank Redemption",
-    "fel_confirmed": true,
-    "release_date": "1994-09-23",
-    "studio": "Castle Rock Entertainment",
-    "audio_formats": [
-      "DTS-HD MA 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://hdencode.org/the-shawshank-redemption-1994-hybrid-2160p-uhd-blu-ray-remux-hevc-dv-hdr-dts-hd-ma-5-1-hdt-53-3-gb/",
-    "source_label": "hdencode",
-    "tmdb_id": "278",
-    "media_type": "movie",
-    "imdb_id": "tt0111161",
-    "poster_path": "data/posters/278.jpg",
-    "release_url": "https://www.themoviedb.org/movie/278",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Shawshank-Redemption-4K-Blu-ray/294847/",
-    "bluray_release_date": "2021-09-14",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "French",
-      "German",
-      "Italian",
-      "Spanish"
-    ],
-    "fel_evidence": {
-      "source_url": "https://hdencode.org/the-shawshank-redemption-1994-hybrid-2160p-uhd-blu-ray-remux-hevc-dv-hdr-dts-hd-ma-5-1-hdt-53-3-gb/",
-      "quote": "Dolby Vision HDR 4K ULTRA HD ... HEVC Main 10@Level5.1@High ... Color primaries: BT.2020 - HDR10",
-      "evidence_type": "hdencode-post",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-07-24T21:30:00+00:00"
-  },
-  {
     "movie_title": "Timecop",
     "fel_confirmed": true,
     "release_date": "1994-09-15",
@@ -33279,8 +33203,7 @@
     "bluray_url": "https://www.blu-ray.com/movies/Unlawful-Entry-4K-Blu-ray/410420/",
     "bluray_release_date": "2026-07-21",
     "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
+      "Dolby Vision"
     ],
     "audio_languages": [
       "English"
@@ -45871,8 +45794,7 @@
     "bluray_url": "https://www.blu-ray.com/movies/The-Return-of-the-Pink-Panther-4K-Blu-ray/396367/",
     "bluray_release_date": "2026-03-31",
     "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
+      "Dolby Vision"
     ],
     "audio_languages": [
       "English"
