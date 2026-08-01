@@ -280,6 +280,23 @@ def test_load_libudfread_tries_candidates_in_order():
     assert calls == ["first", "second"]
 
 
+def test_load_libudfread_discovers_default_candidates(monkeypatch):
+    monkeypatch.setattr(
+        sparse_udf.ctypes.util, "find_library", lambda _name: "discovered.so"
+    )
+    seen: list[str] = []
+
+    def loader(path: str):
+        seen.append(path)
+        if path == "discovered.so":
+            return object()
+        raise OSError(path)
+
+    load_libudfread(loader=loader)
+
+    assert seen[0] == "discovered.so"
+
+
 def test_load_libudfread_reports_unavailable():
     with pytest.raises(SparseUdfUnavailable, match="libudfread"):
         load_libudfread(
@@ -622,6 +639,60 @@ def test_probe_udf_bdmv_reports_sample_read_failure(byref_identity):
 
     with pytest.raises(SparseUdfParseError, match="could not read UDF stream sample"):
         probe_udf_bdmv(reader, sample_bytes=1024, library=lib)
+
+
+def test_probe_udf_bdmv_succeeds_end_to_end_with_fake_library(byref_identity):
+    # Exercises the full success path (no hdiutil/real libudfread required),
+    # so it still covers this branch on platforms where the real-library
+    # integration test below is skipped.
+    reader = HttpRangeReader(
+        "http://example.test/disc.iso",
+        image_size=1_000,
+        fetch=lambda _start, _end: make_response(0, 0),
+        window_bytes=64 * 1024,
+    )
+    lib = _make_fake_lib(udfread_readdir=_single_entry_readdir(b"00001.m2ts"))
+
+    result = probe_udf_bdmv(reader, sample_bytes=1024, library=lib)
+
+    assert result.path == "/BDMV/STREAM/00001.m2ts"
+    assert result.size_bytes == 2048
+    assert result.lba == 10
+    assert len(result.sample) == 1024
+
+
+def test_probe_udf_bdmv_open_input_callbacks_close_and_read_succeed(byref_identity):
+    # Drives the block_input.close/read callbacks through their success
+    # paths directly (a real libudfread does this while opening a volume),
+    # covering close_callback's return and read_callback's return-block_count
+    # path without requiring the real library.
+    calls: list[tuple[int, int]] = []
+
+    def fetch(start: int, end: int) -> RangeResponse:
+        calls.append((start, end))
+        return make_response(start, end)
+
+    reader = HttpRangeReader(
+        "http://example.test/disc.iso",
+        image_size=10_000_000,
+        fetch=fetch,
+        window_bytes=64 * 1024,
+    )
+
+    def open_input(_udf, block_input):
+        assert block_input.close(None) == 0
+        buffer = ctypes.create_string_buffer(2048)
+        assert block_input.read(None, 0, buffer, 1, 0) == 1
+        return 0
+
+    lib = _make_fake_lib(
+        udfread_open_input=open_input,
+        udfread_readdir=_single_entry_readdir(b"00001.m2ts"),
+    )
+
+    result = probe_udf_bdmv(reader, sample_bytes=1024, library=lib)
+
+    assert result.path == "/BDMV/STREAM/00001.m2ts"
 
 
 def test_probe_udf_bdmv_reraises_range_error_from_sample_read(byref_identity):
