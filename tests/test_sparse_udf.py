@@ -4,10 +4,11 @@ import ctypes
 import shutil
 import subprocess
 import types
+from typing import ClassVar
 
 import pytest
-import sparse_udf
 
+import sparse_udf
 from sparse_udf import (
     HttpRangeReader,
     RangeResponse,
@@ -27,7 +28,7 @@ def make_response(start: int, end: int, total: int = 1_000_000) -> RangeResponse
     return RangeResponse(
         status=206,
         content_range=f"bytes {start}-{end}/{total}",
-        body=bytes((offset % 251 for offset in range(start, end + 1))),
+        body=bytes(offset % 251 for offset in range(start, end + 1)),
     )
 
 
@@ -158,7 +159,7 @@ def test_invalid_range_response_is_rejected(response: RangeResponse, message: st
 def test_http_fetcher_caps_response_when_server_ignores_range(monkeypatch):
     class Response:
         status = 200
-        headers = {}
+        headers: ClassVar[dict[str, str]] = {}
 
         def __enter__(self):
             return self
@@ -190,10 +191,11 @@ def test_http_fetcher_caps_response_when_server_ignores_range(monkeypatch):
 
 def test_http_fetcher_retries_transient_timeout(monkeypatch):
     calls = 0
+    monkeypatch.setattr(sparse_udf.time, "sleep", lambda _seconds: None)
 
     class Response:
         status = 206
-        headers = {"Content-Range": "bytes 0-2047/1000000"}
+        headers: ClassVar[dict[str, str]] = {"Content-Range": "bytes 0-2047/1000000"}
 
         def __enter__(self):
             return self
@@ -228,6 +230,7 @@ def test_http_fetcher_retries_transient_timeout(monkeypatch):
 
 def test_http_fetcher_reports_retry_exhaustion(monkeypatch):
     calls = 0
+    monkeypatch.setattr(sparse_udf.time, "sleep", lambda _seconds: None)
 
     def urlopen(_request, timeout):
         nonlocal calls
@@ -379,6 +382,22 @@ def test_read_rejects_out_of_bounds_range():
         reader.read(0, 0)
     with pytest.raises(SparseRangeError, match="invalid range"):
         reader.read(995, 10)
+
+
+def test_out_of_bounds_range_does_not_poison_later_reads():
+    reader = HttpRangeReader(
+        "http://example.test/disc.iso",
+        image_size=1_000,
+        fetch=lambda start, end: make_response(start, end),
+        window_bytes=64 * 1024,
+    )
+
+    with pytest.raises(SparseRangeError, match="invalid range"):
+        reader.read(995, 10)
+
+    # A single bad range request must not latch a terminal error -- the
+    # reader should still be usable for an in-bounds read afterward.
+    assert reader.read(0, 16) == make_response(0, 999).body[:16]
 
 
 def test_read_larger_than_window_bypasses_cache():

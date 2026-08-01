@@ -6,7 +6,6 @@ import pytest
 
 import bdmv_probe
 
-
 _PROPFIND_XML = """<?xml version="1.0"?>
 <d:multistatus xmlns:d="DAV:">
   <d:response>
@@ -249,7 +248,8 @@ def test_classify_ffprobe_json_handles_side_data_without_profile_keys():
         ("Profile 7 full enhancement layer", "fel", "profile_7_fel"),
         ("Profile 7 minimal enhancement layer", "not_fel", "profile_7_mel"),
         ("Profile 7", "unknown", "profile_7_el_type_unknown"),
-        ('{"profile" : 5}', "not_fel", "not_profile_7"),
+        ('{"profile": 5}', "not_fel", "not_profile_7"),
+        ('{"dv_profile": 5}', "not_fel", "not_profile_7"),
         ("plain ffprobe output", "unknown", "dolby_vision_profile_unknown"),
     ],
 )
@@ -260,7 +260,11 @@ def test_classify_ffprobe_text_fallbacks(text, verdict, reason):
     assert result.reason == reason
 
 
-def test_classify_ffprobe_json_fel_from_bdmv_2160p_plus_1080p_hevc_streams():
+def test_classify_ffprobe_json_unknown_from_bdmv_dual_hevc_topology_alone():
+    # A base 2160p + ~1080p HEVC stream pair is the Profile 7 BDMV shape for
+    # BOTH FEL and MEL discs (MEL still carries a near-empty EL stream), so
+    # without explicit el_type/el_present side data this must stay unknown
+    # rather than assume FEL.
     output = json.dumps(
         {
             "streams": [
@@ -284,8 +288,45 @@ def test_classify_ffprobe_json_fel_from_bdmv_2160p_plus_1080p_hevc_streams():
 
     result = bdmv_probe.classify_ffprobe_output(output)
 
-    assert result.verdict == "fel"
+    assert result.verdict == "unknown"
     assert result.reason == "bdmv_dual_hevc_2160p_base_1080p_el"
+
+
+def test_classify_ffprobe_json_explicit_mel_side_data_beats_dual_stream_topology():
+    # Regression test: a disc with the dual-HEVC BDMV topology AND explicit
+    # side data saying MEL must return MEL, not FEL. Previously the topology
+    # check ran first and short-circuited to FEL before side data was ever
+    # inspected.
+    output = json.dumps(
+        {
+            "streams": [
+                {
+                    "codec_type": "video",
+                    "codec_name": "hevc",
+                    "height": 2160,
+                    "codec_tag_string": "HDMV",
+                },
+                {
+                    "codec_type": "video",
+                    "codec_name": "hevc",
+                    "height": 1080,
+                    "codec_tag_string": "HDMV",
+                    "side_data_list": [
+                        {
+                            "side_data_type": "DOVI configuration record",
+                            "dv_profile": 7,
+                            "el_type": "MEL",
+                        }
+                    ],
+                },
+            ]
+        }
+    )
+
+    result = bdmv_probe.classify_ffprobe_output(output)
+
+    assert result.verdict == "not_fel"
+    assert result.reason == "profile_7_mel"
 
 
 def test_bdmv_dual_stream_rule_ignores_invalid_height_and_missing_el():

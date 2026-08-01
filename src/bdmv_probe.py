@@ -185,13 +185,6 @@ def classify_ffprobe_output(text: str) -> ProbeClassification:
     streams = [
         stream for stream in payload.get("streams", []) if isinstance(stream, dict)
     ]
-    bdmv_dual_stream = _has_bdmv_dual_hevc_streams(streams)
-    if bdmv_dual_stream:
-        return ProbeClassification(
-            VERDICT_FEL,
-            "bdmv_dual_hevc_2160p_base_1080p_el",
-            _summarize_json(payload),
-        )
 
     stream_summaries: list[str] = []
     for stream in streams:
@@ -229,6 +222,18 @@ def classify_ffprobe_output(text: str) -> ProbeClassification:
             return ProbeClassification(
                 VERDICT_UNKNOWN, "profile_7_el_type_unknown", _summarize_json(payload)
             )
+
+    if _has_bdmv_dual_hevc_streams(streams):
+        # A base 2160p + ~1080p HEVC stream pair matches both FEL and MEL
+        # Profile 7 BDMV topology -- MEL still carries a (near-empty) EL
+        # stream. Without explicit el_type/dv_el_present_flag side data
+        # (checked above) this topology alone cannot distinguish them, so
+        # stay unknown rather than assuming FEL.
+        return ProbeClassification(
+            VERDICT_UNKNOWN,
+            "bdmv_dual_hevc_2160p_base_1080p_el",
+            _summarize_json(payload),
+        )
 
     return _classify_text("\n".join(stream_summaries) or text)
 
@@ -277,7 +282,7 @@ def main(argv: list[str] | None = None) -> int:
 def _classify_text(text: str) -> ProbeClassification:
     lowered = text.lower()
     if (
-        'profile" : 7' in lowered
+        'profile": 7' in lowered
         or 'dv_profile": 7' in lowered
         or "profile 7" in lowered
     ):
@@ -289,8 +294,9 @@ def _classify_text(text: str) -> ProbeClassification:
             VERDICT_UNKNOWN, "profile_7_el_type_unknown", text.strip()
         )
     if (
-        'profile" : 5' in lowered
-        or 'profile" : 8' in lowered
+        'profile": 5' in lowered
+        or 'dv_profile": 5' in lowered
+        or 'profile": 8' in lowered
         or 'dv_profile": 8' in lowered
     ):
         return ProbeClassification(VERDICT_NOT_FEL, "not_profile_7", text.strip())

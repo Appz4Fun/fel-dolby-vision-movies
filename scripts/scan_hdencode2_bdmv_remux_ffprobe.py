@@ -4,15 +4,15 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
-import json
+import re
 import subprocess
 import sys
 import time
 from pathlib import Path
 from urllib.parse import quote, unquote, urlparse
-from xml.etree import ElementTree
 
 import httpx
+from defusedxml.ElementTree import fromstring as defused_fromstring
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = REPO_ROOT / "src"
@@ -22,7 +22,14 @@ SCRIPT_DIR = REPO_ROOT / "scripts"
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from bdmv_probe import basic_auth_header, parse_propfind_files  # noqa: E402
+from bdmv_probe import (  # noqa: E402
+    VERDICT_FEL,
+    VERDICT_NOT_FEL,
+    VERDICT_UNKNOWN,
+    basic_auth_header,
+    classify_ffprobe_output,
+    parse_propfind_files,
+)
 from scan_hdencode2_bdmv_ffprobe import (  # noqa: E402
     base_result,
     candidate_score,
@@ -147,11 +154,21 @@ def main() -> int:
                         )
                         break
                     continue
-                wait_queue_empty(client, env, args.poll_interval)
+                wait_queue_empty(client, env, args.poll_interval, args.wait_timeout)
                 queue, history = nzbdav_slots(client, env)
                 slot = find_slot(queue + history, candidate["title"])
                 if slot is None:
-                    submit_candidate(client, env, nzbdav, candidate)
+                    accepted = submit_candidate(client, env, nzbdav, candidate)
+                    if not accepted:
+                        candidate_results[key] = {
+                            **candidate_results[key],
+                            "candidate_status": "failed",
+                            "nzbdav_status": "rejected",
+                            "reason": "nzbdav_rejected_submission",
+                        }
+                        write_candidate_results(args.candidate_output, candidate_results)
+                        print("rejected", candidate["title"], flush=True)
+                        continue
                     candidate_results[key] = {
                         **candidate_results[key],
                         "candidate_status": "submitted",
@@ -205,8 +222,8 @@ def main() -> int:
                         str(exc)[:160],
                         flush=True,
                     )
-                if probe_result is not None:
-                    verdict = "fel" if probe_result.verdict == "fel" else "mel"
+                if probe_result is not None and probe_result.verdict != VERDICT_UNKNOWN:
+                    verdict = "fel" if probe_result.verdict == VERDICT_FEL else "mel"
                     candidate_results[key] = {
                         **candidate_results[key],
                         "candidate_status": f"probed_{verdict}",
@@ -230,6 +247,13 @@ def main() -> int:
                     )
                     print("bdmv_probe", verdict, candidate["title"], probe_result.reason, flush=True)
                     break
+                if probe_result is not None:
+                    print(
+                        "bdmv_probe_unknown",
+                        candidate["title"],
+                        probe_result.reason,
+                        flush=True,
+                    )
 
                 video = largest_video(
                     storage_to_webdav_path(slot.get("storage") or ""), auth, env=env
@@ -393,7 +417,7 @@ def hydra_candidates(
             timeout=90,
         )
         response.raise_for_status()
-        root = ElementTree.fromstring(response.content)
+        root = defused_fromstring(response.content)
         for item in root.findall(".//item"):
             item_title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
@@ -427,8 +451,11 @@ def candidate_matches(title: str, kind: str) -> bool:
     return "remux" in word_set or (is_bluray and "complete" not in word_set)
 
 
-def wait_queue_empty(client: httpx.Client, env: dict[str, str], poll_interval: float) -> None:
-    while True:
+def wait_queue_empty(
+    client: httpx.Client, env: dict[str, str], poll_interval: float, wait_timeout: float
+) -> None:
+    deadline = time.time() + wait_timeout
+    while time.time() < deadline:
         queue, _ = nzbdav_slots(client, env)
         if not queue:
             return
@@ -442,6 +469,7 @@ def wait_queue_empty(client: httpx.Client, env: dict[str, str], poll_interval: f
             flush=True,
         )
         time.sleep(poll_interval)
+    print("waiting_queue_timeout", flush=True)
 
 
 def wait_candidate_done(
@@ -468,7 +496,7 @@ def wait_candidate_done(
 
 def submit_candidate(
     client: httpx.Client, env: dict[str, str], nzbdav: str, candidate: dict[str, object]
-) -> None:
+) -> bool:
     title = str(candidate["title"])
     nzb = get_with_backoff(client, str(candidate["link"]), timeout=180)
     nzb.raise_for_status()
@@ -491,6 +519,7 @@ def submit_candidate(
         str(data.get("error"))[:80],
         flush=True,
     )
+    return data.get("status") is True
 
 
 def get_with_backoff(
@@ -560,18 +589,26 @@ def largest_video(root: str, auth: dict[str, str], *, env: dict[str, str]):
     return best
 
 
+_CREDENTIAL_URL_RE = re.compile(r"://[^/\s@]+:[^/\s@]+@")
+
+
+def sanitize_ffprobe_error(text: str) -> str:
+    return _CREDENTIAL_URL_RE.sub("://[redacted]@", text)
+
+
 def ffprobe_path(path: str, env: dict[str, str]) -> tuple[str | None, str]:
     path = clean_path(path)
-    netloc = urlparse(nzbdav_url(env)).netloc
-    url = (
-        f"http://{quote(env['WEBDAV_USERNAME'])}:{quote(env['WEBDAV_PASSWORD'])}"
-        f"@{netloc}{quote(path, safe='/:')}"
-    )
+    parsed = urlparse(nzbdav_url(env))
+    url = f"{parsed.scheme}://{parsed.netloc}{quote(path, safe='/:')}"
+    headers = basic_auth_header(env["WEBDAV_USERNAME"], env["WEBDAV_PASSWORD"])
+    header_lines = "".join(f"{name}: {value}\r\n" for name, value in headers.items())
     process = subprocess.run(
         [
             "ffprobe",
             "-v",
             "error",
+            "-headers",
+            header_lines,
             "-read_intervals",
             "%+#1800",
             "-show_streams",
@@ -585,28 +622,13 @@ def ffprobe_path(path: str, env: dict[str, str]) -> tuple[str | None, str]:
         timeout=160,
     )
     if process.returncode:
-        return None, process.stderr[-400:]
-    data = json.loads(process.stdout or "{}")
-    text = json.dumps(data).lower()
-    if "fel" in text:
-        return "fel", "ffprobe_dolby_vision_fel"
-    if "mel" in text:
-        return "mel", "ffprobe_dolby_vision_mel"
-    hevc = [stream for stream in data.get("streams", []) if stream.get("codec_name") == "hevc"]
-    has_2160 = any(
-        int(stream.get("width") or 0) >= 3800 and int(stream.get("height") or 0) >= 2000
-        for stream in hevc
-    )
-    has_1080 = any(
-        1800 <= int(stream.get("width") or 0) <= 2000
-        and 900 <= int(stream.get("height") or 0) <= 1100
-        for stream in hevc
-    )
-    if has_2160 and has_1080:
-        return "fel", "dual_hevc_2160p_base_1080p_el"
-    if has_2160:
-        return "mel", "single_hevc_2160p_no_el"
-    return None, "ffprobe_no_dv_signal"
+        return None, sanitize_ffprobe_error(process.stderr[-400:])
+    classification = classify_ffprobe_output(process.stdout or "{}")
+    if classification.verdict == VERDICT_FEL:
+        return "fel", classification.reason
+    if classification.verdict == VERDICT_NOT_FEL:
+        return "mel", classification.reason
+    return None, classification.reason
 
 
 if __name__ == "__main__":

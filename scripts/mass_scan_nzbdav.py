@@ -9,7 +9,6 @@ import os
 import subprocess
 import sys
 import tempfile
-import types
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -20,20 +19,17 @@ import shutil
 import struct
 from xml.etree import ElementTree
 
+from defusedxml.ElementTree import fromstring as defused_fromstring
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-# The scanner only needs bdmv_probe.classify_ffprobe_output. The full module
-# imports httpx for its CLI probe path, but this mass scanner uses stdlib HTTP.
-if "httpx" not in sys.modules:
-    sys.modules["httpx"] = types.SimpleNamespace(Client=object, Timeout=object)
-
 from bdmv_probe import classify_ffprobe_output  # noqa: E402
 from sparse_udf import (  # noqa: E402
     HttpRangeReader,
+    RangeResponse,
     SparseRangeError,
     SparseUdfParseError,
     SparseUdfUnavailable,
@@ -98,7 +94,7 @@ def main() -> int:
                 )
         return 0
 
-    if args.retry_timeouts:
+    if args.retry_timeouts is not None:
         return retry_timeouts(args)
 
     if not args.input or not args.output:
@@ -181,7 +177,15 @@ def retry_timeouts(args: argparse.Namespace) -> int:
             args.work_dir / f"round_{round_index:02d}_result_{i:02d}.csv"
             for i in range(1, len(shard_paths) + 1)
         ]
-        run_retry_shards(shard_paths, result_paths, timeout, args.work_dir, round_index)
+        run_retry_shards(
+            shard_paths,
+            result_paths,
+            timeout,
+            args.work_dir,
+            round_index,
+            env_path=args.env,
+            base_url=args.base_url,
+        )
 
         replacements: dict[str, dict[str, str]] = {}
         for result_path in result_paths:
@@ -238,6 +242,9 @@ def run_retry_shards(
     timeout: int,
     work_dir: Path,
     round_index: int,
+    *,
+    env_path: Path,
+    base_url: str | None,
 ) -> None:
     processes = []
     for worker_index, (shard_path, result_path) in enumerate(
@@ -256,7 +263,11 @@ def run_retry_shards(
             "--timeout",
             str(timeout),
             "--reuse-video-path",
+            "--env",
+            str(env_path),
         ]
+        if base_url:
+            command.extend(["--base-url", base_url])
         process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
         processes.append((worker_index, process, log))
         print(
@@ -565,6 +576,10 @@ def classify_rpu(
             ffmpeg_return = ffmpeg.wait(timeout=10)
         except subprocess.TimeoutExpired:
             ffmpeg.kill()
+            for pipe in (ffmpeg.stdout, ffmpeg.stderr):
+                if pipe:
+                    pipe.close()
+            ffmpeg.wait(timeout=10)
             return {
                 "verdict": "unknown",
                 "reason": "rpu_extract_timeout",
@@ -681,6 +696,66 @@ def probe_iso_video(
     return result
 
 
+def local_range_fetcher(path: Path):
+    def fetch(start: int, end: int) -> RangeResponse:
+        length = end - start + 1
+        with path.open("rb") as handle:
+            handle.seek(start)
+            body = handle.read(length)
+        return RangeResponse(
+            status=206,
+            content_range=f"bytes {start}-{end}/{path.stat().st_size}",
+            body=body,
+        )
+
+    return fetch
+
+
+def probe_local_iso(path: Path, *, timeout: int) -> dict[str, str] | None:
+    try:
+        reader = HttpRangeReader(
+            str(path),
+            image_size=path.stat().st_size,
+            fetch=local_range_fetcher(path),
+        )
+        udf_result = probe_udf_bdmv(reader, sample_bytes=BDMV_SAMPLE_BYTES)
+    except SparseUdfUnavailable as exc:
+        return {
+            "verdict": "unknown",
+            "reason": "sparse_udf_unavailable",
+            "summary": "",
+            "error": sanitize_error(str(exc)),
+        }
+    except SparseRangeError as exc:
+        return {
+            "verdict": "unknown",
+            "reason": "sparse_udf_range_failed",
+            "summary": "",
+            "error": sanitize_error(str(exc)),
+        }
+    except SparseUdfParseError as exc:
+        return {
+            "verdict": "unknown",
+            "reason": "sparse_udf_parse_failed",
+            "summary": "",
+            "error": sanitize_error(str(exc)),
+        }
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+        sample_path = Path(temp_dir) / Path(udf_result.path).name
+        sample_path.write_bytes(udf_result.sample)
+        result = classify_bdmv_sample(sample_path, timeout=timeout)
+    metrics = (
+        f"sparse_udf path={udf_result.path} lba={udf_result.lba} "
+        f"requests={udf_result.request_count} "
+        f"fetched_bytes={udf_result.fetched_bytes}"
+    )
+    result["summary"] = " | ".join(
+        value for value in (metrics, result.get("summary", "")) if value
+    )
+    return result
+
+
 def probe_remote_bdmv_stream(
     stream_url: str,
     auth_header: str,
@@ -722,6 +797,8 @@ def probe_remote_bdmv_stream(
 def probe_local_media(path: Path, *, timeout: int) -> dict[str, str] | None:
     if path.suffix.lower() == ".m2ts":
         return classify_bdmv_sample(path, timeout=timeout)
+    if path.suffix.lower() == ".iso":
+        return probe_local_iso(path, timeout=timeout)
     command = [
         "ffprobe",
         "-hide_banner",
@@ -1261,7 +1338,7 @@ def propfind(
 
 
 def parse_propfind(xml: str) -> list[dict[str, object]]:
-    root = ElementTree.fromstring(xml)
+    root = defused_fromstring(xml)
     entries = []
     for response in root.iter():
         if local_name(response.tag) != "response":
@@ -1348,7 +1425,7 @@ def compact_rpu_summary(payload: dict[str, object]) -> str:
 
 def sanitize_error(value: str) -> str:
     cleaned = re.sub(
-        r"Authorization: Basic [^\\r\\n'\", ]+",
+        r"Authorization:\s*Basic\s+[^\s'\",]+",
         "Authorization: Basic [redacted]",
         value,
     )

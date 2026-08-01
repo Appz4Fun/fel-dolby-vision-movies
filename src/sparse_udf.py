@@ -3,6 +3,8 @@ from __future__ import annotations
 import ctypes
 import ctypes.util
 import re
+import time
+import urllib.error
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -98,7 +100,10 @@ class HttpRangeReader:
         if self._terminal_error is not None:
             raise self._terminal_error
         if offset < 0 or length < 1 or offset + length > self.image_size:
-            self._fail(
+            # Not a transport failure -- don't latch _terminal_error, so a
+            # single out-of-range request (e.g. libudfread probing near the
+            # end of the image) doesn't poison every later read.
+            raise SparseRangeError(
                 f"invalid range offset={offset} length={length} image_size={self.image_size}"
             )
 
@@ -179,7 +184,7 @@ def http_range_fetcher(
             headers["Authorization"] = clean_auth
         request = urllib.request.Request(url, headers=headers)
         last_error: Exception | None = None
-        for _attempt in range(1, attempts + 1):
+        for attempt in range(1, attempts + 1):
             try:
                 with urllib.request.urlopen(request, timeout=timeout) as response:
                     body = response.read(end - start + 2)
@@ -188,8 +193,10 @@ def http_range_fetcher(
                         content_range=response.headers.get("Content-Range", ""),
                         body=body,
                     )
-            except Exception as exc:
+            except (urllib.error.URLError, OSError, TimeoutError) as exc:
                 last_error = exc
+                if attempt < attempts:
+                    time.sleep(min(2 ** (attempt - 1), 10))
         assert last_error is not None
         raise SparseRangeError(
             f"range bytes={start}-{end} failed after {attempts} attempts: "
@@ -290,7 +297,10 @@ def probe_udf_bdmv(
             payload = reader.read(lba * 2048, block_count * 2048)
             ctypes.memmove(buffer, payload, len(payload))
             return block_count
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - ctypes callback boundary: an
+            # exception must never propagate out of a C callback (undefined
+            # behavior / crash), so it's recorded and reported via a -1
+            # return instead.
             callback_errors.append(exc)
             return -1
 

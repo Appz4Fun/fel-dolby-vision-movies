@@ -4,10 +4,8 @@ import importlib.util
 import struct
 from pathlib import Path
 
-
-SPEC = importlib.util.spec_from_file_location(
-    "mass_scan_nzbdav", Path("scripts/mass_scan_nzbdav.py")
-)
+SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "mass_scan_nzbdav.py"
+SPEC = importlib.util.spec_from_file_location("mass_scan_nzbdav", SCRIPT_PATH)
 assert SPEC and SPEC.loader
 scanner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(scanner)

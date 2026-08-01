@@ -7,12 +7,15 @@ import csv
 import json
 import logging
 import os
+import re
 import time
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TypedDict
 
 import httpx
+from defusedxml.common import DefusedXmlException
 from defusedxml.ElementTree import fromstring
 from dotenv import load_dotenv
 
@@ -20,6 +23,8 @@ logger = logging.getLogger(__name__)
 load_dotenv()
 
 CHECKPOINT_FILE = Path(".nzbhydra_checkpoint.json")
+_WEB_SOURCE_RE = re.compile(r"\b(web[- .]?dl|webrip|web)\b")
+_ENCODE_RE = re.compile(r"\bencode\b")
 
 
 class SearchResult(TypedDict):
@@ -107,6 +112,9 @@ class NzbHydra2Client:
         except httpx.HTTPError as e:
             logger.error(f"Failed to search nzbhydra2 for '{query}': {e}")
             return []
+        except (ET.ParseError, DefusedXmlException) as e:
+            logger.error(f"Malformed nzbhydra2 response for '{query}': {e}")
+            return []
 
     def send_to_downloader(
         self, result: SearchResult, downloader_name: str = "nzbdav"
@@ -149,14 +157,12 @@ class NzbHydra2Client:
         if "2160p" not in title_lower and "uhd" not in title_lower:
             return None
 
-        # Must be REMUX or BDMV (no web-dl, encode, etc)
-        if not (
-            "remux" in title_lower or "bdmv" in title_lower or "bd remux" in title_lower
-        ):
+        # Must be REMUX or BDMV
+        if "remux" not in title_lower and "bdmv" not in title_lower:
             return None
 
-        # Exclude web-dl, encode, webrip
-        if "web" in title_lower or "encode" in title_lower or "webrip" in title_lower:
+        # Exclude web sources and encodes
+        if _WEB_SOURCE_RE.search(title_lower) or _ENCODE_RE.search(title_lower):
             return None
 
         return "2160p"
@@ -218,9 +224,22 @@ def load_checkpoint() -> tuple[set[str], list[tuple[str, str]], list[str]] | Non
     try:
         data = json.loads(CHECKPOINT_FILE.read_text())
         return set(data["searched"]), data["sent"], data["not_found"]
-    except Exception as e:
+    except (OSError, json.JSONDecodeError, KeyError, TypeError) as e:
         logger.warning(f"Failed to load checkpoint: {e}")
         return None
+
+
+def validate_scope(scope: str) -> None:
+    """Reject search scopes that are not implemented yet.
+
+    Only local-file scanning is wired up today; the tmdb-* and all scopes
+    exist in the CLI surface but silently behaved as "local" until this
+    check was added.
+    """
+    if scope != "local":
+        raise SystemExit(
+            f"--scope {scope!r} is not implemented yet; only 'local' is currently supported"
+        )
 
 
 def main() -> None:  # pragma: no cover - CLI entrypoint
@@ -256,6 +275,7 @@ def main() -> None:  # pragma: no cover - CLI entrypoint
     )
 
     args = parser.parse_args()
+    validate_scope(args.scope)
 
     # Configuration
     NZBHYDRA_HOST = os.environ["NZBHYDRA_HOST"]
@@ -311,16 +331,26 @@ def main() -> None:  # pragma: no cover - CLI entrypoint
     batch_queue = []
 
     def flush_batch():
-        """Submit batched results to SABnzbd."""
+        """Submit batched results to SABnzbd.
+
+        A title is only checkpointed as searched once every one of its
+        results has been queued successfully (dry runs count as success).
+        A title with any failed submission is left out of searched_titles
+        so a later --resume retries it instead of silently dropping it.
+        """
         nonlocal total_sent
+        title_ok: dict[str, bool] = {}
         for title, result in batch_queue:
-            if not args.dry_run:
-                if client.send_to_downloader(result):
-                    total_sent += 1
-                    sent_releases.append((title, result["title"]))
-            else:
+            title_ok.setdefault(title, True)
+            ok = True if args.dry_run else client.send_to_downloader(result)
+            if ok:
                 total_sent += 1
                 sent_releases.append((title, result["title"]))
+            else:
+                title_ok[title] = False
+        for title, ok in title_ok.items():
+            if ok:
+                searched_titles.add(title)
         batch_queue.clear()
 
     try:
@@ -334,7 +364,6 @@ def main() -> None:  # pragma: no cover - CLI entrypoint
             logger.info(f"Searching: {title} ({total_searched} total)")
 
             results = client.search(title)
-            searched_titles.add(title)
 
             if results:
                 logger.info(f"  → Found {len(results)} 2160p release(s)")
@@ -342,6 +371,7 @@ def main() -> None:  # pragma: no cover - CLI entrypoint
                     batch_queue.append((title, result))
             else:
                 not_found.append(title)
+                searched_titles.add(title)
 
             # Flush batch every 1 NZB (one at a time with 15s delay)
             if len(batch_queue) >= 1:

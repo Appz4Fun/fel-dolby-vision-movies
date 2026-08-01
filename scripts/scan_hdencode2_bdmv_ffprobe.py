@@ -11,13 +11,20 @@ from urllib.parse import unquote
 from xml.etree import ElementTree
 
 import httpx
+from defusedxml.ElementTree import fromstring as defused_fromstring
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from bdmv_probe import basic_auth_header, parse_propfind_files, probe_bdmv  # noqa: E402
+from bdmv_probe import (  # noqa: E402
+    VERDICT_FEL,
+    VERDICT_UNKNOWN,
+    basic_auth_header,
+    parse_propfind_files,
+    probe_bdmv,
+)
 
 
 DEFAULT_ENV = REPO_ROOT / ".env"
@@ -112,9 +119,9 @@ def process_row(
 
         storage = slot.get("storage") or ""
         probe_result, used_path = probe_storage(env, auth, storage, args.probe_timeout)
-        if probe_result is None:
+        if probe_result is None or probe_result.verdict == VERDICT_UNKNOWN:
             continue
-        verdict = "fel" if probe_result.verdict == "fel" else "mel"
+        verdict = "fel" if probe_result.verdict == VERDICT_FEL else "mel"
         return base_result(
             row_index,
             title,
@@ -157,7 +164,7 @@ def hydra_bdmv_candidates(
             params={"apikey": env["HYDRA_API_KEY"], "t": "search", "q": query, "o": "xml"},
         )
         response.raise_for_status()
-        root = ElementTree.fromstring(response.content)
+        root = defused_fromstring(response.content)
         for item in root.findall(".//item"):
             item_title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
@@ -307,7 +314,7 @@ def load_env(path: Path) -> dict[str, str]:
     for line in path.read_text().splitlines():
         if "=" in line and not line.strip().startswith("#"):
             key, value = line.split("=", 1)
-            values[key.strip()] = value.strip()
+            values[key.strip()] = value.strip().strip('"').strip("'")
     return values
 
 
@@ -339,7 +346,7 @@ def write_results(path: Path, results: dict[str, dict[str, str]]) -> None:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         for row in sorted(results.values(), key=lambda item: int(item.get("row_index") or 0)):
-            writer.writerow(row)
+            writer.writerow({field: row.get(field, "") for field in fields})
 
 
 def base_result(row_index: int, title: str, **kwargs: str) -> dict[str, str]:

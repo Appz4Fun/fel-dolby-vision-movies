@@ -14,10 +14,8 @@ from sparse_udf import (
     UdfProbeResult,
 )
 
-
-SPEC = importlib.util.spec_from_file_location(
-    "mass_scan_nzbdav", Path("scripts/mass_scan_nzbdav.py")
-)
+SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "mass_scan_nzbdav.py"
+SPEC = importlib.util.spec_from_file_location("mass_scan_nzbdav", SCRIPT_PATH)
 assert SPEC and SPEC.loader
 scanner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(scanner)
@@ -304,3 +302,106 @@ def test_probe_local_media_routes_m2ts_through_rpu_classifier(monkeypatch, tmp_p
     monkeypatch.setattr(scanner, "classify_bdmv_sample", classifier)
 
     assert scanner.probe_local_media(sample, timeout=30) == expected
+
+
+def test_probe_local_media_routes_iso_through_sparse_udf(monkeypatch, tmp_path):
+    iso_path = tmp_path / "disc.iso"
+    iso_path.write_bytes(b"x" * 100)
+    captured: dict[str, object] = {}
+
+    class Reader:
+        def __init__(self, url, *, image_size, fetch):
+            captured["url"] = url
+            captured["image_size"] = image_size
+            captured["fetch"] = fetch
+
+    monkeypatch.setattr(scanner, "HttpRangeReader", Reader)
+
+    def udf_probe(reader, *, sample_bytes):
+        assert isinstance(reader, Reader)
+        assert sample_bytes == 8 * 1024 * 1024
+        return UdfProbeResult(
+            path="/BDMV/STREAM/00001.m2ts",
+            size_bytes=1234,
+            lba=10,
+            sample=b"sample bytes",
+            request_count=2,
+            fetched_bytes=4096,
+        )
+
+    def classifier(path, *, timeout):
+        assert path.read_bytes() == b"sample bytes"
+        assert timeout == 30
+        return {
+            "verdict": "fel",
+            "reason": "rpu_profile_7_fel",
+            "summary": "",
+            "error": "",
+        }
+
+    monkeypatch.setattr(scanner, "probe_udf_bdmv", udf_probe)
+    monkeypatch.setattr(scanner, "classify_bdmv_sample", classifier)
+
+    result = scanner.probe_local_media(iso_path, timeout=30)
+
+    assert result["verdict"] == "fel"
+    assert captured["url"] == str(iso_path)
+    assert captured["image_size"] == 100
+    assert "requests=2" in result["summary"]
+    assert "fetched_bytes=4096" in result["summary"]
+
+
+def test_local_range_fetcher_reads_requested_byte_range(tmp_path):
+    path = tmp_path / "disc.iso"
+    payload = bytes(range(256)) * 4
+    path.write_bytes(payload)
+
+    fetch = scanner.local_range_fetcher(path)
+    response = fetch(10, 19)
+
+    assert response.status == 206
+    assert response.body == payload[10:20]
+    assert response.content_range == f"bytes 10-19/{len(payload)}"
+
+
+def test_sanitize_error_redacts_full_credential_and_preserves_trailing_text():
+    value = (
+        "PROPFIND failed: Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQxMjM= "
+        "while contacting server"
+    )
+
+    cleaned = scanner.sanitize_error(value)
+
+    assert "dXNlcm5hbWU6cGFzc3dvcmQxMjM=" not in cleaned
+    assert cleaned == (
+        "PROPFIND failed: Authorization: Basic [redacted] while contacting server"
+    )
+
+
+def test_sanitize_error_handles_credential_followed_by_real_newline():
+    value = "err Authorization: Basic dXNlcg==\r\nmoretrailing"
+
+    cleaned = scanner.sanitize_error(value)
+
+    assert cleaned == "err Authorization: Basic [redacted]\\r\\nmoretrailing"
+
+
+def test_retry_timeouts_flag_with_no_values_parses_to_empty_list_not_none(
+    monkeypatch,
+):
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "mass_scan_nzbdav.py",
+            "--retry-timeouts",
+            "--input",
+            "x.csv",
+            "--output",
+            "y.csv",
+        ],
+    )
+
+    args = scanner.parse_args()
+
+    assert args.retry_timeouts == []
+    assert args.retry_timeouts is not None

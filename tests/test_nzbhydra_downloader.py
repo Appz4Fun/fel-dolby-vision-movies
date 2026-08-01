@@ -6,7 +6,6 @@ import pytest
 import nzbhydra_downloader
 from nzbhydra_downloader import MovieSource, NzbHydra2Client, SearchResult
 
-
 _SEARCH_XML = """<?xml version="1.0"?>
 <rss>
   <channel>
@@ -52,8 +51,11 @@ def _client_with_transport(handler) -> NzbHydra2Client:
         ("Movie.2020.2160p.WEB-DL", None),
         ("Movie.2020.2160p.BluRay.ENCODE", None),
         ("Movie.2020.2160p.BluRay.WEBRip.REMUX", None),
+        ("Movie.2020.2160p.WEB-DL.REMUX", None),
         ("Movie.2020.2160p.BluRay.REMUX", "2160p"),
         ("Movie.2020.UHD.BluRay.BDMV", "2160p"),
+        # "web" is a substring of the title, not a release-tag token.
+        ("Cobweb.2023.2160p.UHD.BluRay.REMUX", "2160p"),
     ],
 )
 def test_extract_resolution(title, expected):
@@ -83,6 +85,15 @@ def test_search_filters_dedups_and_skips_missing_links():
 def test_search_returns_empty_list_on_http_error():
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(500, text="boom")
+
+    client = _client_with_transport(handler)
+
+    assert client.search("Movie One") == []
+
+
+def test_search_returns_empty_list_on_malformed_xml():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, text="<html>not the expected feed</html><broken")
 
     client = _client_with_transport(handler)
 
@@ -188,3 +199,21 @@ def test_load_checkpoint_returns_none_on_corrupt_json(tmp_path, monkeypatch):
     monkeypatch.setattr(nzbhydra_downloader, "CHECKPOINT_FILE", checkpoint_path)
 
     assert nzbhydra_downloader.load_checkpoint() is None
+
+
+def test_load_checkpoint_returns_none_on_missing_keys(tmp_path, monkeypatch):
+    checkpoint_path = tmp_path / "checkpoint.json"
+    checkpoint_path.write_text(json.dumps({"searched": ["Movie One"]}))
+    monkeypatch.setattr(nzbhydra_downloader, "CHECKPOINT_FILE", checkpoint_path)
+
+    assert nzbhydra_downloader.load_checkpoint() is None
+
+
+def test_validate_scope_accepts_local():
+    nzbhydra_downloader.validate_scope("local")
+
+
+@pytest.mark.parametrize("scope", ["tmdb-popular", "tmdb-toprated", "all"])
+def test_validate_scope_rejects_unimplemented_scopes(scope):
+    with pytest.raises(SystemExit, match="not implemented"):
+        nzbhydra_downloader.validate_scope(scope)
