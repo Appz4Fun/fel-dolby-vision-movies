@@ -143,13 +143,17 @@ def parse_args() -> argparse.Namespace:
 
 
 def load_env(path: Path) -> dict[str, str]:
-    env: dict[str, str] = {}
-    for line in path.read_text().splitlines():
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#") or "=" not in stripped:
-            continue
-        key, value = stripped.split("=", 1)
-        env[key] = value.strip().strip('"').strip("'")
+    # Start from the process environment (covers CI/container deployments
+    # that export credentials directly with no .env file), then let an
+    # existing dotenv file override.
+    env: dict[str, str] = dict(os.environ)
+    if path.exists():
+        for line in path.read_text().splitlines():
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#") or "=" not in stripped:
+                continue
+            key, value = stripped.split("=", 1)
+            env[key] = value.strip().strip('"').strip("'")
     return env
 
 
@@ -1359,13 +1363,16 @@ def clean_path(value: str) -> str:
 
 
 def join_url(base_url: str, path: str) -> str:
+    # `path` is always an absolute server path -- either a caller-supplied
+    # root (e.g. --root /completed-symlinks/, a sibling of base_url's own
+    # /content path) or an href straight from a PROPFIND response (which
+    # WebDAV servers always return absolute-from-root). Resolve it against
+    # the server origin rather than appending it under base_url's own path,
+    # so sibling paths aren't nested under a base path they don't share.
     parsed_base = urllib.parse.urlsplit(base_url)
     root = f"{parsed_base.scheme}://{parsed_base.netloc}"
-    base_path = parsed_base.path.rstrip("/")
     clean = urllib.parse.quote(clean_path(path).strip("/"), safe="/:")
-    if base_path and clean.startswith(base_path.strip("/") + "/"):
-        return f"{root}/{clean}"
-    return f"{base_url.rstrip('/')}/{clean}"
+    return f"{root}/{clean}"
 
 
 def local_name(tag: str) -> str:

@@ -25,12 +25,12 @@ if str(SCRIPT_DIR) not in sys.path:
 from bdmv_probe import (  # noqa: E402
     VERDICT_FEL,
     VERDICT_NOT_FEL,
-    VERDICT_UNKNOWN,
     basic_auth_header,
     classify_ffprobe_output,
     parse_propfind_files,
 )
 from scan_hdencode2_bdmv_ffprobe import (  # noqa: E402
+    ENCODE_ONLY_WORDS,
     base_result,
     candidate_score,
     find_slot,
@@ -222,7 +222,19 @@ def main() -> int:
                         str(exc)[:160],
                         flush=True,
                     )
-                if probe_result is not None and probe_result.verdict != VERDICT_UNKNOWN:
+                confirmed_mel = (
+                    probe_result is not None
+                    and probe_result.verdict == VERDICT_NOT_FEL
+                    and probe_result.reason == "profile_7_mel"
+                )
+                if probe_result is not None and (
+                    probe_result.verdict == VERDICT_FEL or confirmed_mel
+                ):
+                    # Anything else (VERDICT_UNKNOWN, or VERDICT_NOT_FEL for a
+                    # reason other than confirmed Profile 7 MEL, e.g.
+                    # "not_profile_7") is inconclusive for this candidate --
+                    # fall through to the ffprobe_path probe below instead of
+                    # reporting a false MEL.
                     verdict = "fel" if probe_result.verdict == VERDICT_FEL else "mel"
                     candidate_results[key] = {
                         **candidate_results[key],
@@ -443,6 +455,8 @@ def candidate_matches(title: str, kind: str) -> bool:
     text = " ".join(words(title))
     if {"web", "webdl", "webrip", "hdrip", "hdtv"} & word_set:
         return False
+    if ENCODE_ONLY_WORDS & word_set:
+        return False
     if "2160p" not in word_set and "uhd" not in word_set:
         return False
     is_bluray = "bluray" in word_set or "blu ray" in text
@@ -561,7 +575,7 @@ def storage_to_webdav_path(storage: str) -> str:
 def propfind(path: str, auth: dict[str, str], *, base_url: str) -> list[object]:
     response = httpx.request(
         "PROPFIND",
-        f"{base_url}{clean_path(path).rstrip()}/",
+        f"{base_url}{clean_path(path).rstrip('/')}/",
         headers={"Depth": "1", **auth},
         timeout=45,
     )
@@ -626,8 +640,11 @@ def ffprobe_path(path: str, env: dict[str, str]) -> tuple[str | None, str]:
     classification = classify_ffprobe_output(process.stdout or "{}")
     if classification.verdict == VERDICT_FEL:
         return "fel", classification.reason
-    if classification.verdict == VERDICT_NOT_FEL:
+    if classification.verdict == VERDICT_NOT_FEL and classification.reason == "profile_7_mel":
         return "mel", classification.reason
+    # Anything else -- VERDICT_UNKNOWN, or VERDICT_NOT_FEL for a reason other
+    # than confirmed Profile 7 MEL (e.g. "not_profile_7") -- is inconclusive,
+    # not evidence this candidate is MEL.
     return None, classification.reason
 
 

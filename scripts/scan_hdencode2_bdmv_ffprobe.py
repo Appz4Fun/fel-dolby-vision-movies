@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 import re
 import sys
 import time
@@ -20,6 +21,7 @@ if str(SRC_DIR) not in sys.path:
 
 from bdmv_probe import (  # noqa: E402
     VERDICT_FEL,
+    VERDICT_NOT_FEL,
     VERDICT_UNKNOWN,
     basic_auth_header,
     parse_propfind_files,
@@ -120,6 +122,12 @@ def process_row(
         storage = slot.get("storage") or ""
         probe_result, used_path = probe_storage(env, auth, storage, args.probe_timeout)
         if probe_result is None or probe_result.verdict == VERDICT_UNKNOWN:
+            continue
+        if probe_result.verdict == VERDICT_NOT_FEL and probe_result.reason != "profile_7_mel":
+            # Not confirmed MEL -- e.g. not even a Profile 7 disc (reason
+            # "not_profile_7"). That's inconclusive for this movie, not
+            # evidence it isn't FEL, so keep trying other candidates instead
+            # of reporting a false MEL.
             continue
         verdict = "fel" if probe_result.verdict == VERDICT_FEL else "mel"
         return base_result(
@@ -310,11 +318,15 @@ def slot_name(slot: dict[str, object]) -> str:
 
 
 def load_env(path: Path) -> dict[str, str]:
-    values: dict[str, str] = {}
-    for line in path.read_text().splitlines():
-        if "=" in line and not line.strip().startswith("#"):
-            key, value = line.split("=", 1)
-            values[key.strip()] = value.strip().strip('"').strip("'")
+    # Start from the process environment (covers CI/container deployments
+    # that export credentials directly with no .env file), then let an
+    # existing dotenv file override.
+    values: dict[str, str] = dict(os.environ)
+    if path.exists():
+        for line in path.read_text().splitlines():
+            if "=" in line and not line.strip().startswith("#"):
+                key, value = line.split("=", 1)
+                values[key.strip()] = value.strip().strip('"').strip("'")
     return values
 
 
@@ -398,8 +410,21 @@ def same_movie(csv_title: str, candidate: str) -> bool:
     csv_words = words(csv_title)
     candidate_words = words(candidate)
     year = next((word for word in csv_words if re.fullmatch(r"(19|20)\d{2}", word)), None)
-    identity = csv_words[: csv_words.index(year) + 1] if year in csv_words else csv_words[:5]
-    return all(word in candidate_words for word in identity)
+    if year:
+        identity = csv_words[: csv_words.index(year) + 1]
+        return all(word in candidate_words for word in identity)
+    # No year to anchor on: a short/generic title (e.g. "It") would match
+    # any candidate that merely contains one of its words (e.g.
+    # "It.Follows.2014...") under a simple containment check. Instead,
+    # require the candidate's own title -- bounded by its year, if it has
+    # one -- to equal the CSV title exactly, word for word.
+    candidate_year = next(
+        (word for word in candidate_words if re.fullmatch(r"(19|20)\d{2}", word)), None
+    )
+    if candidate_year is None:
+        return False
+    candidate_identity = candidate_words[: candidate_words.index(candidate_year)]
+    return csv_words == candidate_identity
 
 
 def candidate_score(csv_title: str, candidate: str) -> int:
