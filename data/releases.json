@@ -1,5 +1,40 @@
 [
   {
+    "movie_title": "Pressure",
+    "fel_confirmed": true,
+    "release_date": "2026-05-25",
+    "studio": "Working Title Films",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdpressure-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-59-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1318413",
+    "media_type": "movie",
+    "imdb_id": "tt32547691",
+    "poster_path": "data/posters/1318413.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1318413",
+    "bluray_url": "https://www.blu-ray.com/movies/Pressure-4K-Blu-ray/413832/",
+    "bluray_release_date": "2026-07-28",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdpressure-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-59-6-gb/",
+      "quote": "MPEG-H HEVC Video 6868 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary enhancement-layer stream alongside 2160p HDR10 base layer)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
+  },
+  {
     "movie_title": "Obsession",
     "fel_confirmed": true,
     "release_date": "2026-05-13",
@@ -35,6 +70,44 @@
       "location": "Unknown"
     },
     "collected_at": "2026-07-16T04:16:38+00:00"
+  },
+  {
+    "movie_title": "The Devil Wears Prada 2",
+    "fel_confirmed": true,
+    "release_date": "2026-04-29",
+    "studio": "20th Century Studios",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/the-devil-wears-prada-2-2026-2160p-uhd-bluray-h265-gazprom-47-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1314481",
+    "media_type": "movie",
+    "imdb_id": "tt33612209",
+    "poster_path": "data/posters/1314481.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1314481",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Devil-Wears-Prada-2-4K-Blu-ray/415360/",
+    "bluray_release_date": "2026-07-28",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/the-devil-wears-prada-2-2026-2160p-uhd-bluray-h265-gazprom-47-1-gb/",
+      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
   },
   {
     "movie_title": "Michael",
@@ -1193,6 +1266,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Anemone",
+    "fel_confirmed": true,
+    "release_date": "2025-10-02",
+    "studio": "Focus Features",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/anemone-2025-2160p-uhd-blu-ray-remux-dv-hevc-truehd-7-1-atmos-sicfoi-56-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1364608",
+    "media_type": "movie",
+    "imdb_id": "tt33549447",
+    "poster_path": "data/posters/1364608.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1364608",
+    "bluray_url": "https://www.blu-ray.com/movies/Anemone-4K-Blu-ray/398851/",
+    "bluray_release_date": "2025-11-25",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/anemone-2025-2160p-uhd-blu-ray-remux-dv-hevc-truehd-7-1-atmos-sicfoi-56-0-gb/",
+      "quote": "Color primaries: BT.2020 - Dolby Vision / HDR10, Dolby TrueHD 7.1 Atmos audio",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
   },
   {
     "movie_title": "Good Boy",
@@ -9019,6 +9128,49 @@
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
   },
   {
+    "movie_title": "The Suicide Squad",
+    "fel_confirmed": true,
+    "release_date": "2021-07-28",
+    "studio": "DC Films",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DD 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://thegioiblu-ray.com/phim-4k/4kuhd-713.aspx",
+    "source_label": "disc-vendor-listing",
+    "tmdb_id": "436969",
+    "media_type": "movie",
+    "imdb_id": "tt6334354",
+    "poster_path": "data/posters/436969.jpg",
+    "release_url": "https://www.themoviedb.org/movie/436969",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Suicide-Squad-4K-Blu-ray/295757/",
+    "bluray_release_date": "2021-10-26",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10+"
+    ],
+    "audio_languages": [
+      "English",
+      "French (Canada)",
+      "Italian",
+      "Spanish",
+      "Hindi",
+      "Hungarian",
+      "Polish",
+      "Tamil",
+      "Telugu"
+    ],
+    "fel_evidence": {
+      "source_url": "https://thegioiblu-ray.com/phim-4k/4kuhd-713.aspx",
+      "quote": "4KUHD-713.The Suicide Squad 2021 (TRUE-HD 7.1 - DOLBY ATMOS - DOLBY VISION FEL) USA",
+      "evidence_type": "disc-vendor-listing",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
+  },
+  {
     "movie_title": "Old",
     "fel_confirmed": true,
     "release_date": "2021-07-21",
@@ -15984,6 +16136,40 @@
     "collected_at": "2026-05-22T23:06:02+00:00"
   },
   {
+    "movie_title": "Interstellar",
+    "fel_confirmed": true,
+    "release_date": "2014-11-05",
+    "studio": "Legendary Pictures",
+    "audio_formats": [
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/interstellar-2014-2160p-uhd-bluray-hybrid-remux-dv-hdr-hevc-dts-hd-ma-5-1-triton-66-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "157336",
+    "media_type": "movie",
+    "imdb_id": "tt0816692",
+    "poster_path": "data/posters/157336.jpg",
+    "release_url": "https://www.themoviedb.org/movie/157336",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/interstellar-2014-2160p-uhd-bluray-hybrid-remux-dv-hdr-hevc-dts-hd-ma-5-1-triton-66-7-gb/",
+      "quote": "Interstellar.2014.2160p.UHD.BluRay.Hybrid.REMUX.DV.HDR.HEVC.DTS-HD.MA.5.1-TRiToN -- hybrid remux: UHD disc video (every Interstellar disc edition is HDR10-only, no disc carries DV) with the Dolby Vision layer sourced from Paramount's digital/streaming DV grade (Apple TV/iTunes); maintainer verified this as a valid DV release for this list, tracked without a disc link",
+      "evidence_type": "maintainer-attestation",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-31T01:45:00+00:00"
+  },
+  {
     "movie_title": "Ouija",
     "fel_confirmed": true,
     "release_date": "2014-10-24",
@@ -18679,6 +18865,40 @@
     "collected_at": "2026-05-22T12:37:17+00:00"
   },
   {
+    "movie_title": "Kill Bill: The Whole Bloody Affair",
+    "fel_confirmed": true,
+    "release_date": "2011-03-27",
+    "studio": "Miramax",
+    "audio_formats": [
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdkill-bill-the-whole-bloody-affair-2004-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tmt-174-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "414419",
+    "media_type": "movie",
+    "imdb_id": "tt6019206",
+    "poster_path": "data/posters/414419.jpg",
+    "release_url": "https://www.themoviedb.org/movie/414419",
+    "bluray_url": "https://www.blu-ray.com/movies/Kill-Bill-The-Whole-Bloody-Affair-4K-Blu-ray/23076/",
+    "bluray_release_date": "2026-07-28",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdkill-bill-the-whole-bloody-affair-2004-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tmt-174-0-gb/",
+      "quote": "MPEG-H HEVC Video 8511 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary enhancement-layer stream, alongside 76107 kbps 2160p HDR10 base layer)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
+  },
+  {
     "movie_title": "Rango",
     "fel_confirmed": true,
     "release_date": "2011-03-02",
@@ -19325,6 +19545,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:37:17+00:00"
+  },
+  {
+    "movie_title": "The Crazies",
+    "fel_confirmed": true,
+    "release_date": "2010-02-26",
+    "studio": "Penn Station Entertainment",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-crazies-2010-2160p-complete-uhd-bluray-b0mbardiers-78-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "29427",
+    "media_type": "movie",
+    "imdb_id": "tt0455407",
+    "poster_path": "data/posters/29427.jpg",
+    "release_url": "https://www.themoviedb.org/movie/29427",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Crazies-4K-Blu-ray/386339/",
+    "bluray_release_date": "2025-05-13",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-crazies-2010-2160p-complete-uhd-bluray-b0mbardiers-78-1-gb/",
+      "quote": "MPEG-H HEVC Video 7579 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (separate enhancement-layer video stream alongside the 2160p HDR10 base layer)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
   },
   {
     "movie_title": "Shutter Island",
@@ -20249,6 +20504,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:36:04+00:00"
+  },
+  {
+    "movie_title": "Madagascar Escape 2 Africa",
+    "fel_confirmed": true,
+    "release_date": "2008-10-30",
+    "studio": "DreamWorks Animation",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/madagascar-escape-2-africa-2008-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-45-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "10527",
+    "media_type": "movie",
+    "imdb_id": "tt0479952",
+    "poster_path": "data/posters/10527.jpg",
+    "release_url": "https://www.themoviedb.org/movie/10527",
+    "bluray_url": "https://www.blu-ray.com/movies/Madagascar-Escape-2-Africa-4K-Blu-ray/413486/",
+    "bluray_release_date": "2026-07-21",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/madagascar-escape-2-africa-2008-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-45-7-gb/",
+      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
   },
   {
     "movie_title": "The Hurt Locker",
@@ -21754,6 +22043,46 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "The Da Vinci Code",
+    "fel_confirmed": true,
+    "release_date": "2006-05-17",
+    "studio": "Imagine Entertainment",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/the-da-vinci-code-2006-extended-cut-2160p-uhd-blu-ray-remux-dv-hdr-hevc-truehd-atmos-7-1-cinephiles-74-2-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "591",
+    "media_type": "movie",
+    "imdb_id": "tt0382625",
+    "poster_path": "data/posters/591.jpg",
+    "release_url": "https://www.themoviedb.org/movie/591",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Da-Vinci-Code-4K-Blu-ray/406417/",
+    "bluray_release_date": "2026-05-19",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Spanish",
+      "Thai"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/the-da-vinci-code-2006-extended-cut-2160p-uhd-blu-ray-remux-dv-hdr-hevc-truehd-atmos-7-1-cinephiles-74-2-gb/",
+      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
   },
   {
     "movie_title": "Mission: Impossible III",
@@ -24914,6 +25243,45 @@
     "collected_at": "2026-05-23T00:01:49+00:00"
   },
   {
+    "movie_title": "The Lord of the Rings The Fellowship of the Ring",
+    "fel_confirmed": true,
+    "release_date": "2001-12-18",
+    "studio": "New Line Cinema",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/the-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-edition-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-hdt-114-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "120",
+    "media_type": "movie",
+    "imdb_id": "tt0120737",
+    "poster_path": "data/posters/120.jpg",
+    "release_url": "https://www.themoviedb.org/movie/120",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Lord-of-the-Rings-The-Fellowship-of-the-Ring-4K-Blu-ray/262476/",
+    "bluray_release_date": "2020-12-01",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Spanish",
+      "Japanese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/the-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-edition-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-hdt-114-5-gb/",
+      "quote": "Color primaries: BT.2020 - Dolby Vision / HDR10 (UHD Blu-ray Remux sourced from disc)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
+  },
+  {
     "movie_title": "A Beautiful Mind",
     "fel_confirmed": true,
     "release_date": "2001-12-14",
@@ -25482,6 +25850,42 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Battle Royale",
+    "fel_confirmed": true,
+    "release_date": "2000-12-16",
+    "studio": "Toei Company",
+    "audio_formats": [
+      "Dolby TrueHD 5.1 (Japanese, both cuts)",
+      "Dolby TrueHD 5.1 (English, Director's Cut)"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdbattle-royale-2000-special-edition-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-5-1-bloz-89-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "3176",
+    "media_type": "movie",
+    "imdb_id": "tt0266308",
+    "poster_path": "data/posters/3176.jpg",
+    "release_url": "https://www.themoviedb.org/movie/3176",
+    "bluray_url": "https://www.blu-ray.com/movies/Battle-Royale-4K-Blu-ray/401117/",
+    "bluray_release_date": "2025-12-09",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Japanese",
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdbattle-royale-2000-special-edition-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-5-1-bloz-89-3-gb/",
+      "quote": "MPEG-H HEVC Video 5820 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary 1080p enhancement-layer video track alongside the primary 67,499 kbps 2160p HDR10 track)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
+  },
+  {
     "movie_title": "The Emperor's New Groove",
     "fel_confirmed": true,
     "release_date": "2000-12-15",
@@ -25927,6 +26331,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-23T00:01:49+00:00"
+  },
+  {
+    "movie_title": "The Patriot",
+    "fel_confirmed": true,
+    "release_date": "2000-06-28",
+    "studio": "Columbia Pictures",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-patriot-2000-extended-cut-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-blochead-86-9-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "2024",
+    "media_type": "movie",
+    "imdb_id": "tt0187393",
+    "poster_path": "data/posters/2024.jpg",
+    "release_url": "https://www.themoviedb.org/movie/2024",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Patriot-4K-Blu-ray/407397/",
+    "bluray_release_date": "2026-06-09",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-patriot-2000-extended-cut-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-blochead-86-9-gb/",
+      "quote": "MPEG-H HEVC Video 2160p / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020, with a secondary Dolby Vision layer at 1080p / Main 10 @ Level 5.1 @ High / 10 bits / BT.2020",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
   },
   {
     "movie_title": "Amores Perros",
@@ -27482,6 +27922,42 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Pleasantville",
+    "fel_confirmed": true,
+    "release_date": "1998-09-17",
+    "studio": "New Line Cinema",
+    "audio_formats": [
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdpleasantville-1998-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tmt-85-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "2657",
+    "media_type": "movie",
+    "imdb_id": "tt0120789",
+    "poster_path": "data/posters/2657.jpg",
+    "release_url": "https://www.themoviedb.org/movie/2657",
+    "bluray_url": "https://www.blu-ray.com/movies/Pleasantville-4K-Blu-ray/412018/",
+    "bluray_release_date": "2026-07-21",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Spanish (Latin American)",
+      "Spanish (Castilian)"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdpleasantville-1998-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tmt-85-0-gb/",
+      "quote": "Disc Label: Pleasantville.1998.2160p.USA.UHD.Blu-ray.DV.HDR.HEVC.DTS-HD.MA.5.1-TMT",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
+  },
+  {
     "movie_title": "Blade",
     "fel_confirmed": true,
     "release_date": "1998-08-21",
@@ -28795,6 +29271,41 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "The People vs Larry Flynt",
+    "fel_confirmed": true,
+    "release_date": "1996-12-25",
+    "studio": "Columbia Pictures",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "LPCM 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/the-people-vs-larry-flynt-1996-2160p-uhd-blu-ray-remux-hevc-dv-dts-hd-ma-5-1-hdt-86-9-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1630",
+    "media_type": "movie",
+    "imdb_id": "tt0117318",
+    "poster_path": "data/posters/1630.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1630",
+    "bluray_url": "https://www.blu-ray.com/movies/The-People-vs-Larry-Flynt-4K-Blu-ray/413735/",
+    "bluray_release_date": "2026-08-04",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/the-people-vs-larry-flynt-1996-2160p-uhd-blu-ray-remux-hevc-dv-dts-hd-ma-5-1-hdt-86-9-gb/",
+      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
+  },
+  {
     "movie_title": "Scream",
     "fel_confirmed": true,
     "release_date": "1996-12-20",
@@ -28845,6 +29356,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "Daylight",
+    "fel_confirmed": true,
+    "release_date": "1996-12-06",
+    "studio": "Davis Entertainment",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/?s=Daylight+1996",
+    "source_label": "hdencode",
+    "tmdb_id": "11228",
+    "media_type": "movie",
+    "imdb_id": "tt0116040",
+    "poster_path": "data/posters/11228.jpg",
+    "release_url": "https://www.themoviedb.org/movie/11228",
+    "bluray_url": "https://www.blu-ray.com/movies/Daylight-4K-Blu-ray/372528/",
+    "bluray_release_date": "2025-03-11",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/?s=Daylight+1996",
+      "quote": "Daylight.1996.COMPLETE.UHD.BLURAY-B0MBARDiERS (maintainer-verified FEL release, not currently locatable as a standalone hdencode.org post; explicitly distinct from the CiNEPHiLES REPACK build at https://hdencode.org/daylight-1996-repack-2160p-uhd-blu-ray-remux-dv-hdr-hevc-truehd-atmos-7-1-cinephiles-71-0-gb/, which the maintainer confirmed is MEL, not FEL)",
+      "evidence_type": "maintainer-attestation",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
   },
   {
     "movie_title": "Star Trek: First Contact",
@@ -29381,6 +29926,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "The Substitute",
+    "fel_confirmed": true,
+    "release_date": "1996-04-19",
+    "studio": "Live Entertainment",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-substitute-1996-2160p-complete-uhd-bluray-b0mbardiers-81-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "20762",
+    "media_type": "movie",
+    "imdb_id": "tt0117774",
+    "poster_path": "data/posters/20762.jpg",
+    "release_url": "https://www.themoviedb.org/movie/20762",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Substitute-4K-Blu-ray/273558/",
+    "bluray_release_date": "2026-03-17",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-substitute-1996-2160p-complete-uhd-bluray-b0mbardiers-81-5-gb/",
+      "quote": "MPEG-H HEVC Video 76113 kbps, 2160p / HDR10 / BT.2020, plus a second HEVC layer at 8517 kbps, 1080p / Dolby Vision / BT.2020 -- dual-layer video stream (Base + Enhancement Layer) confirms FEL",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
   },
   {
     "movie_title": "Primal Fear",
@@ -30712,6 +31291,40 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "The Shawshank Redemption",
+    "fel_confirmed": true,
+    "release_date": "1994-09-23",
+    "studio": "Castle Rock Entertainment",
+    "audio_formats": [
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/the-shawshank-redemption-1994-hybrid-2160p-uhd-blu-ray-remux-hevc-dv-hdr-dts-hd-ma-5-1-hdt-53-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "278",
+    "media_type": "movie",
+    "imdb_id": "tt0111161",
+    "poster_path": "data/posters/278.jpg",
+    "release_url": "https://www.themoviedb.org/movie/278",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/the-shawshank-redemption-1994-hybrid-2160p-uhd-blu-ray-remux-hevc-dv-hdr-dts-hd-ma-5-1-hdt-53-3-gb/",
+      "quote": "The.Shawshank.Redemption.1994.Hybrid.2160p.UHD.Blu-ray.Remux.HEVC.DV.HDR.DTS-HD.MA.5.1-HDT -- hybrid remux: 2021 WB disc video (the disc is HDR10-only) with injected Dolby Vision RPU from Warner's digital 4K DV grade (Movies Anywhere/iTunes/Vudu); maintainer verified this as a valid DV release for this list, tracked without a disc link",
+      "evidence_type": "maintainer-attestation",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-31T01:45:00+00:00"
+  },
+  {
     "movie_title": "Timecop",
     "fel_confirmed": true,
     "release_date": "1994-09-15",
@@ -31801,6 +32414,41 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Coneheads",
+    "fel_confirmed": true,
+    "release_date": "1993-07-23",
+    "studio": "Paramount Pictures",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdconeheads-1993-2160p-complete-uhd-bluray-b0mbardiers-63-2-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "9612",
+    "media_type": "movie",
+    "imdb_id": "tt0106598",
+    "poster_path": "data/posters/9612.jpg",
+    "release_url": "https://www.themoviedb.org/movie/9612",
+    "bluray_url": "https://www.blu-ray.com/movies/Coneheads-4K-Blu-ray/377432/",
+    "bluray_release_date": "2025-08-19",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdconeheads-1993-2160p-complete-uhd-bluray-b0mbardiers-63-2-gb/",
+      "quote": "MPEG-H HEVC Video 74928 kbps 2160p / 23.976 fps HDR10/BT.2020 [base layer] ... MPEG-H HEVC Video 18040 kbps 1080p / 23.976 fps / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 [enhancement layer]",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
+  },
+  {
     "movie_title": "The Firm",
     "fel_confirmed": true,
     "release_date": "1993-06-30",
@@ -32521,6 +33169,42 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "Full Contact",
+    "fel_confirmed": true,
+    "release_date": "1992-07-23",
+    "studio": "Silver Medal Presentations",
+    "audio_formats": [
+      "DTS-HD MA 2.0 Mono (English)",
+      "DTS-HD MA 2.0 Mono (Cantonese)"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdfull-contact-1992-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-68-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "27073",
+    "media_type": "movie",
+    "imdb_id": "tt0105851",
+    "poster_path": "data/posters/27073.jpg",
+    "release_url": "https://www.themoviedb.org/movie/27073",
+    "bluray_url": "https://www.blu-ray.com/movies/Full-Contact-4K-Blu-ray/411931/",
+    "bluray_release_date": "2026-07-14",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Cantonese",
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdfull-contact-1992-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-68-4-gb/",
+      "quote": "MPEG-H HEVC Video 11448 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary enhancement-layer stream, alongside 75414 kbps 2160p HDR10 base layer)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
+  },
+  {
     "movie_title": "Universal Soldier",
     "fel_confirmed": true,
     "release_date": "1992-07-10",
@@ -32565,6 +33249,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:36:04+00:00"
+  },
+  {
+    "movie_title": "Unlawful Entry",
+    "fel_confirmed": true,
+    "release_date": "1992-06-26",
+    "studio": "Largo Entertainment",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/unlawful-entry-1992-2160p-uhd-blu-ray-remux-hevc-dv-dts-hd-ma-5-1-hdt-68-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "17494",
+    "media_type": "movie",
+    "imdb_id": "tt0105699",
+    "poster_path": "data/posters/17494.jpg",
+    "release_url": "https://www.themoviedb.org/movie/17494",
+    "bluray_url": "https://www.blu-ray.com/movies/Unlawful-Entry-4K-Blu-ray/410420/",
+    "bluray_release_date": "2026-07-21",
+    "hdr_formats": [
+      "Dolby Vision"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/unlawful-entry-1992-2160p-uhd-blu-ray-remux-hevc-dv-dts-hd-ma-5-1-hdt-68-8-gb/",
+      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
   },
   {
     "movie_title": "Patriot Games",
@@ -36322,6 +37040,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Salaam Bombay",
+    "fel_confirmed": true,
+    "release_date": "1988-08-24",
+    "studio": "Doordarshan",
+    "audio_formats": [
+      "LPCM Mono"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdsalaam-bombay-1988-2160p-usa-uhd-blu-ray-dv-hdr-hevc-lpcm-1-0-tmt-83-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "45129",
+    "media_type": "movie",
+    "imdb_id": "tt0096028",
+    "poster_path": "data/posters/45129.jpg",
+    "release_url": "https://www.themoviedb.org/movie/45129",
+    "bluray_url": "https://www.blu-ray.com/movies/Salaam-Bombay-4K-Blu-ray/396917/",
+    "bluray_release_date": "2025-12-09",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Hindi"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdsalaam-bombay-1988-2160p-usa-uhd-blu-ray-dv-hdr-hevc-lpcm-1-0-tmt-83-1-gb/",
+      "quote": "Disc Label: Salaam.Bombay.1988.2160p.USA.UHD.Blu-ray.DV.HDR.HEVC.LPCM.1.0-TMT",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
   },
   {
     "movie_title": "Crossing Delancey",
@@ -40576,6 +41328,41 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Krull",
+    "fel_confirmed": true,
+    "release_date": "1983-07-29",
+    "studio": "Barclays Mercantile Industrial Finance",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/krull-1983-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-63-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "849",
+    "media_type": "movie",
+    "imdb_id": "tt0085811",
+    "poster_path": "data/posters/849.jpg",
+    "release_url": "https://www.themoviedb.org/movie/849",
+    "bluray_url": "https://www.blu-ray.com/movies/Krull-4K-Blu-ray/390253/",
+    "bluray_release_date": "2025-09-16",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/krull-1983-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-63-5-gb/",
+      "quote": "Color primaries: BT.2020 - Dolby Vision / HDR10",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
+  },
+  {
     "movie_title": "Detective Story",
     "fel_confirmed": true,
     "release_date": "1983-07-16",
@@ -41934,6 +42721,41 @@
     "collected_at": "2026-05-22T12:36:04+00:00"
   },
   {
+    "movie_title": "Deadly Blessing",
+    "fel_confirmed": true,
+    "release_date": "1981-08-14",
+    "studio": "United Artists",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/deadly-blessing-1981-2160p-uhd-bluray-remux-dv-hdr-hevc-hevc-dts-hd-ma-1-0-bluranium-71-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "33016",
+    "media_type": "movie",
+    "imdb_id": "tt0082245",
+    "poster_path": "data/posters/33016.jpg",
+    "release_url": "https://www.themoviedb.org/movie/33016",
+    "bluray_url": "https://www.blu-ray.com/movies/Deadly-Blessing-4K-Blu-ray/409072/",
+    "bluray_release_date": "2026-07-28",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/deadly-blessing-1981-2160p-uhd-bluray-remux-dv-hdr-hevc-hevc-dts-hd-ma-1-0-bluranium-71-1-gb/",
+      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:00:00+00:00"
+  },
+  {
     "movie_title": "Blow Out",
     "fel_confirmed": true,
     "release_date": "1981-07-24",
@@ -43016,6 +43838,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Humanoids from the Deep",
+    "fel_confirmed": true,
+    "release_date": "1980-05-01",
+    "studio": "New World Pictures",
+    "audio_formats": [
+      "DTS-HD MA 2.0 Mono"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/humanoids-from-the-deep-1980-uncut-uhd-bluray-2160p-flac-2-0-dv-hevc-remux-framestor-43-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "29343",
+    "media_type": "movie",
+    "imdb_id": "tt0080904",
+    "poster_path": "data/posters/29343.jpg",
+    "release_url": "https://www.themoviedb.org/movie/29343",
+    "bluray_url": "https://www.blu-ray.com/movies/Humanoids-from-the-Deep-4K-Blu-ray/376979/",
+    "bluray_release_date": "2025-02-18",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/humanoids-from-the-deep-1980-uncut-uhd-bluray-2160p-flac-2-0-dv-hevc-remux-framestor-43-4-gb/",
+      "quote": "Humanoids.from.the.Deep.1980.Uncut.UHD.BluRay.2160p.FLAC.2.0.DV.HEVC.REMUX-FraMeSToR (maintainer-verified FEL; all 4 known releases of this title are FEL)",
+      "evidence_type": "maintainer-attestation",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
   },
   {
     "movie_title": "Coal Miner's Daughter",
@@ -44984,6 +45840,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "The Return of the Pink Panther",
+    "fel_confirmed": true,
+    "release_date": "1975-05-21",
+    "studio": "Jewel Productions",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-return-of-the-pink-panther-1975-2160p-complete-uhd-bluray-b0mbardiers-85-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "11843",
+    "media_type": "movie",
+    "imdb_id": "tt0072081",
+    "poster_path": "data/posters/11843.jpg",
+    "release_url": "https://www.themoviedb.org/movie/11843",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Return-of-the-Pink-Panther-4K-Blu-ray/396367/",
+    "bluray_release_date": "2026-03-31",
+    "hdr_formats": [
+      "Dolby Vision"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-return-of-the-pink-panther-1975-2160p-complete-uhd-bluray-b0mbardiers-85-5-gb/",
+      "quote": "MPEG-H HEVC Video 18041 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-24T21:30:00+00:00"
   },
   {
     "movie_title": "Tommy",
@@ -48353,6 +49243,43 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "Pillow Talk",
+    "fel_confirmed": true,
+    "release_date": "1959-10-07",
+    "studio": "Arwin Productions",
+    "audio_formats": [
+      "DTS-HD MA 2.0 Mono"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdpillow-talk-1959-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-61-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "4952",
+    "media_type": "movie",
+    "imdb_id": "tt0053172",
+    "poster_path": "data/posters/4952.jpg",
+    "release_url": "https://www.themoviedb.org/movie/4952",
+    "bluray_url": "https://www.blu-ray.com/movies/Pillow-Talk-4K-Blu-ray/406808/",
+    "bluray_release_date": "2026-07-28",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "German",
+      "Italian",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdpillow-talk-1959-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-61-1-gb/",
+      "quote": "MPEG-H HEVC Video 6460 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary enhancement-layer stream alongside 2160p HDR10 base layer)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
+  },
+  {
     "movie_title": "The 400 Blows",
     "fel_confirmed": true,
     "release_date": "1959-06-03",
@@ -48934,6 +49861,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Abbott and Costello Meet the Mummy",
+    "fel_confirmed": true,
+    "release_date": "1955-04-16",
+    "studio": "Universal Pictures",
+    "audio_formats": [
+      "DTS-HD MA 2.0 Mono"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdabbott-and-costello-meet-the-mummy-1955-2160p-complete-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-2-0-bloz-57-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "26661",
+    "media_type": "movie",
+    "imdb_id": "tt0047795",
+    "poster_path": "data/posters/26661.jpg",
+    "release_url": "https://www.themoviedb.org/movie/26661",
+    "bluray_url": "https://www.blu-ray.com/movies/Abbott-and-Costello-Meet-the-Mummy-4K-Blu-ray/382819/",
+    "bluray_release_date": "2025-11-25",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdabbott-and-costello-meet-the-mummy-1955-2160p-complete-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-2-0-bloz-57-0-gb/",
+      "quote": "MPEG-H HEVC Video 18034 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (secondary enhancement-layer stream alongside 2160p HDR10 base layer)",
+      "evidence_type": "hdencode-post",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-07-25T04:30:00+00:00"
   },
   {
     "movie_title": "White Christmas",
