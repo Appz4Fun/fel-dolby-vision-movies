@@ -1,0 +1,219 @@
+import json
+
+import httpx
+import pytest
+
+import nzbhydra_downloader
+from nzbhydra_downloader import MovieSource, NzbHydra2Client, SearchResult
+
+_SEARCH_XML = """<?xml version="1.0"?>
+<rss>
+  <channel>
+    <item>
+      <title>Movie.One.2020.2160p.UHD.BluRay.REMUX</title>
+      <link>http://hydra.example/dl/1</link>
+      <guid>guid-1</guid>
+    </item>
+    <item>
+      <title>Movie.One.2020.2160p.UHD.BluRay.REMUX</title>
+      <link>http://hydra.example/dl/1</link>
+      <guid>guid-1-dup</guid>
+    </item>
+    <item>
+      <title>Movie.Two.2020.1080p.BluRay.REMUX</title>
+      <link>http://hydra.example/dl/2</link>
+      <guid>guid-2</guid>
+    </item>
+    <item>
+      <title>Movie.Three.2020.2160p.UHD.BluRay.REMUX</title>
+      <link></link>
+      <guid>guid-3</guid>
+    </item>
+    <item>
+      <link>http://hydra.example/dl/4</link>
+      <guid>guid-4</guid>
+    </item>
+  </channel>
+</rss>
+"""
+
+
+def _client_with_transport(handler) -> NzbHydra2Client:
+    client = NzbHydra2Client(host="hydra.example", port=5076, api_key="key")
+    client.session = httpx.Client(transport=httpx.MockTransport(handler))
+    return client
+
+
+@pytest.mark.parametrize(
+    ("title", "expected"),
+    [
+        ("Movie.2020.1080p.BluRay.REMUX", None),
+        ("Movie.2020.2160p.WEB-DL", None),
+        ("Movie.2020.2160p.BluRay.ENCODE", None),
+        ("Movie.2020.2160p.BluRay.WEBRip.REMUX", None),
+        ("Movie.2020.2160p.WEB-DL.REMUX", None),
+        ("Movie.2020.2160p.BluRay.REMUX", "2160p"),
+        ("Movie.2020.UHD.BluRay.BDMV", "2160p"),
+        # "web" is a substring of the title, not a release-tag token.
+        ("Cobweb.2023.2160p.UHD.BluRay.REMUX", "2160p"),
+    ],
+)
+def test_extract_resolution(title, expected):
+    assert NzbHydra2Client._extract_resolution(title) == expected
+
+
+def test_search_filters_dedups_and_skips_missing_links():
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.params["apikey"] == "key"
+        assert request.url.params["q"] == "Movie One"
+        return httpx.Response(200, text=_SEARCH_XML)
+
+    client = _client_with_transport(handler)
+
+    results = client.search("Movie One")
+
+    assert results == [
+        SearchResult(
+            title="Movie.One.2020.2160p.UHD.BluRay.REMUX",
+            link="http://hydra.example/dl/1",
+            guid="guid-1",
+            resolution="2160p",
+        )
+    ]
+
+
+def test_search_returns_empty_list_on_http_error():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(500, text="boom")
+
+    client = _client_with_transport(handler)
+
+    assert client.search("Movie One") == []
+
+
+def test_search_returns_empty_list_on_malformed_xml():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, text="<html>not the expected feed</html><broken")
+
+    client = _client_with_transport(handler)
+
+    assert client.search("Movie One") == []
+
+
+def test_send_to_downloader_success():
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.method == "PUT"
+        payload = json.loads(request.content)
+        assert payload["searchResults"][0]["searchResultId"] == "guid-1"
+        return httpx.Response(200, json={"success": True})
+
+    client = _client_with_transport(handler)
+    client.submission_delay = 0
+
+    result: SearchResult = {
+        "title": "Movie.One.2020.2160p.UHD.BluRay.REMUX",
+        "link": "http://hydra.example/dl/1",
+        "guid": "guid-1",
+        "resolution": "2160p",
+    }
+
+    assert client.send_to_downloader(result) is True
+
+
+def test_send_to_downloader_reports_failure_on_http_error():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(500, text="boom")
+
+    client = _client_with_transport(handler)
+
+    result: SearchResult = {
+        "title": "Movie.One.2020.2160p.UHD.BluRay.REMUX",
+        "link": "http://hydra.example/dl/1",
+        "guid": "guid-1",
+        "resolution": "2160p",
+    }
+
+    assert client.send_to_downloader(result) is False
+
+
+def test_close_closes_underlying_session():
+    client = _client_with_transport(lambda request: httpx.Response(200))
+
+    client.close()
+
+    assert client.session.is_closed
+
+
+def test_load_movie_titles_reads_list_and_csv_sources(tmp_path):
+    list_path = tmp_path / "titles.list"
+    list_path.write_text("Movie One\n\nMovie Two\n")
+
+    csv_path = tmp_path / "titles.csv"
+    csv_path.write_text("title\nMovie Three\n")
+
+    alt_csv_path = tmp_path / "titles_alt.csv"
+    alt_csv_path.write_text("Title\nMovie Four\n")
+
+    missing_path = tmp_path / "missing.list"
+
+    sources = [
+        MovieSource("List", str(list_path), "list"),
+        MovieSource("CSV", str(csv_path), "csv"),
+        MovieSource("Alt CSV", str(alt_csv_path), "csv"),
+        MovieSource("Missing", str(missing_path), "list"),
+    ]
+
+    titles = nzbhydra_downloader.load_movie_titles(sources)
+
+    assert titles == {"Movie One", "Movie Two", "Movie Three", "Movie Four"}
+
+
+def test_save_and_load_checkpoint_round_trips(tmp_path, monkeypatch):
+    checkpoint_path = tmp_path / "checkpoint.json"
+    monkeypatch.setattr(nzbhydra_downloader, "CHECKPOINT_FILE", checkpoint_path)
+
+    nzbhydra_downloader.save_checkpoint(
+        {"Movie One"}, [("Movie One", "Movie.One.2020.2160p.REMUX")], ["Movie Two"]
+    )
+
+    loaded = nzbhydra_downloader.load_checkpoint()
+
+    assert loaded == (
+        {"Movie One"},
+        [["Movie One", "Movie.One.2020.2160p.REMUX"]],
+        ["Movie Two"],
+    )
+
+
+def test_load_checkpoint_returns_none_when_missing(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        nzbhydra_downloader, "CHECKPOINT_FILE", tmp_path / "missing.json"
+    )
+
+    assert nzbhydra_downloader.load_checkpoint() is None
+
+
+def test_load_checkpoint_returns_none_on_corrupt_json(tmp_path, monkeypatch):
+    checkpoint_path = tmp_path / "checkpoint.json"
+    checkpoint_path.write_text("not json")
+    monkeypatch.setattr(nzbhydra_downloader, "CHECKPOINT_FILE", checkpoint_path)
+
+    assert nzbhydra_downloader.load_checkpoint() is None
+
+
+def test_load_checkpoint_returns_none_on_missing_keys(tmp_path, monkeypatch):
+    checkpoint_path = tmp_path / "checkpoint.json"
+    checkpoint_path.write_text(json.dumps({"searched": ["Movie One"]}))
+    monkeypatch.setattr(nzbhydra_downloader, "CHECKPOINT_FILE", checkpoint_path)
+
+    assert nzbhydra_downloader.load_checkpoint() is None
+
+
+def test_validate_scope_accepts_local():
+    nzbhydra_downloader.validate_scope("local")
+
+
+@pytest.mark.parametrize("scope", ["tmdb-popular", "tmdb-toprated", "all"])
+def test_validate_scope_rejects_unimplemented_scopes(scope):
+    with pytest.raises(SystemExit, match="not implemented"):
+        nzbhydra_downloader.validate_scope(scope)
