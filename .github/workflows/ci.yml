@@ -16,7 +16,7 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, home-linux]
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
