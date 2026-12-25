@@ -17,3 +17,50 @@ dashboard linked above. The machine-readable data lives in
 For manual entry submit your FEL releases to this reddit thread which will be
 picked up the next day when this scraper runs
 [Master DVP7 FEL - Reddit Thread](https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/)
+
+## Check releases in your own library
+
+These tools look for FEL in releases that NZBDav exposes over WebDAV. They
+need `just`, `uv`, `ffprobe`, `ffmpeg`, and `dovi_tool`. The `libudfread`
+library is needed to read ISO files, and always for the `scan-hdencode2`
+commands, except with `--discover-only`.
+
+| Command | What it does |
+| --- | --- |
+| `just mass-scan-nzbdav` | Checks every completed movie. List them with `--enumerate movies.csv`, then scan them with `--input movies.csv --output mass_scan_results.csv`. |
+| `just probe-bdmv-webdav FOLDER` | Checks one release, such as `/completed-symlinks/movies/NAME`. |
+| `just scan-hdencode2-ffprobe` | For each title in a CSV file, sends a Blu-ray folder to NZBDav. Run it again to check what arrived. |
+| `just scan-hdencode2-remux-ffprobe` | Does the same, waits for each release, and tries remuxes too. `--discover-only` searches without sending anything. |
+| `just nzbhydra-search` | Searches NZBHydra2 for each title in a file (`--input`) and queues every 2160p remux or Blu-ray folder of it. `--dry-run` only searches. |
+
+Add `--help` to a command to see its options. Set these variables in the
+environment or in `.env`:
+
+| Variable | Used for |
+| --- | --- |
+| `NZBDAV_URL`, `WEBDAV_API_KEY` | The NZBDav server and its API key |
+| `WEBDAV_URL` | The WebDAV server for `mass-scan-nzbdav` and `probe-bdmv-webdav`, if it isn't `NZBDAV_URL` |
+| `WEBDAV_USERNAME`, `WEBDAV_PASSWORD` | The WebDAV sign-in |
+| `HYDRA_URL`, `HYDRA_API_KEY` | NZBHydra2, for the two `scan-hdencode2` commands |
+| `NZBHYDRA_HOST`, `NZBHYDRA_PORT`, `NZBHYDRA_API_KEY` | NZBHydra2, for `nzbhydra-search` |
+| `NZBDAV_LOCAL_COMPLETED_ROOTS` | Local folders with completed downloads, separated by `:` |
+
+Notes:
+
+- `--enumerate` lists the `movies` category. Pass `--root` for another folder.
+- Title files are CSV files with a `title` column. `nzbhydra-search` also takes
+  text files with a title on each line. Add the year to a title that several
+  movies share, or it's skipped.
+- `nzbhydra-search` works only if NZBHydra2 doesn't ask for a sign-in, because
+  it uses the web interface's API to queue releases.
+- The `scan-hdencode2` commands skip finished titles. To check one again,
+  delete its row from the output file. For the remux command, also delete its
+  rows from the `--candidate-output` file.
+- If a release arrived but can't be read, these commands try it again on the
+  next run and don't fetch another one.
+- `nzbhydra-search` sends to the downloader that NZBHydra2 calls `nzbdav`. Use
+  `--downloader` for another name.
+- On a Blu-ray, the tools check the clips of the longest playlist, because the
+  largest file can be a bonus feature. They read only the start of the video,
+  so a result says nothing about later scenes.
+- An interrupted `mass-scan-nzbdav` starts over.

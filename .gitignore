@@ -11,6 +11,9 @@ __pycache__/
 docs/superpowers/
 .pytest_cache/
 .ruff_cache/
+.nzbhydra_checkpoint.json
+mass_scan_results.csv
+.mass_scan_retry/
 CONTEXT.md
 
 

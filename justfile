@@ -46,6 +46,26 @@ trakt-sync-dry:
 trakt-bootstrap:
     uv run --with-requirements requirements.txt python scripts/trakt_bootstrap.py
 
+[positional-arguments]
+nzbhydra-search *args:
+    uv run --with-requirements requirements.txt python -m nzbhydra_downloader "$@"
+
+[positional-arguments]
+mass-scan-nzbdav *args:
+    uv run --with-requirements requirements.txt python scripts/mass_scan_nzbdav.py "$@"
+
+[positional-arguments]
+probe-bdmv-webdav *args:
+    uv run --with-requirements requirements.txt python scripts/probe_bdmv_webdav.py "$@"
+
+[positional-arguments]
+scan-hdencode2-ffprobe *args:
+    uv run --with-requirements requirements.txt python scripts/scan_hdencode2_bdmv_ffprobe.py "$@"
+
+[positional-arguments]
+scan-hdencode2-remux-ffprobe *args:
+    uv run --with-requirements requirements.txt python scripts/scan_hdencode2_bdmv_remux_ffprobe.py "$@"
+
 ci:
     just lint
     just test
