@@ -84,23 +84,3 @@ def build_sample_iso() -> bytes:
     data[30 * SECTOR : 30 * SECTOR + 1234] = b"A" * 1234
     data[31 * SECTOR : 31 * SECTOR + 5678] = b"B" * 5678
     return bytes(data)
-
-
-def test_parse_blu_ray_iso9660_sample_finds_bdmv_stream_candidates():
-    sample = build_sample_iso()
-
-    entries = scanner.parse_blu_ray_iso9660_sample(sample)
-
-    assert [entry["path"] for entry in entries] == [
-        "BDMV/STREAM/00001.M2TS",
-        "BDMV/STREAM/00002.M2TS",
-    ]
-    assert scanner.select_iso_candidate(entries)["path"] == "BDMV/STREAM/00002.M2TS"
-
-
-def test_extract_iso9660_path_bytes_returns_stream_payload():
-    sample = build_sample_iso()
-
-    extracted = scanner.extract_iso9660_path_bytes(sample, "BDMV/STREAM/00002.M2TS")
-
-    assert extracted == b"B" * 5678

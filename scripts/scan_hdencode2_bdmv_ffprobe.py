@@ -34,7 +34,9 @@ from mass_scan_nzbdav import (  # noqa: E402
 from release_titles import (  # noqa: E402
     AmbiguousTitle,
     check_one_movie,
+    release_kind,
     same_movie,
+    title_and_year,
     words,
 )
 
@@ -55,13 +57,13 @@ FINAL_REASONS = {
     "rpu_el_type_unknown",
     "sparse_udf_parse_failed",
 }
-SKIP_WORDS = {"repack"}
-NOT_A_DISC_WORDS = {"web", "webdl", "webrip", "hdrip", "hdtv", "x264", "x265"}
+# Longer than this, another run is a better way to wait for an indexer.
+MAX_RETRY_AFTER = 300
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    require_tools()
+    require_tools(iso_images=True)
     env = load_env(args.env)
     results = load_results(args.output)
     todo = titles_to_scan(load_rows(args.input), results)
@@ -69,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
     with httpx.Client(timeout=120, follow_redirects=True) as client:
         for row_index, title in todo[: args.limit]:
             outcome = process_row(row_index, title, env, client, args)
-            results[title] = outcome
+            record_outcome(results, title, outcome)
             write_results(args.output, results)
             print(
                 f"row {row_index}: {title}: {outcome['status']} {outcome['reason']}",
@@ -93,7 +95,7 @@ def build_parser() -> argparse.ArgumentParser:
 def titles_to_scan(
     rows: list[dict[str, str]], results: dict[str, dict[str, str]]
 ) -> list[tuple[int, str]]:
-    """Return the unfinished titles, new ones first.
+    """Return the unfinished titles, those tried least first.
 
     Otherwise --limit would stop at the same unfinished titles on every run.
     """
@@ -105,7 +107,17 @@ def titles_to_scan(
         for title, row_index in titles.items()
         if results.get(title, {}).get("status") not in DONE_STATUSES
     ]
-    return sorted(todo, key=lambda item: item[1] in results)
+    return sorted(todo, key=lambda item: times_tried(results, item[1]))
+
+
+def times_tried(results: dict[str, dict[str, str]], title: str) -> int:
+    return int(results[title].get("tries") or 1) if title in results else 0
+
+
+def record_outcome(
+    results: dict[str, dict[str, str]], title: str, outcome: dict[str, str]
+) -> None:
+    results[title] = {**outcome, "tries": str(times_tried(results, title) + 1)}
 
 
 def process_row(
@@ -143,9 +155,9 @@ def process_row(
         queue, history = nzbdav_slots(client, env)
         slot = find_slot(queue + history, name)
         if slot is None:
-            if submit_candidate(client, env, candidate):
+            retry_reason = submit_candidate(client, env, candidate)
+            if not retry_reason:
                 return result("pending", "submitted_or_waiting", candidate=name)
-            retry_reason = "nzbdav_rejected_submission"
             continue
         if not is_finished(slot):
             slot = wait_for_candidate(
@@ -168,7 +180,8 @@ def process_row(
             )
         # Any other answer, such as Profile 8, says nothing about the disc.
         if judged["reason"] not in FINAL_REASONS:
-            retry_reason = judged["reason"]
+            # Another release would only be one more download to fail the same way.
+            return result("pending", judged["reason"], candidate=name)
 
     if retry_reason:
         return result("pending", retry_reason)
@@ -244,6 +257,8 @@ def hydra_candidates(
                 "t": "search",
                 "q": query,
                 "o": "xml",
+                "cat": "2000",
+                "limit": "500",
             },
         )
         for item in parse_hydra_results(response).findall(".//item"):
@@ -271,17 +286,6 @@ def hydra_candidates(
     )
 
 
-def release_kind(title: str) -> str:
-    """Return "bdmv", "remux", or "" for a release that isn't an untouched 4K disc."""
-    word_set = set(words(title))
-    if NOT_A_DISC_WORDS & word_set or not {"2160p", "uhd"} & word_set:
-        return ""
-    if "remux" in word_set:
-        return "remux"
-    is_bluray = "bluray" in word_set or "blu ray" in " ".join(words(title))
-    return "bdmv" if is_bluray else ""
-
-
 def nzbdav_api(
     client: httpx.Client, env: dict[str, str], mode: str
 ) -> list[dict[str, object]]:
@@ -304,11 +308,18 @@ def nzbdav_slots(client: httpx.Client, env: dict[str, str]):
 
 def submit_candidate(
     client: httpx.Client, env: dict[str, str], candidate: dict[str, object]
-) -> bool:
-    """Send a release to NZBDav. Returns False if NZBDav refuses it."""
+) -> str:
+    """Send a release to NZBDav. Returns the reason if that failed, or ""."""
     title = str(candidate["title"])
-    nzb = get_with_backoff(client, str(candidate["link"]), timeout=180)
-    check_response(nzb, "NZB download")
+    try:
+        nzb = get_with_backoff(client, str(candidate["link"]), timeout=180)
+    except httpx.TransportError as exc:
+        print("nzb_download_failed", title, type(exc).__name__, flush=True)
+        return "nzb_download_failed"
+    if not nzb.is_success:
+        # The indexer's answer about this release, passed on by Hydra.
+        print("nzb_download_failed", title, f"HTTP {nzb.status_code}", flush=True)
+        return "nzb_download_failed"
     response = client.post(
         f"{nzbdav_url(env)}/api",
         params={
@@ -332,7 +343,7 @@ def submit_candidate(
         str(data.get("error") or "")[:160],
         flush=True,
     )
-    return accepted
+    return "" if accepted else "nzbdav_rejected_submission"
 
 
 def get_with_backoff(
@@ -346,7 +357,8 @@ def get_with_backoff(
             seconds = float(response.headers.get("retry-after", ""))
         except ValueError:
             seconds = 30 * attempt
-        seconds = min(300, seconds)
+        if seconds > MAX_RETRY_AFTER:
+            break
         print("hydra_429_backoff", attempt, f"{seconds:.0f}s", flush=True)
         time.sleep(seconds)
     return response
@@ -385,16 +397,13 @@ def has_failed(slot: dict[str, object]) -> bool:
 
 
 def find_slot(slots: list[dict[str, object]], title: str):
-    for slot in slots:
-        if slot_name(slot) == title:
-            return slot
-    return None
+    return next((slot for slot in slots if title in slot_names(slot)), None)
 
 
-def slot_name(slot: dict[str, object]) -> str:
-    return str(
-        slot.get("name") or slot.get("filename") or slot.get("nzb_name") or ""
-    ).removesuffix(".nzb")
+def slot_names(slot: dict[str, object]) -> list[str]:
+    """Return the names of a download. NZBDav cuts a password from the first ones."""
+    names = (slot.get(key) for key in ("name", "filename", "nzb_name"))
+    return [str(name).removesuffix(".nzb") for name in names if name]
 
 
 def load_env(path: Path) -> dict[str, str]:
@@ -433,6 +442,7 @@ def write_results(path: Path, results: dict[str, dict[str, str]]) -> None:
         "attempted",
         "webdav_path",
         "m2ts_path",
+        "tries",
     ]
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -460,17 +470,15 @@ def base_result(row_index: int, title: str, **kwargs: str) -> dict[str, str]:
 
 
 def release_title(value: str) -> str:
-    return value.replace("[BD]", "").split(" – ")[0].strip()
+    """Drop what hdencode.org adds to a title: a "[BD]" tag and the size."""
+    value = value.replace("[BD]", "")
+    return re.sub(r"\s+[–-]\s+[\d.,]+\s*[KMGT]i?B\s*$", "", value).strip()
 
 
 def hydra_queries(title: str) -> list[str]:
-    no_dots = " ".join(title.replace(".", " ").split())
-    base = re.sub(r"-[^-]+$", "", title)
-    no_group = " ".join(base.replace(".", " ").split())
-    without_skip = " ".join(
-        word for word in no_group.split() if word.lower() not in SKIP_WORDS
-    )
-    return list(dict.fromkeys([title, no_dots, no_group, without_skip]))
+    """Return the searches for a title: as given, and as release names spell it."""
+    title_words, year = title_and_year(title)
+    return list(dict.fromkeys([title, " ".join([*title_words, year]).strip()]))
 
 
 def candidate_score(csv_title: str, candidate: str) -> int:

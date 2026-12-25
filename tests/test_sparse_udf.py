@@ -799,6 +799,29 @@ def test_probe_udf_bdmv_reraises_range_error_from_playlist_read(byref_identity):
         probe_udf_bdmv(reader, sample_bytes=1024, library=lib)
 
 
+@pytest.mark.parametrize(
+    "broken",
+    [
+        {"udfread_opendir": lambda udf, path: 0},
+        {"udfread_readdir": lambda directory, dirent: 0},
+        {
+            "udfread_readdir": _single_entry_readdir(b"00001.m2ts"),
+            "udfread_file_open": lambda udf, path: 0,
+        },
+    ],
+    ids=["stream folder", "stream listing", "stream"],
+)
+def test_a_failed_request_is_not_taken_for_a_damaged_image(byref_identity, broken):
+    def open_input(_udf, block_input):
+        block_input.read(None, 0, ctypes.create_string_buffer(2048), 1, 0)
+        return 0
+
+    lib = _make_fake_lib(udfread_open_input=open_input, **broken)
+
+    with pytest.raises(SparseRangeError, match="attempts exhausted"):
+        probe_udf_bdmv(_reader_with_failing_fetch(), sample_bytes=1024, library=lib)
+
+
 def test_probe_udf_bdmv_reraises_range_error_from_sample_read(byref_identity):
     reader = _reader_with_failing_fetch()
 

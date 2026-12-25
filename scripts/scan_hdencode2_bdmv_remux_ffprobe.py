@@ -32,8 +32,9 @@ from scan_hdencode2_bdmv_ffprobe import (  # noqa: E402
     load_results,
     load_rows,
     nzbdav_slots,
+    record_outcome,
     require_tools,
-    slot_name,
+    slot_names,
     submit_candidate,
     titles_to_scan,
     wait_for_candidate,
@@ -47,7 +48,7 @@ FINISHED_CANDIDATES = {"failed", "unprobeable"}
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if not args.discover_only:
-        require_tools()
+        require_tools(iso_images=True)
     env = load_env(args.env)
     results = load_results(args.output)
     candidate_results = load_candidate_results(args.candidate_output)
@@ -61,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
         for row_index, title in todo[: args.limit]:
             print(f"row {row_index}: {title}", flush=True)
             final = process_row(row_index, title, env, client, args, candidate_results)
-            results[title] = final
+            record_outcome(results, title, final)
             write_results(args.output, results)
             print("row_done", row_index, title, final["status"], final["reason"])
     return 0
@@ -152,9 +153,10 @@ def process_row(
         slot = find_slot(queue + history, name)
         if slot is None:
             wait_queue_empty(client, env, args.poll_interval, args.wait_timeout)
-            if not submit_candidate(client, env, candidate):
-                retry_reason = "nzbdav_rejected_submission"
-                record(candidate, candidate_status="rejected", reason=retry_reason)
+            refused = submit_candidate(client, env, candidate)
+            if refused:
+                retry_reason = refused
+                record(candidate, candidate_status="rejected", reason=refused)
                 continue
             record(candidate, candidate_status="submitted")
         if slot is None or not is_finished(slot):
@@ -183,7 +185,6 @@ def process_row(
             status = "unprobeable"
         else:
             status = "retry"
-            retry_reason = judged["reason"]
         record(
             candidate,
             candidate_status=status,
@@ -202,6 +203,10 @@ def process_row(
                 webdav_path=judged["movie_path"],
                 m2ts_path=judged["video_path"],
             )
+
+        if status == "retry":
+            # Another release would only be one more download to fail the same way.
+            return result("pending", judged["reason"], candidate=name)
 
     if retry_reason:
         return result("pending", retry_reason)
@@ -289,7 +294,7 @@ def wait_queue_empty(
             "waiting_queue",
             len(queue),
             "; ".join(
-                f"{slot.get('status')} {slot.get('percentage')}% {slot_name(slot)}"
+                f"{slot.get('status')} {slot.get('percentage')}% {slot_names(slot)[:1]}"
                 for slot in queue[:5]
             ),
             flush=True,

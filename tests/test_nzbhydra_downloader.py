@@ -49,24 +49,6 @@ def _client_with_transport(handler) -> NzbHydra2Client:
     return client
 
 
-@pytest.mark.parametrize(
-    ("title", "expected"),
-    [
-        ("Movie.2020.1080p.BluRay.REMUX", None),
-        ("Movie.2020.2160p.WEB-DL", None),
-        ("Movie.2020.2160p.BluRay.ENCODE", None),
-        ("Movie.2020.2160p.BluRay.WEBRip.REMUX", None),
-        ("Movie.2020.2160p.WEB-DL.REMUX", None),
-        ("Movie.2020.2160p.BluRay.REMUX", "2160p"),
-        ("Movie.2020.UHD.BluRay.BDMV", "2160p"),
-        # "web" is a substring of the title, not a release-tag token.
-        ("Cobweb.2023.2160p.UHD.BluRay.REMUX", "2160p"),
-    ],
-)
-def test_extract_resolution(title, expected):
-    assert NzbHydra2Client._extract_resolution(title) == expected
-
-
 def test_search_filters_dedups_and_skips_missing_links():
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.params["apikey"] == "key"
@@ -82,7 +64,6 @@ def test_search_filters_dedups_and_skips_missing_links():
             title="Movie.One.2020.2160p.UHD.BluRay.REMUX",
             link="http://hydra.example/dl/1",
             guid="guid-1",
-            resolution="2160p",
         )
     ]
 
@@ -130,7 +111,7 @@ def _run_main(monkeypatch, tmp_path, search, *argv, send=lambda _release: True):
 
 
 def _release(title: str) -> SearchResult:
-    return SearchResult(title=title, link="l", guid="g", resolution="2160p")
+    return SearchResult(title=title, link="l", guid="g")
 
 
 _ONE_A = "Movie.One.2020.2160p.REMUX-A"
@@ -139,7 +120,7 @@ _ONE_B = "Movie.One.2020.2160p.REMUX-B"
 
 def test_a_failed_search_is_left_for_resume(monkeypatch, tmp_path):
     def search(title):
-        if title == "Movie Two 2021":
+        if title == "movie two 2021":
             raise HydraSearchError("HTTP 503")
         return [_release(_ONE_A)]
 
@@ -151,7 +132,7 @@ def test_a_failed_search_is_left_for_resume(monkeypatch, tmp_path):
 
 def test_resume_does_not_queue_a_release_twice(monkeypatch, tmp_path):
     def search(title):
-        return [_release(_ONE_A), _release(_ONE_B)] if "One" in title else []
+        return [_release(_ONE_A), _release(_ONE_B)] if "one" in title else []
 
     _run_main(monkeypatch, tmp_path, search, send=lambda name: name == _ONE_A)
     sent = []
@@ -211,7 +192,6 @@ def test_send_to_downloader_success():
         "title": "Movie.One.2020.2160p.UHD.BluRay.REMUX",
         "link": "http://hydra.example/dl/1",
         "guid": "guid-1",
-        "resolution": "2160p",
     }
 
     assert client.send_to_downloader(result) is True
@@ -244,7 +224,6 @@ def test_send_to_downloader_reports_failure(answer):
         "title": "Movie.One.2020.2160p.UHD.BluRay.REMUX",
         "link": "http://hydra.example/dl/1",
         "guid": "guid-1",
-        "resolution": "2160p",
     }
 
     assert client.send_to_downloader(result) is False

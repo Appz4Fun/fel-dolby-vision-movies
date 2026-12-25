@@ -7,7 +7,6 @@ import csv
 import json
 import logging
 import os
-import re
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -18,14 +17,18 @@ from defusedxml.common import DefusedXmlException
 from defusedxml.ElementTree import fromstring
 from dotenv import load_dotenv
 
-from release_titles import AmbiguousTitle, check_one_movie, same_movie
+from release_titles import (
+    AmbiguousTitle,
+    check_one_movie,
+    release_kind,
+    same_movie,
+    words,
+)
 
 logger = logging.getLogger(__name__)
 load_dotenv()
 
 CHECKPOINT_FILE = Path(".nzbhydra_checkpoint.json")
-_WEB_SOURCE_RE = re.compile(r"\b(web[- .]?dl|webrip|web)\b")
-_ENCODE_RE = re.compile(r"\bencode\b")
 
 
 class SearchResult(TypedDict):
@@ -34,7 +37,6 @@ class SearchResult(TypedDict):
     title: str
     link: str
     guid: str
-    resolution: str | None
 
 
 class HydraSearchError(Exception):
@@ -103,9 +105,7 @@ class NzbHydra2Client:
                     continue
 
                 title = title_elem.text
-                resolution = self._extract_resolution(title)
-
-                if resolution == "2160p":
+                if release_kind(title):
                     link = (
                         link_elem.text
                         if link_elem is not None and link_elem.text
@@ -123,7 +123,6 @@ class NzbHydra2Client:
                                 title=title,
                                 link=link,
                                 guid=guid,
-                                resolution=resolution,
                             )
                         )
 
@@ -179,22 +178,6 @@ class NzbHydra2Client:
 
     def close(self) -> None:
         self.session.close()
-
-    @staticmethod
-    def _extract_resolution(title: str) -> str | None:
-        title_lower = title.lower()
-        if "2160p" not in title_lower and "uhd" not in title_lower:
-            return None
-
-        # Must be REMUX or BDMV
-        if "remux" not in title_lower and "bdmv" not in title_lower:
-            return None
-
-        # Exclude web sources and encodes
-        if _WEB_SOURCE_RE.search(title_lower) or _ENCODE_RE.search(title_lower):
-            return None
-
-        return "2160p"
 
 
 def load_movie_titles(paths: list[Path]) -> set[str]:
@@ -327,7 +310,7 @@ def main() -> None:  # pragma: no cover - CLI entrypoint
         for count, title in enumerate(titles, start=1):
             logger.info(f"Searching: {title} ({count} of {len(titles)})")
             try:
-                releases = releases_of(title, client.search(title))
+                releases = releases_of(title, client.search(" ".join(words(title))))
             except (HydraSearchError, AmbiguousTitle) as e:
                 logger.error(f"Skipped '{title}': {e}")
                 failed.append(title)

@@ -47,8 +47,9 @@ def _feed(*titles) -> str:
 class Services:
     """A Hydra that finds `releases` and an NZBDav with `history` finished."""
 
-    def __init__(self, releases, history=(), accepts=True):
+    def __init__(self, releases, history=(), accepts=True, dead_links=()):
         self.releases = releases
+        self.dead_links = dead_links
         self.history = {name: ("Completed", STORAGE + name) for name in history}
         self.accepts = accepts
         self.submitted = []
@@ -58,7 +59,8 @@ class Services:
         if request.url.host == "hydra.example":
             if request.url.path == "/api":
                 return httpx.Response(200, text=_feed(*self.releases))
-            return httpx.Response(200, text="<nzb/>")
+            dead = request.url.path.strip("/") in self.dead_links
+            return httpx.Response(404 if dead else 200, text="<nzb/>")
         if mode == "addfile":
             name = request.url.params["nzbname"]
             self.submitted.append(name)
@@ -86,7 +88,7 @@ def scan(monkeypatch, tmp_path):
             "Client",
             lambda **_k: client(transport=httpx.MockTransport(services)),
         )
-        monkeypatch.setattr(script, "require_tools", lambda: None)
+        monkeypatch.setattr(script, "require_tools", lambda **_k: None)
         monkeypatch.setattr(bdmv_scan, "propfind", lambda *_a, **_k: [])
 
         def scan_movie(_url, _auth, row, **_k):
@@ -267,22 +269,106 @@ def test_a_folder_listed_without_a_trailing_slash_is_searched(monkeypatch):
     assert probed == [f"http://dav.example{root}/movie/a.mkv"]
 
 
-def test_unfinished_titles_go_after_new_ones():
-    rows = [{"title": name} for name in ("Done", "Waiting", "New", "New")]
-    results = {"Done": {"status": "exhausted"}, "Waiting": {"status": "pending"}}
+def test_titles_tried_least_go_first():
+    rows = [{"title": name} for name in ("Done", "Often", "Once", "New", "New")]
+    results = {
+        "Done": {"status": "exhausted"},
+        "Often": {"status": "pending", "tries": "2"},
+        "Once": {"status": "pending"},
+    }
 
-    assert bdmv_scan.titles_to_scan(rows, results) == [(3, "New"), (2, "Waiting")]
+    todo = bdmv_scan.titles_to_scan(rows, results)
+    assert todo == [(4, "New"), (3, "Once"), (2, "Often")]
+
+    bdmv_scan.record_outcome(results, "Once", {"status": "pending"})
+    bdmv_scan.record_outcome(results, "New", {"status": "pending"})
+    assert (results["Once"]["tries"], results["New"]["tries"]) == ("2", "1")
 
 
-def test_an_ambiguous_title_says_what_to_add(scan):
-    services = Services(["Home.2015.2160p.UHD.BluRay-A"])
-    client = _client(lambda _r: httpx.Response(200, text=_feed(DISC, "Home.2009.WEB")))
+@pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
+def test_a_dead_nzb_link_leads_to_the_next_release(scan, script):
+    best = "Home.2015.REPACK.2160p.UHD.BluRay-A"
+    services = Services([best, DISC], dead_links=[best])
 
-    row = bdmv_scan.process_row(1, "Home", ENV, client, argparse.Namespace())
+    row, _ = scan(script, services, {DISC: ("fel", "rpu_profile_7_fel")})
+
+    assert services.submitted == [DISC]
+    assert row["status"] == ("fel" if script is remux_scan else "pending")
+
+
+@pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
+def test_only_dead_nzb_links_leave_the_title_unfinished(scan, script):
+    row, _ = scan(script, Services([DISC], dead_links=[DISC]), {})
+
+    assert (row["status"], row["reason"]) == ("pending", "nzb_download_failed")
+
+
+@pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
+def test_an_unreadable_release_does_not_cause_another_download(scan, script):
+    other = "Home.2015.2160p.UHD.BluRay-C"
+    services = Services([DISC, other], history=[DISC])
+
+    row, _ = scan(script, services, {DISC: ("unknown", "webdav_folder_not_found")})
+
+    assert (row["status"], row["reason"]) == ("pending", "webdav_folder_not_found")
+    assert services.submitted == []
+
+
+def test_a_long_retry_after_is_not_waited_out(monkeypatch):
+    slept = []
+    monkeypatch.setattr(bdmv_scan.time, "sleep", slept.append)
+    waits = iter(["2", "14400"])
+    client = _client(
+        lambda _request: httpx.Response(429, headers={"Retry-After": next(waits)})
+    )
+
+    answer = bdmv_scan.get_with_backoff(client, "http://hydra.example/x", timeout=5)
+
+    assert answer.status_code == 429
+    assert slept == [2.0]
+
+
+def test_a_download_is_found_by_its_full_name():
+    """NZBDav cuts a password from every name but the NZB's."""
+    name = "Home.2015.2160p.UHD.BluRay-A{{secret}}"
+    slot = {"name": DISC, "nzb_name": f"{name}.nzb"}
+
+    assert bdmv_scan.find_slot([slot], name) is slot
+    assert bdmv_scan.find_slot([slot], REMUX) is None
+
+
+@pytest.mark.parametrize(
+    ("value", "title"),
+    [
+        ("[BD]Home 2015 UHD BluRay 2160p-A – 51.7 GB", "Home 2015 UHD BluRay 2160p-A"),
+        (
+            "Mission: Impossible – Fallout (2018)",
+            "Mission: Impossible – Fallout (2018)",
+        ),
+        ("Ocean – 8 2018", "Ocean – 8 2018"),
+    ],
+)
+def test_release_title_drops_only_the_size(value, title):
+    assert bdmv_scan.release_title(value) == title
+
+
+def test_queries_include_the_spelling_of_release_names():
+    assert bdmv_scan.hydra_queries("Amélie 2001") == ["Amélie 2001", "amelie 2001"]
+    assert bdmv_scan.hydra_queries("Home.2015.2160p.UHD.BluRay-A")[1] == "home 2015"
+
+
+def test_an_ambiguous_title_says_what_to_add():
+    asked = []
+
+    def hydra(request):
+        asked.append(request.url.host)
+        return httpx.Response(200, text=_feed(DISC, "Home.2009.WEB"))
+
+    row = bdmv_scan.process_row(1, "Home", ENV, _client(hydra), argparse.Namespace())
 
     assert row["status"] == "skipped"
     assert row["reason"] == "Home: add a year, one of 2009, 2015"
-    assert services.submitted == []
+    assert set(asked) == {"hydra.example"}, "nothing went to NZBDav"
 
 
 def test_candidates_without_a_link_are_skipped():
@@ -310,21 +396,6 @@ def test_a_failed_search_does_not_reveal_the_api_key(answer, message):
     assert "sekret" not in str(error.value)
 
 
-@pytest.mark.parametrize(
-    ("release", "kind"),
-    [
-        (DISC, "bdmv"),
-        (REMUX, "remux"),
-        ("Home.2015.2160p.UHD.Blu-ray-A", "bdmv"),
-        ("Home.2015.1080p.BluRay-A", ""),
-        ("Home.2015.2160p.WEB-DL-A", ""),
-        ("Home.2015.2160p.UHD.BluRay.x265-A", ""),
-    ],
-)
-def test_release_kind(release, kind):
-    assert bdmv_scan.release_kind(release) == kind
-
-
 def test_missing_programs_stop_the_run(monkeypatch):
     monkeypatch.setattr(
         scanner.shutil, "which", lambda name: None if name == "dovi_tool" else "/bin/x"
@@ -332,6 +403,18 @@ def test_missing_programs_stop_the_run(monkeypatch):
 
     with pytest.raises(SystemExit, match="Install these programs first: dovi_tool$"):
         scanner.require_tools()
+
+
+def test_iso_images_need_libudfread(monkeypatch):
+    def missing():
+        raise scanner.SparseUdfUnavailable("not found")
+
+    monkeypatch.setattr(scanner.shutil, "which", lambda _name: "/bin/x")
+    monkeypatch.setattr(scanner, "load_libudfread", missing)
+
+    scanner.require_tools()
+    with pytest.raises(SystemExit, match="Install the libudfread library first"):
+        scanner.require_tools(iso_images=True)
 
 
 def test_one_folder_is_checked_by_the_library_scanner(monkeypatch, tmp_path, capsys):
@@ -354,9 +437,12 @@ def test_one_folder_is_checked_by_the_library_scanner(monkeypatch, tmp_path, cap
 
 def test_results_survive_a_round_trip(tmp_path):
     path = tmp_path / "out.csv"
-    row = bdmv_scan.base_result(1, "Home", status="fel")
+    results = {}
+    bdmv_scan.record_outcome(
+        results, "Home", bdmv_scan.base_result(1, "Home", status="fel")
+    )
 
-    bdmv_scan.write_results(path, {"Home": row})
+    bdmv_scan.write_results(path, results)
 
-    assert bdmv_scan.load_results(path) == {"Home": row}
+    assert bdmv_scan.load_results(path) == results
     assert list(csv.DictReader(path.open()))[0]["status"] == "fel"

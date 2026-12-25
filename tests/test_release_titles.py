@@ -1,6 +1,6 @@
 import pytest
 
-from release_titles import AmbiguousTitle, check_one_movie, same_movie
+from release_titles import AmbiguousTitle, check_one_movie, release_kind, same_movie
 
 
 @pytest.mark.parametrize(
@@ -40,3 +40,25 @@ def test_a_number_at_the_end_of_a_title_is_not_a_second_movie():
 
     check_one_movie("Wonder Woman 1984", releases)
     assert all(same_movie("Wonder Woman 1984", release) for release in releases)
+
+
+@pytest.mark.parametrize(
+    ("release", "kind"),
+    [
+        ("Home.2015.2160p.UHD.BluRay.HEVC.TrueHD-A", "bdmv"),
+        ("Home.2015.COMPLETE.UHD.BLURAY-A", "bdmv"),
+        ("Home.2015.2160p.UHD.Blu-ray-A", "bdmv"),
+        ("Home.2015.2160p.BDMV-A", "bdmv"),
+        ("Home.2015.2160p.UHD.BluRay.REMUX-B", "remux"),
+        ("Home.2015.2160p.BluRay.REMUX.DV.H.265-B", "remux"),
+        ("Home.2015.1080p.BluRay-A", ""),
+        ("Home.2015.1080p.UHD.BluRay.HDR.HEVC-A", ""),
+        ("Home.2015.2160p.WEB-DL-A", ""),
+        ("Home.2015.2160p.UHD.BluRay.x265-A", ""),
+        ("Home.2015.2160p.BluRay.H.265.10bit-A", ""),
+        ("Home.2015.2160p.UHD.BluRay.AV1-A", ""),
+        ("Home.2015.2160p.HEVC-A", ""),
+    ],
+)
+def test_release_kind(release, kind):
+    assert release_kind(release) == kind

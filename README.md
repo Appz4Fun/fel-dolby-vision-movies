@@ -19,8 +19,9 @@ picked up the next day when this scraper runs
 ## Check releases in your own library
 
 These tools look for FEL in releases that NZBDav exposes over WebDAV. They
-need `just`, `uv`, `ffprobe`, `ffmpeg`, and `dovi_tool`, plus the `libudfread`
-library to read ISO files.
+need `just`, `uv`, `ffprobe`, `ffmpeg`, and `dovi_tool`. The `libudfread`
+library is needed to read ISO files, and always for the `scan-hdencode2`
+commands.
 
 | Command | What it does |
 | --- | --- |
@@ -48,9 +49,13 @@ Notes:
 - Title files are CSV files with a `title` column. `nzbhydra-search` also takes
   text files with a title on each line. Add the year to a title that several
   movies share, or it's skipped.
-- The `scan-hdencode2` commands skip finished titles. To check one again, delete
-  its row from the output file. For the remux command, also delete its rows from
-  the `--candidate-output` file.
+- `nzbhydra-search` works only if NZBHydra2 doesn't ask for a sign-in, because
+  it uses the web interface's API to queue releases.
+- The `scan-hdencode2` commands skip finished titles. To check one again,
+  delete its row from the output file. For the remux command, also delete its
+  rows from the `--candidate-output` file.
+- If a release arrived but can't be read, these commands try it again on the
+  next run and don't fetch another one.
 - `nzbhydra-search` sends to the downloader that NZBHydra2 calls `nzbdav`. Use
   `--downloader` for another name.
 - On a Blu-ray, the tools check the clips of the longest playlist, because the

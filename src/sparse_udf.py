@@ -102,6 +102,11 @@ class HttpRangeReader:
             window_bytes=window_bytes,
         )
 
+    @property
+    def failure(self) -> SparseRangeError | None:
+        """The failed request that ended all reading, if any."""
+        return self._terminal_error
+
     def read(self, offset: int, length: int) -> bytes:
         if self._terminal_error is not None:
             raise self._terminal_error
@@ -323,8 +328,6 @@ def probe_udf_bdmv(
     selected_file = None
     try:
         if lib.udfread_open_input(udf, ctypes.byref(block_input)) < 0:
-            if callback_errors and isinstance(callback_errors[-1], SparseRangeError):
-                raise callback_errors[-1]
             detail = f": {callback_errors[-1]}" if callback_errors else ""
             raise SparseUdfParseError(f"libudfread could not open UDF image{detail}")
 
@@ -362,8 +365,6 @@ def probe_udf_bdmv(
             [entry for entry in entries if PurePosixPath(entry.path).stem in main_clips]
         )
         if selected is None:
-            if callback_errors and isinstance(callback_errors[-1], SparseRangeError):
-                raise callback_errors[-1]
             raise SparseUdfParseError("no playlist identifies the main feature")
 
         selected_file = lib.udfread_file_open(udf, selected.path.encode("utf-8"))
@@ -383,8 +384,6 @@ def probe_udf_bdmv(
             )
         )
         if blocks_read < 1:
-            if callback_errors and isinstance(callback_errors[-1], SparseRangeError):
-                raise callback_errors[-1]
             detail = f": {callback_errors[-1]}" if callback_errors else ""
             raise SparseUdfParseError(f"could not read UDF stream sample{detail}")
         sample = sample_buffer.raw[: min(sample_length, blocks_read * 2048)]
@@ -396,6 +395,12 @@ def probe_udf_bdmv(
             request_count=reader.request_count,
             fetched_bytes=reader.fetched_bytes,
         )
+    except SparseUdfParseError as exc:
+        # The library reports a failed request like a damaged image, but only
+        # the image's own faults are final.
+        if reader.failure is not None:
+            raise reader.failure from exc
+        raise
     finally:
         if selected_file:
             lib.udfread_file_close(selected_file)

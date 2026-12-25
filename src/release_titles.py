@@ -12,6 +12,11 @@ _LETTERS = str.maketrans(
     {"ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "ł": "l", "đ": "d", "ð": "d", "þ": "th"}
 )
 
+# Words of encodes and streaming releases, which aren't the disc's own video.
+_NOT_FROM_A_DISC = {"web", "webdl", "webrip", "hdrip", "hdtv", "bdrip", "brrip"}
+_NOT_FROM_A_DISC |= {"x264", "x265", "av1", "encode", "1080p", "720p"}
+_ENCODE = re.compile(r"\b(h ?26[45]|(8|10) ?bit)\b")
+
 
 class AmbiguousTitle(Exception):
     """A title without a year that fits movies of several years."""
@@ -69,3 +74,15 @@ def check_one_movie(title: str, releases: Iterable[str]) -> None:
     }
     if len(years) > 1:
         raise AmbiguousTitle(f"{title}: add a year, one of {', '.join(sorted(years))}")
+
+
+def release_kind(release: str) -> str:
+    """Return "bdmv", "remux", or "" for a release that isn't an untouched 4K disc."""
+    word_set = set(words(release))
+    text = " ".join(words(release))
+    if _NOT_FROM_A_DISC & word_set or not {"2160p", "uhd"} & word_set:
+        return ""
+    if "remux" in word_set:
+        return "remux"
+    is_disc = {"bluray", "bdmv"} & word_set or "blu ray" in text
+    return "bdmv" if is_disc and not _ENCODE.search(text) else ""

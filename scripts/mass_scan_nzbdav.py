@@ -16,7 +16,6 @@ import time
 from pathlib import Path
 import re
 import shutil
-import struct
 from xml.etree import ElementTree
 
 from defusedxml.ElementTree import fromstring as defused_fromstring
@@ -38,6 +37,7 @@ from sparse_udf import (  # noqa: E402
     SparseRangeError,
     SparseUdfParseError,
     SparseUdfUnavailable,
+    load_libudfread,
     probe_udf_bdmv,
 )
 
@@ -63,13 +63,6 @@ CSV_FIELDS = [
 ]
 DEFAULT_RETRY_TIMEOUTS = [30, 60, 120, 240]
 TIMEOUT_LIKE_REASONS = {"TimeoutExpired", "rpu_extract_timeout"}
-ISO_SAMPLE_BYTES = (
-    1 * 1024 * 1024,
-    4 * 1024 * 1024,
-    16 * 1024 * 1024,
-    64 * 1024 * 1024,
-    256 * 1024 * 1024,
-)
 BDMV_SAMPLE_BYTES = 8 * 1024 * 1024
 
 
@@ -137,13 +130,18 @@ def webdav_login(args: argparse.Namespace) -> tuple[str, str]:
     )
 
 
-def require_tools() -> None:
+def require_tools(*, iso_images: bool = False) -> None:
     """Stop before a missing program turns every movie into an unknown."""
     missing = [
         tool for tool in ("ffprobe", "ffmpeg", "dovi_tool") if not shutil.which(tool)
     ]
     if missing:
         raise SystemExit(f"Install these programs first: {', '.join(missing)}")
+    if iso_images:
+        try:
+            load_libudfread()
+        except SparseUdfUnavailable as exc:
+            raise SystemExit(f"Install the libudfread library first: {exc}") from None
 
 
 def parse_args() -> argparse.Namespace:
@@ -1157,260 +1155,22 @@ def classify_rpu_local(path: Path, *, timeout: int) -> dict[str, str] | None:
         }
 
 
-def download_remote_file(
-    stream_url: str,
-    auth_header: str,
-    destination: Path,
-    *,
-    timeout: int,
-    max_bytes: int | None = None,
-) -> str:
-    if shutil.which("curl"):
-        command = [
-            "curl",
-            "--fail",
-            "--silent",
-            "--show-error",
-            "--location",
-            "--header",
-            f"Authorization: {auth_header}",
-            "--max-time",
-            str(max(timeout, 60)),
-        ]
-        if max_bytes is not None:
-            command.extend(["--range", f"0-{max_bytes - 1}"])
-        command.extend(["--output", str(destination), stream_url])
-        proc = subprocess.run(
-            command,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            check=False,
-        )
-        if proc.returncode != 0:
-            return sanitize_error((proc.stderr or proc.stdout or "")[-500:])
-        return ""
-
-    headers = {"Authorization": auth_header}
-    if max_bytes is not None:
-        headers["Range"] = f"bytes=0-{max_bytes - 1}"
-    request = urllib.request.Request(stream_url, headers=headers)
-    try:
-        with (
-            urllib.request.urlopen(request, timeout=max(timeout, 60)) as response,
-            destination.open("wb") as handle,
-        ):
-            written = 0
-            while True:
-                chunk = response.read(1024 * 1024)
-                if not chunk:
-                    break
-                if max_bytes is not None and written + len(chunk) > max_bytes:
-                    chunk = chunk[: max_bytes - written]
-                handle.write(chunk)
-                written += len(chunk)
-                if max_bytes is not None and written >= max_bytes:
-                    break
-    except Exception as exc:
-        return str(exc)
-    return ""
 
 
-def parse_blu_ray_iso9660_sample(data: bytes) -> list[dict[str, object]]:
-    """Parse a Blu-ray ISO9660 bridge from a sampled image.
-
-    This is intentionally conservative: it only returns paths proven from the
-    primary volume descriptor and directory records present in the sample.
-    """
-    sector_size = 2048
-    pvd_offset = 16 * sector_size
-    if len(data) < pvd_offset + sector_size:
-        return []
-    pvd = data[pvd_offset : pvd_offset + sector_size]
-    if pvd[:1] != b"\x01" or pvd[1:6] != b"CD001":
-        return []
-
-    root_record = pvd[156 : 156 + 34]
-    root_extent = struct.unpack_from("<I", root_record, 2)[0]
-    root_size = struct.unpack_from("<I", root_record, 10)[0]
-    root_dir = read_iso9660_directory(data, root_extent, root_size)
-    if not root_dir:
-        return []
-
-    entries: list[dict[str, object]] = []
-    for name, extent, size, is_dir in root_dir:
-        if not is_dir:
-            continue
-        if name.upper() != "BDMV":
-            continue
-        bdmv_dir = read_iso9660_directory(data, extent, size)
-        for bname, bextent, bsize, bis_dir in bdmv_dir:
-            if not bis_dir or bname.upper() != "STREAM":
-                continue
-            stream_dir = read_iso9660_directory(data, bextent, bsize)
-            for stream_name, stream_extent, stream_size, stream_is_dir in stream_dir:
-                if stream_is_dir:
-                    continue
-                if not stream_name.lower().endswith(".m2ts"):
-                    continue
-                entries.append(
-                    {
-                        "path": f"BDMV/STREAM/{stream_name}",
-                        "size": stream_size,
-                        "extent": stream_extent,
-                    }
-                )
-    return entries
 
 
-def read_iso9660_directory(
-    data: bytes, extent_lba: int, size_bytes: int
-) -> list[tuple[str, int, int, bool]]:
-    sector_size = 2048
-    offset = extent_lba * sector_size
-    limit = min(len(data), offset + size_bytes)
-    if offset >= len(data):
-        return []
-    entries: list[tuple[str, int, int, bool]] = []
-    cursor = offset
-    while cursor + 34 <= limit:
-        length = data[cursor]
-        if length == 0:
-            cursor = ((cursor // sector_size) + 1) * sector_size
-            continue
-        if cursor + length > limit:
-            break
-        record = data[cursor : cursor + length]
-        extent = struct.unpack_from("<I", record, 2)[0]
-        size = struct.unpack_from("<I", record, 10)[0]
-        flags = record[25]
-        name_len = record[32]
-        name_bytes = record[33 : 33 + name_len]
-        name = decode_iso9660_name(name_bytes)
-        if name not in {"\x00", "\x01"} and name not in {"", "."}:
-            entries.append((name, extent, size, bool(flags & 0x02)))
-        cursor += length
-    return entries
 
 
-def decode_iso9660_name(name_bytes: bytes) -> str:
-    try:
-        name = name_bytes.decode("ascii", "ignore")
-    except Exception:
-        return ""
-    if ";" in name:
-        name = name.split(";", 1)[0]
-    return name.strip()
 
 
-def extract_iso9660_path_bytes(data: bytes, path: str) -> bytes | None:
-    sector_size = 2048
-    pvd_offset = 16 * sector_size
-    if len(data) < pvd_offset + sector_size:
-        return None
-    pvd = data[pvd_offset : pvd_offset + sector_size]
-    if pvd[:1] != b"\x01" or pvd[1:6] != b"CD001":
-        return None
-    root_record = pvd[156 : 156 + 34]
-    root_extent = struct.unpack_from("<I", root_record, 2)[0]
-    root_size = struct.unpack_from("<I", root_record, 10)[0]
-    parts = [part for part in path.strip("/").split("/") if part]
-    return extract_iso9660_path_bytes_from_dir(data, root_extent, root_size, parts)
 
 
-def extract_iso9660_path_bytes_from_dir(
-    data: bytes,
-    extent_lba: int,
-    size_bytes: int,
-    parts: list[str],
-) -> bytes | None:
-    if not parts:
-        return None
-    entries = read_iso9660_directory(data, extent_lba, size_bytes)
-    target = parts[0].upper()
-    for name, child_extent, child_size, is_dir in entries:
-        if name.upper() != target:
-            continue
-        if len(parts) == 1:
-            start = child_extent * 2048
-            end = min(len(data), start + child_size)
-            if start >= len(data):
-                return None
-            return data[start : min(end, start + child_size)]
-        if not is_dir:
-            return None
-        return extract_iso9660_path_bytes_from_dir(
-            data, child_extent, child_size, parts[1:]
-        )
-    return None
 
 
-def parse_7z_listing(text: str) -> list[dict[str, object]]:
-    entries: list[dict[str, object]] = []
-    current: dict[str, object] = {}
-    for line in text.splitlines():
-        if not line.strip():
-            if current:
-                entries.append(current)
-                current = {}
-            continue
-        if "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        key = key.strip()
-        value = value.strip()
-        current[key] = value
-    if current:
-        entries.append(current)
-    return entries
 
 
-def select_iso_candidate(entries: list[dict[str, object]]) -> dict[str, str] | None:
-    candidates = []
-    for entry in entries:
-        path = str(entry.get("Path") or entry.get("Path =") or entry.get("path") or "")
-        size_value = str(entry.get("Size") or entry.get("size") or "0")
-        try:
-            size = int(size_value)
-        except ValueError:
-            size = 0
-        if not path or path.endswith("/") or path.endswith("\\"):
-            continue
-        lowered = path.lower()
-        if not lowered.endswith(
-            (".m2ts", ".mkv", ".mp4", ".ts", ".m4v", ".mov", ".avi")
-        ):
-            continue
-        candidates.append({"path": path, "size": size})
-    if not candidates:
-        return None
-    return max(candidates, key=lambda item: item["size"])
 
 
-def parse_iso_strings(*, sample_iso_path: Path) -> list[dict[str, object]]:
-    if not shutil.which("strings"):
-        return []
-    proc = subprocess.run(
-        ["strings", "-n", "4", str(sample_iso_path)],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        timeout=30,
-        check=False,
-    )
-    if proc.returncode != 0:
-        return []
-
-    entries: list[dict[str, object]] = []
-    for line in proc.stdout.splitlines():
-        candidate = line.strip()
-        lowered = candidate.lower()
-        if not lowered.endswith(
-            (".m2ts", ".mkv", ".mp4", ".ts", ".m4v", ".mov", ".avi")
-        ):
-            continue
-        entries.append({"path": candidate, "size": len(candidate)})
-    return entries
 
 
 def propfind(
