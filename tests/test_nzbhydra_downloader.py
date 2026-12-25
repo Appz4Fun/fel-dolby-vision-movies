@@ -6,10 +6,10 @@ import pytest
 import nzbhydra_downloader
 from nzbhydra_downloader import (
     HydraSearchError,
-    MovieSource,
     NzbHydra2Client,
     SearchResult,
 )
+from release_titles import AmbiguousTitle
 
 _SEARCH_XML = """<?xml version="1.0"?>
 <rss>
@@ -108,39 +108,83 @@ def test_search_reports_a_network_failure():
         client.search("Movie One")
 
 
-def _run_main(monkeypatch, tmp_path, search, *argv):
+def _run_main(monkeypatch, tmp_path, search, *argv, send=lambda _release: True):
     """Run the command over two titles; returns the checkpoint, or None."""
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("NZBHYDRA_HOST", "hydra.example")
     monkeypatch.setenv("NZBHYDRA_API_KEY", "key")
-    monkeypatch.setattr("sys.argv", ["nzbhydra_downloader", *argv])
+    titles = tmp_path / "titles.txt"
+    titles.write_text("Movie One 2020\nMovie Two 2021\n")
+    monkeypatch.setattr(
+        "sys.argv", ["nzbhydra_downloader", "--input", str(titles), *argv]
+    )
     monkeypatch.setattr(NzbHydra2Client, "search", lambda _self, title: search(title))
     monkeypatch.setattr(
-        NzbHydra2Client, "send_to_downloader", lambda _self, _result: True
+        NzbHydra2Client,
+        "send_to_downloader",
+        lambda _self, release, _downloader: send(release["title"]),
     )
-    (tmp_path / "fel_movies.list").write_text("Movie One\nMovie Two\n")
     nzbhydra_downloader.main()
     checkpoint = tmp_path / nzbhydra_downloader.CHECKPOINT_FILE
     return json.loads(checkpoint.read_text()) if checkpoint.exists() else None
 
 
-_RESULT = SearchResult(title="Movie.One.2160p", link="l", guid="g", resolution="2160p")
+def _release(title: str) -> SearchResult:
+    return SearchResult(title=title, link="l", guid="g", resolution="2160p")
+
+
+_ONE_A = "Movie.One.2020.2160p.REMUX-A"
+_ONE_B = "Movie.One.2020.2160p.REMUX-B"
 
 
 def test_a_failed_search_is_left_for_resume(monkeypatch, tmp_path):
     def search(title):
-        if title == "Movie Two":
+        if title == "Movie Two 2021":
             raise HydraSearchError("HTTP 503")
-        return [_RESULT]
+        return [_release(_ONE_A)]
 
     checkpoint = _run_main(monkeypatch, tmp_path, search)
 
-    assert checkpoint["searched"] == ["Movie One"]
+    assert checkpoint["searched"] == ["Movie One 2020"]
     assert checkpoint["not_found"] == []
 
 
+def test_resume_does_not_queue_a_release_twice(monkeypatch, tmp_path):
+    def search(title):
+        return [_release(_ONE_A), _release(_ONE_B)] if "One" in title else []
+
+    _run_main(monkeypatch, tmp_path, search, send=lambda name: name == _ONE_A)
+    sent = []
+    checkpoint = _run_main(
+        monkeypatch,
+        tmp_path,
+        search,
+        "--resume",
+        send=lambda name: sent.append(name) or True,
+    )
+
+    assert sent == [_ONE_B]
+    assert set(checkpoint["searched"]) == {"Movie One 2020", "Movie Two 2021"}
+
+
 def test_a_dry_run_leaves_no_checkpoint(monkeypatch, tmp_path):
-    assert _run_main(monkeypatch, tmp_path, lambda _t: [_RESULT], "--dry-run") is None
+    def send(_name):
+        raise AssertionError("a dry run must not queue anything")
+
+    def search(_title):
+        return [_release(_ONE_A)]
+
+    assert _run_main(monkeypatch, tmp_path, search, "--dry-run", send=send) is None
+
+
+def test_releases_of_keeps_only_this_movie():
+    found = [_release(_ONE_A), _release("Another.Movie.One.2020.2160p.REMUX")]
+
+    assert nzbhydra_downloader.releases_of("Movie One", found) == found[:1]
+    with pytest.raises(AmbiguousTitle, match="add a year, one of 1990, 2020"):
+        nzbhydra_downloader.releases_of(
+            "Movie One", [*found, _release("Movie.One.1990.2160p.REMUX")]
+        )
 
 
 def test_search_reports_malformed_xml():
@@ -214,26 +258,15 @@ def test_close_closes_underlying_session():
     assert client.session.is_closed
 
 
-def test_load_movie_titles_reads_list_and_csv_sources(tmp_path):
-    list_path = tmp_path / "titles.list"
-    list_path.write_text("Movie One\n\nMovie Two\n")
+def test_load_movie_titles_reads_text_and_csv_files(tmp_path):
+    text = tmp_path / "titles.txt"
+    text.write_text("Movie One\n\nMovie Two\n")
+    table = tmp_path / "titles.csv"
+    table.write_text("title\nMovie Three\n")
+    other_table = tmp_path / "other.csv"
+    other_table.write_text("Title\nMovie Four\n")
 
-    csv_path = tmp_path / "titles.csv"
-    csv_path.write_text("title\nMovie Three\n")
-
-    alt_csv_path = tmp_path / "titles_alt.csv"
-    alt_csv_path.write_text("Title\nMovie Four\n")
-
-    missing_path = tmp_path / "missing.list"
-
-    sources = [
-        MovieSource("List", str(list_path), "list"),
-        MovieSource("CSV", str(csv_path), "csv"),
-        MovieSource("Alt CSV", str(alt_csv_path), "csv"),
-        MovieSource("Missing", str(missing_path), "list"),
-    ]
-
-    titles = nzbhydra_downloader.load_movie_titles(sources)
+    titles = nzbhydra_downloader.load_movie_titles([text, table, other_table])
 
     assert titles == {"Movie One", "Movie Two", "Movie Three", "Movie Four"}
 
@@ -277,13 +310,3 @@ def test_load_checkpoint_returns_none_on_missing_keys(tmp_path, monkeypatch):
     monkeypatch.setattr(nzbhydra_downloader, "CHECKPOINT_FILE", checkpoint_path)
 
     assert nzbhydra_downloader.load_checkpoint() is None
-
-
-def test_validate_scope_accepts_local():
-    nzbhydra_downloader.validate_scope("local")
-
-
-@pytest.mark.parametrize("scope", ["tmdb-popular", "tmdb-toprated", "all"])
-def test_validate_scope_rejects_unimplemented_scopes(scope):
-    with pytest.raises(SystemExit, match="not implemented"):
-        nzbhydra_downloader.validate_scope(scope)

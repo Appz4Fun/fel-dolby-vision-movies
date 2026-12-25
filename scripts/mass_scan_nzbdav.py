@@ -27,7 +27,11 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from bdmv_playlist import resolve_main_feature  # noqa: E402
-from bdmv_probe import REASON_NO_MAIN_FEATURE, classify_ffprobe_output  # noqa: E402
+from bdmv_probe import (  # noqa: E402
+    REASON_NO_MAIN_FEATURE,
+    REASONS_TO_READ_RPU,
+    classify_ffprobe_output,
+)
 from sparse_udf import (  # noqa: E402
     HttpRangeReader,
     RangeResponse,
@@ -71,14 +75,7 @@ BDMV_SAMPLE_BYTES = 8 * 1024 * 1024
 
 def main() -> int:
     args = parse_args()
-    env = load_env(args.env)
-    base_url = args.base_url or env.get("WEBDAV_URL") or env.get("NZBDAV_URL")
-    if not base_url:
-        raise SystemExit(
-            "--base-url or WEBDAV_URL/NZBDAV_URL (env or --env file) is required"
-        )
-    base_url = base_url.rstrip("/")
-    auth_header = basic_auth(env["WEBDAV_USERNAME"], env["WEBDAV_PASSWORD"])
+    base_url, auth_header = webdav_login(args)
 
     if args.enumerate:
         movies = enumerate_movies(base_url, auth_header, args.root)
@@ -95,6 +92,7 @@ def main() -> int:
                 )
         return 0
 
+    require_tools()
     if args.retry_timeouts is not None:
         return retry_timeouts(args)
 
@@ -126,11 +124,37 @@ def main() -> int:
     return 0
 
 
+def webdav_login(args: argparse.Namespace) -> tuple[str, str]:
+    """Return the server's URL and the Authorization header for it."""
+    env = load_env(args.env)
+    base_url = args.base_url or env.get("WEBDAV_URL") or env.get("NZBDAV_URL")
+    if not base_url:
+        raise SystemExit(
+            "--base-url or WEBDAV_URL/NZBDAV_URL (env or --env file) is required"
+        )
+    return base_url.rstrip("/"), basic_auth(
+        env["WEBDAV_USERNAME"], env["WEBDAV_PASSWORD"]
+    )
+
+
+def require_tools() -> None:
+    """Stop before a missing program turns every movie into an unknown."""
+    missing = [
+        tool for tool in ("ffprobe", "ffmpeg", "dovi_tool") if not shutil.which(tool)
+    ]
+    if missing:
+        raise SystemExit(f"Install these programs first: {', '.join(missing)}")
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--env", type=Path, default=DEFAULT_ENV)
     parser.add_argument("--base-url")
-    parser.add_argument("--root", default="/completed-symlinks/")
+    parser.add_argument(
+        "--root",
+        default="/completed-symlinks/movies/",
+        help="Folder whose subfolders --enumerate lists. Default: %(default)s",
+    )
     parser.add_argument("--enumerate", type=Path)
     parser.add_argument("--input", type=Path)
     parser.add_argument("--output", type=Path)
@@ -443,7 +467,7 @@ def scan_movie(
             )
             return output
         classification = classify_ffprobe_output(proc.stdout)
-        if classification.reason == "profile_7_el_type_unknown":
+        if classification.reason in REASONS_TO_READ_RPU:
             rpu = classify_rpu(
                 stream_url,
                 auth_header,
@@ -892,7 +916,7 @@ def probe_local_media(path: Path, *, timeout: int) -> dict[str, str] | None:
             "error": sanitize_error((proc.stderr or "")[-500:]),
         }
     classification = classify_ffprobe_output(proc.stdout)
-    if classification.reason == "profile_7_el_type_unknown":
+    if classification.reason in REASONS_TO_READ_RPU:
         rpu = classify_rpu_local(path, timeout=timeout)
         if rpu:
             return rpu

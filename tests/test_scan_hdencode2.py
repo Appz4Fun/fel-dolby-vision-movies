@@ -1,18 +1,21 @@
 from __future__ import annotations
 
 import argparse
-import subprocess
+import csv
+import io
+import json
 import sys
+import urllib.error
+from email.message import Message
 from pathlib import Path
 
 import httpx
 import pytest
 
-import bdmv_probe
-from test_sparse_udf import make_playlist
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+import mass_scan_nzbdav as scanner
+import probe_bdmv_webdav as one_folder
 import scan_hdencode2_bdmv_ffprobe as bdmv_scan
 import scan_hdencode2_bdmv_remux_ffprobe as remux_scan
 
@@ -20,294 +23,340 @@ ENV = {
     "HYDRA_URL": "http://hydra.example",
     "HYDRA_API_KEY": "sekret",
     "NZBDAV_URL": "http://dav.example",
+    "WEBDAV_API_KEY": "sekret",
     "WEBDAV_USERNAME": "user",
     "WEBDAV_PASSWORD": "pass",
 }
+DISC = "Home.2015.2160p.UHD.BluRay-A"
+REMUX = "Home.2015.2160p.UHD.BluRay.REMUX-B"
+STORAGE = "/mnt/remote/nzbdav/completed-symlinks/movies/"
 
 
-@pytest.mark.parametrize(
-    ("csv_title", "candidate", "same"),
-    [
-        ("Home 2015", "Home.2015.2160p.BluRay", True),
-        ("Home 2015", "Daddys.Home.2015.2160p.BluRay", False),
-        ("Home 2015", "Home.2009.2160p.BluRay", False),
-        ("It", "It.Follows.2014.2160p.BluRay", False),
-        ("It", "It.2017.2160p.BluRay", True),
-        ("1917", "1917.2019.2160p.BluRay", True),
-        ("Blade Runner 2049", "Blade.Runner.2049.2017.2160p.BluRay", True),
-        ("Blade Runner 2049 2017", "Blade.Runner.2049.2017.2160p.BluRay", True),
-        ("Home.2015.2160p.UHD.BluRay-GRP", "Home.2015.REPACK.2160p.BluRay", True),
-        ("Home", "Home.2160p.BluRay", False),
-    ],
-)
-def test_same_movie_compares_the_whole_title(csv_title, candidate, same):
-    assert bdmv_scan.same_movie(csv_title, candidate) is same
-
-
-def _hydra(handler) -> httpx.Client:
+def _client(handler) -> httpx.Client:
     return httpx.Client(transport=httpx.MockTransport(handler))
 
 
-def _searches(client):
-    return [
-        lambda: bdmv_scan.hydra_bdmv_candidates(client, ENV, "Home 2015"),
-        lambda: remux_scan.hydra_candidates(client, ENV, "Home 2015", "bdmv"),
-    ]
+def _feed(*titles) -> str:
+    items = "".join(
+        f"<item><title>{title}</title><link>http://hydra.example/{title}</link></item>"
+        for title in titles
+    )
+    return f"<rss><channel>{items}</channel></rss>"
+
+
+class Services:
+    """A Hydra that finds `releases` and an NZBDav with `history` finished."""
+
+    def __init__(self, releases, history=(), accepts=True):
+        self.releases = releases
+        self.history = {name: ("Completed", STORAGE + name) for name in history}
+        self.accepts = accepts
+        self.submitted = []
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        mode = request.url.params.get("mode")
+        if request.url.host == "hydra.example":
+            if request.url.path == "/api":
+                return httpx.Response(200, text=_feed(*self.releases))
+            return httpx.Response(200, text="<nzb/>")
+        if mode == "addfile":
+            name = request.url.params["nzbname"]
+            self.submitted.append(name)
+            if not self.accepts:
+                return httpx.Response(500, json={"status": False, "error": "no"})
+            self.history[name] = ("Completed", STORAGE + name)
+            return httpx.Response(200, json={"status": True})
+        slots = [
+            {"name": name, "status": status, "storage": storage}
+            for name, (status, storage) in self.history.items()
+        ]
+        return httpx.Response(
+            200, json={mode: {"slots": slots if mode == "history" else []}}
+        )
+
+
+@pytest.fixture
+def scan(monkeypatch, tmp_path):
+    """Run one of the scripts over "Home 2015" and return its row and candidates."""
+
+    def run(script, services, answers, *extra):
+        client = httpx.Client
+        monkeypatch.setattr(
+            bdmv_scan.httpx,
+            "Client",
+            lambda **_k: client(transport=httpx.MockTransport(services)),
+        )
+        monkeypatch.setattr(script, "require_tools", lambda: None)
+        monkeypatch.setattr(bdmv_scan, "propfind", lambda *_a, **_k: [])
+
+        def scan_movie(_url, _auth, row, **_k):
+            verdict, reason = answers[row["movie_path"].rsplit("/", 1)[-1]]
+            return {
+                "verdict": verdict,
+                "reason": reason,
+                "movie_path": row["movie_path"],
+                "video_path": "v",
+            }
+
+        monkeypatch.setattr(bdmv_scan, "scan_movie", scan_movie)
+        env = tmp_path / ".env"
+        env.write_text("\n".join(f"{key}={value}" for key, value in ENV.items()))
+        rows = tmp_path / "rows.csv"
+        rows.write_text("title\nHome 2015\n")
+        output = tmp_path / "out.csv"
+        argv = ["--input", str(rows), "--output", str(output), "--env", str(env)]
+        found = tmp_path / "candidates.csv"
+        if script is remux_scan:
+            argv += ["--candidate-output", str(found)]
+        assert script.main([*argv, *extra]) == 0
+        [row] = bdmv_scan.load_results(output).values()
+        known = remux_scan.load_candidate_results(found).values()
+        return row, {c["candidate_title"]: c["candidate_status"] for c in known}
+
+    return run
+
+
+@pytest.mark.parametrize(
+    ("verdict", "status"), [("fel", "fel"), ("mel", "no_fel"), ("not_fel", "exhausted")]
+)
+def test_a_downloaded_disc_is_judged_by_the_library_scanner(scan, verdict, status):
+    services = Services([DISC], history=[DISC])
+
+    row, _ = scan(bdmv_scan, services, {DISC: (verdict, "not_profile_7")})
+
+    assert row["status"] == status
+    assert services.submitted == []
+    if status != "exhausted":
+        assert row["webdav_path"] == f"/content/movies/{DISC}"
+
+
+def test_the_disc_scan_submits_first_and_checks_on_the_next_run(scan):
+    services = Services([DISC])
+
+    row, _ = scan(bdmv_scan, services, {})
+    assert (row["status"], row["reason"]) == ("pending", "submitted_or_waiting")
+
+    row, _ = scan(bdmv_scan, services, {DISC: ("fel", "rpu_profile_7_fel")})
+    assert row["status"] == "fel"
+    assert services.submitted == [DISC]
+
+
+def test_the_remux_scan_goes_on_until_a_release_decides(scan):
+    services = Services([REMUX, DISC])
+    answers = {
+        DISC: ("unknown", "main_feature_unknown"),
+        REMUX: ("fel", "rpu_profile_7_fel"),
+    }
+
+    row, candidates = scan(remux_scan, services, answers)
+
+    assert services.submitted == [DISC, REMUX], "Blu-ray folders come first"
+    assert (row["status"], row["candidate"]) == ("fel", REMUX)
+    assert candidates == {DISC: "unprobeable", REMUX: "probed_fel"}
+
+
+@pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
+@pytest.mark.parametrize("reason", ["ffprobe_failed", "TimeoutExpired"])
+def test_a_release_that_could_not_be_read_is_tried_again(scan, script, reason):
+    services = Services([DISC], history=[DISC])
+
+    row, _ = scan(script, services, {DISC: ("unknown", reason)})
+    assert (row["status"], row["reason"]) == ("pending", reason)
+
+    row, _ = scan(script, services, {DISC: ("mel", "rpu_profile_7_mel")})
+    assert row["status"] == "no_fel"
+
+
+@pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
+def test_a_refused_submission_is_tried_again(scan, script):
+    row, _ = scan(script, Services([DISC], accepts=False), {})
+
+    assert (row["status"], row["reason"]) == ("pending", "nzbdav_rejected_submission")
+
+
+def test_discover_only_submits_nothing(scan):
+    services = Services([DISC, REMUX])
+
+    row, candidates = scan(remux_scan, services, {}, "--discover-only")
+
+    assert services.submitted == []
+    assert row["status"] == "pending"
+    assert candidates == {DISC: "discovered", REMUX: "discovered"}
+
+
+@pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
+def test_a_wrong_nzbdav_key_stops_the_run(scan, script):
+    services = Services([DISC])
+
+    def refuse(request):
+        if request.url.params.get("mode") == "queue":
+            return httpx.Response(200, json={"status": False, "error": "bad key"})
+        return services(request)
+
+    with pytest.raises(RuntimeError, match="NZBDav queue failed: bad key"):
+        scan(script, refuse, {})
+    assert services.submitted == []
+
+
+@pytest.mark.parametrize(("code", "stops"), [(404, False), (401, True), (503, True)])
+def test_only_a_missing_folder_is_a_problem_of_one_release(monkeypatch, code, stops):
+    def urlopen(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, code, "", Message(), None)
+
+    monkeypatch.setattr(scanner.urllib.request, "urlopen", urlopen)
+    slot = {"storage": STORAGE + DISC}
+
+    if stops:
+        with pytest.raises(RuntimeError, match=f"HTTP {code}"):
+            bdmv_scan.judge_download(ENV, slot, 5)
+    else:
+        reason = bdmv_scan.judge_download(ENV, slot, 5)["reason"]
+        assert reason == "webdav_folder_not_found"
+        assert reason not in bdmv_scan.FINAL_REASONS
+
+
+@pytest.mark.parametrize("storage", ["", "/"])
+def test_a_download_without_a_folder_is_not_scanned(storage):
+    judged = bdmv_scan.judge_download(ENV, {"storage": storage}, 5)
+
+    assert judged["reason"] == "completed_without_storage"
+
+
+def test_a_folder_listed_without_a_trailing_slash_is_searched(monkeypatch):
+    """NZBDav marks folders with <collection> only."""
+    root = f"/content/movies/{REMUX}"
+
+    def entry(path, size=None):
+        kind = (
+            f"<d:getcontentlength>{size}</d:getcontentlength>"
+            if size
+            else "<d:resourcetype><d:collection/></d:resourcetype>"
+        )
+        return f"<d:response><d:href>{path}</d:href>{kind}</d:response>"
+
+    listings = {
+        root: entry(root) + entry(f"{root}/movie"),
+        f"{root}/movie": entry(f"{root}/movie") + entry(f"{root}/movie/a.mkv", 9),
+    }
+
+    def urlopen(request, timeout):
+        listing = listings[request.selector.rstrip("/")]
+        xml = f'<d:multistatus xmlns:d="DAV:">{listing}</d:multistatus>'
+        return io.BytesIO(xml.encode())
+
+    probed = []
+
+    def run(command, **_kwargs):
+        probed.append(command[-1])
+        side_data = [{"dv_profile": 7, "el_present_flag": 1}]
+        output = json.dumps({"streams": [{"side_data_list": side_data}]})
+        return scanner.subprocess.CompletedProcess(command, 0, output, "")
+
+    monkeypatch.setattr(scanner.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(scanner, "LOCAL_COMPLETED_ROOTS", ())
+    monkeypatch.setattr(scanner.subprocess, "run", run)
+    monkeypatch.setattr(
+        scanner,
+        "classify_rpu",
+        lambda *_a, **_k: {"verdict": "fel", "reason": "rpu", "summary": ""},
+    )
+
+    judged = bdmv_scan.judge_download(ENV, {"storage": STORAGE + REMUX}, 5)
+
+    assert (judged["verdict"], judged["reason"]) == ("fel", "rpu")
+    assert probed == [f"http://dav.example{root}/movie/a.mkv"]
+
+
+def test_unfinished_titles_go_after_new_ones():
+    rows = [{"title": name} for name in ("Done", "Waiting", "New", "New")]
+    results = {"Done": {"status": "exhausted"}, "Waiting": {"status": "pending"}}
+
+    assert bdmv_scan.titles_to_scan(rows, results) == [(3, "New"), (2, "Waiting")]
+
+
+def test_an_ambiguous_title_says_what_to_add(scan):
+    services = Services(["Home.2015.2160p.UHD.BluRay-A"])
+    client = _client(lambda _r: httpx.Response(200, text=_feed(DISC, "Home.2009.WEB")))
+
+    row = bdmv_scan.process_row(1, "Home", ENV, client, argparse.Namespace())
+
+    assert row["status"] == "skipped"
+    assert row["reason"] == "Home: add a year, one of 2009, 2015"
+    assert services.submitted == []
 
 
 def test_candidates_without_a_link_are_skipped():
-    feed = """<rss><channel>
-      <item><title>Home.2015.2160p.BluRay-A</title><link></link></item>
-      <item><title>Home.2015.2160p.BluRay-B</title><link>http://x/b</link></item>
-    </channel></rss>"""
-    client = _hydra(lambda _request: httpx.Response(200, text=feed))
+    feed = _feed(DISC).replace(f"http://hydra.example/{DISC}", "")
+    client = _client(lambda _request: httpx.Response(200, text=feed))
 
-    for search in _searches(client):
-        assert [c["title"] for c in search()] == ["Home.2015.2160p.BluRay-B"]
-
-
-def test_a_failed_search_does_not_reveal_the_api_key():
-    client = _hydra(lambda _request: httpx.Response(429))
-
-    for search in _searches(client):
-        with pytest.raises(RuntimeError, match="^Hydra search failed: HTTP 429$"):
-            search()
-
-
-def test_a_probe_timeout_leaves_the_row_pending(monkeypatch):
-    def slow(command, **_kwargs):
-        raise subprocess.TimeoutExpired(command, 5)
-
-    listing = """<d:multistatus xmlns:d="DAV:"><d:response>
-      <d:href>/content/x/BDMV/STREAM/00001.m2ts</d:href>
-      <d:getcontentlength>9</d:getcontentlength></d:response></d:multistatus>"""
-
-    def serve(request):
-        if request.method == "GET":
-            return httpx.Response(200, content=make_playlist(("00001", 0, 9)))
-        if request.url.path.endswith("/PLAYLIST"):
-            playlist = listing.replace("STREAM/00001.m2ts", "PLAYLIST/00001.mpls")
-            return httpx.Response(207, text=playlist)
-        return httpx.Response(207, text=listing)
-
-    result = bdmv_probe.probe_bdmv(
-        "http://dav.example/content",
-        client=_hydra(serve),
-        runner=slow,
-        timeout=5,
-    )
-    assert (result.verdict, result.reason) == ("unknown", "ffprobe_timeout")
-
-    monkeypatch.setattr(
-        bdmv_scan, "hydra_bdmv_candidates", lambda *_a: [{"title": "a", "link": "l"}]
-    )
-    monkeypatch.setattr(
-        bdmv_scan, "ensure_candidate_in_nzbdav", lambda *_a: {"status": "Completed"}
-    )
-    monkeypatch.setattr(bdmv_scan, "probe_storage", lambda *_a: (result, "/x"))
-    row = bdmv_scan.process_row(
-        1, "Home 2015", ENV, {}, None, argparse.Namespace(probe_timeout=5)
-    )
-    assert (row["status"], row["reason"]) == ("pending", "ffprobe_timeout")
+    assert bdmv_scan.hydra_candidates(client, ENV, "Home 2015", {"bdmv"}) == []
 
 
 @pytest.mark.parametrize(
-    ("has_tool", "rpu_verdict", "expected"),
+    ("answer", "message"),
     [
-        (True, "fel", ("fel", "rpu")),
-        (True, "unknown", (None, "rpu")),
-        (False, "fel", (None, "profile_7_el_type_unknown")),
+        (httpx.Response(429), "^Hydra search failed: HTTP 429$"),
+        (
+            httpx.Response(200, text='<error code="100" description="Wrong api key"/>'),
+            "error 100: Wrong api key",
+        ),
     ],
 )
-def test_the_rpu_settles_a_profile_7_remux(
-    monkeypatch, has_tool, rpu_verdict, expected
-):
-    output = (
-        '{"streams": [{"side_data_list": '
-        '[{"dv_profile": 7, "dv_el_present_flag": 1}]}]}'
-    )
-    monkeypatch.setattr(
-        remux_scan.subprocess,
-        "run",
-        lambda command, **_k: subprocess.CompletedProcess(command, 0, output, ""),
-    )
-    monkeypatch.setattr(
-        remux_scan.shutil, "which", lambda _name: "/bin/tool" if has_tool else None
-    )
-    monkeypatch.setattr(
-        remux_scan,
-        "classify_rpu",
-        lambda *_a, **_k: {"verdict": rpu_verdict, "reason": "rpu"},
-    )
+def test_a_failed_search_does_not_reveal_the_api_key(answer, message):
+    client = _client(lambda _request: answer)
 
-    assert remux_scan.ffprobe_path("/content/a.mkv", ENV) == expected
-
-
-def test_a_slow_remux_probe_is_a_timeout(monkeypatch):
-    def slow(command, **_kwargs):
-        raise subprocess.TimeoutExpired(command, 160)
-
-    monkeypatch.setattr(remux_scan.subprocess, "run", slow)
-
-    assert remux_scan.ffprobe_path("/content/a.mkv", ENV) == (None, "ffprobe_timeout")
-
-
-def test_an_error_hydra_sends_with_http_200_is_a_failed_search():
-    client = _hydra(
-        lambda _request: httpx.Response(
-            200, text='<error code="100" description="Wrong api key"/>'
-        )
-    )
-
-    for search in _searches(client):
-        with pytest.raises(RuntimeError, match="error 100: Wrong api key"):
-            search()
-
-
-def test_a_title_without_a_year_that_matches_remakes_gets_no_candidates():
-    feed = """<rss><channel>
-      <item><title>Home.2015.2160p.BluRay-A</title><link>http://x/a</link></item>
-      <item><title>Home.2009.1080p.WEB-B</title><link>http://x/b</link></item>
-    </channel></rss>"""
-    client = _hydra(lambda _request: httpx.Response(200, text=feed))
-
-    assert bdmv_scan.hydra_bdmv_candidates(client, ENV, "Home") == []
-    assert remux_scan.hydra_candidates(client, ENV, "Home", "bdmv") == []
-    assert len(bdmv_scan.hydra_bdmv_candidates(client, ENV, "Home 2015")) == 1
-
-
-def _listing(*files) -> str:
-    responses = "".join(
-        f"<d:response><d:href>{path}</d:href>"
-        f"<d:getcontentlength>{size}</d:getcontentlength></d:response>"
-        for path, size in files
-    )
-    return f'<d:multistatus xmlns:d="DAV:">{responses}</d:multistatus>'
-
-
-def test_propfind_quotes_the_path(monkeypatch):
-    asked = []
-
-    def serve(request):
-        asked.append(str(request.url))
-        return httpx.Response(207, text=_listing())
-
-    client = httpx.Client
-    monkeypatch.setattr(
-        bdmv_scan.httpx,
-        "Client",
-        lambda **_k: client(transport=httpx.MockTransport(serve)),
-    )
-
-    bdmv_scan.propfind("/content/#Alive 100%", {}, base_url="http://dav.example")
-
-    assert asked == ["http://dav.example/content/%23Alive%20100%25/"]
-
-
-def test_the_remux_scan_takes_the_main_feature_of_a_disc(monkeypatch):
-    disc = "/content/%23Alive/BDMV"
-    listings = {
-        "/content/#Alive": [(f"{disc}/", 0)],
-        "/content/#Alive/BDMV/": [(f"{disc}/STREAM/", 0), (f"{disc}/PLAYLIST/", 0)],
-        "/content/#Alive/BDMV/STREAM/": [
-            (f"{disc}/STREAM/00001.m2ts", 5),
-            (f"{disc}/STREAM/00009.m2ts", 9),
-        ],
-        "/content/#Alive/BDMV/PLAYLIST/": [(f"{disc}/PLAYLIST/00800.mpls", 1)],
-    }
-    monkeypatch.setattr(
-        remux_scan,
-        "propfind",
-        lambda path, _auth, base_url: bdmv_probe.parse_propfind_files(
-            _listing(*listings[path])
-        ),
-    )
-
-    def get(url, **_kwargs):
-        assert url == "http://dav.example/content/%23Alive/BDMV/PLAYLIST/00800.mpls"
-        return httpx.Response(200, content=make_playlist(("00001", 0, 9)))
-
-    monkeypatch.setattr(remux_scan.httpx, "get", get)
-
-    video = remux_scan.largest_video("/content/#Alive", {}, env=ENV)
-
-    assert (video.path, video.size_bytes) == (f"{disc}/STREAM/00001.m2ts", 5)
-
-    listings["/content/#Alive/BDMV/PLAYLIST/"] = []
-    assert remux_scan.largest_video("/content/#Alive", {}, env=ENV) is None
-
-
-def test_the_rpu_of_a_disc_comes_from_its_enhancement_layer(monkeypatch):
-    output = """{"streams": [
-      {"codec_type": "video", "codec_name": "hevc", "height": 2160},
-      {"codec_type": "video", "codec_name": "hevc", "height": 1080}]}"""
-    asked = []
-    monkeypatch.setattr(
-        remux_scan.subprocess,
-        "run",
-        lambda command, **_k: subprocess.CompletedProcess(command, 0, output, ""),
-    )
-    monkeypatch.setattr(remux_scan.shutil, "which", lambda _name: "/bin/tool")
-    monkeypatch.setattr(
-        remux_scan,
-        "classify_rpu",
-        lambda *_a, video_ordinal, **_k: (
-            asked.append(video_ordinal) or {"verdict": "mel", "reason": "rpu"}
-        ),
-    )
-
-    assert remux_scan.ffprobe_path("/content/a.m2ts", ENV) == ("mel", "rpu")
-    assert asked == [1]
+    with pytest.raises(RuntimeError, match=message) as error:
+        bdmv_scan.hydra_candidates(client, ENV, "Home 2015", {"bdmv"})
+    assert "sekret" not in str(error.value)
 
 
 @pytest.mark.parametrize(
-    ("storage", "reason", "status"),
+    ("release", "kind"),
     [
-        ("", None, "no_storage"),
-        ("/", None, "no_storage"),
-        ("/content/a", "ffprobe_timeout", "timeout"),
-        ("/content/a", "rpu_extract_failed", "timeout"),
-        ("/content/a", "not_profile_7", "unprobeable"),
+        (DISC, "bdmv"),
+        (REMUX, "remux"),
+        ("Home.2015.2160p.UHD.Blu-ray-A", "bdmv"),
+        ("Home.2015.1080p.BluRay-A", ""),
+        ("Home.2015.2160p.WEB-DL-A", ""),
+        ("Home.2015.2160p.UHD.BluRay.x265-A", ""),
     ],
 )
-def test_the_remux_scan_records_what_to_try_again(
-    monkeypatch, tmp_path, storage, reason, status
-):
+def test_release_kind(release, kind):
+    assert bdmv_scan.release_kind(release) == kind
+
+
+def test_missing_programs_stop_the_run(monkeypatch):
+    monkeypatch.setattr(
+        scanner.shutil, "which", lambda name: None if name == "dovi_tool" else "/bin/x"
+    )
+
+    with pytest.raises(SystemExit, match="Install these programs first: dovi_tool$"):
+        scanner.require_tools()
+
+
+def test_one_folder_is_checked_by_the_library_scanner(monkeypatch, tmp_path, capsys):
     env = tmp_path / ".env"
     env.write_text("\n".join(f"{key}={value}" for key, value in ENV.items()))
-    rows = tmp_path / "rows.csv"
-    rows.write_text("title\nHome 2015\n")
-    found = tmp_path / "candidates.csv"
-    candidate = {"title": "Home.2015", "link": "l", "kind": "remux"}
-    monkeypatch.setattr(
-        remux_scan,
-        "hydra_candidates",
-        lambda _c, _e, _t, kind: [candidate] if kind == "remux" else [],
-    )
-    slot = {"name": "Home.2015", "status": "Completed", "storage": storage}
-    monkeypatch.setattr(remux_scan, "nzbdav_slots", lambda *_a: ([], [slot]))
+    asked = []
 
-    def probe(path):
-        assert reason, "nothing to probe without a folder"
-        return path
+    def scan_movie(base_url, _auth, row, **_kwargs):
+        asked.append((base_url, row["movie_path"]))
+        return {"verdict": "fel", "reason": "rpu", "video_path": "a.mkv", "error": ""}
 
-    monkeypatch.setattr(
-        remux_scan, "probe_storage", lambda _e, _a, path, _t: (None, probe(path))
-    )
-    monkeypatch.setattr(
-        remux_scan,
-        "largest_video",
-        lambda path, _a, env: bdmv_probe.WebDavFile(probe(path), "a", 1),
-    )
-    monkeypatch.setattr(remux_scan, "ffprobe_path", lambda *_a: (None, reason))
-    monkeypatch.setattr(
-        sys,
-        "argv",
-        ["scan", "--input", str(rows), "--output", str(tmp_path / "out.csv")]
-        + ["--candidate-output", str(found), "--env", str(env)],
-    )
+    monkeypatch.delenv("WEBDAV_URL", raising=False)
+    monkeypatch.setattr(one_folder, "require_tools", lambda: None)
+    monkeypatch.setattr(one_folder, "scan_movie", scan_movie)
 
-    assert remux_scan.main() == 0
+    assert one_folder.main(["/content/movies/a (1)", "--env", str(env)]) == 0
+    assert asked == [("http://dav.example", "/content/movies/a (1)")]
+    assert capsys.readouterr().out == "fel: rpu\nvideo: a.mkv\n"
 
-    [saved] = remux_scan.load_candidate_results(found).values()
-    assert saved["candidate_status"] == status
+
+def test_results_survive_a_round_trip(tmp_path):
+    path = tmp_path / "out.csv"
+    row = bdmv_scan.base_result(1, "Home", status="fel")
+
+    bdmv_scan.write_results(path, {"Home": row})
+
+    assert bdmv_scan.load_results(path) == {"Home": row}
+    assert list(csv.DictReader(path.open()))[0]["status"] == "fel"
