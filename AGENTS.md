@@ -33,6 +33,17 @@ updating the symlink.
   evidence.
 - Do not list a movie unless the parser can establish direct one-to-one
   correlation between the specific release and Profile 7 FEL.
+  - The one exception is a row that the maintainer verified personally as
+    Profile 7 FEL. Give it `evidence_type: maintainer-attestation` and a quote
+    that says what the source shows and what the maintainer verified. Never add
+    one on your own.
+  - The maintainer also chose to list two hybrid remuxes, Interstellar and The
+    Shawshank Redemption. Their discs are HDR10-only, and the Dolby Vision comes
+    from a streaming grade. Their quotes say so, and they have no disc link.
+    Don't add other hybrids.
+  - `dvhe.07` alone isn't enough, because MEL uses it too. Quote the
+    enhancement layer's bitrate from the BDInfo report. At about 2.1 Mbps or
+    less, treat the disc as MEL.
 - Prefer `just` recipes for local work because they set `PYTHONPATH=src`.
   Running `uv run python -m main ...` directly can fail unless the same path is
   configured.
