@@ -5232,7 +5232,9 @@
     "release_date": "2023-10-12",
     "studio": "DreamWorks Animation",
     "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1"
+      "Dolby TrueHD/Atmos 7.1",
+      "DD+ 7.1",
+      "DD 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -6920,7 +6922,8 @@
     "release_date": "2022-11-23",
     "studio": "Black Label Media",
     "audio_formats": [
-      "DTS:X 5.1"
+      "DTS:X 5.1",
+      "DD 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -30284,8 +30287,8 @@
     "imdb_id": "tt0112760",
     "poster_path": "data/posters/1408.jpg",
     "release_url": "https://www.themoviedb.org/movie/1408",
-    "bluray_url": "https://www.blu-ray.com/movies/Cutthroat-Island-4K-Blu-ray/354942/",
-    "bluray_release_date": "2024-04-02",
+    "bluray_url": "",
+    "bluray_release_date": "",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -38801,7 +38804,8 @@
     "studio": "Unknown",
     "audio_formats": [
       "DTS-HD MA 5.1",
-      "DTS-HD MA 2.0"
+      "DTS-HD MA 2.0",
+      "DTS 2.0"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {
@@ -38816,7 +38820,7 @@
     "poster_path": "data/posters/11200.jpg",
     "release_url": "https://www.themoviedb.org/movie/11200",
     "bluray_url": "https://www.blu-ray.com/movies/Didi-auf-vollen-Touren-4K-Blu-ray/399910/",
-    "bluray_release_date": "2020-10-23",
+    "bluray_release_date": "",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -40565,7 +40569,8 @@
     "studio": "UFA Filmproduktion GmbH",
     "audio_formats": [
       "DTS-HD MA 5.1",
-      "DTS-HD MA 2.0"
+      "DTS-HD MA 2.0",
+      "DTS 2.0"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {
@@ -40734,8 +40739,7 @@
     "release_date": "1984-11-07",
     "studio": "Empire Pictures",
     "audio_formats": [
-      "DD 5.1",
-      "DD 2.0"
+      "DD 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -41362,7 +41366,8 @@
     "studio": "ZDF",
     "audio_formats": [
       "DTS-HD MA 5.1",
-      "DTS-HD MA 2.0"
+      "DTS-HD MA 2.0",
+      "DTS 2.0"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {
@@ -44988,8 +44993,8 @@
     "imdb_id": "tt0077745",
     "poster_path": "data/posters/11850.jpg",
     "release_url": "https://www.themoviedb.org/movie/11850",
-    "bluray_url": "https://www.blu-ray.com/movies/Invasion-of-the-Body-Snatchers-4K-Blu-ray/349934/",
-    "bluray_release_date": "2024-02-12",
+    "bluray_url": "",
+    "bluray_release_date": "",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -48013,8 +48018,8 @@
     "imdb_id": "tt0066390",
     "poster_path": "data/posters/14384.jpg",
     "release_url": "https://www.themoviedb.org/movie/14384",
-    "bluray_url": "https://www.blu-ray.com/movies/Soldier-Blue-4K-Blu-ray/360226/",
-    "bluray_release_date": "2024-07-15",
+    "bluray_url": "",
+    "bluray_release_date": "",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -49753,7 +49758,8 @@
     "release_date": "1961-11-22",
     "studio": "Hal Wallis Productions",
     "audio_formats": [
-      "Dolby TrueHD 5.1"
+      "Dolby TrueHD 5.1",
+      "DD 2.0"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
