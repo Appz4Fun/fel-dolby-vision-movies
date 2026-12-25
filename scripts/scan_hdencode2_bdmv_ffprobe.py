@@ -20,6 +20,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from bdmv_probe import (  # noqa: E402
+    REASON_PROBE_TIMEOUT,
     VERDICT_FEL,
     VERDICT_NOT_FEL,
     VERDICT_UNKNOWN,
@@ -89,6 +90,7 @@ def process_row(
         return base_result(row_index, title, status="exhausted", reason="no_hydra_bdmv_candidates")
 
     attempted: list[str] = []
+    timed_out = False
     for candidate in candidates:
         attempted.append(candidate["title"])
         slot = ensure_candidate_in_nzbdav(client, env, candidate["title"], candidate["link"])
@@ -122,6 +124,8 @@ def process_row(
         storage = slot.get("storage") or ""
         probe_result, used_path = probe_storage(env, auth, storage, args.probe_timeout)
         if probe_result is None or probe_result.verdict == VERDICT_UNKNOWN:
+            if probe_result is not None and probe_result.reason == REASON_PROBE_TIMEOUT:
+                timed_out = True
             continue
         if probe_result.verdict == VERDICT_NOT_FEL and probe_result.reason != "profile_7_mel":
             # Not confirmed MEL -- e.g. not even a Profile 7 disc (reason
@@ -145,8 +149,11 @@ def process_row(
     return base_result(
         row_index,
         title,
-        status="exhausted",
-        reason="all_candidates_failed_or_not_exposed_bdmv",
+        # "pending" rows are tried again on the next run.
+        status="pending" if timed_out else "exhausted",
+        reason=REASON_PROBE_TIMEOUT
+        if timed_out
+        else "all_candidates_failed_or_not_exposed_bdmv",
         attempted=" | ".join(attempted),
     )
 
@@ -157,6 +164,12 @@ def hydra_url(env: dict[str, str]) -> str:
 
 def nzbdav_url(env: dict[str, str]) -> str:
     return env["NZBDAV_URL"].rstrip("/")
+
+
+def check_response(response: httpx.Response, what: str) -> None:
+    """raise_for_status() without the URL in the message: it carries the API key."""
+    if not response.is_success:
+        raise RuntimeError(f"{what} failed: HTTP {response.status_code}")
 
 
 def hydra_bdmv_candidates(
@@ -171,12 +184,14 @@ def hydra_bdmv_candidates(
             f"{hydra}/api",
             params={"apikey": env["HYDRA_API_KEY"], "t": "search", "q": query, "o": "xml"},
         )
-        response.raise_for_status()
+        check_response(response, "Hydra search")
         root = defused_fromstring(response.content)
         for item in root.findall(".//item"):
             item_title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
-            if not item_title or item_title in seen or not is_bdmv_candidate(item_title):
+            if not item_title or not link or item_title in seen:
+                continue
+            if not is_bdmv_candidate(item_title):
                 continue
             if not same_movie(title, item_title):
                 continue
@@ -206,7 +221,7 @@ def ensure_candidate_in_nzbdav(
 
     nzbdav = nzbdav_url(env)
     nzb = client.get(link)
-    nzb.raise_for_status()
+    check_response(nzb, "NZB download")
     response = client.post(
         f"{nzbdav}/api",
         params={
@@ -406,25 +421,32 @@ def is_bdmv_candidate(title: str) -> bool:
     )
 
 
+def title_and_year(value: str) -> tuple[list[str], str]:
+    """Split a release name into its title words and its year ("" if none).
+
+    The last year counts, because a title can hold one too: "Blade Runner
+    2049 2017", "1917 2019".
+    """
+    value_words = words(value)
+    for index in range(len(value_words) - 1, 0, -1):
+        if re.fullmatch(r"(19|20)\d{2}", value_words[index]):
+            return value_words[:index], value_words[index]
+    return value_words, ""
+
+
 def same_movie(csv_title: str, candidate: str) -> bool:
-    csv_words = words(csv_title)
-    candidate_words = words(candidate)
-    year = next((word for word in csv_words if re.fullmatch(r"(19|20)\d{2}", word)), None)
-    if year:
-        identity = csv_words[: csv_words.index(year) + 1]
-        return all(word in candidate_words for word in identity)
-    # No year to anchor on: a short/generic title (e.g. "It") would match
-    # any candidate that merely contains one of its words (e.g.
-    # "It.Follows.2014...") under a simple containment check. Instead,
-    # require the candidate's own title -- bounded by its year, if it has
-    # one -- to equal the CSV title exactly, word for word.
-    candidate_year = next(
-        (word for word in candidate_words if re.fullmatch(r"(19|20)\d{2}", word)), None
-    )
-    if candidate_year is None:
+    """Whether a release is of the movie: the whole title must match, not some words of it.
+
+    Otherwise "Home 2015" would match "Daddys.Home.2015" and "It" would match
+    "It.Follows.2014", and one movie would get another one's verdict.
+    """
+    candidate_title, candidate_year = title_and_year(candidate)
+    if not candidate_year:
         return False
-    candidate_identity = candidate_words[: candidate_words.index(candidate_year)]
-    return csv_words == candidate_identity
+    # The CSV title may have no year, or end in a number that looks like one.
+    return title_and_year(csv_title) == (candidate_title, candidate_year) or (
+        words(csv_title) == candidate_title
+    )
 
 
 def candidate_score(csv_title: str, candidate: str) -> int:

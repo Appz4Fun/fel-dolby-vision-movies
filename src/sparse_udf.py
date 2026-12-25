@@ -8,7 +8,13 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import PurePosixPath
 from typing import Any
+
+from bdmv_playlist import main_feature_clips
+
+# Real playlists are a few kilobytes.
+MAX_PLAYLIST_BYTES = 1024 * 1024
 
 
 class SparseReadError(RuntimeError):
@@ -347,9 +353,18 @@ def probe_udf_bdmv(
             finally:
                 lib.udfread_file_close(current_file)
 
-        selected = select_largest_m2ts(entries)
-        if selected is None:
+        if not entries:
             raise SparseUdfParseError("UDF image contains no BDMV .m2ts files")
+        # The largest stream can belong to a bonus feature, so only the clips
+        # of the longest playlist can speak for the movie.
+        main_clips = main_feature_clips(_read_playlists(lib, udf))
+        selected = select_largest_m2ts(
+            [entry for entry in entries if PurePosixPath(entry.path).stem in main_clips]
+        )
+        if selected is None:
+            if callback_errors and isinstance(callback_errors[-1], SparseRangeError):
+                raise callback_errors[-1]
+            raise SparseUdfParseError("no playlist identifies the main feature")
 
         selected_file = lib.udfread_file_open(udf, selected.path.encode("utf-8"))
         if not selected_file:
@@ -387,6 +402,33 @@ def probe_udf_bdmv(
         if stream_dir:
             lib.udfread_closedir(stream_dir)
         lib.udfread_close(udf)
+
+
+def _read_playlists(lib: Any, udf: Any) -> list[bytes]:
+    playlist_dir = lib.udfread_opendir(udf, b"/BDMV/PLAYLIST")
+    if not playlist_dir:
+        return []
+    playlists = []
+    try:
+        dirent = _Dirent()
+        while lib.udfread_readdir(playlist_dir, ctypes.byref(dirent)):
+            name = dirent.d_name or b""
+            if not name.lower().endswith(b".mpls"):
+                continue
+            handle = lib.udfread_file_openat(playlist_dir, name)
+            if not handle:
+                continue
+            try:
+                size = min(int(lib.udfread_file_size(handle)), MAX_PLAYLIST_BYTES)
+                blocks = (size + 2047) // 2048
+                buffer = ctypes.create_string_buffer(blocks * 2048)
+                read = int(lib.udfread_read_blocks(handle, buffer, 0, blocks, 0))
+                playlists.append(buffer.raw[: min(size, read * 2048)])
+            finally:
+                lib.udfread_file_close(handle)
+    finally:
+        lib.udfread_closedir(playlist_dir)
+    return playlists
 
 
 def _configure_libudfread(lib: Any) -> None:

@@ -4,7 +4,12 @@ import httpx
 import pytest
 
 import nzbhydra_downloader
-from nzbhydra_downloader import MovieSource, NzbHydra2Client, SearchResult
+from nzbhydra_downloader import (
+    HydraSearchError,
+    MovieSource,
+    NzbHydra2Client,
+    SearchResult,
+)
 
 _SEARCH_XML = """<?xml version="1.0"?>
 <rss>
@@ -82,22 +87,70 @@ def test_search_filters_dedups_and_skips_missing_links():
     ]
 
 
-def test_search_returns_empty_list_on_http_error():
+def test_search_failure_is_not_an_empty_result_and_hides_the_api_key():
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(500, text="boom")
 
     client = _client_with_transport(handler)
 
-    assert client.search("Movie One") == []
+    with pytest.raises(HydraSearchError) as error:
+        client.search("Movie One")
+    assert str(error.value) == "HTTP 500"
 
 
-def test_search_returns_empty_list_on_malformed_xml():
+def test_search_reports_a_network_failure():
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectTimeout(f"no answer from {request.url}")
+
+    client = _client_with_transport(handler)
+
+    with pytest.raises(HydraSearchError, match="^ConnectTimeout$"):
+        client.search("Movie One")
+
+
+def _run_main(monkeypatch, tmp_path, search, *argv):
+    """Run the command over two titles; returns the checkpoint, or None."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("NZBHYDRA_HOST", "hydra.example")
+    monkeypatch.setenv("NZBHYDRA_API_KEY", "key")
+    monkeypatch.setattr("sys.argv", ["nzbhydra_downloader", *argv])
+    monkeypatch.setattr(NzbHydra2Client, "search", lambda _self, title: search(title))
+    monkeypatch.setattr(
+        NzbHydra2Client, "send_to_downloader", lambda _self, _result: True
+    )
+    (tmp_path / "fel_movies.list").write_text("Movie One\nMovie Two\n")
+    nzbhydra_downloader.main()
+    checkpoint = tmp_path / nzbhydra_downloader.CHECKPOINT_FILE
+    return json.loads(checkpoint.read_text()) if checkpoint.exists() else None
+
+
+_RESULT = SearchResult(title="Movie.One.2160p", link="l", guid="g", resolution="2160p")
+
+
+def test_a_failed_search_is_left_for_resume(monkeypatch, tmp_path):
+    def search(title):
+        if title == "Movie Two":
+            raise HydraSearchError("HTTP 503")
+        return [_RESULT]
+
+    checkpoint = _run_main(monkeypatch, tmp_path, search)
+
+    assert checkpoint["searched"] == ["Movie One"]
+    assert checkpoint["not_found"] == []
+
+
+def test_a_dry_run_leaves_no_checkpoint(monkeypatch, tmp_path):
+    assert _run_main(monkeypatch, tmp_path, lambda _t: [_RESULT], "--dry-run") is None
+
+
+def test_search_reports_malformed_xml():
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(200, text="<html>not the expected feed</html><broken")
 
     client = _client_with_transport(handler)
 
-    assert client.search("Movie One") == []
+    with pytest.raises(HydraSearchError, match="malformed response"):
+        client.search("Movie One")
 
 
 def test_send_to_downloader_success():

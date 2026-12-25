@@ -36,6 +36,17 @@ class SearchResult(TypedDict):
     resolution: str | None
 
 
+class HydraSearchError(Exception):
+    """A search that failed, as opposed to one that found nothing."""
+
+
+def _describe_http_error(error: httpx.HTTPError) -> str:
+    """Describe an error without its URL, which carries the API key."""
+    if isinstance(error, httpx.HTTPStatusError):
+        return f"HTTP {error.response.status_code}"
+    return type(error).__name__
+
+
 class NzbHydra2Client:
     """Client for nzbhydra2 Newznab API."""
 
@@ -56,7 +67,10 @@ class NzbHydra2Client:
     def search(
         self, query: str, category: str = "2000", limit: int = 500
     ) -> list[SearchResult]:
-        """Search nzbhydra2 for 2160p movies."""
+        """Search nzbhydra2 for 2160p movies.
+
+        Raises HydraSearchError if the search itself failed.
+        """
         params = {
             "apikey": self.api_key,
             "t": "search",
@@ -110,11 +124,9 @@ class NzbHydra2Client:
             return results
 
         except httpx.HTTPError as e:
-            logger.error(f"Failed to search nzbhydra2 for '{query}': {e}")
-            return []
+            raise HydraSearchError(_describe_http_error(e)) from None
         except (ET.ParseError, DefusedXmlException) as e:
-            logger.error(f"Malformed nzbhydra2 response for '{query}': {e}")
-            return []
+            raise HydraSearchError(f"malformed response: {e}") from None
 
     def send_to_downloader(
         self, result: SearchResult, downloader_name: str = "nzbdav"
@@ -145,7 +157,9 @@ class NzbHydra2Client:
             return True
 
         except httpx.HTTPError as e:
-            logger.error(f"Failed to queue '{result['title'][:70]}': {e}")
+            logger.error(
+                f"Failed to queue '{result['title'][:70]}': {_describe_http_error(e)}"
+            )
             return False
 
     def close(self) -> None:
@@ -247,6 +261,8 @@ def main() -> None:  # pragma: no cover - CLI entrypoint
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
     )
+    # httpx logs every request's URL at INFO, and Hydra's has the API key in it.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
 
     parser = argparse.ArgumentParser(
         description="Query nzbhydra2 for 2160p movies and queue to SABnzbd"
@@ -328,13 +344,19 @@ def main() -> None:  # pragma: no cover - CLI entrypoint
     total_searched = len(searched_titles)
     total_sent = len(sent_releases)
     checkpoint_counter = 0
+    failed_searches = 0
     batch_queue = []
+
+    def checkpoint():
+        # A dry run queues nothing, so it must not mark anything as done.
+        if not args.dry_run:
+            save_checkpoint(searched_titles, sent_releases, not_found)
 
     def flush_batch():
         """Submit batched results to SABnzbd.
 
         A title is only checkpointed as searched once every one of its
-        results has been queued successfully (dry runs count as success).
+        results has been queued successfully.
         A title with any failed submission is left out of searched_titles
         so a later --resume retries it instead of silently dropping it.
         """
@@ -363,7 +385,13 @@ def main() -> None:  # pragma: no cover - CLI entrypoint
 
             logger.info(f"Searching: {title} ({total_searched} total)")
 
-            results = client.search(title)
+            try:
+                results = client.search(title)
+            except HydraSearchError as e:
+                # Not marked as searched, so --resume tries it again.
+                logger.error(f"Failed to search nzbhydra2 for '{title}': {e}")
+                failed_searches += 1
+                continue
 
             if results:
                 logger.info(f"  → Found {len(results)} 2160p release(s)")
@@ -381,7 +409,7 @@ def main() -> None:  # pragma: no cover - CLI entrypoint
             if checkpoint_counter >= 50:
                 if batch_queue:
                     flush_batch()
-                save_checkpoint(searched_titles, sent_releases, not_found)
+                checkpoint()
                 checkpoint_counter = 0
 
         # Flush any remaining
@@ -390,7 +418,7 @@ def main() -> None:  # pragma: no cover - CLI entrypoint
 
     finally:
         # Save final checkpoint
-        save_checkpoint(searched_titles, sent_releases, not_found)
+        checkpoint()
         client.close()
 
     # Report results
@@ -400,6 +428,8 @@ def main() -> None:  # pragma: no cover - CLI entrypoint
     logger.info(f"Total movie titles searched: {total_searched}")
     logger.info(f"✓ Total releases queued: {total_sent}")
     logger.info(f"Titles with no 2160p: {len(not_found)}")
+    if failed_searches:
+        logger.info(f"Failed searches, retried by --resume: {failed_searches}")
 
     if sent_releases:
         logger.info("\n✓ Queued to SABnzbd:")

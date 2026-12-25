@@ -143,8 +143,9 @@ def test_classify_ffprobe_json_mel_from_zero_el_flag():
 
     result = bdmv_probe.classify_ffprobe_output(output)
 
-    assert result.verdict == "not_fel"
-    assert result.reason == "profile_7_mel"
+    # A stripped layer says nothing about which kind the disc had.
+    assert result.verdict == "unknown"
+    assert result.reason == "profile_7_without_el"
 
 
 def test_classify_ffprobe_json_handles_unknown_profile_7_side_data():

@@ -5,6 +5,7 @@ import argparse
 import csv
 import hashlib
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -23,16 +24,19 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from bdmv_probe import (  # noqa: E402
+    REASON_PROBE_TIMEOUT,
     VERDICT_FEL,
     VERDICT_NOT_FEL,
     basic_auth_header,
     classify_ffprobe_output,
     parse_propfind_files,
 )
+from mass_scan_nzbdav import classify_rpu  # noqa: E402
 from scan_hdencode2_bdmv_ffprobe import (  # noqa: E402
     ENCODE_ONLY_WORDS,
     base_result,
     candidate_score,
+    check_response,
     find_slot,
     hydra_queries,
     hydra_url,
@@ -299,7 +303,10 @@ def main() -> int:
                     print("video_unknown", candidate["title"], reason, flush=True)
                     candidate_results[key] = {
                         **candidate_results[key],
-                        "candidate_status": "unprobeable",
+                        # A timeout is tried again on the next run.
+                        "candidate_status": "timeout"
+                        if reason in {REASON_PROBE_TIMEOUT, "rpu_extract_timeout"}
+                        else "unprobeable",
                         "nzbdav_status": "completed",
                         "reason": reason,
                         "webdav_path": storage_to_webdav_path(slot.get("storage") or ""),
@@ -428,12 +435,12 @@ def hydra_candidates(
             params={"apikey": env["HYDRA_API_KEY"], "t": "search", "q": query, "o": "xml"},
             timeout=90,
         )
-        response.raise_for_status()
+        check_response(response, "Hydra search")
         root = defused_fromstring(response.content)
         for item in root.findall(".//item"):
             item_title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
-            if not item_title or item_title in seen:
+            if not item_title or not link or item_title in seen:
                 continue
             if not same_movie(title, item_title) or not candidate_matches(item_title, kind):
                 continue
@@ -513,7 +520,7 @@ def submit_candidate(
 ) -> bool:
     title = str(candidate["title"])
     nzb = get_with_backoff(client, str(candidate["link"]), timeout=180)
-    nzb.raise_for_status()
+    check_response(nzb, "NZB download")
     data = client.post(
         f"{nzbdav}/api",
         params={
@@ -616,25 +623,23 @@ def ffprobe_path(path: str, env: dict[str, str]) -> tuple[str | None, str]:
     url = f"{parsed.scheme}://{parsed.netloc}{quote(path, safe='/:')}"
     headers = basic_auth_header(env["WEBDAV_USERNAME"], env["WEBDAV_PASSWORD"])
     header_lines = "".join(f"{name}: {value}\r\n" for name, value in headers.items())
-    process = subprocess.run(
-        [
-            "ffprobe",
-            "-v",
-            "error",
-            "-headers",
-            header_lines,
-            "-read_intervals",
-            "%+#1800",
-            "-show_streams",
-            "-print_format",
-            "json",
-            url,
-        ],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        timeout=160,
-    )
+    command = [
+        "ffprobe",
+        "-v",
+        "error",
+        "-headers",
+        header_lines,
+        "-read_intervals",
+        "%+#1800",
+        "-show_streams",
+        "-print_format",
+        "json",
+        url,
+    ]
+    try:
+        process = subprocess.run(command, capture_output=True, text=True, timeout=160)
+    except subprocess.TimeoutExpired:
+        return None, REASON_PROBE_TIMEOUT
     if process.returncode:
         return None, sanitize_ffprobe_error(process.stderr[-400:])
     classification = classify_ffprobe_output(process.stdout or "{}")
@@ -642,6 +647,12 @@ def ffprobe_path(path: str, env: dict[str, str]) -> tuple[str | None, str]:
         return "fel", classification.reason
     if classification.verdict == VERDICT_NOT_FEL and classification.reason == "profile_7_mel":
         return "mel", classification.reason
+    if classification.reason == "profile_7_el_type_unknown" and shutil.which("dovi_tool"):
+        # ffprobe rarely names the layer type, so read it from the RPU.
+        rpu = classify_rpu(url, headers["Authorization"], timeout=160)
+        if rpu:
+            verdict = rpu["verdict"] if rpu["verdict"] in {"fel", "mel"} else None
+            return verdict, rpu["reason"]
     # Anything else -- VERDICT_UNKNOWN, or VERDICT_NOT_FEL for a reason other
     # than confirmed Profile 7 MEL (e.g. "not_profile_7") -- is inconclusive,
     # not evidence this candidate is MEL.

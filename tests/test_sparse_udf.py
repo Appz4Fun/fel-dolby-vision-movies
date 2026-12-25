@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ctypes
 import shutil
+import struct
 import subprocess
 import types
 from typing import ClassVar
@@ -9,6 +10,7 @@ from typing import ClassVar
 import pytest
 
 import sparse_udf
+from bdmv_playlist import main_feature_clips, playlist_clips
 from sparse_udf import (
     HttpRangeReader,
     RangeResponse,
@@ -22,6 +24,15 @@ from sparse_udf import (
     probe_udf_bdmv,
     select_largest_m2ts,
 )
+
+
+def make_playlist(*clips: tuple[str, int, int]) -> bytes:
+    items = b""
+    for clip_id, time_in, time_out in clips:
+        item = clip_id.encode() + b"M2TS" + b"\0" * 3 + struct.pack(">II", time_in, time_out)
+        items += struct.pack(">H", len(item)) + item
+    header = b"MPLS0300" + struct.pack(">I", 40) + b"\0" * 28
+    return header + struct.pack(">IHHH", len(items) + 6, 0, len(clips), 0) + items
 
 
 def make_response(start: int, end: int, total: int = 1_000_000) -> RangeResponse:
@@ -305,16 +316,32 @@ def test_load_libudfread_reports_unavailable():
         )
 
 
+def _has_libudfread() -> bool:
+    try:
+        load_libudfread()
+    except SparseUdfUnavailable:
+        return False
+    return True
+
+
 @pytest.mark.skipif(
-    not shutil.which("hdiutil"),
-    reason="hdiutil is required to generate the UDF integration fixture",
+    not shutil.which("hdiutil") or not _has_libudfread(),
+    reason="needs hdiutil to make the UDF image and libudfread to read it",
 )
-def test_probe_udf_bdmv_reads_largest_stream_prefix(tmp_path):
+def test_probe_udf_bdmv_reads_the_main_features_largest_stream(tmp_path):
     disc = tmp_path / "disc"
     stream_dir = disc / "BDMV" / "STREAM"
     stream_dir.mkdir(parents=True)
     (stream_dir / "00001.m2ts").write_bytes(b"A" * (128 * 1024))
     (stream_dir / "00002.M2TS").write_bytes(b"B" * (256 * 1024))
+    # The largest stream belongs to a short bonus feature.
+    (stream_dir / "00003.m2ts").write_bytes(b"C" * (512 * 1024))
+    playlist_dir = disc / "BDMV" / "PLAYLIST"
+    playlist_dir.mkdir()
+    (playlist_dir / "00800.mpls").write_bytes(
+        make_playlist(("00001", 0, 90_000), ("00002", 0, 900_000))
+    )
+    (playlist_dir / "00900.mpls").write_bytes(make_playlist(("00003", 0, 45_000)))
     image = tmp_path / "disc.iso"
     subprocess.run(
         [
@@ -469,14 +496,14 @@ def _make_fake_lib(**overrides) -> types.SimpleNamespace:
     lib = types.SimpleNamespace(
         udfread_init=lambda: 1,
         udfread_open_input=lambda udf, block_input: 0,
-        udfread_opendir=lambda udf, path: 1,
+        udfread_opendir=lambda udf, path: 2 if path.endswith(b"PLAYLIST") else 1,
         udfread_readdir=lambda stream_dir, dirent: 0,
         udfread_closedir=lambda stream_dir: 0,
         udfread_file_openat=lambda stream_dir, name: 1,
         udfread_file_open=lambda udf, path: 1,
         udfread_file_size=lambda handle: 2048,
         udfread_file_lba=lambda handle, offset: 10,
-        udfread_read_blocks=lambda handle, buf, start, blocks, flags: blocks,
+        udfread_read_blocks=_read_blocks,
         udfread_file_close=lambda handle: 0,
         udfread_close=lambda udf: 0,
     )
@@ -510,17 +537,25 @@ def _reader_with_failing_fetch() -> HttpRangeReader:
     )
 
 
-def _single_entry_readdir(name: bytes):
-    calls = {"n": 0}
+def _single_entry_readdir(name: bytes, playlist: bytes = b"00800.mpls"):
+    """List one file in STREAM (handle 1) and one in PLAYLIST (handle 2)."""
+    listed = set()
 
-    def readdir(_stream_dir, dirent):
-        calls["n"] += 1
-        if calls["n"] == 1:
-            dirent.d_name = name
-            return 1
-        return 0
+    def readdir(directory, dirent):
+        if directory in listed:
+            return 0
+        listed.add(directory)
+        dirent.d_name = playlist if directory == 2 else name
+        return 1
 
     return readdir
+
+
+def _read_blocks(_handle, buffer, _start, blocks, _flags):
+    """Every file reads as a playlist of clip 00001."""
+    data = make_playlist(("00001", 0, 45_000))
+    buffer[: len(data)] = data
+    return blocks
 
 
 def test_probe_udf_bdmv_reports_init_failure(byref_identity):
@@ -634,7 +669,10 @@ def test_probe_udf_bdmv_reports_sample_read_failure(byref_identity):
     )
     lib = _make_fake_lib(
         udfread_readdir=_single_entry_readdir(b"00001.m2ts"),
-        udfread_read_blocks=lambda handle, buf, start, blocks, flags: 0,
+        udfread_file_open=lambda udf, path: 3,
+        udfread_read_blocks=lambda handle, buf, start, blocks, flags: (
+            0 if handle == 3 else _read_blocks(handle, buf, start, blocks, flags)
+        ),
     )
 
     with pytest.raises(SparseUdfParseError, match="could not read UDF stream sample"):
@@ -695,6 +733,67 @@ def test_probe_udf_bdmv_open_input_callbacks_close_and_read_succeed(byref_identi
     assert result.path == "/BDMV/STREAM/00001.m2ts"
 
 
+def test_main_feature_is_the_longest_playlist():
+    movie = make_playlist(("00010", 0, 500), ("00011", 100, 600))
+    # Ten rounds of the same clip are one clip.
+    loop = make_playlist(*[("00099", 0, 300)] * 10)
+
+    assert playlist_clips(movie) == [("00010", 500), ("00011", 500)]
+    assert playlist_clips(loop) == [("00099", 300)]
+    assert main_feature_clips([loop, b"junk", movie[:60], movie]) == {"00010", "00011"}
+    assert main_feature_clips([b"junk"]) == set()
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        # No PLAYLIST folder, one without playlists, and one that won't open.
+        {"udfread_opendir": lambda udf, path: 0 if path.endswith(b"PLAYLIST") else 1},
+        {"udfread_readdir": _single_entry_readdir(b"00001.m2ts", b"notes.txt")},
+        {
+            "udfread_file_openat": lambda directory, name: (
+                0 if name.endswith(b".mpls") else 1
+            )
+        },
+        # The playlist names a clip the image doesn't hold.
+        {"udfread_readdir": _single_entry_readdir(b"00002.m2ts")},
+    ],
+)
+def test_probe_udf_bdmv_gives_no_answer_without_a_main_feature(
+    byref_identity, overrides
+):
+    reader = HttpRangeReader(
+        "http://example.test/disc.iso",
+        image_size=1_000,
+        fetch=lambda _start, _end: make_response(0, 0),
+        window_bytes=64 * 1024,
+    )
+    lib = _make_fake_lib(
+        **{"udfread_readdir": _single_entry_readdir(b"00001.m2ts"), **overrides}
+    )
+
+    with pytest.raises(SparseUdfParseError, match="no playlist identifies"):
+        probe_udf_bdmv(reader, sample_bytes=1024, library=lib)
+
+
+def test_probe_udf_bdmv_reraises_range_error_from_playlist_read(byref_identity):
+    reader = _reader_with_failing_fetch()
+
+    def open_input(_udf, block_input):
+        block_input.read(None, 0, ctypes.create_string_buffer(2048), 1, 0)
+        return 0
+
+    lib = _make_fake_lib(
+        udfread_open_input=open_input,
+        udfread_readdir=_single_entry_readdir(b"00001.m2ts"),
+        udfread_read_blocks=lambda handle, buf, start, blocks, flags: 0,
+    )
+
+    # A dropped connection isn't a disc without a main feature: it can be retried.
+    with pytest.raises(SparseRangeError, match="attempts exhausted"):
+        probe_udf_bdmv(reader, sample_bytes=1024, library=lib)
+
+
 def test_probe_udf_bdmv_reraises_range_error_from_sample_read(byref_identity):
     reader = _reader_with_failing_fetch()
 
@@ -707,7 +806,10 @@ def test_probe_udf_bdmv_reraises_range_error_from_sample_read(byref_identity):
     lib = _make_fake_lib(
         udfread_open_input=open_input,
         udfread_readdir=_single_entry_readdir(b"00001.m2ts"),
-        udfread_read_blocks=lambda handle, buf, start, blocks, flags: 0,
+        udfread_file_open=lambda udf, path: 3,
+        udfread_read_blocks=lambda handle, buf, start, blocks, flags: (
+            0 if handle == 3 else _read_blocks(handle, buf, start, blocks, flags)
+        ),
     )
 
     with pytest.raises(SparseRangeError, match="attempts exhausted"):

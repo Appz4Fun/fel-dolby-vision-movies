@@ -16,6 +16,7 @@ import httpx
 VERDICT_FEL = "fel"
 VERDICT_NOT_FEL = "not_fel"
 VERDICT_UNKNOWN = "unknown"
+REASON_PROBE_TIMEOUT = "ffprobe_timeout"
 
 
 @dataclass(frozen=True)
@@ -127,13 +128,24 @@ def probe_bdmv(
             raise RuntimeError(f"No .m2ts files found under {path}")
 
         stream_url = join_webdav_url(webdav_url, m2ts.path)
-        ffprobe = runner(
-            build_ffprobe_command(stream_url, headers),
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            check=False,
-        )
+        try:
+            ffprobe = runner(
+                build_ffprobe_command(stream_url, headers),
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+                check=False,
+            )
+        except subprocess.TimeoutExpired:
+            return BdmvProbeResult(
+                verdict=VERDICT_UNKNOWN,
+                reason=REASON_PROBE_TIMEOUT,
+                webdav_url=webdav_url,
+                m2ts_path=m2ts.path,
+                m2ts_size_bytes=m2ts.size_bytes,
+                stream_url=stream_url,
+                summary=f"ffprobe took longer than {timeout:g} seconds",
+            )
         summary = (ffprobe.stdout or ffprobe.stderr or "").strip()
         if ffprobe.returncode != 0:
             return BdmvProbeResult(
@@ -210,8 +222,12 @@ def classify_ffprobe_output(text: str) -> ProbeClassification:
                 side_data, "dv_el_present_flag", "el_present_flag"
             )
             if el_present == 0:
+                # No enhancement layer at all, such as a single-layer
+                # conversion. That says nothing about the disc's own layer.
                 return ProbeClassification(
-                    VERDICT_NOT_FEL, "profile_7_mel", _summarize_json(payload)
+                    VERDICT_UNKNOWN,
+                    "profile_7_without_el",
+                    _summarize_json(payload),
                 )
             if el_present == 1:
                 return ProbeClassification(
