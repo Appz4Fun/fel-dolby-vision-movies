@@ -81,7 +81,7 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://hdencode.org/the-devil-wears-prada-2-2026-2160p-uhd-bluray-h265-gazprom-47-1-gb/",
+    "source_url": "https://hdencode.org/bdthe-devil-wears-prada-2-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-56-4-gb/",
     "source_label": "hdencode",
     "tmdb_id": "1314481",
     "media_type": "movie",
@@ -102,8 +102,8 @@
       "Spanish"
     ],
     "fel_evidence": {
-      "source_url": "https://hdencode.org/the-devil-wears-prada-2-2026-2160p-uhd-bluray-h265-gazprom-47-1-gb/",
-      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
+      "source_url": "https://hdencode.org/bdthe-devil-wears-prada-2-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-56-4-gb/",
+      "quote": "MPEG-H HEVC Video 4979 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 46124 kbps 2160p HDR10 base layer)",
       "evidence_type": "hdencode-post",
       "location": "Unknown"
     },
@@ -1277,7 +1277,7 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://hdencode.org/anemone-2025-2160p-uhd-blu-ray-remux-dv-hevc-truehd-7-1-atmos-sicfoi-56-0-gb/",
+    "source_url": "https://hdencode.org/bdanemone-2025-2160p-complete-uhd-bluray-b0mbardiers-61-1-gb/",
     "source_label": "hdencode",
     "tmdb_id": "1364608",
     "media_type": "movie",
@@ -1291,13 +1291,11 @@
       "HDR10"
     ],
     "audio_languages": [
-      "English",
-      "French",
-      "Spanish"
+      "English"
     ],
     "fel_evidence": {
-      "source_url": "https://hdencode.org/anemone-2025-2160p-uhd-blu-ray-remux-dv-hevc-truehd-7-1-atmos-sicfoi-56-0-gb/",
-      "quote": "Color primaries: BT.2020 - Dolby Vision / HDR10, Dolby TrueHD 7.1 Atmos audio",
+      "source_url": "https://hdencode.org/bdanemone-2025-2160p-complete-uhd-bluray-b0mbardiers-61-1-gb/",
+      "quote": "MPEG-H HEVC Video 3828 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 56370 kbps 2160p HDR10 base layer)",
       "evidence_type": "hdencode-post",
       "location": "Unknown"
     },
@@ -9126,49 +9124,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
-  },
-  {
-    "movie_title": "The Suicide Squad",
-    "fel_confirmed": true,
-    "release_date": "2021-07-28",
-    "studio": "DC Films",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DD 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://thegioiblu-ray.com/phim-4k/4kuhd-713.aspx",
-    "source_label": "disc-vendor-listing",
-    "tmdb_id": "436969",
-    "media_type": "movie",
-    "imdb_id": "tt6334354",
-    "poster_path": "data/posters/436969.jpg",
-    "release_url": "https://www.themoviedb.org/movie/436969",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Suicide-Squad-4K-Blu-ray/295757/",
-    "bluray_release_date": "2021-10-26",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10+"
-    ],
-    "audio_languages": [
-      "English",
-      "French (Canada)",
-      "Italian",
-      "Spanish",
-      "Hindi",
-      "Hungarian",
-      "Polish",
-      "Tamil",
-      "Telugu"
-    ],
-    "fel_evidence": {
-      "source_url": "https://thegioiblu-ray.com/phim-4k/4kuhd-713.aspx",
-      "quote": "4KUHD-713.The Suicide Squad 2021 (TRUE-HD 7.1 - DOLBY ATMOS - DOLBY VISION FEL) USA",
-      "evidence_type": "disc-vendor-listing",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-07-24T21:00:00+00:00"
   },
   {
     "movie_title": "Old",
@@ -20515,7 +20470,7 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://hdencode.org/madagascar-escape-2-africa-2008-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-45-7-gb/",
+    "source_url": "https://hdencode.org/bdmadagascar-escape-2-africa-2008-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-59-4-gb/",
     "source_label": "hdencode",
     "tmdb_id": "10527",
     "media_type": "movie",
@@ -20532,8 +20487,8 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://hdencode.org/madagascar-escape-2-africa-2008-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-45-7-gb/",
-      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
+      "source_url": "https://hdencode.org/bdmadagascar-escape-2-africa-2008-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-59-4-gb/",
+      "quote": "MPEG-H HEVC Video 6731 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 59942 kbps 2160p HDR10 base layer)",
       "evidence_type": "hdencode-post",
       "location": "Unknown"
     },
@@ -22043,46 +21998,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
-  },
-  {
-    "movie_title": "The Da Vinci Code",
-    "fel_confirmed": true,
-    "release_date": "2006-05-17",
-    "studio": "Imagine Entertainment",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DTS-HD MA 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://hdencode.org/the-da-vinci-code-2006-extended-cut-2160p-uhd-blu-ray-remux-dv-hdr-hevc-truehd-atmos-7-1-cinephiles-74-2-gb/",
-    "source_label": "hdencode",
-    "tmdb_id": "591",
-    "media_type": "movie",
-    "imdb_id": "tt0382625",
-    "poster_path": "data/posters/591.jpg",
-    "release_url": "https://www.themoviedb.org/movie/591",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Da-Vinci-Code-4K-Blu-ray/406417/",
-    "bluray_release_date": "2026-05-19",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "French",
-      "German",
-      "Italian",
-      "Spanish",
-      "Thai"
-    ],
-    "fel_evidence": {
-      "source_url": "https://hdencode.org/the-da-vinci-code-2006-extended-cut-2160p-uhd-blu-ray-remux-dv-hdr-hevc-truehd-atmos-7-1-cinephiles-74-2-gb/",
-      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
-      "evidence_type": "hdencode-post",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-07-24T21:00:00+00:00"
   },
   {
     "movie_title": "Mission: Impossible III",
@@ -25252,7 +25167,7 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://hdencode.org/the-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-edition-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-hdt-114-5-gb/",
+    "source_url": "https://hdencode.org/bdthe-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-complete-uhd-bluray-boredor/",
     "source_label": "hdencode",
     "tmdb_id": "120",
     "media_type": "movie",
@@ -25274,9 +25189,9 @@
       "Japanese"
     ],
     "fel_evidence": {
-      "source_url": "https://hdencode.org/the-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-edition-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-hdt-114-5-gb/",
-      "quote": "Color primaries: BT.2020 - Dolby Vision / HDR10 (UHD Blu-ray Remux sourced from disc)",
-      "evidence_type": "hdencode-post",
+      "source_url": "https://hdencode.org/bdthe-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-complete-uhd-bluray-boredor/",
+      "quote": "MPEG-H HEVC Video 2099 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 67684 kbps 2160p HDR10 base layer); the maintainer verified this disc as Profile 7 FEL",
+      "evidence_type": "maintainer-attestation",
       "location": "Unknown"
     },
     "collected_at": "2026-07-24T21:30:00+00:00"
@@ -26362,8 +26277,8 @@
     ],
     "fel_evidence": {
       "source_url": "https://hdencode.org/bdthe-patriot-2000-extended-cut-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-blochead-86-9-gb/",
-      "quote": "MPEG-H HEVC Video 2160p / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020, with a secondary Dolby Vision layer at 1080p / Main 10 @ Level 5.1 @ High / 10 bits / BT.2020",
-      "evidence_type": "hdencode-post",
+      "quote": "MPEG-H HEVC Video 2100 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 51225 kbps 2160p HDR10 base layer); the maintainer verified this disc as Profile 7 FEL",
+      "evidence_type": "maintainer-attestation",
       "location": "Unknown"
     },
     "collected_at": "2026-07-24T21:30:00+00:00"
@@ -27945,13 +27860,11 @@
       "HDR10"
     ],
     "audio_languages": [
-      "English",
-      "Spanish (Latin American)",
-      "Spanish (Castilian)"
+      "English"
     ],
     "fel_evidence": {
       "source_url": "https://hdencode.org/bdpleasantville-1998-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tmt-85-0-gb/",
-      "quote": "Disc Label: Pleasantville.1998.2160p.USA.UHD.Blu-ray.DV.HDR.HEVC.DTS-HD.MA.5.1-TMT",
+      "quote": "MPEG-H HEVC Video 11237 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 74295 kbps 2160p HDR10 base layer)",
       "evidence_type": "hdencode-post",
       "location": "Unknown"
     },
@@ -29271,41 +29184,6 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
-    "movie_title": "The People vs Larry Flynt",
-    "fel_confirmed": true,
-    "release_date": "1996-12-25",
-    "studio": "Columbia Pictures",
-    "audio_formats": [
-      "DTS-HD MA 5.1",
-      "LPCM 2.0"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://hdencode.org/the-people-vs-larry-flynt-1996-2160p-uhd-blu-ray-remux-hevc-dv-dts-hd-ma-5-1-hdt-86-9-gb/",
-    "source_label": "hdencode",
-    "tmdb_id": "1630",
-    "media_type": "movie",
-    "imdb_id": "tt0117318",
-    "poster_path": "data/posters/1630.jpg",
-    "release_url": "https://www.themoviedb.org/movie/1630",
-    "bluray_url": "https://www.blu-ray.com/movies/The-People-vs-Larry-Flynt-4K-Blu-ray/413735/",
-    "bluray_release_date": "2026-08-04",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://hdencode.org/the-people-vs-larry-flynt-1996-2160p-uhd-blu-ray-remux-hevc-dv-dts-hd-ma-5-1-hdt-86-9-gb/",
-      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
-      "evidence_type": "hdencode-post",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-07-24T21:00:00+00:00"
-  },
-  {
     "movie_title": "Scream",
     "fel_confirmed": true,
     "release_date": "1996-12-20",
@@ -29363,11 +29241,12 @@
     "release_date": "1996-12-06",
     "studio": "Davis Entertainment",
     "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1"
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://hdencode.org/?s=Daylight+1996",
+    "source_url": "https://hdencode.org/bddaylight-1996-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-84-0-gb/",
     "source_label": "hdencode",
     "tmdb_id": "11228",
     "media_type": "movie",
@@ -29384,9 +29263,9 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://hdencode.org/?s=Daylight+1996",
-      "quote": "Daylight.1996.COMPLETE.UHD.BLURAY-B0MBARDiERS (maintainer-verified FEL release, not currently locatable as a standalone hdencode.org post; explicitly distinct from the CiNEPHiLES REPACK build at https://hdencode.org/daylight-1996-repack-2160p-uhd-blu-ray-remux-dv-hdr-hevc-truehd-atmos-7-1-cinephiles-71-0-gb/, which the maintainer confirmed is MEL, not FEL)",
-      "evidence_type": "maintainer-attestation",
+      "source_url": "https://hdencode.org/bddaylight-1996-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-84-0-gb/",
+      "quote": "MPEG-H HEVC Video 18298 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 76518 kbps 2160p HDR10 base layer)",
+      "evidence_type": "hdencode-post",
       "location": "Unknown"
     },
     "collected_at": "2026-07-25T04:30:00+00:00"
@@ -33261,7 +33140,7 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://hdencode.org/unlawful-entry-1992-2160p-uhd-blu-ray-remux-hevc-dv-dts-hd-ma-5-1-hdt-68-8-gb/",
+    "source_url": "https://hdencode.org/bdunlawful-entry-1992-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-75-9-gb/",
     "source_label": "hdencode",
     "tmdb_id": "17494",
     "media_type": "movie",
@@ -33271,14 +33150,15 @@
     "bluray_url": "https://www.blu-ray.com/movies/Unlawful-Entry-4K-Blu-ray/410420/",
     "bluray_release_date": "2026-07-21",
     "hdr_formats": [
-      "Dolby Vision"
+      "Dolby Vision",
+      "HDR10"
     ],
     "audio_languages": [
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://hdencode.org/unlawful-entry-1992-2160p-uhd-blu-ray-remux-hevc-dv-dts-hd-ma-5-1-hdt-68-8-gb/",
-      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
+      "source_url": "https://hdencode.org/bdunlawful-entry-1992-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-75-9-gb/",
+      "quote": "MPEG-H HEVC Video 11625 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 73700 kbps 2160p HDR10 base layer)",
       "evidence_type": "hdencode-post",
       "location": "Unknown"
     },
@@ -37069,7 +36949,7 @@
     ],
     "fel_evidence": {
       "source_url": "https://hdencode.org/bdsalaam-bombay-1988-2160p-usa-uhd-blu-ray-dv-hdr-hevc-lpcm-1-0-tmt-83-1-gb/",
-      "quote": "Disc Label: Salaam.Bombay.1988.2160p.USA.UHD.Blu-ray.DV.HDR.HEVC.LPCM.1.0-TMT",
+      "quote": "MPEG-H HEVC Video 13510 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 82329 kbps 2160p HDR10 base layer)",
       "evidence_type": "hdencode-post",
       "location": "Unknown"
     },
@@ -41338,7 +41218,7 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://hdencode.org/krull-1983-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-63-5-gb/",
+    "source_url": "https://hdencode.org/bdkrull-1983-2160p-complete-uhd-bluray-b0mbardiers-78-9-gb/",
     "source_label": "hdencode",
     "tmdb_id": "849",
     "media_type": "movie",
@@ -41355,9 +41235,9 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://hdencode.org/krull-1983-2160p-uhd-blu-ray-remux-hevc-dv-truehd-7-1-atmos-hdt-63-5-gb/",
-      "quote": "Color primaries: BT.2020 - Dolby Vision / HDR10",
-      "evidence_type": "hdencode-post",
+      "source_url": "https://hdencode.org/bdkrull-1983-2160p-complete-uhd-bluray-b0mbardiers-78-9-gb/",
+      "quote": "MPEG-H HEVC Video 2096 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 67527 kbps 2160p HDR10 base layer); the maintainer verified this disc as Profile 7 FEL",
+      "evidence_type": "maintainer-attestation",
       "location": "Unknown"
     },
     "collected_at": "2026-07-24T21:30:00+00:00"
@@ -42731,7 +42611,7 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://hdencode.org/deadly-blessing-1981-2160p-uhd-bluray-remux-dv-hdr-hevc-hevc-dts-hd-ma-1-0-bluranium-71-1-gb/",
+    "source_url": "https://hdencode.org/bddeadly-blessing-1981-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-76-1-gb/",
     "source_label": "hdencode",
     "tmdb_id": "33016",
     "media_type": "movie",
@@ -42748,8 +42628,8 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://hdencode.org/deadly-blessing-1981-2160p-uhd-bluray-remux-dv-hdr-hevc-hevc-dts-hd-ma-1-0-bluranium-71-1-gb/",
-      "quote": "Color primaries: BT.2020 - HDR10 - Dolby Vision / dvhe.07.06",
+      "source_url": "https://hdencode.org/bddeadly-blessing-1981-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-76-1-gb/",
+      "quote": "MPEG-H HEVC Video 18047 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 77433 kbps 2160p HDR10 base layer)",
       "evidence_type": "hdencode-post",
       "location": "Unknown"
     },
@@ -45862,7 +45742,8 @@
     "bluray_url": "https://www.blu-ray.com/movies/The-Return-of-the-Pink-Panther-4K-Blu-ray/396367/",
     "bluray_release_date": "2026-03-31",
     "hdr_formats": [
-      "Dolby Vision"
+      "Dolby Vision",
+      "HDR10"
     ],
     "audio_languages": [
       "English"
