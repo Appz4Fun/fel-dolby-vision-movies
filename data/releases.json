@@ -25770,8 +25770,7 @@
     "release_date": "2000-12-16",
     "studio": "Toei Company",
     "audio_formats": [
-      "Dolby TrueHD 5.1 (Japanese, both cuts)",
-      "Dolby TrueHD 5.1 (English, Director's Cut)"
+      "Dolby TrueHD 5.1"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -26273,7 +26272,10 @@
     ],
     "audio_languages": [
       "English",
-      "French"
+      "French",
+      "German",
+      "Italian",
+      "Spanish"
     ],
     "fel_evidence": {
       "source_url": "https://hdencode.org/bdthe-patriot-2000-extended-cut-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-blochead-86-9-gb/",
@@ -33053,8 +33055,7 @@
     "release_date": "1992-07-23",
     "studio": "Silver Medal Presentations",
     "audio_formats": [
-      "DTS-HD MA 2.0 Mono (English)",
-      "DTS-HD MA 2.0 Mono (Cantonese)"
+      "DTS-HD MA 2.0 Mono"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
@@ -41232,7 +41233,11 @@
       "HDR10"
     ],
     "audio_languages": [
-      "English"
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Spanish"
     ],
     "fel_evidence": {
       "source_url": "https://hdencode.org/bdkrull-1983-2160p-complete-uhd-bluray-b0mbardiers-78-9-gb/",

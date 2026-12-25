@@ -3,7 +3,9 @@
 ### 👉 [Browse the full catalog on GitHub Pages](https://appz4fun.github.io/fel-dolby-vision-movies/)
 
 A continuously updated catalog of 4K UHD Blu-ray releases that ship with a
-Dolby Vision **Profile 7 FEL** (Full Enhancement Layer) video track.
+Dolby Vision **Profile 7 FEL** (Full Enhancement Layer) video track. Two
+entries are exceptions: *Interstellar* and *The Shawshank Redemption* are hybrid
+remuxes of HDR10-only discs, with Dolby Vision added from a streaming grade.
 
 A daily automated pipeline scrapes physical-media forums and curated lists,
 verifies each release against Profile 7 FEL evidence, enriches it with TMDB
