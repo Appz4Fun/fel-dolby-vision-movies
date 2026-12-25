@@ -23,10 +23,9 @@ from scan_hdencode2_bdmv_ffprobe import (  # noqa: E402
     FINAL_REASONS,
     AmbiguousTitle,
     base_result,
-    fetched_first,
+    find_candidates,
     find_slot,
     has_failed,
-    hydra_candidates,
     is_finished,
     judge_download,
     load_env,
@@ -96,8 +95,11 @@ def process_row(
     args: argparse.Namespace,
     candidate_results: dict[str, dict[str, str]],
 ) -> dict[str, str]:
+    queue, history = ([], []) if args.discover_only else nzbdav_slots(client, env)
     try:
-        candidates = hydra_candidates(client, env, title, {"bdmv", "remux"})
+        candidates = find_candidates(
+            client, env, title, {"bdmv", "remux"}, queue + history
+        )
     except AmbiguousTitle as exc:
         return base_result(row_index, title, status="skipped", reason=str(exc))
     if not candidates:
@@ -130,7 +132,6 @@ def process_row(
             attempted=" | ".join(str(c["title"]) for c in candidates),
         )
 
-    candidates = fetched_first(client, env, candidates)
     attempted: list[str] = []
     retry_reason = ""
 

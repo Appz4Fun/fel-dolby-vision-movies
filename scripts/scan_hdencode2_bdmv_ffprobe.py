@@ -144,8 +144,9 @@ def process_row(
     client: httpx.Client,
     args: argparse.Namespace,
 ) -> dict[str, str]:
+    queue, history = nzbdav_slots(client, env)
     try:
-        candidates = hydra_candidates(client, env, title, {"bdmv"})
+        candidates = find_candidates(client, env, title, {"bdmv"}, queue + history)
     except AmbiguousTitle as exc:
         return base_result(row_index, title, status="skipped", reason=str(exc))
     if not candidates:
@@ -153,7 +154,6 @@ def process_row(
             row_index, title, status="exhausted", reason="no_hydra_bdmv_candidates"
         )
 
-    candidates = fetched_first(client, env, candidates)
     attempted: list[str] = []
     retry_reason = ""
 
@@ -204,15 +204,6 @@ def process_row(
     if retry_reason:
         return result("pending", retry_reason)
     return result("exhausted", "all_candidates_failed_or_not_exposed_bdmv")
-
-
-def fetched_first(
-    client: httpx.Client, env: dict[str, str], candidates: list[dict[str, object]]
-) -> list[dict[str, object]]:
-    """Put the releases that NZBDav already has first, so none is fetched needlessly."""
-    queue, history = nzbdav_slots(client, env)
-    slots = queue + history
-    return sorted(candidates, key=lambda c: find_slot(slots, str(c["title"])) is None)
 
 
 def judge_download(
@@ -267,15 +258,59 @@ def parse_hydra_results(response: httpx.Response):
     return root
 
 
-def hydra_candidates(
-    client: httpx.Client, env: dict[str, str], title: str, kinds: set[str]
+def find_candidates(
+    client: httpx.Client,
+    env: dict[str, str],
+    title: str,
+    kinds: set[str],
+    slots: list[dict[str, object]],
 ) -> list[dict[str, object]]:
-    """Return the movie's releases of these kinds: Blu-ray folders first, best first.
+    """Return the movie's releases of these kinds.
+
+    Those in NZBDav's `slots` come first, so that none is fetched needlessly,
+    then Blu-ray folders, then the best. Hydra can leave out a release that it
+    listed on an earlier run, so the slots are searched too.
 
     Raises AmbiguousTitle if the title fits several movies.
     """
-    matches: set[str] = set()
-    candidates: list[dict[str, object]] = []
+    releases = hydra_releases(client, env, title)
+    for slot in slots:
+        names = slot_names(slot)
+        if names and not releases.keys() & set(names):
+            # The longest name is the one with the password.
+            releases[max(names, key=len)] = ("", 0)
+    releases = {
+        name: found for name, found in releases.items() if same_movie(title, name)
+    }
+    check_one_movie(title, releases)
+    candidates: list[dict[str, object]] = [
+        {
+            "title": name,
+            "link": link,
+            "score": candidate_score(title, name),
+            "size": size,
+            "kind": release_kind(name),
+        }
+        for name, (link, size) in releases.items()
+        if release_kind(name) in kinds
+    ]
+    return sorted(
+        candidates,
+        key=lambda c: (
+            find_slot(slots, str(c["title"])) is not None,
+            c["kind"] == "bdmv",
+            c["score"],
+            c["size"],
+        ),
+        reverse=True,
+    )
+
+
+def hydra_releases(
+    client: httpx.Client, env: dict[str, str], title: str
+) -> dict[str, tuple[str, int]]:
+    """Return the link and size of each release that Hydra finds."""
+    releases: dict[str, tuple[str, int]] = {}
     for query in hydra_queries(title):
         response = client.get(
             f"{hydra_url(env)}/api",
@@ -291,26 +326,9 @@ def hydra_candidates(
         for item in parse_hydra_results(response).findall(".//item"):
             name = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
-            if not name or not link or name in matches or not same_movie(title, name):
-                continue
-            matches.add(name)
-            kind = release_kind(name)
-            if kind in kinds:
-                candidates.append(
-                    {
-                        "title": name,
-                        "link": link,
-                        "score": candidate_score(title, name),
-                        "size": newznab_size(item),
-                        "kind": kind,
-                    }
-                )
-    check_one_movie(title, matches)
-    return sorted(
-        candidates,
-        key=lambda c: (c["kind"] == "bdmv", c["score"], c["size"]),
-        reverse=True,
-    )
+            if name and link:
+                releases.setdefault(name, (link, newznab_size(item)))
+    return releases
 
 
 def nzbdav_api(

@@ -29,6 +29,7 @@ ENV = {
 }
 DISC = "Home.2015.2160p.UHD.BluRay-A"
 REMUX = "Home.2015.2160p.UHD.BluRay.REMUX-B"
+OTHER = "Home.2015.2160p.COMPLETE.UHD.BluRay-C"
 STORAGE = "/mnt/remote/nzbdav/completed-symlinks/movies/"
 
 
@@ -307,8 +308,7 @@ def test_only_dead_nzb_links_leave_the_title_unfinished(scan, script):
 
 @pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
 def test_an_unreadable_release_does_not_cause_another_download(scan, script):
-    other = "Home.2015.2160p.UHD.BluRay-C"
-    services = Services([DISC, other], history=[DISC])
+    services = Services([DISC, OTHER], history=[DISC])
 
     row, _ = scan(script, services, {DISC: ("unknown", "webdav_folder_not_found")})
 
@@ -318,8 +318,7 @@ def test_an_unreadable_release_does_not_cause_another_download(scan, script):
 
 @pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
 def test_a_release_that_arrived_is_checked_before_another_is_fetched(scan, script):
-    better = "Home.2015.2160p.COMPLETE.UHD.BluRay-C"
-    services = Services([better, DISC], history=[DISC])
+    services = Services([OTHER, DISC], history=[DISC])
 
     row, _ = scan(script, services, {DISC: ("fel", "rpu_profile_7_fel")})
 
@@ -328,10 +327,29 @@ def test_a_release_that_arrived_is_checked_before_another_is_fetched(scan, scrip
 
 
 @pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
+@pytest.mark.parametrize("releases", [[], [OTHER]])
+def test_a_release_that_hydra_no_longer_lists_is_still_checked(scan, script, releases):
+    services = Services(releases, history=[DISC, "Home.2009.2160p.UHD.BluRay-A"])
+
+    row, _ = scan(script, services, {DISC: ("unknown", "ffprobe_failed")})
+    assert (row["status"], row["candidate"]) == ("pending", DISC)
+
+    row, _ = scan(script, services, {DISC: ("fel", "rpu_profile_7_fel")})
+    assert (row["status"], row["candidate"]) == ("fel", DISC)
+    assert services.submitted == []
+
+
+@pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
 def test_an_error_that_stops_the_run_counts_as_a_try(scan, script, tmp_path):
+    services = Services([])
+
+    def broken(request):
+        hydra = request.url.host == "hydra.example"
+        return httpx.Response(500) if hydra else services(request)
+
     for tries in ("1", "2"):
         with pytest.raises(RuntimeError, match="Hydra search failed: HTTP 500"):
-            scan(script, lambda _request: httpx.Response(500), {})
+            scan(script, broken, {})
 
         row = bdmv_scan.load_results(tmp_path / "out.csv")["Home 2015"]
         assert (row["status"], row["reason"]) == ("pending", "run_stopped")
@@ -371,6 +389,12 @@ def test_a_download_is_found_by_its_full_name():
     assert bdmv_scan.find_slot([slot], name) is slot
     assert bdmv_scan.find_slot([slot], REMUX) is None
 
+    for releases in ([], [name]):
+        found = bdmv_scan.find_candidates(
+            _client(Services(releases)), ENV, "Home 2015", {"bdmv"}, [slot]
+        )
+        assert [candidate["title"] for candidate in found] == [name]
+
 
 @pytest.mark.parametrize(
     ("value", "title"),
@@ -393,24 +417,20 @@ def test_queries_include_the_spelling_of_release_names():
 
 
 def test_an_ambiguous_title_says_what_to_add():
-    asked = []
+    services = Services([DISC, "Home.2009.WEB"])
 
-    def hydra(request):
-        asked.append(request.url.host)
-        return httpx.Response(200, text=_feed(DISC, "Home.2009.WEB"))
-
-    row = bdmv_scan.process_row(1, "Home", ENV, _client(hydra), argparse.Namespace())
+    row = bdmv_scan.process_row(1, "Home", ENV, _client(services), argparse.Namespace())
 
     assert row["status"] == "skipped"
     assert row["reason"] == "Home: add a year, one of 2009, 2015"
-    assert set(asked) == {"hydra.example"}, "nothing went to NZBDav"
+    assert services.submitted == []
 
 
 def test_candidates_without_a_link_are_skipped():
     feed = _feed(DISC).replace(f"http://hydra.example/{DISC}", "")
     client = _client(lambda _request: httpx.Response(200, text=feed))
 
-    assert bdmv_scan.hydra_candidates(client, ENV, "Home 2015", {"bdmv"}) == []
+    assert bdmv_scan.hydra_releases(client, ENV, "Home 2015") == {}
 
 
 @pytest.mark.parametrize(
@@ -427,7 +447,7 @@ def test_a_failed_search_does_not_reveal_the_api_key(answer, message):
     client = _client(lambda _request: answer)
 
     with pytest.raises(RuntimeError, match=message) as error:
-        bdmv_scan.hydra_candidates(client, ENV, "Home 2015", {"bdmv"})
+        bdmv_scan.hydra_releases(client, ENV, "Home 2015")
     assert "sekret" not in str(error.value)
 
 
