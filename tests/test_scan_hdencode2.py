@@ -88,7 +88,8 @@ def scan(monkeypatch, tmp_path):
             "Client",
             lambda **_k: client(transport=httpx.MockTransport(services)),
         )
-        monkeypatch.setattr(script, "require_tools", lambda **_k: None)
+        needed = []
+        monkeypatch.setattr(script, "require_tools", lambda **k: needed.append(k))
         monkeypatch.setattr(bdmv_scan, "propfind", lambda *_a, **_k: [])
 
         def scan_movie(_url, _auth, row, **_k):
@@ -111,6 +112,7 @@ def scan(monkeypatch, tmp_path):
         if script is remux_scan:
             argv += ["--candidate-output", str(found)]
         assert script.main([*argv, *extra]) == 0
+        assert needed == ([] if "--discover-only" in extra else [{"iso_images": True}])
         [row] = bdmv_scan.load_results(output).values()
         known = remux_scan.load_candidate_results(found).values()
         return row, {c["candidate_title"]: c["candidate_status"] for c in known}
@@ -314,10 +316,43 @@ def test_an_unreadable_release_does_not_cause_another_download(scan, script):
     assert services.submitted == []
 
 
+@pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
+def test_a_release_that_arrived_is_checked_before_another_is_fetched(scan, script):
+    better = "Home.2015.2160p.COMPLETE.UHD.BluRay-C"
+    services = Services([better, DISC], history=[DISC])
+
+    row, _ = scan(script, services, {DISC: ("fel", "rpu_profile_7_fel")})
+
+    assert (row["status"], row["candidate"]) == ("fel", DISC)
+    assert services.submitted == []
+
+
+@pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
+def test_an_error_that_stops_the_run_counts_as_a_try(scan, script, tmp_path):
+    for tries in ("1", "2"):
+        with pytest.raises(RuntimeError, match="Hydra search failed: HTTP 500"):
+            scan(script, lambda _request: httpx.Response(500), {})
+
+        row = bdmv_scan.load_results(tmp_path / "out.csv")["Home 2015"]
+        assert (row["status"], row["reason"]) == ("pending", "run_stopped")
+        assert row["tries"] == tries
+
+
+@pytest.mark.parametrize("error", [httpx.ReadTimeout, httpx.TooManyRedirects])
+def test_an_unreachable_nzb_link_is_a_problem_of_that_release(error):
+    def hydra(_request):
+        raise error("no")
+
+    candidate = {"title": DISC, "link": "http://hydra.example/x"}
+
+    reason = bdmv_scan.submit_candidate(_client(hydra), ENV, candidate)
+    assert reason == "nzb_download_failed"
+
+
 def test_a_long_retry_after_is_not_waited_out(monkeypatch):
     slept = []
     monkeypatch.setattr(bdmv_scan.time, "sleep", slept.append)
-    waits = iter(["2", "14400"])
+    waits = iter(["2", "-1", "14400"])
     client = _client(
         lambda _request: httpx.Response(429, headers={"Retry-After": next(waits)})
     )
@@ -325,7 +360,7 @@ def test_a_long_retry_after_is_not_waited_out(monkeypatch):
     answer = bdmv_scan.get_with_backoff(client, "http://hydra.example/x", timeout=5)
 
     assert answer.status_code == 429
-    assert slept == [2.0]
+    assert slept == [2.0, 0.0]
 
 
 def test_a_download_is_found_by_its_full_name():

@@ -14,8 +14,8 @@ _LETTERS = str.maketrans(
 
 # Words of encodes and streaming releases, which aren't the disc's own video.
 _NOT_FROM_A_DISC = {"web", "webdl", "webrip", "hdrip", "hdtv", "bdrip", "brrip"}
-_NOT_FROM_A_DISC |= {"x264", "x265", "av1", "encode", "1080p", "720p"}
-_ENCODE = re.compile(r"\b(h ?26[45]|(8|10) ?bit)\b")
+_NOT_FROM_A_DISC |= {"x264", "x265", "av1", "encode", "1080p", "720p", "uhdrip"}
+_ENCODE = re.compile(r"\b([hx] ?26[45]|(8|10) ?bit|rip)\b")
 
 
 class AmbiguousTitle(Exception):
@@ -78,11 +78,14 @@ def check_one_movie(title: str, releases: Iterable[str]) -> None:
 
 def release_kind(release: str) -> str:
     """Return "bdmv", "remux", or "" for a release that isn't an untouched 4K disc."""
-    word_set = set(words(release))
-    text = " ".join(words(release))
+    # Not the title: "Madame Web 2024" isn't a web release.
+    title_words, _year = title_and_year(release)
+    tags = words(release)[len(title_words) + 1 :]
+    word_set = set(tags)
+    text = " ".join(tags)
     if _NOT_FROM_A_DISC & word_set or not {"2160p", "uhd"} & word_set:
         return ""
-    if "remux" in word_set:
+    if {"remux", "bdremux"} & word_set:
         return "remux"
-    is_disc = {"bluray", "bdmv"} & word_set or "blu ray" in text
+    is_disc = {"bluray", "bdmv", "bd66", "bd100"} & word_set or "blu ray" in text
     return "bdmv" if is_disc and not _ENCODE.search(text) else ""

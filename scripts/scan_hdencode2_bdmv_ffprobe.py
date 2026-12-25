@@ -13,6 +13,8 @@ import os
 import re
 import sys
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -70,9 +72,8 @@ def main(argv: list[str] | None = None) -> int:
 
     with httpx.Client(timeout=120, follow_redirects=True) as client:
         for row_index, title in todo[: args.limit]:
-            outcome = process_row(row_index, title, env, client, args)
-            record_outcome(results, title, outcome)
-            write_results(args.output, results)
+            with saved_outcome(args.output, results, row_index, title) as outcome:
+                outcome.update(process_row(row_index, title, env, client, args))
             print(
                 f"row {row_index}: {title}: {outcome['status']} {outcome['reason']}",
                 flush=True,
@@ -120,6 +121,22 @@ def record_outcome(
     results[title] = {**outcome, "tries": str(times_tried(results, title) + 1)}
 
 
+@contextmanager
+def saved_outcome(
+    output: Path, results: dict[str, dict[str, str]], row_index: int, title: str
+) -> Iterator[dict[str, str]]:
+    """Save what is learned about a title, also when an error stops the run.
+
+    The next run then starts with another title, not with the same error.
+    """
+    outcome = base_result(row_index, title, status="pending", reason="run_stopped")
+    try:
+        yield outcome
+    finally:
+        record_outcome(results, title, outcome)
+        write_results(output, results)
+
+
 def process_row(
     row_index: int,
     title: str,
@@ -136,6 +153,7 @@ def process_row(
             row_index, title, status="exhausted", reason="no_hydra_bdmv_candidates"
         )
 
+    candidates = fetched_first(client, env, candidates)
     attempted: list[str] = []
     retry_reason = ""
 
@@ -186,6 +204,15 @@ def process_row(
     if retry_reason:
         return result("pending", retry_reason)
     return result("exhausted", "all_candidates_failed_or_not_exposed_bdmv")
+
+
+def fetched_first(
+    client: httpx.Client, env: dict[str, str], candidates: list[dict[str, object]]
+) -> list[dict[str, object]]:
+    """Put the releases that NZBDav already has first, so none is fetched needlessly."""
+    queue, history = nzbdav_slots(client, env)
+    slots = queue + history
+    return sorted(candidates, key=lambda c: find_slot(slots, str(c["title"])) is None)
 
 
 def judge_download(
@@ -313,7 +340,7 @@ def submit_candidate(
     title = str(candidate["title"])
     try:
         nzb = get_with_backoff(client, str(candidate["link"]), timeout=180)
-    except httpx.TransportError as exc:
+    except httpx.RequestError as exc:
         print("nzb_download_failed", title, type(exc).__name__, flush=True)
         return "nzb_download_failed"
     if not nzb.is_success:
@@ -354,7 +381,7 @@ def get_with_backoff(
         if response.status_code != 429 or attempt == attempts:
             break
         try:
-            seconds = float(response.headers.get("retry-after", ""))
+            seconds = max(0.0, float(response.headers.get("retry-after", "")))
         except ValueError:
             seconds = 30 * attempt
         if seconds > MAX_RETRY_AFTER:

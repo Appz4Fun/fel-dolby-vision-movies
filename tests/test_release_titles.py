@@ -58,6 +58,13 @@ def test_a_number_at_the_end_of_a_title_is_not_a_second_movie():
         ("Home.2015.2160p.BluRay.H.265.10bit-A", ""),
         ("Home.2015.2160p.UHD.BluRay.AV1-A", ""),
         ("Home.2015.2160p.HEVC-A", ""),
+        ("Madame.Web.2024.2160p.UHD.BluRay-A", "bdmv"),
+        ("Madame.Web.2024.2160p.WEB.H265-A", ""),
+        ("Home.2015.UHD.BD66-A", "bdmv"),
+        ("Home.2015.2160p.UHD.BDRemux-B", "remux"),
+        ("Home.2015.2160p.UHD.BluRay.x.265-A", ""),
+        ("Home.2015.2160p.UHD.BluRay.Rip.HEVC-A", ""),
+        ("Home.2015.2160p.UHDRip.BluRay-A", ""),
     ],
 )
 def test_release_kind(release, kind):

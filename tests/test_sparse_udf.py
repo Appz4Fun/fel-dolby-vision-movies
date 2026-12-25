@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ctypes
+import http.client
 import shutil
 import struct
 import subprocess
@@ -205,7 +206,10 @@ def test_http_fetcher_caps_response_when_server_ignores_range(monkeypatch):
     assert len(response.body) == 2049
 
 
-def test_http_fetcher_retries_transient_timeout(monkeypatch):
+@pytest.mark.parametrize(
+    "error", [TimeoutError("transient stall"), http.client.IncompleteRead(b"x")]
+)
+def test_http_fetcher_retries_transient_errors(monkeypatch, error):
     calls = 0
     monkeypatch.setattr(sparse_udf.time, "sleep", lambda _seconds: None)
 
@@ -227,7 +231,7 @@ def test_http_fetcher_retries_transient_timeout(monkeypatch):
         calls += 1
         assert timeout == 5
         if calls == 1:
-            raise TimeoutError("transient stall")
+            raise error
         return Response()
 
     monkeypatch.setattr(sparse_udf.urllib.request, "urlopen", urlopen)
@@ -808,8 +812,13 @@ def test_probe_udf_bdmv_reraises_range_error_from_playlist_read(byref_identity):
             "udfread_readdir": _single_entry_readdir(b"00001.m2ts"),
             "udfread_file_open": lambda udf, path: 0,
         },
+        # The library got some blocks before the failure.
+        {
+            "udfread_readdir": _single_entry_readdir(b"00001.m2ts"),
+            "udfread_read_blocks": _read_blocks,
+        },
     ],
-    ids=["stream folder", "stream listing", "stream"],
+    ids=["stream folder", "stream listing", "stream", "sample"],
 )
 def test_a_failed_request_is_not_taken_for_a_damaged_image(byref_identity, broken):
     def open_input(_udf, block_input):

@@ -21,7 +21,7 @@ picked up the next day when this scraper runs
 These tools look for FEL in releases that NZBDav exposes over WebDAV. They
 need `just`, `uv`, `ffprobe`, `ffmpeg`, and `dovi_tool`. The `libudfread`
 library is needed to read ISO files, and always for the `scan-hdencode2`
-commands.
+commands, except with `--discover-only`.
 
 | Command | What it does |
 | --- | --- |

@@ -1155,24 +1155,6 @@ def classify_rpu_local(path: Path, *, timeout: int) -> dict[str, str] | None:
         }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 def propfind(
     base_url: str, auth_header: str, path: str, *, depth: str
 ) -> list[dict[str, object]]:

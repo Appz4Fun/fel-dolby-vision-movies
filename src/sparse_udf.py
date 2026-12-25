@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import ctypes
 import ctypes.util
+import http.client
 import re
 import time
-import urllib.error
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -204,7 +204,7 @@ def http_range_fetcher(
                         content_range=response.headers.get("Content-Range", ""),
                         body=body,
                     )
-            except (urllib.error.URLError, OSError, TimeoutError) as exc:
+            except (OSError, http.client.HTTPException) as exc:
                 last_error = exc
                 if attempt < attempts:
                     time.sleep(min(2 ** (attempt - 1), 10))
@@ -383,7 +383,8 @@ def probe_udf_bdmv(
                 0,
             )
         )
-        if blocks_read < 1:
+        # The library also counts the blocks that it got before a failed request.
+        if blocks_read < 1 or reader.failure is not None:
             detail = f": {callback_errors[-1]}" if callback_errors else ""
             raise SparseUdfParseError(f"could not read UDF stream sample{detail}")
         sample = sample_buffer.raw[: min(sample_length, blocks_read * 2048)]

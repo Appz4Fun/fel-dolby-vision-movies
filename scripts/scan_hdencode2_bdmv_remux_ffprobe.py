@@ -23,6 +23,7 @@ from scan_hdencode2_bdmv_ffprobe import (  # noqa: E402
     FINAL_REASONS,
     AmbiguousTitle,
     base_result,
+    fetched_first,
     find_slot,
     has_failed,
     hydra_candidates,
@@ -32,13 +33,12 @@ from scan_hdencode2_bdmv_ffprobe import (  # noqa: E402
     load_results,
     load_rows,
     nzbdav_slots,
-    record_outcome,
     require_tools,
+    saved_outcome,
     slot_names,
     submit_candidate,
     titles_to_scan,
     wait_for_candidate,
-    write_results,
 )
 
 # These releases can't say more on another run.
@@ -61,9 +61,10 @@ def main(argv: list[str] | None = None) -> int:
     with httpx.Client(timeout=180, follow_redirects=True) as client:
         for row_index, title in todo[: args.limit]:
             print(f"row {row_index}: {title}", flush=True)
-            final = process_row(row_index, title, env, client, args, candidate_results)
-            record_outcome(results, title, final)
-            write_results(args.output, results)
+            with saved_outcome(args.output, results, row_index, title) as final:
+                final.update(
+                    process_row(row_index, title, env, client, args, candidate_results)
+                )
             print("row_done", row_index, title, final["status"], final["reason"])
     return 0
 
@@ -129,6 +130,7 @@ def process_row(
             attempted=" | ".join(str(c["title"]) for c in candidates),
         )
 
+    candidates = fetched_first(client, env, candidates)
     attempted: list[str] = []
     retry_reason = ""
 
