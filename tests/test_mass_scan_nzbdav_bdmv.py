@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import io
 import json
 import subprocess
 from pathlib import Path
@@ -13,6 +14,7 @@ from sparse_udf import (
     SparseUdfUnavailable,
     UdfProbeResult,
 )
+from test_sparse_udf import make_playlist
 
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "mass_scan_nzbdav.py"
 SPEC = importlib.util.spec_from_file_location("mass_scan_nzbdav", SCRIPT_PATH)
@@ -249,6 +251,9 @@ def test_probe_remote_bdmv_stream_reads_bounded_prefix(monkeypatch):
 def test_scan_movie_routes_m2ts_through_bounded_bdmv_probe(monkeypatch):
     monkeypatch.setattr(scanner, "find_local_media", lambda _path: None)
     monkeypatch.setattr(
+        scanner, "remote_main_feature", lambda _url, _auth, video: video
+    )
+    monkeypatch.setattr(
         scanner,
         "find_largest_video",
         lambda *_args, **_kwargs: {
@@ -405,3 +410,80 @@ def test_retry_timeouts_flag_with_no_values_parses_to_empty_list_not_none(
 
     assert args.retry_timeouts == []
     assert args.retry_timeouts is not None
+
+
+DISC = "/content/Movie/BDMV"
+
+
+def _remote_disc(monkeypatch, playlists):
+    listings = {
+        f"{DISC}/STREAM/": [("00001.m2ts", 5), ("00009.m2ts", 9)],
+        f"{DISC}/PLAYLIST/": [(name, 1) for name in playlists],
+    }
+    monkeypatch.setattr(
+        scanner,
+        "propfind",
+        lambda _url, _auth, path, depth: [
+            {"path": path + name, "size": size, "is_dir": False}
+            for name, size in listings[path]
+        ],
+    )
+
+    def urlopen(request, timeout):
+        assert request.full_url == f"http://dav.test{DISC}/PLAYLIST/00800.mpls"
+        return io.BytesIO(playlists["00800.mpls"])
+
+    monkeypatch.setattr(scanner.urllib.request, "urlopen", urlopen)
+
+
+def test_a_remote_disc_is_judged_by_its_main_feature(monkeypatch):
+    largest = {"path": f"{DISC}/STREAM/00009.m2ts", "size": 9}
+    _remote_disc(monkeypatch, {"00800.mpls": make_playlist(("00001", 0, 9))})
+
+    assert scanner.remote_main_feature("http://dav.test", "Basic x", largest) == {
+        "path": f"{DISC}/STREAM/00001.m2ts",
+        "size": 5,
+    }
+
+    _remote_disc(monkeypatch, {})
+    monkeypatch.setattr(scanner, "find_local_media", lambda _path: None)
+    monkeypatch.setattr(scanner, "find_largest_video", lambda *_a, **_k: largest)
+    result = scanner.scan_movie(
+        "http://dav.test",
+        "Basic x",
+        {"movie_path": "/completed-symlinks/Movie/"},
+        timeout=30,
+        max_dirs=20,
+    )
+    assert (result["verdict"], result["reason"]) == ("unknown", "main_feature_unknown")
+
+
+def test_a_local_disc_is_judged_by_its_main_feature(monkeypatch, tmp_path):
+    streams = tmp_path / "Movie/BDMV/STREAM"
+    streams.mkdir(parents=True)
+    (streams / "00001.m2ts").write_bytes(b"movie")
+    (streams / "00009.m2ts").write_bytes(b"long bonus")
+    monkeypatch.setattr(scanner, "LOCAL_COMPLETED_ROOTS", (tmp_path,))
+    probed = []
+    monkeypatch.setattr(
+        scanner,
+        "probe_local_media",
+        lambda path, timeout: probed.append(path) or {"verdict": "fel"},
+    )
+
+    def scan():
+        return scanner.scan_movie(
+            "http://dav.test",
+            "Basic x",
+            {"movie_path": "/completed-symlinks/Movie/"},
+            timeout=30,
+            max_dirs=20,
+        )
+
+    assert scan()["reason"] == "main_feature_unknown"
+
+    playlists = streams.parent / "PLAYLIST"
+    playlists.mkdir()
+    (playlists / "00800.mpls").write_bytes(make_playlist(("00001", 0, 9)))
+    assert scan()["verdict"] == "fel"
+    assert probed == [streams / "00001.m2ts"]

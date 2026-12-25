@@ -158,7 +158,7 @@ def test_send_to_downloader_success():
         assert request.method == "PUT"
         payload = json.loads(request.content)
         assert payload["searchResults"][0]["searchResultId"] == "guid-1"
-        return httpx.Response(200, json={"success": True})
+        return httpx.Response(200, json={"successful": True})
 
     client = _client_with_transport(handler)
     client.submission_delay = 0
@@ -173,11 +173,28 @@ def test_send_to_downloader_success():
     assert client.send_to_downloader(result) is True
 
 
-def test_send_to_downloader_reports_failure_on_http_error():
-    def handler(request: httpx.Request) -> httpx.Response:
-        return httpx.Response(500, text="boom")
+def test_search_reports_an_error_hydra_sends_with_http_200():
+    client = _client_with_transport(
+        lambda _request: httpx.Response(
+            200, text='<error code="100" description="Wrong api key"/>'
+        )
+    )
 
-    client = _client_with_transport(handler)
+    with pytest.raises(HydraSearchError, match="^error 100: Wrong api key$"):
+        client.search("Movie One")
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        httpx.Response(500, text="boom"),
+        httpx.Response(200, json={"successful": False, "message": "no downloader"}),
+        httpx.Response(200, json=["unexpected"]),
+        httpx.Response(200, text="not json"),
+    ],
+)
+def test_send_to_downloader_reports_failure(answer):
+    client = _client_with_transport(lambda _request: answer)
 
     result: SearchResult = {
         "title": "Movie.One.2020.2160p.UHD.BluRay.REMUX",

@@ -8,7 +8,7 @@ import re
 import sys
 import time
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 from xml.etree import ElementTree
 
 import httpx
@@ -20,6 +20,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from bdmv_probe import (  # noqa: E402
+    REASON_PROBE_FAILED,
     REASON_PROBE_TIMEOUT,
     VERDICT_FEL,
     VERDICT_NOT_FEL,
@@ -31,6 +32,8 @@ from bdmv_probe import (  # noqa: E402
 
 
 DEFAULT_ENV = REPO_ROOT / ".env"
+# A row whose probe ended like this is tried again on the next run.
+RETRY_REASONS = {REASON_PROBE_FAILED, REASON_PROBE_TIMEOUT}
 SKIP_WORDS = {"repack"}
 BAD_BDMV_WORDS = {"remux", "web", "webdl", "webrip", "hdrip", "hdtv"}
 ENCODE_ONLY_WORDS = {"x264", "x265"}
@@ -90,7 +93,7 @@ def process_row(
         return base_result(row_index, title, status="exhausted", reason="no_hydra_bdmv_candidates")
 
     attempted: list[str] = []
-    timed_out = False
+    retry_reason = ""
     for candidate in candidates:
         attempted.append(candidate["title"])
         slot = ensure_candidate_in_nzbdav(client, env, candidate["title"], candidate["link"])
@@ -124,8 +127,8 @@ def process_row(
         storage = slot.get("storage") or ""
         probe_result, used_path = probe_storage(env, auth, storage, args.probe_timeout)
         if probe_result is None or probe_result.verdict == VERDICT_UNKNOWN:
-            if probe_result is not None and probe_result.reason == REASON_PROBE_TIMEOUT:
-                timed_out = True
+            if probe_result is not None and probe_result.reason in RETRY_REASONS:
+                retry_reason = probe_result.reason
             continue
         if probe_result.verdict == VERDICT_NOT_FEL and probe_result.reason != "profile_7_mel":
             # Not confirmed MEL -- e.g. not even a Profile 7 disc (reason
@@ -150,10 +153,8 @@ def process_row(
         row_index,
         title,
         # "pending" rows are tried again on the next run.
-        status="pending" if timed_out else "exhausted",
-        reason=REASON_PROBE_TIMEOUT
-        if timed_out
-        else "all_candidates_failed_or_not_exposed_bdmv",
+        status="pending" if retry_reason else "exhausted",
+        reason=retry_reason or "all_candidates_failed_or_not_exposed_bdmv",
         attempted=" | ".join(attempted),
     )
 
@@ -172,6 +173,17 @@ def check_response(response: httpx.Response, what: str) -> None:
         raise RuntimeError(f"{what} failed: HTTP {response.status_code}")
 
 
+def parse_hydra_results(response: httpx.Response):
+    """Return the feed of a search. Hydra reports its own errors with HTTP 200."""
+    check_response(response, "Hydra search")
+    root = defused_fromstring(response.content)
+    if root.tag == "error":
+        raise RuntimeError(
+            f"Hydra search failed: error {root.get('code')}: {root.get('description')}"
+        )
+    return root
+
+
 def hydra_bdmv_candidates(
     client: httpx.Client, env: dict[str, str], title: str
 ) -> list[dict[str, str]]:
@@ -179,21 +191,22 @@ def hydra_bdmv_candidates(
     queries = hydra_queries(title)
     seen: set[str] = set()
     candidates: list[dict[str, str]] = []
+    years: set[str] = set()
     for query in queries:
         response = client.get(
             f"{hydra}/api",
             params={"apikey": env["HYDRA_API_KEY"], "t": "search", "q": query, "o": "xml"},
         )
-        check_response(response, "Hydra search")
-        root = defused_fromstring(response.content)
+        root = parse_hydra_results(response)
         for item in root.findall(".//item"):
             item_title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
             if not item_title or not link or item_title in seen:
                 continue
-            if not is_bdmv_candidate(item_title):
-                continue
             if not same_movie(title, item_title):
+                continue
+            years.add(title_and_year(item_title)[1])
+            if not is_bdmv_candidate(item_title):
                 continue
             seen.add(item_title)
             candidates.append(
@@ -204,6 +217,8 @@ def hydra_bdmv_candidates(
                     "size": str(newznab_size(item)),
                 }
             )
+    if is_ambiguous(title, years):
+        return []
     return sorted(
         candidates,
         key=lambda item: (int(item["score"]), int(item["size"])),
@@ -263,7 +278,7 @@ def wait_for_candidate(
 def probe_storage(
     env: dict[str, str], auth: dict[str, str], storage: str, timeout: float
 ):
-    if not storage:
+    if not storage.strip("/"):
         return None, ""
     webdav_base = f"{nzbdav_url(env)}/content"
     root = storage_to_webdav_path(storage)
@@ -272,7 +287,7 @@ def probe_storage(
         return (
             probe_bdmv(
                 webdav_base,
-                stream,
+                quote(stream),
                 username=env["WEBDAV_USERNAME"],
                 password=env["WEBDAV_PASSWORD"],
                 timeout=timeout,
@@ -284,7 +299,7 @@ def probe_storage(
         return (
             probe_bdmv(
                 webdav_base,
-                root,
+                quote(root),
                 username=env["WEBDAV_USERNAME"],
                 password=env["WEBDAV_PASSWORD"],
                 timeout=timeout,
@@ -298,7 +313,7 @@ def propfind(path: str, auth: dict[str, str], *, base_url: str):
     with httpx.Client(timeout=30) as client:
         response = client.request(
             "PROPFIND",
-            f"{base_url}{path.rstrip('/')}/",
+            f"{base_url}{quote(path.rstrip('/'))}/",
             headers={"Depth": "1", **auth},
         )
     if response.status_code != 207:
@@ -447,6 +462,14 @@ def same_movie(csv_title: str, candidate: str) -> bool:
     return title_and_year(csv_title) == (candidate_title, candidate_year) or (
         words(csv_title) == candidate_title
     )
+
+
+def is_ambiguous(csv_title: str, years: set[str]) -> bool:
+    """Whether a title matched releases of several years, which can be remakes."""
+    if len(years) < 2:
+        return False
+    print("ambiguous_title", csv_title, " ".join(sorted(years)), flush=True)
+    return True
 
 
 def candidate_score(csv_title: str, candidate: str) -> int:

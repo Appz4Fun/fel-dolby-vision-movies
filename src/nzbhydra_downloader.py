@@ -87,6 +87,11 @@ class NzbHydra2Client:
             seen_links = set()
 
             root = fromstring(response.content)
+            # Hydra reports its own errors, such as a wrong key, with HTTP 200.
+            if root.tag == "error":
+                raise HydraSearchError(
+                    f"error {root.get('code')}: {root.get('description')}"
+                )
 
             for item in root.findall(".//item"):
                 title_elem = item.find("title")
@@ -151,6 +156,12 @@ class NzbHydra2Client:
                 json=payload,
             )
             response.raise_for_status()
+            # Hydra answers HTTP 200 even if the downloader refused the NZB.
+            answer = response.json()
+            if not isinstance(answer, dict) or answer.get("successful") is not True:
+                message = answer.get("message") if isinstance(answer, dict) else None
+                logger.error(f"Failed to queue '{result['title'][:70]}': {message}")
+                return False
 
             logger.info(f"✓ Queued to SABnzbd: {result['title'][:70]}")
             time.sleep(self.submission_delay)
@@ -160,6 +171,9 @@ class NzbHydra2Client:
             logger.error(
                 f"Failed to queue '{result['title'][:70]}': {_describe_http_error(e)}"
             )
+            return False
+        except ValueError:
+            logger.error(f"Failed to queue '{result['title'][:70]}': malformed answer")
             return False
 
     def close(self) -> None:

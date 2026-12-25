@@ -13,7 +13,6 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlparse
 
 import httpx
-from defusedxml.ElementTree import fromstring as defused_fromstring
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = REPO_ROOT / "src"
@@ -23,15 +22,16 @@ SCRIPT_DIR = REPO_ROOT / "scripts"
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from bdmv_playlist import resolve_main_feature  # noqa: E402
 from bdmv_probe import (  # noqa: E402
     REASON_PROBE_TIMEOUT,
     VERDICT_FEL,
     VERDICT_NOT_FEL,
+    WebDavFile,
     basic_auth_header,
     classify_ffprobe_output,
-    parse_propfind_files,
 )
-from mass_scan_nzbdav import classify_rpu  # noqa: E402
+from mass_scan_nzbdav import classify_rpu, rpu_video_ordinal  # noqa: E402
 from scan_hdencode2_bdmv_ffprobe import (  # noqa: E402
     ENCODE_ONLY_WORDS,
     base_result,
@@ -40,22 +40,28 @@ from scan_hdencode2_bdmv_ffprobe import (  # noqa: E402
     find_slot,
     hydra_queries,
     hydra_url,
+    is_ambiguous,
     load_env,
     load_results,
     load_rows,
     newznab_size,
     nzbdav_slots,
     nzbdav_url,
+    parse_hydra_results,
     probe_storage,
+    propfind,
     release_title,
     same_movie,
     slot_name,
+    storage_to_webdav_path,
+    title_and_year,
     words,
     write_results,
 )
 
 DEFAULT_ENV = REPO_ROOT / ".env"
 VIDEO_EXTS = (".mkv", ".m2ts", ".ts", ".mp4")
+RETRY_REASONS = {REASON_PROBE_TIMEOUT, "rpu_extract_timeout", "rpu_extract_failed"}
 
 
 def main() -> int:
@@ -211,14 +217,23 @@ def main() -> int:
                     )
                     continue
 
+                storage = str(slot.get("storage") or "")
+                if not storage.strip("/"):
+                    # Without a folder, the search would cover every movie.
+                    candidate_results[key] = {
+                        **candidate_results[key],
+                        "candidate_status": "no_storage",
+                        "nzbdav_status": "completed",
+                        "reason": "completed_without_storage",
+                    }
+                    write_candidate_results(args.candidate_output, candidate_results)
+                    print("no_storage", candidate["title"], flush=True)
+                    continue
+
                 try:
-                    probe_result, used_path = probe_storage(
-                        env, auth, slot.get("storage") or "", 90
-                    )
+                    probe_result, used_path = probe_storage(env, auth, storage, 90)
                 except Exception as exc:  # noqa: BLE001 - live WebDAV failures should fall back.
-                    probe_result, used_path = None, storage_to_webdav_path(
-                        slot.get("storage") or ""
-                    )
+                    probe_result, used_path = None, storage_to_webdav_path(storage)
                     print(
                         "bdmv_probe_error",
                         candidate["title"],
@@ -271,9 +286,7 @@ def main() -> int:
                         flush=True,
                     )
 
-                video = largest_video(
-                    storage_to_webdav_path(slot.get("storage") or ""), auth, env=env
-                )
+                video = largest_video(storage_to_webdav_path(storage), auth, env=env)
                 if video:
                     verdict, reason = ffprobe_path(video.path, env)
                     if verdict in {"fel", "mel"}:
@@ -283,7 +296,7 @@ def main() -> int:
                             "nzbdav_status": "completed",
                             "verdict": verdict,
                             "reason": reason,
-                            "webdav_path": storage_to_webdav_path(slot.get("storage") or ""),
+                            "webdav_path": storage_to_webdav_path(storage),
                             "probe_path": clean_path(video.path),
                         }
                         write_candidate_results(args.candidate_output, candidate_results)
@@ -295,7 +308,7 @@ def main() -> int:
                             reason=reason,
                             candidate=candidate["title"],
                             attempted=" | ".join(attempted),
-                            webdav_path=storage_to_webdav_path(slot.get("storage") or ""),
+                            webdav_path=storage_to_webdav_path(storage),
                             m2ts_path=clean_path(video.path),
                         )
                         print("video_probe", verdict, candidate["title"], reason, flush=True)
@@ -303,20 +316,20 @@ def main() -> int:
                     print("video_unknown", candidate["title"], reason, flush=True)
                     candidate_results[key] = {
                         **candidate_results[key],
-                        # A timeout is tried again on the next run.
+                        # These are tried again on the next run.
                         "candidate_status": "timeout"
-                        if reason in {REASON_PROBE_TIMEOUT, "rpu_extract_timeout"}
+                        if reason in RETRY_REASONS
                         else "unprobeable",
                         "nzbdav_status": "completed",
                         "reason": reason,
-                        "webdav_path": storage_to_webdav_path(slot.get("storage") or ""),
+                        "webdav_path": storage_to_webdav_path(storage),
                         "probe_path": clean_path(video.path),
                     }
                 else:
                     print(
                         "not_exposed",
                         candidate["title"],
-                        storage_to_webdav_path(slot.get("storage") or ""),
+                        storage_to_webdav_path(storage),
                         flush=True,
                     )
                     candidate_results[key] = {
@@ -324,7 +337,7 @@ def main() -> int:
                         "candidate_status": "unprobeable",
                         "nzbdav_status": "completed",
                         "reason": "completed_not_exposed_bdmv_or_video",
-                        "webdav_path": storage_to_webdav_path(slot.get("storage") or ""),
+                        "webdav_path": storage_to_webdav_path(storage),
                     }
                 write_candidate_results(args.candidate_output, candidate_results)
 
@@ -429,20 +442,23 @@ def hydra_candidates(
     hydra = hydra_url(env)
     seen: set[str] = set()
     candidates: list[dict[str, object]] = []
+    years: set[str] = set()
     for query in hydra_queries(title):
         response = client.get(
             f"{hydra}/api",
             params={"apikey": env["HYDRA_API_KEY"], "t": "search", "q": query, "o": "xml"},
             timeout=90,
         )
-        check_response(response, "Hydra search")
-        root = defused_fromstring(response.content)
+        root = parse_hydra_results(response)
         for item in root.findall(".//item"):
             item_title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
             if not item_title or not link or item_title in seen:
                 continue
-            if not same_movie(title, item_title) or not candidate_matches(item_title, kind):
+            if not same_movie(title, item_title):
+                continue
+            years.add(title_and_year(item_title)[1])
+            if not candidate_matches(item_title, kind):
                 continue
             seen.add(item_title)
             candidates.append(
@@ -454,6 +470,8 @@ def hydra_candidates(
                     "kind": kind,
                 }
             )
+    if is_ambiguous(title, years):
+        return []
     return sorted(candidates, key=lambda c: (int(c["score"]), int(c["size"])), reverse=True)
 
 
@@ -571,27 +589,9 @@ def clean_path(path: str) -> str:
     return "/" + path.lstrip("/")
 
 
-def storage_to_webdav_path(storage: str) -> str:
-    normalized = "/" + storage.strip("/")
-    for prefix in ("/mnt/nzbdav/completed-symlinks/", "/mnt/data/completed-symlinks/"):
-        if normalized.startswith(prefix):
-            return "/content/" + normalized.removeprefix(prefix).strip("/")
-    return clean_path(normalized)
-
-
-def propfind(path: str, auth: dict[str, str], *, base_url: str) -> list[object]:
-    response = httpx.request(
-        "PROPFIND",
-        f"{base_url}{clean_path(path).rstrip('/')}/",
-        headers={"Depth": "1", **auth},
-        timeout=45,
-    )
-    return parse_propfind_files(response.text) if response.status_code == 207 else []
-
-
 def largest_video(root: str, auth: dict[str, str], *, env: dict[str, str]):
     base_url = nzbdav_url(env)
-    stack = [clean_path(root)]
+    stack = [root]
     seen: set[str] = set()
     best = None
     while stack and len(seen) < 60:
@@ -607,7 +607,27 @@ def largest_video(root: str, auth: dict[str, str], *, env: dict[str, str]):
                     best = file
             elif file_path.endswith("/") and len(stack) < 60:
                 stack.append(file_path)
-    return best
+    if best is None:
+        return None
+
+    def list_files(directory: str) -> list[tuple[str, int]]:
+        return [
+            (clean_path(file.path), file.size_bytes)
+            for file in propfind(directory, auth, base_url=base_url)
+        ]
+
+    def read_file(path: str) -> bytes:
+        response = httpx.get(f"{base_url}{quote(path)}", headers=auth, timeout=45)
+        check_response(response, "Playlist download")
+        return response.content
+
+    feature = resolve_main_feature(
+        clean_path(best.path), best.size_bytes, list_files=list_files, read_file=read_file
+    )
+    if feature is None:
+        return None
+    path, size = feature
+    return WebDavFile(quote(path), path.rsplit("/", 1)[-1], size)
 
 
 _CREDENTIAL_URL_RE = re.compile(r"://[^/\s@]+:[^/\s@]+@")
@@ -647,9 +667,17 @@ def ffprobe_path(path: str, env: dict[str, str]) -> tuple[str | None, str]:
         return "fel", classification.reason
     if classification.verdict == VERDICT_NOT_FEL and classification.reason == "profile_7_mel":
         return "mel", classification.reason
-    if classification.reason == "profile_7_el_type_unknown" and shutil.which("dovi_tool"):
+    if classification.reason in {
+        "profile_7_el_type_unknown",
+        "bdmv_dual_hevc_2160p_base_1080p_el",
+    } and shutil.which("dovi_tool"):
         # ffprobe rarely names the layer type, so read it from the RPU.
-        rpu = classify_rpu(url, headers["Authorization"], timeout=160)
+        rpu = classify_rpu(
+            url,
+            headers["Authorization"],
+            timeout=160,
+            video_ordinal=rpu_video_ordinal(process.stdout),
+        )
         if rpu:
             verdict = rpu["verdict"] if rpu["verdict"] in {"fel", "mel"} else None
             return verdict, rpu["reason"]

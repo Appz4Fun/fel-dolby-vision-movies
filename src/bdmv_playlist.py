@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import re
 import struct
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
+from pathlib import PurePosixPath
+
+_DISC_STREAM_RE = re.compile(r"^(.*/BDMV)/STREAM/[^/]+\.m2ts$", re.IGNORECASE)
 
 
 def playlist_clips(data: bytes) -> list[tuple[str, int]]:
@@ -41,3 +45,34 @@ def main_feature_clips(playlists: Iterable[bytes]) -> set[str]:
         if sum(ticks for _, ticks in clips) > sum(ticks for _, ticks in best):
             best = clips
     return {clip_id for clip_id, _ in best}
+
+
+def resolve_main_feature(
+    path: str,
+    size: int,
+    *,
+    list_files: Callable[[str], Iterable[tuple[str, int]]],
+    read_file: Callable[[str], bytes],
+) -> tuple[str, int] | None:
+    """Return the (path, size) of the video to probe, given the largest one found.
+
+    On a disc, the largest stream can belong to a bonus feature, so only the
+    clips of the longest playlist can speak for the movie. Returns None if no
+    playlist identifies them. A video that isn't part of a disc is returned
+    as it is.
+    """
+    match = _DISC_STREAM_RE.match(path)
+    if match is None:
+        return path, size
+    disc = match.group(1)
+    clips = main_feature_clips(
+        read_file(entry)
+        for entry, _ in list_files(f"{disc}/PLAYLIST/")
+        if entry.lower().endswith(".mpls")
+    )
+    streams = [
+        (entry, entry_size)
+        for entry, entry_size in list_files(f"{disc}/STREAM/")
+        if entry.lower().endswith(".m2ts") and PurePosixPath(entry).stem in clips
+    ]
+    return max(streams, key=lambda stream: stream[1], default=None)

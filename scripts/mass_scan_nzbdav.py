@@ -26,7 +26,8 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from bdmv_probe import classify_ffprobe_output  # noqa: E402
+from bdmv_playlist import resolve_main_feature  # noqa: E402
+from bdmv_probe import REASON_NO_MAIN_FEATURE, classify_ffprobe_output  # noqa: E402
 from sparse_udf import (  # noqa: E402
     HttpRangeReader,
     RangeResponse,
@@ -343,6 +344,10 @@ def scan_movie(
     try:
         local_video = find_local_media(scan_path)
         if local_video is not None:
+            local_video = local_main_feature(local_video)
+            if local_video is None:
+                output.update({"verdict": "unknown", "reason": REASON_NO_MAIN_FEATURE})
+                return output
             output.update(
                 {
                     "video_path": str(local_video["path"]),
@@ -363,6 +368,10 @@ def scan_movie(
             )
         if not video:
             output.update({"verdict": "unknown", "reason": "no_video_file_found"})
+            return output
+        video = remote_main_feature(base_url, auth_header, video)
+        if video is None:
+            output.update({"verdict": "unknown", "reason": REASON_NO_MAIN_FEATURE})
             return output
         stream_url = join_url(base_url, video["path"])
         if str(video["path"]).lower().endswith(".iso"):
@@ -435,7 +444,12 @@ def scan_movie(
             return output
         classification = classify_ffprobe_output(proc.stdout)
         if classification.reason == "profile_7_el_type_unknown":
-            rpu = classify_rpu(stream_url, auth_header, timeout=timeout)
+            rpu = classify_rpu(
+                stream_url,
+                auth_header,
+                timeout=timeout,
+                video_ordinal=rpu_video_ordinal(proc.stdout),
+            )
             if rpu:
                 output.update(
                     {
@@ -500,6 +514,51 @@ def find_largest_video(
     return best
 
 
+def remote_main_feature(
+    base_url: str, auth_header: str, video: dict[str, object]
+) -> dict[str, object] | None:
+    def list_files(directory: str) -> list[tuple[str, int]]:
+        return [
+            (entry["path"], int(entry["size"]))
+            for entry in propfind(base_url, auth_header, directory, depth="1")
+        ]
+
+    def read_file(path: str) -> bytes:
+        request = urllib.request.Request(
+            join_url(base_url, path), headers={"Authorization": auth_header}
+        )
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return response.read()
+
+    feature = resolve_main_feature(
+        str(video["path"]),
+        int(video["size"]),
+        list_files=list_files,
+        read_file=read_file,
+    )
+    return {"path": feature[0], "size": feature[1]} if feature else None
+
+
+def local_main_feature(video: dict[str, object]) -> dict[str, object] | None:
+    def list_files(directory: str) -> list[tuple[str, int]]:
+        path = Path(directory)
+        if not path.is_dir():
+            return []
+        return [
+            (str(entry), entry.stat().st_size)
+            for entry in path.iterdir()
+            if entry.is_file()
+        ]
+
+    feature = resolve_main_feature(
+        str(video["path"]),
+        int(video["size"]),
+        list_files=list_files,
+        read_file=lambda path: Path(path).read_bytes(),
+    )
+    return {"path": Path(feature[0]), "size": feature[1]} if feature else None
+
+
 def find_local_media(scan_path: str) -> dict[str, object] | None:
     relative = scan_path.replace("/content/", "", 1).strip("/")
     for root in LOCAL_COMPLETED_ROOTS:
@@ -526,8 +585,13 @@ def find_largest_local_video(root: Path) -> dict[str, object] | None:
     return best
 
 
+def rpu_video_ordinal(ffprobe_output: str) -> int:
+    """Return which video stream carries the RPU: the enhancement layer if separate."""
+    return next(iter(enhancement_video_ordinals(json.loads(ffprobe_output))), 0)
+
+
 def classify_rpu(
-    stream_url: str, auth_header: str, *, timeout: int
+    stream_url: str, auth_header: str, *, timeout: int, video_ordinal: int = 0
 ) -> dict[str, str] | None:
     with tempfile.TemporaryDirectory() as temp_dir:
         rpu_path = Path(temp_dir) / "rpu.bin"
@@ -542,7 +606,7 @@ def classify_rpu(
                 "-i",
                 stream_url,
                 "-map",
-                "0:v:0",
+                f"0:v:{video_ordinal}",
                 "-c",
                 "copy",
                 "-frames:v",

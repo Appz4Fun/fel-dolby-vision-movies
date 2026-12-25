@@ -4,7 +4,9 @@ import subprocess
 import httpx
 import pytest
 
+import bdmv_playlist
 import bdmv_probe
+from test_sparse_udf import make_playlist
 
 _PROPFIND_XML = """<?xml version="1.0"?>
 <d:multistatus xmlns:d="DAV:">
@@ -22,6 +24,56 @@ _PROPFIND_XML = """<?xml version="1.0"?>
   </d:response>
 </d:multistatus>
 """
+
+
+_PLAYLIST_XML = """<d:multistatus xmlns:d="DAV:"><d:response>
+  <d:href>/content/Movie/BDMV/PLAYLIST/00800.mpls</d:href>
+</d:response></d:multistatus>"""
+
+
+def _disc(request: httpx.Request, clip: str = "00002") -> httpx.Response:
+    """Serve a disc whose longest playlist plays `clip`."""
+    if request.method == "GET":
+        assert request.url.path == "/content/Movie/BDMV/PLAYLIST/00800.mpls"
+        return httpx.Response(200, content=make_playlist((clip, 0, 45_000)))
+    if request.url.path.endswith("/PLAYLIST"):
+        return httpx.Response(207, text=_PLAYLIST_XML)
+    return httpx.Response(207, text=_PROPFIND_XML)
+
+
+def _finds_fel(command, **_kwargs):
+    side_data = [{"dv_profile": 7, "el_type": "FEL"}]
+    output = json.dumps({"streams": [{"side_data_list": side_data}]})
+    return subprocess.CompletedProcess(command, 0, stdout=output, stderr="")
+
+
+def test_probe_bdmv_reads_the_main_feature_and_not_the_largest_stream():
+    client = httpx.Client(
+        transport=httpx.MockTransport(lambda request: _disc(request, "00001"))
+    )
+
+    result = bdmv_probe.probe_bdmv(
+        "http://nzbdav.example/content", client=client, runner=_finds_fel
+    )
+
+    assert result.verdict == "fel"
+    assert result.m2ts_path == "/content/Movie/BDMV/STREAM/00001.m2ts"
+    assert result.m2ts_size_bytes == 1200
+
+
+def test_probe_bdmv_gives_no_answer_without_a_playlist():
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/PLAYLIST"):
+            return httpx.Response(404)
+        return _disc(request)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+
+    result = bdmv_probe.probe_bdmv(
+        "http://nzbdav.example/content", client=client, runner=_finds_fel
+    )
+
+    assert (result.verdict, result.reason) == ("unknown", "main_feature_unknown")
 
 
 def test_parse_propfind_files_picks_largest_m2ts():
@@ -243,22 +295,32 @@ def test_classify_ffprobe_json_handles_side_data_without_profile_keys():
     assert result.reason == "dolby_vision_profile_unknown"
 
 
-@pytest.mark.parametrize(
-    ("text", "verdict", "reason"),
-    [
-        ("Profile 7 full enhancement layer", "fel", "profile_7_fel"),
-        ("Profile 7 minimal enhancement layer", "not_fel", "profile_7_mel"),
-        ("Profile 7", "unknown", "profile_7_el_type_unknown"),
-        ('{"profile": 5}', "not_fel", "not_profile_7"),
-        ('{"dv_profile": 5}', "not_fel", "not_profile_7"),
-        ("plain ffprobe output", "unknown", "dolby_vision_profile_unknown"),
-    ],
-)
-def test_classify_ffprobe_text_fallbacks(text, verdict, reason):
+@pytest.mark.parametrize("text", ["Profile 7 FEL", '{"streams": [', "[]"])
+def test_classify_ffprobe_output_that_is_not_json_is_unknown(text):
     result = bdmv_probe.classify_ffprobe_output(text)
 
-    assert result.verdict == verdict
-    assert result.reason == reason
+    assert (result.verdict, result.reason) == ("unknown", "ffprobe_output_unreadable")
+
+
+def test_a_track_title_never_decides():
+    output = json.dumps(
+        {
+            "streams": [
+                {
+                    "codec_type": "video",
+                    "codec_name": "hevc",
+                    "tags": {"title": 'Dolby Vision Profile 7 FEL, "profile": 8'},
+                }
+            ]
+        }
+    )
+
+    result = bdmv_probe.classify_ffprobe_output(output)
+
+    assert (result.verdict, result.reason) == (
+        "unknown",
+        "dolby_vision_profile_unknown",
+    )
 
 
 def test_classify_ffprobe_json_unknown_from_bdmv_dual_hevc_topology_alone():
@@ -352,9 +414,8 @@ def test_probe_bdmv_uses_propfind_and_ffprobe_with_auth_header():
 
     def handler(request: httpx.Request) -> httpx.Response:
         requests.append(request)
-        assert request.method == "PROPFIND"
         assert request.headers["authorization"].startswith("Basic ")
-        return httpx.Response(207, text=_PROPFIND_XML)
+        return _disc(request)
 
     commands: list[list[str]] = []
 
@@ -405,7 +466,7 @@ def test_probe_bdmv_uses_api_key_header_without_basic_auth():
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.headers["x-api-key"] == "server-key"
         assert "authorization" not in request.headers
-        return httpx.Response(207, text=_PROPFIND_XML)
+        return _disc(request)
 
     def runner(command, **kwargs):
         header_arg = command[command.index("-headers") + 1]
@@ -458,11 +519,7 @@ def test_probe_bdmv_raises_when_propfind_has_no_m2ts():
 
 
 def test_probe_bdmv_reports_ffprobe_failure():
-    client = httpx.Client(
-        transport=httpx.MockTransport(
-            lambda request: httpx.Response(207, text=_PROPFIND_XML)
-        )
-    )
+    client = httpx.Client(transport=httpx.MockTransport(_disc))
 
     def runner(command, **kwargs):
         return subprocess.CompletedProcess(command, 1, stdout="", stderr="bad stream")
@@ -477,11 +534,7 @@ def test_probe_bdmv_reports_ffprobe_failure():
 
 
 def test_probe_bdmv_reports_ffprobe_failure_without_output():
-    client = httpx.Client(
-        transport=httpx.MockTransport(
-            lambda request: httpx.Response(207, text=_PROPFIND_XML)
-        )
-    )
+    client = httpx.Client(transport=httpx.MockTransport(_disc))
 
     def runner(command, **kwargs):
         return subprocess.CompletedProcess(command, 2, stdout="", stderr="")
@@ -501,22 +554,18 @@ def test_probe_bdmv_closes_auto_created_client(monkeypatch):
             pass
 
         def request(self, method, url, headers):
-            return httpx.Response(
-                207, text=_PROPFIND_XML, request=httpx.Request(method, url)
-            )
+            request = httpx.Request(method, url)
+            response = _disc(request)
+            response.request = request
+            return response
 
         def close(self):
             nonlocal closed
             closed = True
 
-    def runner(command, **kwargs):
-        return subprocess.CompletedProcess(
-            command, 0, stdout="Profile 7 FEL", stderr=""
-        )
-
     monkeypatch.setattr(bdmv_probe.httpx, "Client", FakeClient)
 
-    result = bdmv_probe.probe_bdmv("http://nzbdav.example/content", runner=runner)
+    result = bdmv_probe.probe_bdmv("http://nzbdav.example/content", runner=_finds_fel)
 
     assert result.verdict == "fel"
     assert closed is True
@@ -571,3 +620,11 @@ def test_main_prints_text_and_returns_success(monkeypatch, capsys):
     output = capsys.readouterr().out
     assert "fel: profile_7_fel" in output
     assert "m2ts: /content/movie/00001.m2ts (1 bytes)" in output
+
+
+def test_a_video_outside_a_disc_is_its_own_main_feature():
+    feature = bdmv_playlist.resolve_main_feature(
+        "/content/Movie/movie.m2ts", 5, list_files=list, read_file=bytes
+    )
+
+    assert feature == ("/content/Movie/movie.m2ts", 5)

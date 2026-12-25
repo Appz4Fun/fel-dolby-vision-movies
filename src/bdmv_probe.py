@@ -12,11 +12,14 @@ from xml.etree import ElementTree
 
 import httpx
 
+from bdmv_playlist import resolve_main_feature
 
 VERDICT_FEL = "fel"
 VERDICT_NOT_FEL = "not_fel"
 VERDICT_UNKNOWN = "unknown"
 REASON_PROBE_TIMEOUT = "ffprobe_timeout"
+REASON_PROBE_FAILED = "ffprobe_failed"
+REASON_NO_MAIN_FEATURE = "main_feature_unknown"
 
 
 @dataclass(frozen=True)
@@ -127,6 +130,42 @@ def probe_bdmv(
         if m2ts is None:
             raise RuntimeError(f"No .m2ts files found under {path}")
 
+        def list_files(directory: str) -> list[tuple[str, int]]:
+            listing = http.request(
+                "PROPFIND",
+                join_webdav_url(webdav_url, directory),
+                headers={"Depth": "1", **headers},
+            )
+            if listing.status_code == 404:
+                return []
+            listing.raise_for_status()
+            return [
+                (file.path, file.size_bytes)
+                for file in parse_propfind_files(listing.text)
+            ]
+
+        def read_file(file_path: str) -> bytes:
+            content = http.request(
+                "GET", join_webdav_url(webdav_url, file_path), headers=headers
+            )
+            content.raise_for_status()
+            return content.content
+
+        feature = resolve_main_feature(
+            m2ts.path, m2ts.size_bytes, list_files=list_files, read_file=read_file
+        )
+        if feature is None:
+            return BdmvProbeResult(
+                verdict=VERDICT_UNKNOWN,
+                reason=REASON_NO_MAIN_FEATURE,
+                webdav_url=webdav_url,
+                m2ts_path="",
+                m2ts_size_bytes=0,
+                stream_url="",
+                summary="No playlist identifies the main feature",
+            )
+        m2ts = WebDavFile(feature[0], _file_name_from_href(feature[0]), feature[1])
+
         stream_url = join_webdav_url(webdav_url, m2ts.path)
         try:
             ffprobe = runner(
@@ -150,7 +189,7 @@ def probe_bdmv(
         if ffprobe.returncode != 0:
             return BdmvProbeResult(
                 verdict=VERDICT_UNKNOWN,
-                reason="ffprobe_failed",
+                reason=REASON_PROBE_FAILED,
                 webdav_url=webdav_url,
                 m2ts_path=m2ts.path,
                 m2ts_size_bytes=m2ts.size_bytes,
@@ -192,20 +231,24 @@ def classify_ffprobe_output(text: str) -> ProbeClassification:
     try:
         payload = json.loads(text)
     except json.JSONDecodeError:
-        return _classify_text(text)
+        payload = None
+    if not isinstance(payload, dict):
+        return ProbeClassification(
+            VERDICT_UNKNOWN, "ffprobe_output_unreadable", text.strip()
+        )
 
     streams = [
         stream for stream in payload.get("streams", []) if isinstance(stream, dict)
     ]
 
-    stream_summaries: list[str] = []
+    other_profile = False
     for stream in streams:
-        stream_summaries.append(json.dumps(stream, sort_keys=True))
         for side_data in stream.get("side_data_list", []):
             if not isinstance(side_data, dict):
                 continue
             profile = _first_present_int(side_data, "dv_profile", "profile")
             if profile != 7:
+                other_profile = other_profile or profile in {5, 8}
                 continue
             el_type = str(
                 side_data.get("el_type") or side_data.get("dv_el_type") or ""
@@ -251,12 +294,19 @@ def classify_ffprobe_output(text: str) -> ProbeClassification:
             _summarize_json(payload),
         )
 
-    return _classify_text("\n".join(stream_summaries) or text)
+    # Only the side data counts. A track title can say anything, such as "FEL".
+    if other_profile:
+        return ProbeClassification(
+            VERDICT_NOT_FEL, "not_profile_7", _summarize_json(payload)
+        )
+    return ProbeClassification(
+        VERDICT_UNKNOWN, "dolby_vision_profile_unknown", _summarize_json(payload)
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Probe the largest BDMV .m2ts exposed over NZBDav/WebDAV with ffprobe."
+        description="Probe the main feature of a BDMV exposed over NZBDav/WebDAV with ffprobe."
     )
     parser.add_argument(
         "--webdav-url",
@@ -293,32 +343,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"m2ts: {result.m2ts_path} ({result.m2ts_size_bytes} bytes)")
         print(f"stream: {result.stream_url}")
     return 0 if result.verdict != VERDICT_UNKNOWN else 1
-
-
-def _classify_text(text: str) -> ProbeClassification:
-    lowered = text.lower()
-    if (
-        'profile": 7' in lowered
-        or 'dv_profile": 7' in lowered
-        or "profile 7" in lowered
-    ):
-        if "fel" in lowered or "full enhancement layer" in lowered:
-            return ProbeClassification(VERDICT_FEL, "profile_7_fel", text.strip())
-        if "mel" in lowered or "minimal enhancement layer" in lowered:
-            return ProbeClassification(VERDICT_NOT_FEL, "profile_7_mel", text.strip())
-        return ProbeClassification(
-            VERDICT_UNKNOWN, "profile_7_el_type_unknown", text.strip()
-        )
-    if (
-        'profile": 5' in lowered
-        or 'dv_profile": 5' in lowered
-        or 'profile": 8' in lowered
-        or 'dv_profile": 8' in lowered
-    ):
-        return ProbeClassification(VERDICT_NOT_FEL, "not_profile_7", text.strip())
-    return ProbeClassification(
-        VERDICT_UNKNOWN, "dolby_vision_profile_unknown", text.strip()
-    )
 
 
 def _format_ffmpeg_headers(headers: dict[str, str]) -> str:

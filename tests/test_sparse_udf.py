@@ -29,7 +29,12 @@ from sparse_udf import (
 def make_playlist(*clips: tuple[str, int, int]) -> bytes:
     items = b""
     for clip_id, time_in, time_out in clips:
-        item = clip_id.encode() + b"M2TS" + b"\0" * 3 + struct.pack(">II", time_in, time_out)
+        item = (
+            clip_id.encode()
+            + b"M2TS"
+            + b"\0" * 3
+            + struct.pack(">II", time_in, time_out)
+        )
         items += struct.pack(">H", len(item)) + item
     header = b"MPLS0300" + struct.pack(">I", 40) + b"\0" * 28
     return header + struct.pack(">IHHH", len(items) + 6, 0, len(clips), 0) + items
