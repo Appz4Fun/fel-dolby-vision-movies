@@ -188,6 +188,10 @@ def test_discover_only_submits_nothing(scan):
     assert row["status"] == "pending"
     assert candidates == {DISC: "discovered", REMUX: "discovered"}
 
+    services.releases = []
+    row, _ = scan(remux_scan, services, {}, "--discover-only")
+    assert row["status"] == "pending", "a later run can still find something"
+
 
 @pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
 def test_a_wrong_nzbdav_key_stops_the_run(scan, script):
@@ -365,6 +369,28 @@ def test_an_unreachable_nzb_link_is_a_problem_of_that_release(error):
 
     reason = bdmv_scan.submit_candidate(_client(hydra), ENV, candidate)
     assert reason == "nzb_download_failed"
+
+
+@pytest.mark.parametrize("script", [bdmv_scan, remux_scan])
+def test_an_unreadable_release_does_not_hide_another_that_arrived(scan, script):
+    answers = {OTHER: ("unknown", "ffprobe_failed"), DISC: ("fel", "rpu")}
+
+    row, _ = scan(script, Services([OTHER, DISC], history=[OTHER, DISC]), answers)
+
+    assert (row["status"], row["candidate"]) == ("fel", DISC)
+
+
+def test_a_tv_show_in_nzbdav_is_not_the_movie():
+    slots = [
+        {"name": "The.Flash.2014.S01E01.1080p.WEB-A"},
+        {"name": "The.Flash.2014.S01.2160p.UHD.BluRay-A"},
+    ]
+    movie = "The.Flash.2023.2160p.UHD.BluRay-A"
+
+    found = bdmv_scan.find_candidates(
+        _client(Services([movie])), ENV, "The Flash", {"bdmv"}, slots
+    )
+    assert [candidate["title"] for candidate in found] == [movie]
 
 
 def test_a_long_retry_after_is_not_waited_out(monkeypatch):

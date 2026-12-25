@@ -16,6 +16,8 @@ _LETTERS = str.maketrans(
 _NOT_FROM_A_DISC = {"web", "webdl", "webrip", "hdrip", "hdtv", "bdrip", "brrip"}
 _NOT_FROM_A_DISC |= {"x264", "x265", "av1", "encode", "1080p", "720p", "uhdrip"}
 _ENCODE = re.compile(r"\b([hx] ?26[45]|(8|10) ?bit|rip)\b")
+# A TV show can have the title of a movie, and even its year.
+_SEASON = re.compile(r"season|s\d{1,2}(e\d+)*")
 
 
 class AmbiguousTitle(Exception):
@@ -52,7 +54,8 @@ def same_movie(title: str, release: str) -> bool:
     "It.Follows.2014", and one movie would get another one's verdict.
     """
     release_title, release_year = title_and_year(release)
-    if not release_year:
+    tags = words(release)[len(release_title) + 1 :]
+    if not release_year or any(_SEASON.fullmatch(tag) for tag in tags):
         return False
     # The title may have no year, or end in a number that looks like one.
     return title_and_year(title) == (release_title, release_year) or (

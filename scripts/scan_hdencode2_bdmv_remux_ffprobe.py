@@ -102,7 +102,7 @@ def process_row(
         )
     except AmbiguousTitle as exc:
         return base_result(row_index, title, status="skipped", reason=str(exc))
-    if not candidates:
+    if not candidates and not args.discover_only:
         return base_result(
             row_index, title, status="exhausted", reason="no_hydra_candidates"
         )
@@ -134,6 +134,7 @@ def process_row(
 
     attempted: list[str] = []
     retry_reason = ""
+    unreadable: dict[str, str] | None = None
 
     def result(status: str, reason: str, **fields: str) -> dict[str, str]:
         return base_result(
@@ -155,6 +156,9 @@ def process_row(
         queue, history = nzbdav_slots(client, env)
         slot = find_slot(queue + history, name)
         if slot is None:
+            if unreadable:
+                # Another release would only be one more download to fail the same way.
+                return unreadable
             wait_queue_empty(client, env, args.poll_interval, args.wait_timeout)
             refused = submit_candidate(client, env, candidate)
             if refused:
@@ -208,9 +212,10 @@ def process_row(
             )
 
         if status == "retry":
-            # Another release would only be one more download to fail the same way.
-            return result("pending", judged["reason"], candidate=name)
+            unreadable = result("pending", judged["reason"], candidate=name)
 
+    if unreadable:
+        return unreadable
     if retry_reason:
         return result("pending", retry_reason)
     return result("exhausted", "all_2160p_bdmv_remux_candidates_failed_or_unprobeable")

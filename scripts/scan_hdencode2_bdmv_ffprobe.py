@@ -156,6 +156,7 @@ def process_row(
 
     attempted: list[str] = []
     retry_reason = ""
+    unreadable: dict[str, str] | None = None
 
     def result(status: str, reason: str, **fields: str) -> dict[str, str]:
         return base_result(
@@ -173,6 +174,9 @@ def process_row(
         queue, history = nzbdav_slots(client, env)
         slot = find_slot(queue + history, name)
         if slot is None:
+            if unreadable:
+                # Another release would only be one more download to fail the same way.
+                return unreadable
             retry_reason = submit_candidate(client, env, candidate)
             if not retry_reason:
                 return result("pending", "submitted_or_waiting", candidate=name)
@@ -198,9 +202,10 @@ def process_row(
             )
         # Any other answer, such as Profile 8, says nothing about the disc.
         if judged["reason"] not in FINAL_REASONS:
-            # Another release would only be one more download to fail the same way.
-            return result("pending", judged["reason"], candidate=name)
+            unreadable = result("pending", judged["reason"], candidate=name)
 
+    if unreadable:
+        return unreadable
     if retry_reason:
         return result("pending", retry_reason)
     return result("exhausted", "all_candidates_failed_or_not_exposed_bdmv")
