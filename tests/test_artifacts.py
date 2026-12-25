@@ -923,8 +923,9 @@ def test_write_artifacts_creates_new_nested_outputs_with_restrictive_umask(
     ] == ["Incoming"]
     assert stat.S_IMODE(review_path.stat().st_mode) == 0o644
     assert stat.S_IMODE(releases_path.stat().st_mode) == 0o644
-    assert stat.S_IMODE(review_path.parent.stat().st_mode) == 0o700
-    assert stat.S_IMODE(releases_path.parent.stat().st_mode) == 0o700
+    # Permission bits only: a set-group-ID parent, as on some CI runners, passes that bit on.
+    assert review_path.parent.stat().st_mode & 0o777 == 0o700
+    assert releases_path.parent.stat().st_mode & 0o777 == 0o700
 
 
 def test_stage_text_fchmod_failure_preserves_primary_when_cleanup_fails(
