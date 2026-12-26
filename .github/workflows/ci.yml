@@ -16,6 +16,9 @@ env:
 
 jobs:
   test:
+    concurrency:
+      group: ${{ github.ref == 'refs/heads/fix/isolated-replay' && 'historical-replay' || github.run_id }}
+      cancel-in-progress: false
     if: >-
       github.event_name != 'pull_request' || (
         github.event.pull_request.head.repo.full_name == github.repository && (
@@ -62,13 +65,23 @@ jobs:
             echo "benchmark is not implemented yet"
           fi
 
+      - name: Restore historical votes
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/fix/isolated-replay'
+        uses: actions/cache/restore@v4
+        with:
+          path: fel-votes.json
+          key: replay-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: replay-${{ github.sha }}-
       - name: Read-only catalog replay
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/audit/older-ccff1c'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/fix/isolated-replay'
         timeout-minutes: 300
         env:
-          FEL_AI_PROVIDER: anthropic
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: |
-          set -euo pipefail
-          uv run --with-requirements requirements-dev.txt python -u scripts/recheck.py --live
+          AUDIT_ANTHROPIC_API_KEY: ${{ secrets.AUDIT_ANTHROPIC_API_KEY }}
+          AUDIT_OPENAI_API_KEY: ${{ secrets.AUDIT_OPENAI_API_KEY }}
+        run: uv run --with-requirements requirements-dev.txt python -u scripts/recheck.py --live
+      - name: Save completed historical votes even after a provider failure
+        if: always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/fix/isolated-replay' && hashFiles('fel-votes.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: fel-votes.json
+          key: replay-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
