@@ -49,6 +49,18 @@ Use Python 3.13, `uv` and `just`. Run `just --list` for recipes. They set
 - For parser changes, write mocked HTML tests first where practical. Include
   adjacent titles, false positives, malformed input, audio and output artifacts.
 
+## Code Review Rules
+
+- Flag releases that lack evidence for the exact title or treat MEL, generic
+  DV or REMUX as proof of FEL. Flag any new hybrid or disc link on a hybrid.
+  Changes to `tests/fixtures/maintainer_attestations.json` need explicit
+  maintainer approval. Check the quoted evidence against the source.
+- Flag comparisons of bare TMDB IDs across movies and TV. Use nonempty
+  `FelRelease.tmdb_identity` values so unrelated works cannot merge.
+- Flag AI publication paths that skip evidence checks or required reviews,
+  add candidates during review, or publish after a reviewer fails. Require
+  mocked regression tests for changes to these paths.
+
 ## Catalog and publishing
 
 - Preserve `FelRelease` enrichment in `src/models.py`, including IDs, media type,
