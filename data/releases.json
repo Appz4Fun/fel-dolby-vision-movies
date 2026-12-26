@@ -1,5 +1,32 @@
 [
   {
+    "movie_title": "Minions and Monsters",
+    "fel_confirmed": true,
+    "release_date": "2026-06-24",
+    "studio": "Universal Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "1315772",
+    "media_type": "movie",
+    "imdb_id": "tt32890033",
+    "poster_path": "data/posters/1315772.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1315772",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Minions and Monsters 2026 | BD FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Harry Potter HBP 2009 | (+23 T280/B280) | iTunes | HDR COMP | L1",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
+  },
+  {
     "movie_title": "Pressure",
     "fel_confirmed": true,
     "release_date": "2026-05-25",
@@ -368,8 +395,8 @@
         "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
       ]
     },
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "1198994",
     "media_type": "movie",
     "imdb_id": "tt8036976",
@@ -390,9 +417,9 @@
       "Italian"
     ],
     "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Send Help (2026) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "The Sum of All Fears 2002 | BD FEL | HDR COMP | sample | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Send Help 2026 | 0 | itunes | PLOT | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -602,8 +629,8 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "reddit",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "1228246",
     "media_type": "movie",
     "imdb_id": "tt30274401",
@@ -621,9 +648,9 @@
       "French (Canada)"
     ],
     "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Five Nights at Freddy's 2 [2025]",
-      "evidence_type": "reddit-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Five Nights at Freddys 2 2025 | BD-FEL | HDR COMP | sample | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Contagion 2011 | (+16 T0/B0) | MAX | HDR COMP | nits",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
@@ -2266,8 +2293,8 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=387117&page=16",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "1233413",
     "media_type": "movie",
     "imdb_id": "tt31193180",
@@ -2285,9 +2312,9 @@
       "Spanish"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=387117&page=16",
-      "quote": "Sinners (2025) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Transformers Age of Extinction 2014 | BD-FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Sinners 2025 | (+16) | itunes | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -3410,8 +3437,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://github.com/iammarxg/FEL",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "1100782",
     "media_type": "movie",
     "imdb_id": "tt29268110",
@@ -3435,9 +3462,9 @@
       "Thai"
     ],
     "fel_evidence": {
-      "source_url": "https://github.com/iammarxg/FEL",
-      "quote": "Smile 2 (2024) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Trolls World Tour (2020) | BD-FEL | L1 | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Smile 2 2024 | 0 | itunes | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -4175,8 +4202,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "codex-ai",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "519182",
     "media_type": "movie",
     "imdb_id": "tt7510222",
@@ -4194,9 +4221,9 @@
       "French"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Listed on 'List of Dolby Vision P7-FEL Films' as 'Despicable Me 4 [2024]'.",
-      "evidence_type": "ai-extracted",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Despicable Me 4 2024 | BD-FEL | nits | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Blue Beetle 2023 | (+24) | MAX | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -6495,8 +6522,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?page=7&t=360081",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "934433",
     "media_type": "movie",
     "imdb_id": "tt17663992",
@@ -6518,9 +6545,9 @@
       "Japanese"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?page=7&t=360081",
-      "quote": "Scream VI (2023) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "The Spy Who Dumped Me 2018 | BD FEL | HDR COMP | sample | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Scream VI 2023 | 0 | PMTP | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -7434,8 +7461,8 @@
         "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?p=20658059",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "882598",
     "media_type": "movie",
     "imdb_id": "tt15474916",
@@ -7457,9 +7484,9 @@
       "Japanese"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?p=20658059",
-      "quote": "Smile (2022) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Us 2019 | BD FEL | HDR COMP | sample | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Smile 2022 | 0 | PMTP | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -7563,8 +7590,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://github.com/iammarxg/FEL",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "829410",
     "media_type": "movie",
     "imdb_id": "tt14642626",
@@ -7580,9 +7607,9 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://github.com/iammarxg/FEL",
-      "quote": "Sick (2022) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Top Gun 1986 | BD-FEL | HDR COMP | heat | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Sick 2022 | (-24) | pcok | L1 | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -8326,8 +8353,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=170",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "675353",
     "media_type": "movie",
     "imdb_id": "tt12412888",
@@ -8351,9 +8378,9 @@
       "Thai"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=170",
-      "quote": "Sonic the Hedgehog 2 (2022) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "War of the Worlds 2005 | BD-FEL | HDR COMP | L1 | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Sonic the Hedgehog 2 2022 | 0 | PMTP | plot | small variation in 600nits cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -8544,8 +8571,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "codex-ai",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "763285",
     "media_type": "movie",
     "imdb_id": "tt4998632",
@@ -8563,9 +8590,9 @@
       "Spanish"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Listed on 'List of Dolby Vision P7-FEL Films' as 'Ambulance [2022]'.",
-      "evidence_type": "ai-extracted",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Ambulance 2022 | BD-FEL | nits | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | A Clockwork Orange 1971 | (0 L127/R127) | itunes | HDR COMP | L1 | invalid L6 metadata must be edited | Jumanji 1995 | not sure | FraMeSToR | L1 | Lot of blended shots",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -8666,8 +8693,8 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://github.com/iammarxg/FEL",
-    "source_label": "github",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "646385",
     "media_type": "movie",
     "imdb_id": "tt11245972",
@@ -8690,9 +8717,9 @@
       "Spanish"
     ],
     "fel_evidence": {
-      "source_url": "https://github.com/iammarxg/FEL",
-      "quote": "Scream [2022]",
-      "evidence_type": "github-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "The Secret Life of Pets 2 2019 | BD-FEL | nits | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Scream 2022 | 0 | pmtp | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-26T13:26:51.557530+00:00"
@@ -8833,8 +8860,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=164",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "438695",
     "media_type": "movie",
     "imdb_id": "tt6467266",
@@ -8852,9 +8879,9 @@
       "French (Canada)"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=164",
-      "quote": "Sing 2 (2021) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Sing 2 2021 | BD-FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Masters of the Universe 2026 | (+24) | amazon | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -9125,8 +9152,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=160",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "610253",
     "media_type": "movie",
     "imdb_id": "tt10665338",
@@ -9144,9 +9171,9 @@
       "Spanish"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=160",
-      "quote": "Halloween Kills (2021) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Halloween Kills 2021 | BD-FEL | nits | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Dont Worry Darling 2022 | (+14 T277/B277) | MA | HDR COMP | L1 | Use Movies Anywhere WEB-DL if you can",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -9530,6 +9557,33 @@
     "collected_at": "2026-05-23T00:01:49+00:00"
   },
   {
+    "movie_title": "Snake Eyes G I Joe Origins",
+    "fel_confirmed": true,
+    "release_date": "2021-07-21",
+    "studio": "Paramount Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "568620",
+    "media_type": "movie",
+    "imdb_id": "tt8404256",
+    "poster_path": "data/posters/568620.jpg",
+    "release_url": "https://www.themoviedb.org/movie/568620",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Van wilder 2002 | BD-FEL | HDR COMP | L1 | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Snake Eyes G I Joe Origins 2021 | 0 | pmtp | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
+  },
+  {
     "movie_title": "Belle",
     "fel_confirmed": true,
     "release_date": "2021-07-16",
@@ -9789,50 +9843,6 @@
       "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
       "quote": "A.Quiet.Place.Part.II.2020 | BD FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | 28.Years.Later.2025 | (+23) | itunes | plot | cmv4.0 bloc can be restored to the P7 RPU (workflow 2-3) | Furious.7.2015 | not sure | iTunes | HDR COMP | L1 | nits looks fine but HDR COMP different. and MDL mismatch",
       "evidence_type": "google-sheet-row",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T12:53:14+00:00"
-  },
-  {
-    "movie_title": "F9: The Fast Saga",
-    "fel_confirmed": true,
-    "release_date": "2021-05-19",
-    "studio": "Original Film",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DD+ 7.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-        "https://github.com/iammarxg/FEL",
-        "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-        "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
-      ]
-    },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "codex-ai",
-    "tmdb_id": "385128",
-    "media_type": "movie",
-    "imdb_id": "tt5433138",
-    "poster_path": "data/posters/385128.jpg",
-    "release_url": "https://www.themoviedb.org/movie/385128",
-    "bluray_url": "https://www.blu-ray.com/movies/F9-The-Fast-Saga-4K-Blu-ray/293962/",
-    "bluray_release_date": "2021-09-21",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10+"
-    ],
-    "audio_languages": [
-      "English",
-      "Spanish",
-      "French"
-    ],
-    "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Listed on 'List of Dolby Vision P7-FEL Films' as 'F9: The Fast Saga [2021]'.",
-      "evidence_type": "ai-extracted",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -10387,6 +10397,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-23T00:01:49+00:00"
+  },
+  {
+    "movie_title": "Scoob",
+    "fel_confirmed": true,
+    "release_date": "2020-07-08",
+    "studio": "Warner Animation Group",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "385103",
+    "media_type": "movie",
+    "imdb_id": "tt3152592",
+    "poster_path": "data/posters/385103.jpg",
+    "release_url": "https://www.themoviedb.org/movie/385103",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "The Princess Bride (1987) | BD-FEL | L1 | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Scoob 2020 | (+40 T276 B276) | MAX | HDR COMP | nits",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
   },
   {
     "movie_title": "Trolls World Tour",
@@ -13030,6 +13067,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Solo A Star Wars Story",
+    "fel_confirmed": true,
+    "release_date": "2018-05-15",
+    "studio": "Lucasfilm Ltd.",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "348350",
+    "media_type": "movie",
+    "imdb_id": "tt3778644",
+    "poster_path": "data/posters/348350.jpg",
+    "release_url": "https://www.themoviedb.org/movie/348350",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Varsity Blues 1999 | BD FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Solo A Star Wars Story 2018 | DSNP | L1",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
   },
   {
     "movie_title": "Higher Power",
@@ -16109,8 +16173,8 @@
         "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
       ]
     },
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "307081",
     "media_type": "movie",
     "imdb_id": "tt1798684",
@@ -16127,9 +16191,9 @@
       "Spanish"
     ],
     "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Southpaw (2015) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Warm Bodies (2013) | BD-FEL | L1 | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Southpaw 2015 | (-1) | Fandango | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -17681,8 +17745,8 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "codex-ai",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "109428",
     "media_type": "movie",
     "imdb_id": "tt1288558",
@@ -17698,9 +17762,9 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Listed on 'List of Dolby Vision P7-FEL Films' as 'Evil Dead [2013]'.",
-      "evidence_type": "ai-extracted",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Evil Dead (1981) | BD-FEL | HDR COMP | nits | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Caught Stealing 2025 | (+24) | itunes | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -19441,6 +19505,60 @@
     "collected_at": "2026-05-26T13:26:51.556270+00:00"
   },
   {
+    "movie_title": "Sherlock Holmes 2 GOS",
+    "fel_confirmed": true,
+    "release_date": "2011",
+    "studio": "Unknown",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "",
+    "media_type": "movie",
+    "imdb_id": "",
+    "poster_path": "",
+    "release_url": "",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "The Truman Show 1998 | BD-FEL | HDR COMP | L1 | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Sherlock Holmes 2 GOS 2011 | iTunes | HDR COMP | nits",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
+  },
+  {
+    "movie_title": "Little Fockers",
+    "fel_confirmed": true,
+    "release_date": "2010-12-21",
+    "studio": "Universal Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "39451",
+    "media_type": "movie",
+    "imdb_id": "tt0970866",
+    "poster_path": "data/posters/39451.jpg",
+    "release_url": "https://www.themoviedb.org/movie/39451",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Little Fockers 2010 | BD FEL | HDR COMP | sample | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Good Fortune 2025 | (-1) | itunes | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
+  },
+  {
     "movie_title": "TRON: Legacy",
     "fel_confirmed": true,
     "release_date": "2010-12-14",
@@ -20098,6 +20216,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "Sherlock Holmes",
+    "fel_confirmed": true,
+    "release_date": "2009-12-23",
+    "studio": "Warner Bros. Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "10528",
+    "media_type": "movie",
+    "imdb_id": "tt0988045",
+    "poster_path": "data/posters/10528.jpg",
+    "release_url": "https://www.themoviedb.org/movie/10528",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "They Live 1988 | BD-FEL | HDR COMP | heat | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Sherlock Holmes 2009 | (+92 t0/b0) | iTunes | HDR COMP | nits",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
   },
   {
     "movie_title": "Avatar",
@@ -21283,6 +21428,33 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Speed Racer",
+    "fel_confirmed": true,
+    "release_date": "2008-05-07",
+    "studio": "Warner Bros. Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "7459",
+    "media_type": "movie",
+    "imdb_id": "tt0811080",
+    "poster_path": "data/posters/7459.jpg",
+    "release_url": "https://www.themoviedb.org/movie/7459",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Waynes world 1992 | BD-FEL | HDR COMP | L1 | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Speed Racer 2008 | (-8) | itunes | PLOT | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
+  },
+  {
     "movie_title": "Iron Man",
     "fel_confirmed": true,
     "release_date": "2008-04-30",
@@ -22002,6 +22174,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:36:04+00:00"
+  },
+  {
+    "movie_title": "Spider-Man 3",
+    "fel_confirmed": true,
+    "release_date": "2007-05-01",
+    "studio": "Laura Ziskin Productions",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "559",
+    "media_type": "movie",
+    "imdb_id": "tt0413300",
+    "poster_path": "data/posters/559.jpg",
+    "release_url": "https://www.themoviedb.org/movie/559",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Zodiac 2007 | BD-FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Spider-Man 3 2007 | FraMeSToR | L1 | FraMeSToR incorrect L5",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
   },
   {
     "movie_title": "Shooter",
@@ -22939,8 +23138,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "10476",
     "media_type": "movie",
     "imdb_id": "tt0410097",
@@ -22957,9 +23156,9 @@
       "French"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Hustle & Flow (2005) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Hustle And Flow 2005 | BD-FEL | nits | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Elysium 2013 | (+24 T280/B280) | iTunes | L1 | MDL mismatch",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -23364,8 +23563,8 @@
         "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
       ]
     },
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "693",
     "media_type": "movie",
     "imdb_id": "tt0290002",
@@ -23381,9 +23580,9 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Meet the Fockers (2004) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Meet the Fockers 2004 | BD FEL | HDR COMP | sample | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Harry Potter COS 2002 | (+24 T280/B280) | iTunes | HDR COMP | L1",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -24008,6 +24207,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "Spider-Man 2",
+    "fel_confirmed": true,
+    "release_date": "2004-06-25",
+    "studio": "Marvel Enterprises",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "558",
+    "media_type": "movie",
+    "imdb_id": "tt0316654",
+    "poster_path": "data/posters/558.jpg",
+    "release_url": "https://www.themoviedb.org/movie/558",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Wind River 2017 | BD-FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Spider-Man 2 2004 | L1",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
   },
   {
     "movie_title": "Mean Girls",
@@ -25057,6 +25283,33 @@
     "collected_at": "2026-05-26T13:26:54.549021+00:00"
   },
   {
+    "movie_title": "Signs",
+    "fel_confirmed": true,
+    "release_date": "2002-08-02",
+    "studio": "Touchstone Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "2675",
+    "media_type": "movie",
+    "imdb_id": "tt0286106",
+    "poster_path": "data/posters/2675.jpg",
+    "release_url": "https://www.themoviedb.org/movie/2675",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Top Secret 1984 | BD-FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Signs 2002 | (-144 T42 B42) | iTunes | HDR COMP | nits",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
+  },
+  {
     "movie_title": "K-19: The Widowmaker",
     "fel_confirmed": true,
     "release_date": "2002-07-19",
@@ -25707,7 +25960,7 @@
       ]
     },
     "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
-    "source_label": "codex-ai",
+    "source_label": "google-sheet",
     "tmdb_id": "453",
     "media_type": "movie",
     "imdb_id": "tt0268978",
@@ -25725,8 +25978,8 @@
     ],
     "fel_evidence": {
       "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
-      "quote": "Note states it can only be played on a FEL device and cannot be converted to P8 without baking FEL into BL; comparison listed as HDR COMP/sample.",
-      "evidence_type": "ai-extracted",
+      "quote": "A Beautiful Mind 2001 | BD FEL | HDR COMP | sample | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | 2012 2009 | iTunes | L1 | Dunkirk 2017 +65 variable L5 | probably ok | itunes | HDR COMP | nits | L5 edits https://justpaste it/awje9",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -25980,6 +26233,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "The Fast and the Furious",
+    "fel_confirmed": true,
+    "release_date": "2001-06-22",
+    "studio": "Ardustry Entertainment",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "9799",
+    "media_type": "movie",
+    "imdb_id": "tt0232500",
+    "poster_path": "data/posters/9799.jpg",
+    "release_url": "https://www.themoviedb.org/movie/9799",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "The Fast and the Furious 2001 | BD FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Pirates of the Caribbean WE 2007 | iTunes | L1",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
   },
   {
     "movie_title": "Lara Croft: Tomb Raider",
@@ -27395,8 +27675,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://github.com/iammarxg/FEL",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "2668",
     "media_type": "movie",
     "imdb_id": "tt0162661",
@@ -27415,9 +27695,9 @@
       "Japanese"
     ],
     "fel_evidence": {
-      "source_url": "https://github.com/iammarxg/FEL",
-      "quote": "Sleepy Hollow (1999) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Transformers the last knight 2017 | BD-FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Sleepy Hollow 1999 | 0 | PMTP | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -28575,8 +28855,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "8688",
     "media_type": "movie",
     "imdb_id": "tt0120832",
@@ -28592,9 +28872,9 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
-      "quote": "Snake Eyes (1998) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Valerian and the City of a Thousand Planets 2017 | BD FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Snake Eyes 1998 | (+24) | PMTP | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -28710,8 +28990,8 @@
         "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
       ]
     },
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "11551",
     "media_type": "movie",
     "imdb_id": "tt0122718",
@@ -28727,9 +29007,9 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Small Soldiers (1998) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Transporter 3 2008 | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Small Soldiers 1998 | 0 | itunes | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -29259,8 +29539,8 @@
         "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=165",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "4233",
     "media_type": "movie",
     "imdb_id": "tt0120082",
@@ -29281,9 +29561,9 @@
       "Japanese"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=165",
-      "quote": "Scream 2 (1997) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "The Saint 1997 | BD FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Scream 2 1997 | 0 | pmtp | plot | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -29996,6 +30276,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Sleepers",
+    "fel_confirmed": true,
+    "release_date": "1996-10-18",
+    "studio": "Propaganda Films",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "819",
+    "media_type": "movie",
+    "imdb_id": "tt0117665",
+    "poster_path": "data/posters/819.jpg",
+    "release_url": "https://www.themoviedb.org/movie/819",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Transformers Dark of the Moon 2011 | BD-FEL | HDR COMP | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Sleepers 1996 | 0 | itunes | PLOT | cmv4 0 bloc can be restored to the P7 RPU (workflow 2-3)",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
   },
   {
     "movie_title": "Bound",
@@ -51865,6 +52172,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Singin in the Rain",
+    "fel_confirmed": true,
+    "release_date": "1952-04-10",
+    "studio": "Metro-Goldwyn-Mayer",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "872",
+    "media_type": "movie",
+    "imdb_id": "tt0045152",
+    "poster_path": "data/posters/872.jpg",
+    "release_url": "https://www.themoviedb.org/movie/872",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Trading Places_1983 | BD FEL | HDR COMP | L1 | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Singin in the Rain 1952 | ( 0 R440 L440 ) | MAX | HDR COMP | nits",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T03:30:30+00:00"
   },
   {
     "movie_title": "Alice in Wonderland",
