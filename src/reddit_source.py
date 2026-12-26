@@ -10,7 +10,12 @@ false positives.
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import html
 from html.parser import HTMLParser
+import json
+import os
+from bs4 import BeautifulSoup
+from fetcher import Fetcher
 import re
 
 from models import FelEvidence, FelRelease
@@ -148,3 +153,68 @@ def _split_list_line(candidate: str) -> list[tuple[str, str]]:
     if position != len(candidate):
         return []
     return segments
+
+
+MASTER_URL = "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
+MIN_FILMS = (
+    1220  # Reviewed post dated 2026-11-24. Investigate reductions before lowering.
+)
+
+
+def _post_items(text: str, mode: str) -> list[str]:
+    if mode == "json":
+        post = json.loads(text)[0]["data"]["children"][0]["data"]
+        if post["id"] != "1j3lgw2":
+            return []
+        text = html.unescape(post["selftext_html"])
+        selector = "ol > li"
+    elif mode == "old":
+        selector = '[data-fullname="t3_1j3lgw2"] .usertext-body ol > li'
+    else:
+        selector = 'shreddit-post[id="t3_1j3lgw2"] [slot="text-body"] ol > li'
+    soup = BeautifulSoup(text, "html.parser")
+    return [item.get_text(" ", strip=True) for item in soup.select(selector)]
+
+
+def fetch_master_list(client: Fetcher) -> list[FelRelease]:
+    """Trust only numbered items in the approved post, never discussion replies."""
+    modern = MASTER_URL.replace("old.", "www.")
+    minimum = max(MIN_FILMS, int(os.getenv("FEL_REDDIT_MINIMUM") or "0"))
+    for mode, url in (
+        ("old", MASTER_URL),
+        ("www", modern),
+        ("json", modern + ".json?limit=1"),
+    ):
+        try:
+            items = _post_items(client.fetch(url).text, mode)
+        except (RuntimeError, ValueError, KeyError, TypeError, IndexError) as exc:
+            print(f"CoreElecOS {mode} failed ({type(exc).__name__})")
+            continue
+        rows = {}
+        valid = 0
+        collected = datetime.now(timezone.utc).isoformat()
+        for item in items:
+            match = re.fullmatch(r"([^\[\]]+?)\s+\[((?:19|20)\d{2})\]", item)
+            if not match or _MEL_RE.search(item):
+                continue
+            name, year = match.groups()
+            title = normalize_fel_title(name)
+            if title:
+                valid += 1
+                rows[title.casefold(), year] = FelRelease(
+                    movie_title=name,
+                    release_date=year,
+                    fel_evidence=FelEvidence(
+                        source_url=MASTER_URL, quote=item, evidence_type="reddit-list"
+                    ),
+                    source_label="reddit",
+                    collected_at=collected,
+                )
+        complete = len(rows) == len(items) and len(rows) >= minimum
+        print(
+            f"CoreElecOS {mode} items={len(items)} parsed={len(rows)} minimum={minimum} "
+            f"invalid={len(items) - valid} duplicates={valid - len(rows)} complete={complete}"
+        )
+        if complete:
+            return list(rows.values())
+    return []
