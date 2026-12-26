@@ -194,3 +194,20 @@ def test_trakt_sync_workflow_rotates_on_always_so_invalidated_tokens_are_persist
     rotate_header = workflow[rotate_start:rotate_end]
     assert "if: always()" in rotate_header
     assert "if: success()" not in rotate_header
+
+
+def test_historical_replay_is_manual_pinned_and_cache_only():
+    workflow = Path(".github/workflows/historical-replay.yml").read_text()
+    assert (
+        workflow.split("on:\n", 1)[1].split("\n\n")[0].strip() == "workflow_dispatch:"
+    )
+    assert "if: github.ref == 'refs/heads/main'" in workflow
+    assert "permissions:\n  contents: read\n" in workflow
+    assert workflow.count("persist-credentials: false") == 3
+    assert "ref: 84df0872486791a38dee511cbc711ad212929cef" in workflow
+    assert "ref: d80fce98e7382c972bfb0816c5865dd813247e54" in workflow
+    assert "PYTHONPATH: filters/src" in workflow
+    assert "sudo unshare --net -- runuser" in workflow
+    assert "scripts/historical_replay.py evidence/scripts/inputs.json" in workflow
+    for forbidden in ("secrets.", "--live", "actions/cache", "API_KEY"):
+        assert forbidden not in workflow
