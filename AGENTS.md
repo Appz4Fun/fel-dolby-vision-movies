@@ -1,195 +1,97 @@
-# Agent Instructions
+# FEL Dolby Vision Movies
 
-This repository is for `fel-dolby-vision-movies`: a Python automation pipeline
-that discovers physical-media forum sources, validates Dolby Vision Profile 7
-FEL Blu-ray releases, normalizes release metadata, and publishes
-machine-readable data plus GitHub Pages artifacts.
+This Python pipeline publishes a catalog of Dolby Vision Profile 7 Full
+Enhancement Layer (FEL) Blu-rays. When evidence is ambiguous, leave the
+release out.
 
-## Superpowers System
+## Working in this repository
 
-Superpowers skills are installed through Codex native skill discovery:
+- Check `git status --short --branch` before editing. Read the files relevant
+  to the change. Treat ignored `CONTEXT.md` as historical background.
+- Use Superpowers brainstorming before changing behavior or expanding scope.
+  Keep Python modules flat under `src/` and standalone scripts in `scripts/`.
+- Fetch the latest `main` before branching for a PR. Prefer a separate worktree
+  if unrelated edits exist. Preserve those edits and stage only your changes.
+- Keep `.env`, credentials, cookies and fetched HTML out of Git. Never expose
+  secrets in logs or replies. Use `FORUM_COOKIE_HEADER` only for sources that
+  require cookies. Brave discovery is optional via `BRAVE_SEARCH_API_KEY`.
 
-```text
-~/.agents/skills/superpowers -> ~/.codex/superpowers/skills
-```
+## Local checks
 
-Codex discovers these skills at startup. Restart Codex after installing or
-updating the symlink.
+Use Python 3.13, `uv` and `just`. Run `just --list` for recipes. They set
+`PYTHONPATH=src`. To run a single test file, for example, use
+`PYTHONPATH=src uv run --with-requirements requirements-dev.txt pytest tests/test_astra.py`.
 
-## Operating Rules
+- Run local checks, fix regressions from your change and rerun affected tests
+  without asking. Mock external services, including AI. CI needs no secrets.
+- Run `just ci` before finishing unless the user narrows validation. It runs
+  Ruff lint and format checks, pytest with 100% coverage required, and the
+  parser benchmark against `tests/fixtures/benchmark_cases.json`. Report the
+  commands, results and any gaps.
+- Use fixtures for validation. Live scrapes, AI calls and Trakt sync can
+  change data or consume credentials. Run them only when the task calls for it.
 
-- Read the current files before acting. `CONTEXT.md` is ignored local
-  historical context and may be absent or stale; use it only as background, not
-  as a tracked source of truth.
-- Use superpowers brainstorming before changing product behavior or widening
-  scope.
-- Check `git status --short --branch` before editing in this repository.
-- Keep `.env`, API keys, tokens, cookies, cached HTML, and local credentials
-  out of git.
-- Do not print secrets back into chat or commit logs.
-- Treat source discovery and forum scraping as brittle network behavior:
-  prefer deterministic tests with mocked HTML before relying on live sites.
-- Separate verified FEL evidence from inferred Dolby Vision or generic REMUX
-  evidence.
-- Do not list a movie unless the parser can establish direct one-to-one
-  correlation between the specific release and Profile 7 FEL.
-  - The one exception is a row that the maintainer verified personally as
-    Profile 7 FEL. Give it `evidence_type: maintainer-attestation` and a quote
-    that says what the source shows and what the maintainer verified. Never add
-    one on your own.
-  - The maintainer also chose to list two hybrid remuxes, Interstellar and The
-    Shawshank Redemption. Their discs are HDR10-only, and the Dolby Vision comes
-    from a streaming grade. Their quotes say so, and they have no disc link.
-    Don't add other hybrids.
-  - `dvhe.07` alone isn't enough, because MEL uses it too. Quote the
-    enhancement layer's bitrate from the BDInfo report. At about 2.1 Mbps or
-    less, treat the disc as MEL.
-- Prefer `just` recipes for local work because they set `PYTHONPATH=src`.
-  Running `uv run python -m main ...` directly can fail unless the same path is
-  configured.
+## Source and evidence rules
 
-## Repository Shape
+- Discovery may append to `data/sources_needs_evidence.txt` (the default
+  `--sources`). Test both accepted and rejected URLs before widening filters.
+  The sibling `data/sources_always_fel.txt` trusts every listed title. Only
+  add sources after human review. Never write discoveries there.
+- For unvetted sources, tie explicit Profile 7 FEL evidence to the exact
+  release. Generic Dolby Vision, REMUX and `dvhe.07` alone are insufficient.
+  For BDInfo, quote the enhancement layer bitrate. Treat about 2.1 Mbps or
+  less as MEL.
+- Only the maintainer can authorize `evidence_type="maintainer-attestation"`.
+  Quote what the source shows and what the maintainer personally verified.
+- Preserve the only two hybrid exceptions, *Interstellar* and *The Shawshank
+  Redemption*. Their quotes explain the HDR10-only discs and streaming Dolby
+  Vision grades. Keep disc links empty. Never add another hybrid.
+- For parser changes, write mocked HTML tests first where practical. Include
+  adjacent titles, false positives, malformed input, audio and output artifacts.
 
-- This is already bootstrapped as a Python project. Keep modules flat directly
-  under `src/`; do not reintroduce a nested package directory or root-level
-  utility scripts.
-- The local command surface is `just --list`, `just lint`, `just test`,
-  `just ci`, `just search-for-sources`, `just scrape-for-titles`, `just run`,
-  `just compare-found`, and `just migrate`.
-- `src/main.py` also exposes `ai-scrape`. There is not currently a `just`
-  recipe for it, so run it with `PYTHONPATH=src` or from CI's existing command
-  shape when needed.
-- `data/forums.txt` is the forum/list source registry used by `--sources`.
-  `data/google_sheets.txt` is the supplemental Google Sheets registry that the
-  scraper loads automatically when the source path is `data/forums.txt`.
-- `FEL.txt` and `raw_fel.txt`, when present locally, are migration inputs for
-  `just migrate`; they are not the published database.
+## Catalog and publishing
 
-## Pipeline Requirements
+- Preserve `FelRelease` enrichment in `src/models.py`, including IDs, media type,
+  poster path, release and disc URLs, disc date, HDR formats and audio languages.
+  Compare `FelRelease.tmdb_identity` across movies and TV because numeric IDs
+  overlap. Legacy rows default to movies.
+- Normalize free-text audio (e.g. `TrueHD Atmos`, `DD+ Atmos`, `TrueHD`,
+  `DTS-HD MA`, `DD+`, `DTS:X`). Preserve richer Blu-ray.com labels such as
+  `Dolby TrueHD/Atmos 7.1` unless explicitly approved and covered by tests.
+- Publish newest releases first. Omit release groups unless explicitly requested.
+  Track `data/releases.json` and `data/posters/`. Keep generated `dist/` ignored
+  and maintain `README.md` by hand. `FEL.txt` and `raw_fel.txt` are migration
+  inputs only.
+- Under `.github/workflows/`, `pages.yml` tests, runs the deterministic scraper,
+  then runs `ai-scrape`. Propose additions through the existing
+  `daily-fel-refresh` PR. Never push refreshes directly to `main`.
+  `deploy-pages.yml` publishes merged data without scraping or calling AI.
 
-- Maintain `data/forums.txt` and `data/google_sheets.txt` as committed source
-  registries. Automatic discovery may update `data/forums.txt`; do not broaden
-  discovery filters without mocked tests for accepted and rejected URLs.
-- Use optional Brave Search discovery when `BRAVE_SEARCH_API_KEY` is available.
-- Use `FORUM_COOKIE_HEADER` only from local or CI environment when a source
-  requires cookies; never commit cookies or fetched HTML.
-- Normalize parser/free-text audio into stable values such as `TrueHD Atmos`,
-  `DD+ Atmos`, `TrueHD`, `DTS-HD MA`, `DD+`, and `DTS:X`. Blu-ray.com
-  enrichment currently preserves richer disc-track labels such as
-  `Dolby TrueHD/Atmos 7.1`; do not collapse those labels without tests and an
-  explicit public-output decision.
-- Generate machine-readable release data in `data/releases.json` and a static
-  GitHub Pages dashboard in `dist/`. `README.md` is a hand-maintained static
-  file and is not generated by the pipeline.
-- `data/posters/` contains committed poster assets. `dist/index.html`,
-  `dist/releases.json`, and `dist/posters/` are generated deployment artifacts;
-  `dist/` stays ignored locally.
-- Preserve enrichment fields in release data: `tmdb_id`, `media_type`,
-  `imdb_id`, `poster_path`, `release_url`, `bluray_url`,
-  `bluray_release_date`, `hdr_formats`, and `audio_languages`.
-- `tmdb_id` is only meaningful together with `media_type` ("movie" or
-  "tv"): TMDB (The Movie Database) assigns movie and television ids
-  from independent numeric sequences, so identity comparisons use the
-  namespaced pair (see `FelRelease.tmdb_identity`) rather than the bare
-  numeric id. Comparing bare ids is safe only when both rows are
-  already known to share one namespace. Rows without a `media_type`
-  predate television support and load as movies.
-- Sort published release tables by release date, newest first.
-- Exclude release groups from user-facing outputs unless a later spec
-  explicitly adds them.
+## AI extraction and review
 
-## AI-Assisted Extraction
+- In the scrape workflow, `FEL_AI_PROVIDER=anthropic` selects `claude-opus-5-6`
+  with `ANTHROPIC_API_KEY`. After evidence checks and deduplication, send
+  survivors to `gpt-6.3-astra` with high reasoning effort via OpenAI Responses.
+  Use `OPENAI_API_KEY` only at `https://api.openai.com/v1/responses`.
+- Keep `src/ai_scrape.py` and `tests/test_astra.py` aligned. Send Astra only
+  the title, year and evidence quote. It may only remove candidates. Stop
+  publication on validation failure. Skip empty shortlists unless manual
+  `verify_astra` requests the two unpublished FEL/MEL controls.
+- Merge approved rows into `data/releases.json` with `evidence_type="ai-extracted"`
+  and `source_label="codex-ai"`. Preserve deterministic results and keep
+  `just compare-found` CSV and text reports useful for manual comparison.
 
-- AI-assisted extraction (`ai-scrape`) runs in the daily Pages workflow after
-  the deterministic `run` command.
-- CI sets `FEL_AI_PROVIDER=anthropic` and passes `secrets.ANTHROPIC_API_KEY`
-  as `ANTHROPIC_API_KEY` for `ai-scrape`. It uses `claude-opus-5-6` at
-  `https://api.anthropic.com/v1/messages`. After evidence checks and deduplication,
-  nonempty Opus results require `OPENAI_API_KEY` for a final yes/no check with
-  `gpt-6.3-astra` at `https://api.openai.com/v1/responses` using high reasoning
-  effort. Send only the title, year and evidence quote per candidate. A failed
-  check must stop publication. Tests must not require any secret.
-- AI-discovered releases must be tagged with `evidence_type="ai-extracted"` and
-  `source_label="codex-ai"`.
-- `ai-scrape` must merge into existing `data/releases.json`; it must never
-  replace deterministic scraper results.
-- `compare-found` is the diagnostic path for comparing AI-assisted extraction
-  with the deterministic parser. Keep its CSV and text artifacts useful for
-  manual review when changing either extraction path.
+## Trakt sync
 
-## Validation
-
-- Write tests before parser behavior where practical.
-- Use mocked forum HTML for correlation, false-positive, malformed HTML, audio
-  normalization, and artifact-generation tests.
-- Target near-complete coverage for deterministic parser and normalization
-  logic.
-- The benchmark suite should compare parser outcomes against curated expected
-  labels.
-- For source discovery, Google Sheets, Reddit, TMDB, blu-ray.com, and AI paths,
-  prefer mocked network responses in tests. Do not make basic CI depend on live
-  external services or optional secrets.
-- Run `just ci` before claiming completion unless the user explicitly narrows
-  validation. It runs lint, format check, tests with coverage, and the parser
-  benchmark.
-- Before claiming completion, report the commands run and any validation gaps.
-
-## Git And CI
-
-- Stage only files intentionally changed for the task.
-- Prefer an isolated git worktree for feature or documentation branches when
-  the main checkout has unrelated local changes.
-- Pull or fetch the latest `main` before creating a branch intended for PR.
-- The CI workflow runs on pull requests and on pushes to `main` and `feat/**`.
-  Branches outside those push patterns still get CI once a PR is opened.
-- CI uses Python 3.13, `uv`, `PYTHONPATH=src`, Ruff, pytest with coverage, and
-  `python -m benchmark tests/fixtures/benchmark_cases.json`.
-- The scheduled scrape workflow runs tests before scraping, runs the
-  deterministic scraper, runs `ai-scrape`, and opens or updates one persistent
-  `daily-fel-refresh` pull request when new FEL releases are added to
-  `data/releases.json`. It must not push refreshed data directly to protected
-  `main`.
-- The Pages-only workflow publishes `dist/` after data/code changes are merged
-  to `main`; it does not scrape or run the AI worker.
-- The manual Secret Smoke Test only verifies `BRAVE_SEARCH_API_KEY`; it is not
-  required for normal CI.
-- Basic CI must not require optional API secrets to pass.
-
-## Trakt List Sync
-
-`.github/workflows/trakt-sync.yml` mirrors `data/releases.json` into the Trakt
-lists `yellowbrick242/dolby-vision-fel` and `yellowbrick242/dolby-vision-fel-2`.
-The workflow selects the second list with `TRAKT_SECOND_LIST_SLUG` and stops
-before writing if either configured list is missing. It reads account limits,
-keeps existing catalog movies in place, and verifies additions before
-removing stale or duplicate entries. It creates further numbered lists with
-the primary list's visibility as needed. Keep their managed descriptions so
-later runs reuse them.
-It runs on push to `main` whenever
-`data/releases.json` changes and twice daily at 10:53 and 22:53 UTC as a
-safety net.
-The sync code lives in `src/trakt_sync.py` and is invoked via
-`python -m main trakt-sync` (or `just trakt-sync` / `just trakt-sync-dry`
-locally). Required repo secrets: `TRAKT_APP_CLIENT_ID`,
-`TRAKT_APP_CLIENT_SECRET`, `TRAKT_REFRESH_TOKEN`, and `TRAKT_SYNC_PAT` (a
-fine-grained PAT with `Secrets: Read and write` on this repo, used by the
-workflow to rotate `TRAKT_REFRESH_TOKEN` after each successful run). To mint
-the initial refresh token, run `just trakt-bootstrap` locally once.
-
-**Don't burn the refresh-token chain.** Every successful refresh consumes the
-old token and issues a new one. The workflow persists the new one back to
-the secret automatically, but every *local* `just trakt-sync*` or
-`just trakt-bootstrap` call also consumes a token without writing it
-anywhere CI can see, leaving the secret stale. Trakt also rate-limits
-`/oauth/token` aggressively (a stampede can lock the endpoint for ~45
-minutes per-account). Practical rules:
-- Don't run `just trakt-bootstrap` more than once unless you've verified the
-  previous token is genuinely broken.
-- Don't run local sync commands while CI is healthy — let the workflow own
-  the rotation chain.
-- If you hit `429 REFRESH_TOKEN_API_GET_LIMIT`, wait the full Retry-After
-  window before any further attempts. The code raises `TraktRateLimitError`
-  with `retry_after_seconds` rather than burning more retries.
+- Let `.github/workflows/trakt-sync.yml` rotate `TRAKT_REFRESH_TOKEN`. While
+  CI is healthy, avoid local `just trakt-sync` and even `just trakt-sync-dry`.
+  Both consume the token without updating the CI secret. Run `just trakt-bootstrap`
+  once for setup. Repeat only after confirming the token is broken. On a 429,
+  wait the full `Retry-After` interval.
+- In `src/trakt_sync.py`, stop before writing if either configured list is
+  missing. Respect account limits, keep existing catalog movies in place and
+  verify additions before removing stale or duplicate entries. Preserve the
+  primary list's visibility and managed descriptions for numbered overflow lists.
 
 <!-- oxide:start -->
 ## Design system (Oxide)
