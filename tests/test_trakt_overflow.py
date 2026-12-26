@@ -16,6 +16,7 @@ class Account:
             {"name": "FEL Part 2", "privacy": "public", "ids": {"slug": "other"}},
         ]
         self.movies = {"fel": {"tt1", "tt2", "tt3"}, "other": {"tt9"}}
+        self.tmdb = {}
         self.writes = []
         self.reject = None
 
@@ -41,7 +42,11 @@ class Account:
                 self.lists.append(row)
                 return httpx.Response(201, json=row)
             items = self.movies[path.split("/")[4]]
-            ids = {movie["ids"]["imdb"] for movie in body["movies"]}
+            by_tmdb = {v: k for k, v in self.tmdb.items()}
+            ids = {
+                movie["ids"].get("imdb") or by_tmdb[movie["ids"]["tmdb"]]
+                for movie in body["movies"]
+            }
             if path.endswith("/remove"):
                 if self.reject != "remove":
                     items.difference_update(ids)
@@ -58,12 +63,16 @@ class Account:
             )
         slug = path.split("/")[4]
         return httpx.Response(
-            200, json=[{"movie": {"ids": {"imdb": i}}} for i in self.movies[slug]]
+            200,
+            json=[
+                {"movie": {"ids": {"imdb": i, "tmdb": self.tmdb.get(i)}}}
+                for i in self.movies[slug]
+            ],
         )
 
-    def run(self, tmp_path, ids="123456", dry=False, second=None):
+    def run(self, tmp_path, ids="123456", dry=False, second=None, rows=None):
         releases = tmp_path / "data.json"
-        releases.write_text(json.dumps([{"imdb_id": f"tt{i}"} for i in ids]))
+        releases.write_text(json.dumps(rows or [{"imdb_id": f"tt{i}"} for i in ids]))
         with httpx.Client(
             transport=httpx.MockTransport(self.handle), base_url=sync.TRAKT_BASE_URL
         ) as client:
@@ -207,3 +216,42 @@ def test_pinned_second_can_also_have_the_managed_marker(tmp_path):
     a.writes.clear()
     assert a.run(tmp_path, second="part-2").unchanged == 6
     assert not a.writes
+
+
+def test_movie_alias_survives_sync_addition_and_duplicate_cleanup(tmp_path):
+    a = Account()
+    a.lists[1]["privacy"] = "private"
+    a.tmdb = {"tt8272064": 631842}
+    rows = [
+        {"imdb_id": "tt1"},
+        {"imdb_id": "tt2"},
+        {"imdb_id": "tt3"},
+        {"imdb_id": "tt15679400", "tmdb_id": "631842"},
+        {"imdb_id": "tt8", "tmdb_id": "631842", "media_type": "tv"},
+    ]
+    result = a.run(tmp_path, second="other", rows=rows)
+    assert (result.added, result.removed) == (1, 1)
+    assert a.movies["other"] == {"tt8272064"}
+    a.writes.clear()
+    assert a.run(tmp_path, second="other", rows=rows).unchanged == 4
+    assert a.writes == []
+    a.movies["fel"].add("tt8272064")
+    a.run(tmp_path, second="other", rows=rows)
+    assert a.movies["other"] == set()
+    assert "tt8272064" in a.movies["fel"]
+
+
+@pytest.mark.parametrize("conflict", ["catalog", "trakt", "reverse"])
+def test_ambiguous_movie_identity_aborts_before_writes(tmp_path, conflict):
+    a = Account()
+    a.tmdb = {"tt1": 123}
+    rows = [{"imdb_id": "tt2", "tmdb_id": "123"}]
+    if conflict == "catalog":
+        rows.append({"imdb_id": "tt1", "tmdb_id": 123})
+    elif conflict == "reverse":
+        rows.append({"imdb_id": "tt2", "tmdb_id": 456})
+    else:
+        rows.append({"imdb_id": "tt1"})
+    with pytest.raises(sync.TraktError, match="ambiguous movie"):
+        a.run(tmp_path, rows=rows)
+    assert a.writes == []

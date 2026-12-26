@@ -148,6 +148,44 @@ def _get_list_page(
     return response
 
 
+class _MovieIds:
+    """Match Trakt IMDb aliases only through unique catalog movie TMDB IDs."""
+
+    def __init__(self, releases: list[dict], desired: set[str]):
+        self.desired = desired
+        self.by_tmdb: dict[int, str] = {}
+        self.by_imdb: dict[str, int] = {}
+        for row in releases:
+            imdb = row.get("imdb_id")
+            raw = str(row.get("tmdb_id"))
+            if (
+                row.get("media_type", "movie") != "movie"
+                or not isinstance(imdb, str)
+                or imdb not in desired
+                or not raw.isdecimal()
+                or not int(raw)
+            ):
+                continue
+            tmdb = int(raw)
+            if (
+                self.by_tmdb.setdefault(tmdb, imdb) != imdb
+                or self.by_imdb.setdefault(imdb, tmdb) != tmdb
+            ):
+                raise TraktError("ambiguous movie IDs in catalog")
+
+    def resolve(self, ids: dict) -> str | None:
+        imdb = ids.get("imdb")
+        match = self.by_tmdb.get(ids.get("tmdb"))
+        if match and imdb in self.desired and match != imdb:
+            raise TraktError("ambiguous movie IDs on Trakt")
+        return match or imdb
+
+    def payload(self, imdb: str) -> dict:
+        if imdb in self.by_imdb:
+            return {"tmdb": self.by_imdb[imdb]}
+        return {"imdb": imdb}
+
+
 def fetch_list_imdb_ids(
     *,
     http: httpx.Client,
@@ -155,6 +193,7 @@ def fetch_list_imdb_ids(
     slug: str,
     access_token: str,
     client_id: str,
+    movie_ids: _MovieIds | None = None,
 ) -> set[str]:
     headers = _auth_headers(access_token, client_id)
     path = f"/users/{user}/lists/{slug}/items/movies"
@@ -162,11 +201,11 @@ def fetch_list_imdb_ids(
     for page in range(1, MAX_LIST_FETCH_PAGES + 1):
         response = _get_list_page(http=http, path=path, headers=headers, page=page)
         items = response.json()
-        imdb_ids.update(
-            item["movie"]["ids"]["imdb"]
-            for item in items
-            if item.get("movie", {}).get("ids", {}).get("imdb")
-        )
+        for item in items:
+            ids = item.get("movie", {}).get("ids", {})
+            imdb = movie_ids.resolve(ids) if movie_ids else ids.get("imdb")
+            if imdb:
+                imdb_ids.add(imdb)
         total_pages = _parse_pagination_total_pages(response)
         if total_pages is not None:
             if page >= total_pages:
@@ -234,12 +273,18 @@ def _post_movies(
     access_token: str,
     client_id: str,
     imdb_ids: list[str],
+    movie_ids: _MovieIds | None = None,
 ) -> None:
     if not imdb_ids:
         return
     headers = _auth_headers(access_token, client_id)
     for i, batch in enumerate(_batched(imdb_ids, BATCH_SIZE), start=1):
-        body = {"movies": [{"ids": {"imdb": imdb}} for imdb in batch]}
+        body = {
+            "movies": [
+                {"ids": movie_ids.payload(imdb) if movie_ids else {"imdb": imdb}}
+                for imdb in batch
+            ]
+        }
         response = http.post(path, headers=headers, json=body)
         if response.status_code == 429:
             _sleep_for_retry(response)
@@ -260,6 +305,7 @@ def add_items(
     access_token: str,
     client_id: str,
     imdb_ids: list[str],
+    movie_ids: _MovieIds | None = None,
 ) -> None:
     _post_movies(
         http=http,
@@ -267,6 +313,7 @@ def add_items(
         access_token=access_token,
         client_id=client_id,
         imdb_ids=imdb_ids,
+        movie_ids=movie_ids,
     )
 
 
@@ -278,6 +325,7 @@ def remove_items(
     access_token: str,
     client_id: str,
     imdb_ids: list[str],
+    movie_ids: _MovieIds | None = None,
 ) -> None:
     _post_movies(
         http=http,
@@ -285,6 +333,7 @@ def remove_items(
         access_token=access_token,
         client_id=client_id,
         imdb_ids=imdb_ids,
+        movie_ids=movie_ids,
     )
 
 
@@ -308,6 +357,7 @@ class _Part:
 
 
 class _ListAPI(TypedDict):
+    movie_ids: _MovieIds
     http: httpx.Client
     user: str
     access_token: str
@@ -446,7 +496,9 @@ def _apply_parts(
             expected = part.current | set(part.additions)
             if observed != expected:
                 raise TraktError(
-                    f"Trakt part {part.number} verification failed after additions ({len(expected - observed)} missing); keeping existing entries"
+                    f"Trakt part {part.number} verification failed after additions "
+                    f"({len(expected - observed)} missing, {len(observed - expected)} unexpected). "
+                    f"Missing catalog IDs: {sorted(set(part.additions) - observed)[:5]}. Keeping existing entries"
                 )
     for part in parts:
         if part.removals:
@@ -484,6 +536,8 @@ def run_sync(
             "pass --allow-empty to wipe the trakt list"
         )
 
+    desired = set(desired_ids)
+    movie_ids = _MovieIds(releases, desired)
     tokens = refresh_access_token(
         http=http,
         client_id=client_id,
@@ -495,12 +549,15 @@ def run_sync(
         refresh_token_out.write_text(tokens.refresh_token)
 
     api = _ListAPI(
-        http=http, user=user, access_token=tokens.access_token, client_id=client_id
+        movie_ids=movie_ids,
+        http=http,
+        user=user,
+        access_token=tokens.access_token,
+        client_id=client_id,
     )
     capacity, maximum, lists = _account_lists(
         http, _auth_headers(tokens.access_token, client_id), user
     )
-    desired = set(desired_ids)
     parts, marker, privacy = _plan_parts(
         lists, slug, second_slug, desired, capacity, maximum, api
     )
