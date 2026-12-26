@@ -13,8 +13,13 @@ on:
 jobs:
   claude-review:
     if: >-
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+      github.event.pull_request.head.repo.full_name == github.repository && (
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) || (
+          contains(fromJSON('["xbmc4lyfe","thedancingdeveloper"]'), github.event.pull_request.user.login) &&
+          contains(fromJSON('["xbmc4lyfe","thedancingdeveloper"]'), github.actor) &&
+          contains(fromJSON('["xbmc4lyfe","thedancingdeveloper"]'), github.triggering_actor)
+        )
+      )
     runs-on: [self-hosted, home-linux-small]
     permissions:
       contents: read
