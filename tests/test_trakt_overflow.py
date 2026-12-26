@@ -8,6 +8,13 @@ import pytest
 import trakt_sync as sync
 
 
+@pytest.fixture(autouse=True)
+def waits(monkeypatch):
+    delays = []
+    monkeypatch.setattr(sync.time, "sleep", delays.append)
+    return delays
+
+
 class Account:
     def __init__(self):
         self.limits = {"item_count": 2, "count": 5}
@@ -173,11 +180,13 @@ def test_incomplete_overflow_never_prunes_and_recovers(tmp_path, failure):
     }
 
 
-def test_silent_removal_failure_is_detected(tmp_path):
+def test_silent_removal_failure_is_detected(tmp_path, waits):
     a = Account()
     a.reject = "remove"
     with pytest.raises(sync.TraktError, match="after removals"):
         a.run(tmp_path, "12")
+    assert waits == [3, 12, 45]
+    assert len(a.writes) == 1
     assert a.movies["fel"] == {"tt1", "tt2", "tt3"}
 
 
@@ -255,3 +264,34 @@ def test_ambiguous_movie_identity_aborts_before_writes(tmp_path, conflict):
     with pytest.raises(sync.TraktError, match="ambiguous movie"):
         a.run(tmp_path, rows=rows)
     assert a.writes == []
+
+
+def test_stale_reads_after_add_and_remove_only_retry_gets(tmp_path, waits, monkeypatch):
+    a = Account()
+    handle = a.handle
+    stale = {}
+    refreshes = []
+
+    def lagged(request):
+        path = request.url.path
+        if path == "/oauth/token":
+            refreshes.append(path)
+        elif path.endswith(("/items", "/items/remove")):
+            slug = path.split("/")[4]
+            stale[f"/users/u/lists/{slug}/items/movies"] = list(a.movies[slug])
+        elif path in stale:
+            return httpx.Response(
+                200, json=[{"movie": {"ids": {"imdb": im}}} for im in stale.pop(path)]
+            )
+        return handle(request)
+
+    monkeypatch.setattr(a, "handle", lagged)
+    result = a.run(tmp_path, "124")
+    assert (result.added, result.removed) == (1, 1)
+    assert waits == [3, 3]
+    assert len(refreshes) == 1
+    assert a.writes == [
+        "/users/u/lists",
+        "/users/u/lists/part-2/items",
+        "/users/u/lists/fel/items/remove",
+    ]
