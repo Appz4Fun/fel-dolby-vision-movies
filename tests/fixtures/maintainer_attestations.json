@@ -1,0 +1,38 @@
+{
+  "movie/120": {
+    "imdb_id": "tt0120737",
+    "movie_title": "The Lord of the Rings The Fellowship of the Ring",
+    "quote": "MPEG-H HEVC Video 2099 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 67684 kbps 2160p HDR10 base layer); the maintainer verified this disc as Profile 7 FEL",
+    "source_url": "https://hdencode.org/bdthe-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-complete-uhd-bluray-boredor/"
+  },
+  "movie/157336": {
+    "imdb_id": "tt0816692",
+    "movie_title": "Interstellar",
+    "quote": "Interstellar.2014.2160p.UHD.BluRay.Hybrid.REMUX.DV.HDR.HEVC.DTS-HD.MA.5.1-TRiToN -- hybrid remux: UHD disc video (every Interstellar disc edition is HDR10-only, no disc carries DV) with the Dolby Vision layer sourced from Paramount's digital/streaming DV grade (Apple TV/iTunes); maintainer verified this as a valid DV release for this list, tracked without a disc link",
+    "source_url": "https://hdencode.org/interstellar-2014-2160p-uhd-bluray-hybrid-remux-dv-hdr-hevc-dts-hd-ma-5-1-triton-66-7-gb/"
+  },
+  "movie/2024": {
+    "imdb_id": "tt0187393",
+    "movie_title": "The Patriot",
+    "quote": "MPEG-H HEVC Video 2100 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 51225 kbps 2160p HDR10 base layer); the maintainer verified this disc as Profile 7 FEL",
+    "source_url": "https://hdencode.org/bdthe-patriot-2000-extended-cut-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-blochead-86-9-gb/"
+  },
+  "movie/278": {
+    "imdb_id": "tt0111161",
+    "movie_title": "The Shawshank Redemption",
+    "quote": "The.Shawshank.Redemption.1994.Hybrid.2160p.UHD.Blu-ray.Remux.HEVC.DV.HDR.DTS-HD.MA.5.1-HDT -- hybrid remux: 2021 WB disc video (the disc is HDR10-only) with injected Dolby Vision RPU from Warner's digital 4K DV grade (Movies Anywhere/iTunes/Vudu); maintainer verified this as a valid DV release for this list, tracked without a disc link",
+    "source_url": "https://hdencode.org/the-shawshank-redemption-1994-hybrid-2160p-uhd-blu-ray-remux-hevc-dv-hdr-dts-hd-ma-5-1-hdt-53-3-gb/"
+  },
+  "movie/29343": {
+    "imdb_id": "tt0080904",
+    "movie_title": "Humanoids from the Deep",
+    "quote": "Humanoids.from.the.Deep.1980.Uncut.UHD.BluRay.2160p.FLAC.2.0.DV.HEVC.REMUX-FraMeSToR (maintainer-verified FEL; all 4 known releases of this title are FEL)",
+    "source_url": "https://hdencode.org/humanoids-from-the-deep-1980-uncut-uhd-bluray-2160p-flac-2-0-dv-hevc-remux-framestor-43-4-gb/"
+  },
+  "movie/849": {
+    "imdb_id": "tt0085811",
+    "movie_title": "Krull",
+    "quote": "MPEG-H HEVC Video 2096 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 67527 kbps 2160p HDR10 base layer); the maintainer verified this disc as Profile 7 FEL",
+    "source_url": "https://hdencode.org/bdkrull-1983-2160p-complete-uhd-bluray-b0mbardiers-78-9-gb/"
+  }
+}
