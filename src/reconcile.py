@@ -235,6 +235,13 @@ def _target_decision(
     target = catalog[index]
     if not _ids_are_consistent(candidate, target):
         return _review_decision("identity-conflict", catalog, [index])
+    # Enrichment can assign a remake's ID to a same-named original. Allow
+    # adjacent festival/theatrical years, but never transfer a disc quote
+    # across a larger film-year gap. TV seasons can share a series ID.
+    if candidate.media_type == target.media_type == "movie":
+        source_year, target_year = _year(candidate), _year(target)
+        if source_year and target_year and abs(int(source_year) - int(target_year)) > 1:
+            return _review_decision("identity-conflict", catalog, [index])
     # Season-conflict targets never reach here: _match_by_strong_signals
     # filters them out via _without_series_id_conflicts, and every other
     # caller matches on equal titles or a shared disc URL, where

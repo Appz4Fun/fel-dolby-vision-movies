@@ -1395,3 +1395,35 @@ def test_media_type_field_alone_separates_same_numbered_ids():
     assert result.additions == [tv_season]
     assert result.merged_count == 0
     assert result.review_items == []
+
+
+def test_remake_id_cannot_move_disc_evidence_between_movie_years():
+    original = release("The Evil Dead", "1981-10-15", tmdb_id="764")
+    remake = release(
+        "Evil Dead", "2013-04-05", tmdb_id="109428", evidence_type="ai-extracted"
+    )
+    sheet = release(
+        "Evil Dead",
+        "1981",
+        tmdb_id="109428",
+        evidence_type="google-sheet-row",
+        quote="Evil Dead (1981) | BD-FEL",
+    )
+
+    result = reconcile_releases([original, remake], [sheet])
+
+    assert result.releases == [original, remake]
+    assert result.merged_count == 0
+    assert result.additions == []
+    assert [item.reason for item in result.review_items] == ["identity-conflict"]
+
+
+@pytest.mark.parametrize(("kind", "year"), [("movie", "2012"), ("tv", "2017")])
+def test_shared_id_allows_adjacent_film_years_and_later_tv_dates(kind, year):
+    catalog = release("Example", "2013-01-03", tmdb_id="123", media_type=kind)
+    candidate = release("Example", year, tmdb_id="123", media_type=kind)
+
+    result = reconcile_releases([catalog], [candidate])
+
+    assert result.merged_count == 1
+    assert result.review_items == []
