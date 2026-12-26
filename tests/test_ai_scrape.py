@@ -790,6 +790,10 @@ def test_ai_scrape_releases_uses_google_sheet_csv_urls_and_fetches_forum_sources
 
         def fetch(self, url: str, raise_on_error: bool = False):
             fetched_urls.append(url)
+            if url.endswith("gid=88"):
+                return FakeFetchResult(
+                    text="Title,DV Source,Title,DV Source\nDisc,BD FEL,Scoob,MAX"
+                )
             return FakeFetchResult(text="<html>Alien FEL</html>")
 
     monkeypatch.setattr(ai_scrape_mod.fetcher, "Fetcher", FakeFetcher)
@@ -812,13 +816,14 @@ def test_ai_scrape_releases_uses_google_sheet_csv_urls_and_fetches_forum_sources
     sheet_url = "https://docs.google.com/spreadsheets/d/sheet-id/edit#gid=99"
     forum_url = "https://forum.example.test/thread"
     releases = ai_scrape_releases(
-        [sheet_url, forum_url],
+        [sheet_url, sheet_url.replace("gid=99", "gid=88"), forum_url],
         tmp_path / ".cache",
         FakeAIClient(),
     )
 
     assert fetched_urls == [
         "https://docs.google.com/spreadsheets/d/sheet-id/gviz/tq?tqx=out:csv&gid=99",
+        "https://docs.google.com/spreadsheets/d/sheet-id/gviz/tq?tqx=out:csv&gid=88",
         forum_url,
     ]
     assert [release.movie_title for release in releases] == [sheet_url, forum_url]

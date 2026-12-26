@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 from datetime import datetime, timezone
+from io import StringIO
 import re
 from urllib.parse import parse_qs, urlparse
 
@@ -11,7 +12,7 @@ from normalize import normalize_title
 
 TITLE_HEADERS = {"movie name", "title", "movie", "film"}
 FEL_HEADERS = {"dv source", "dv", "dolby vision", "layer", "source"}
-FEL_SOURCE_RE = re.compile(r"(?<![A-Za-z0-9])fel(?![A-Za-z0-9])", re.IGNORECASE)
+FEL_SOURCE_RE = re.compile(r"(?:(?:BD|P7|Profile 7)[ -])?FEL", re.IGNORECASE)
 YEAR_RE = re.compile(
     r"^(?P<title>.+?)[\s.(_-]+(?P<year>(?:19|20)\d{2})\)?[.\s_-]*"
     r"(?=$|(?:NEW|US|UK|FRA|ITA|EUR|BD)\b)",
@@ -38,7 +39,7 @@ def google_sheet_csv_url(url: str) -> str:
 
 
 def parse_google_sheet_releases(csv_text: str, source_url: str) -> list[FelRelease]:
-    rows = list(csv.reader(csv_text.splitlines()))
+    rows = list(csv.reader(StringIO(csv_text)))
     releases: list[FelRelease] = []
     title_index: int | None = None
     fel_index: int | None = None
@@ -54,14 +55,15 @@ def parse_google_sheet_releases(csv_text: str, source_url: str) -> list[FelRelea
             continue
         raw_title = normalize_title(row[title_index])
         raw_fel_source = normalize_title(row[fel_index])
-        if not raw_title or not FEL_SOURCE_RE.search(raw_fel_source):
+        if not raw_title or not FEL_SOURCE_RE.fullmatch(raw_fel_source):
             continue
         title, year = _split_title_year(raw_title)
         if not title:
             continue  # pragma: no cover - empty post-split title
-        if COLLECTION_TITLE_RE.search(title):
+        if is_collection_title(title):
             continue
-        releases.append(_build_sheet_release(title, year, row, source_url))
+        quote = f"{raw_title} | {raw_fel_source}"
+        releases.append(_build_sheet_release(title, year, quote, source_url))
 
     return releases
 
@@ -72,7 +74,7 @@ def parse_always_fel_sheet(csv_text: str, source_url: str) -> list[FelRelease]:
     Unlike parse_google_sheet_releases this needs no DV/FEL column -- the
     sheet itself is the evidence -- so every titled row becomes a release.
     """
-    rows = list(csv.reader(csv_text.splitlines()))
+    rows = list(csv.reader(StringIO(csv_text)))
     releases: list[FelRelease] = []
     title_index: int | None = None
     for row in rows:
@@ -86,7 +88,7 @@ def parse_always_fel_sheet(csv_text: str, source_url: str) -> list[FelRelease]:
         if not raw_title:
             continue  # pragma: no cover - blank title row
         title, year = _split_title_year(raw_title)
-        if not title or COLLECTION_TITLE_RE.search(title):
+        if not title or is_collection_title(title):
             continue  # pragma: no cover - collection/box-set skip
         quote = " | ".join(
             normalize_title(cell) for cell in row if normalize_title(cell)
@@ -117,13 +119,37 @@ def _gid_from_url(parsed_url) -> str:
     return "0"  # pragma: no cover - default gid when none in URL
 
 
-def _header_indexes(row: list[str]) -> tuple[int, int] | None:
-    normalized = [_normalize_header(cell) for cell in row]
-    title_index = _first_header_index(normalized, TITLE_HEADERS)
-    fel_index = _first_header_index(normalized, FEL_HEADERS)
-    if title_index is None or fel_index is None or title_index == fel_index:
-        return None
-    return title_index, fel_index
+def is_collection_title(title: str) -> bool:
+    # TMDB canonicalizes the individual film "Fast And Furious 9" to this title.
+    return title.casefold() != "f9: the fast saga" and bool(
+        COLLECTION_TITLE_RE.search(title)
+    )
+
+
+def has_parallel_dv_tables(csv_text: str) -> bool:
+    """A flat text extractor cannot safely associate adjacent tables' columns."""
+    return any(
+        sum(_normalize_header(cell) in FEL_HEADERS for cell in row) > 1
+        for row in csv.reader(StringIO(csv_text))
+    )
+
+
+def _header_indexes(row: list[str]) -> tuple[int, int] | tuple[None, None] | None:
+    # A movie name or a note mentioning DV must never redefine the columns.
+    # Only pair a source with the first title in its own table.
+    title_index = None
+    for index, cell in enumerate(row):
+        value = _normalize_header(cell)
+        if value in TITLE_HEADERS or (
+            value.startswith("list of movies ") and value.endswith(" title")
+        ):
+            if title_index is not None:
+                # A new, ambiguous block also invalidates the previous layout.
+                return None, None
+            title_index = index
+        elif title_index is not None and value in FEL_HEADERS:
+            return title_index, index
+    return None
 
 
 def _first_header_index(values: list[str], accepted: set[str]) -> int | None:
@@ -156,9 +182,8 @@ def _clean_sheet_title(value: str) -> str:
 
 
 def _build_sheet_release(
-    title: str, year: str, row: list[str], source_url: str
+    title: str, year: str, quote: str, source_url: str
 ) -> FelRelease:
-    quote = " | ".join(normalize_title(cell) for cell in row if normalize_title(cell))
     return FelRelease(
         movie_title=title,
         release_date=year,
