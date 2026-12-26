@@ -1,58 +1,77 @@
-name: Deploy Pages
-
-# Fast path: re-render and publish the GitHub Pages site on every push to
-# main WITHOUT scraping or AI extraction. The daily scrape workflow opens or
-# updates a data-refresh PR; after that PR is manually merged, this workflow
-# publishes the committed data to GitHub Pages.
+name: Deploy site
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# Keep Pages deployments serialized when push and manual rebuilds overlap.
 concurrency:
-  group: pages
+  group: cloudflare-${{ github.ref }}
   cancel-in-progress: false
 
-env:
-  PYTHONPATH: src
-
 jobs:
-  build:
+  check:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       contains(fromJSON(vars.APPZ4FUN_MEMBERS || '[]'), github.event.pull_request.user.login) &&
+       contains(fromJSON(vars.APPZ4FUN_MEMBERS || '[]'), github.actor) &&
+       contains(fromJSON(vars.APPZ4FUN_MEMBERS || '[]'), github.triggering_actor))
     runs-on: [self-hosted, home-linux-small]
+    timeout-minutes: 10
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v6
-
-      - name: Set up Python
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
-
-      - name: Build dashboard (no scrape, no AI)
-        run: python -m build_pages
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v6
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
+      - name: Render committed data without scraping
+        run: PYTHONPATH=src python -m build_pages
+      - name: Check upload
+        run: npx --yes wrangler@4.177.0 deploy --dry-run
 
   deploy:
-    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
     runs-on: [self-hosted, home-linux-small]
+    timeout-minutes: 10
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: cloudflare
+      url: https://fel-dolby-vision-movies.xbmc4lyfe.com/
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Render committed data without scraping
+        run: PYTHONPATH=src python -m build_pages
+      - name: Publish Worker version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?}" "${CLOUDFLARE_ACCOUNT_ID:?}"
+          tag="gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          npx --yes wrangler@4.177.0 versions upload --tag "$tag"
+          npx --yes wrangler@4.177.0 versions deploy --version-tag "$tag" --percentage 100 --yes
+      - name: Verify live HTML over HTTPS
+        run: |
+          for delay in 1 2 4 8 16; do
+            if curl -fsS --max-time 15 https://fel-dolby-vision-movies.xbmc4lyfe.com/ | cmp -s - dist/index.html; then exit 0; fi
+            sleep "$delay"
+          done
+          curl -fsS --max-time 15 https://fel-dolby-vision-movies.xbmc4lyfe.com/ | cmp - dist/index.html
