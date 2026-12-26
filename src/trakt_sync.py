@@ -470,6 +470,27 @@ def _plan_parts(
     return parts, marker, privacy
 
 
+def _verify_part(part: _Part, api: _ListAPI, *, after_removals: bool) -> None:
+    # Trakt may serve pre-write pages briefly, or accept a batch but leave
+    # movies in not_found. Retry only the reads and require an exact match.
+    expected = part.current | set(part.additions)
+    if after_removals:
+        expected.difference_update(part.removals)
+    observed = fetch_list_imdb_ids(slug=part.slug, **api)
+    for delay in (3, 12, 45):
+        if observed == expected:
+            return
+        time.sleep(delay)
+        observed = fetch_list_imdb_ids(slug=part.slug, **api)
+    if observed != expected:
+        phase = "removals" if after_removals else "additions"
+        raise TraktError(
+            f"Trakt part {part.number} verification failed after {phase} "
+            f"({len(expected - observed)} missing, {len(observed - expected)} unexpected). "
+            f"Missing additions: {sorted(set(part.additions) - observed)[:5]}"
+        )
+
+
 def _apply_parts(
     parts: list[_Part], marker: str, privacy: str, slug: str, api: _ListAPI
 ) -> None:
@@ -491,24 +512,11 @@ def _apply_parts(
             part.slug = response.json()["ids"]["slug"]
         if part.additions:
             add_items(slug=part.slug, imdb_ids=part.additions, **api)
-            # Trakt can return 201 with missing movies in not_found.
-            observed = fetch_list_imdb_ids(slug=part.slug, **api)
-            expected = part.current | set(part.additions)
-            if observed != expected:
-                raise TraktError(
-                    f"Trakt part {part.number} verification failed after additions "
-                    f"({len(expected - observed)} missing, {len(observed - expected)} unexpected). "
-                    f"Missing catalog IDs: {sorted(set(part.additions) - observed)[:5]}. Keeping existing entries"
-                )
+            _verify_part(part, api, after_removals=False)
     for part in parts:
         if part.removals:
             remove_items(slug=part.slug, imdb_ids=part.removals, **api)
-            if fetch_list_imdb_ids(slug=part.slug, **api) != (
-                part.current - set(part.removals)
-            ) | set(part.additions):
-                raise TraktError(
-                    f"Trakt part {part.number} verification failed after removals"
-                )
+            _verify_part(part, api, after_removals=True)
         print(
             f"Trakt list {part.slug} movies={len(part.current) + len(part.additions) - len(part.removals)}"
         )
