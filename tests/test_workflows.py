@@ -196,7 +196,7 @@ def test_trakt_sync_workflow_rotates_on_always_so_invalidated_tokens_are_persist
     assert "if: success()" not in rotate_header
 
 
-def test_historical_replay_is_manual_pinned_and_isolated():
+def test_historical_replay_is_manual_pinned_and_uses_shared_keys():
     workflow = Path(".github/workflows/historical-replay.yml").read_text()
     assert (
         workflow.split("on:\n", 1)[1].split("\n\n")[0].strip() == "workflow_dispatch:"
@@ -208,7 +208,10 @@ def test_historical_replay_is_manual_pinned_and_isolated():
     assert "ref: ${{ env.SNAPSHOT }}" in workflow
     assert workflow.count("secrets.") == 2
     for provider in ("ANTHROPIC", "OPENAI"):
-        assert f"secrets.AUDIT_{provider}_API_KEY" in workflow
+        assert (
+            f"AUDIT_{provider}_API_KEY: ${{{{ secrets.{provider}_API_KEY }}}}"
+            in workflow
+        )
     assert (
         workflow.index("pytest")
         < workflow.index("actions/cache/restore")
