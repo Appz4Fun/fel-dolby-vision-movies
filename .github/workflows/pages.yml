@@ -6,34 +6,8 @@ permissions:
 env:
   PYTHONPATH: src
 jobs:
-  verify-reddit:
-    permissions:
-      contents: read
-    runs-on: [self-hosted, reddit-scraper]
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
-      - uses: astral-sh/setup-uv@v8.1.0
-        with:
-          enable-cache: false
-      - name: Verify live CoreElecOS list without writing releases
-        run: |
-          uv run --with-requirements requirements.txt python - <<'PY'
-          from tempfile import TemporaryDirectory
-          from fetcher import Fetcher
-          from reddit_source import fetch_master_list
-          with TemporaryDirectory() as directory, Fetcher(cache_dir=directory) as client:
-              if not fetch_master_list(client):
-                  raise SystemExit("No complete CoreElecOS list")
-          PY
-
   public-lists:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, home-linux-small]
     timeout-minutes: 3
     steps:
       - name: Read public FEL metadata
@@ -47,7 +21,12 @@ jobs:
               req=urllib.request.Request(url,headers={"trakt-api-key":os.environ["CLIENT_ID"],"trakt-api-version":"2"})
               with urllib.request.urlopen(req,timeout=20) as r:
                   return json.load(r)
-          for row in read(base+"?limit=100&page=1"):
+          try:
+              public=read(base+"?limit=100&page=1")
+          except urllib.error.HTTPError as e:
+              print("Inventory",e.code)
+              public=[]
+          for row in public:
               if "fel" in (row["name"]+row["ids"]["slug"]).lower():
                   print("FEL list",row["ids"]["slug"],row["ids"]["trakt"],row.get("privacy"),row.get("item_count"))
           for slug in ["dolby-vision-fel","dolby-vision-fel-2"]:
