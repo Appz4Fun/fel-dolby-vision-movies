@@ -166,7 +166,7 @@ _TECHNICAL_PROOF_METADATA_RESIDUE_RE = re.compile(
 )
 _GENERIC_STATUS_RESIDUE_RE = re.compile(r"yes", re.IGNORECASE)
 _MASKED_ROW_TITLE_BINDING_RESIDUE_RE = re.compile(
-    rf"(?:confirmed\s+for|for|on|in|applies\s+to)"
+    rf"(?:listed\s+as|confirmed\s+for|for|on|in|applies\s+to)"
     rf"(?:\s+(?:with\s+{_AUDIO_TECHNICAL_RESIDUE_TOKEN}"
     rf"|(?:via|by|from)\s+{_PROOF_SOURCE_RESIDUE_TOKEN}))?",
     re.IGNORECASE,

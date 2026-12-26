@@ -67,14 +67,36 @@ def _bound(title: str, year: str, labels: list[str]) -> bool:
     name = _words(title)
     if not name:
         return False
+    # Match the complete suffix. Free text or a second film/year in
+    # either field must veto even when the other field is a perfect match.
     qualifier = (
-        rf"(?:{year}|disc|uhd|ultra hd|4k|blu ray|remastered|director s cut|extended)"
+        rf"(?:{year}|disc|uhd|ultra hd|4k|blu(?: ray)?|bluray|remastered|director s cut|extended"
+        r"|special edition|criterion collection|complete|multi|2in1|2160p|hevc|dv|hdr10|hdr|dovi"
+        r"|usa|gbr|ita|aus|jpn|fra|upk1"
+        r"|(?:truehd|dts hd ma|lpcm|atmos)(?: ?(?:1 0|2 0|5 1|7 1))?)"
     )
+    exact = False
     for raw in labels:
         label = _words(raw)
-        if not re.fullmatch(rf"{re.escape(name)}(?: {qualifier})*", label):
+        if label == "blu ray uhd":
+            continue
+        # A pressing label can join adjacent title words only if another
+        # field preserves the full title with its original word boundaries.
+        remaining = name.split()
+        joined = False
+        while remaining:
+            token, _, label = label.partition(" ")
+            if not token:
+                return False
+            joined |= token != remaining[0]
+            while token:
+                if not remaining or not token.startswith(remaining[0]):
+                    return False
+                token = token[len(remaining.pop(0)) :]
+        if label and not re.fullmatch(rf"{qualifier}(?: {qualifier})*", label):
             return False
-    return bool(labels)
+        exact |= not joined
+    return exact
 
 
 def parse(record: str) -> Report | None:

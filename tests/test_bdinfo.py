@@ -1,3 +1,4 @@
+from pathlib import Path
 import json
 from dataclasses import replace
 
@@ -264,3 +265,45 @@ def test_streamed_vote_requires_completion(monkeypatch):
         pytest.raises(compare.AIResponseFormatError),
     ):
         client.extract_candidates(ROW.source_url, SOURCE)
+
+
+REPLAY = json.loads((Path(__file__).parent / "fixtures/disc_replay.json").read_text())
+assert len({(r["title"], r["year"]) for r in REPLAY}) == 75
+
+
+@pytest.mark.parametrize("case", REPLAY, ids=lambda r: r["title"])
+def test_disc_replay(case):
+    record = case["record"]
+    candidate = replace(ROW, title=case["title"], year=case["year"], evidence=record)
+    assert list(compare._opus_records(record)) == ([record] if case["accept"] else [])
+    assert compare.validate_ai_candidates([candidate], record) == (
+        [candidate] if case["accept"] else []
+    )
+
+
+@pytest.mark.parametrize(
+    "words,accepted",
+    [("listed as", True), ("not listed as", False), ("Other listed as", False)],
+)
+def test_listed_as(words, accepted):
+    line = f"Example (1998) {words} Profile 7 FEL"
+    assert (
+        bool(compare.validate_ai_candidates([replace(ROW, evidence=line)], line))
+        is accepted
+    )
+
+
+@pytest.mark.parametrize(
+    "label",
+    ["BLU-RAY UHD", "AChild", "A", "A Child 1999 UHD", "A Child 1998 HEVC Other"],
+)
+def test_generic_disc_needs_exact_other_field(label):
+    source = (
+        QUOTE.replace("Example (1998)", "A Child (1998)")
+        .replace("Disc Title: Example", "Disc Title: BLU-RAY UHD")
+        .replace("EXAMPLE_1998_UHD", label)
+    )
+    assert not compare._opus_records(source)
+    assert not compare.validate_ai_candidates(
+        [replace(ROW, title="A Child", evidence=source)], source
+    )
