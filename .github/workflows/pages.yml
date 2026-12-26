@@ -28,19 +28,42 @@ jobs:
           from fetcher import Fetcher
           from reddit_source import fetch_master_list
           with TemporaryDirectory() as directory, Fetcher(cache_dir=directory) as client:
-              from reddit_source import MASTER_URL,BeautifulSoup
-              import re
-              url=MASTER_URL.replace("old.", "www.")
-              for target in [MASTER_URL,url,url+".json?limit=1"]:
-                  try:
-                      text=client.fetch(target).text
-                  except RuntimeError as e:
-                      print("Fetch failed",type(e.__cause__).__name__,getattr(getattr(e.__cause__,"response",None),"status_code",None))
-                      continue
-                  page=BeautifulSoup(text,"html.parser")
-                  print("Body",len(text),"post ID",text.count("1j3lgw2"),"years",len(re.findall(r"\[\d{4}\]",text)))
-                  for tag in ["shreddit-post","ol","li","[slot=text-body]","article","script","faceplate-async-loader"]:
-                      print(tag,len(page.select(tag)))
-                  for li in page.select("ol li")[:1]:
-                      print("Parents",[(x.name,x.get("slot"),x.get("id")=="t3_1j3lgw2") for x in li.parents])
+              from reddit_source import MASTER_URL
+              import xml.etree.ElementTree as ET
+              try:
+                  feed=client.fetch(MASTER_URL.replace("old.","www.")+".rss?limit=1").text
+                  post=ET.fromstring(feed).find("{*}entry")
+                  print("Feed entry",post.findtext("{*}id")=="t3_1j3lgw2",post.findtext("{*}content","").count("<li>"))
+              except (RuntimeError,ET.ParseError) as e:
+                  print("Feed unavailable",getattr(getattr(e.__cause__,"response",None),"status_code",None))
+          PY
+  plan:
+    runs-on: [self-hosted, home-linux-small]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v8.1.0
+        with:
+          enable-cache: false
+      - name: Read public movie IDs and plan only
+        env:
+          CLIENT_ID: ${{ secrets.TRAKT_APP_CLIENT_ID }}
+        run: |
+          uv run --with-requirements requirements.txt python - <<'PY'
+          import json,os,httpx,trakt_sync as t
+          def public(req):
+              assert req.method=="GET"
+              req.headers.pop("authorization",None)
+          rows=json.load(open("data/releases.json"))
+          desired=set(t.extract_imdb_ids(rows)[0])
+          key=os.environ["CLIENT_ID"]
+          user="yellowbrick242"
+          with httpx.Client(base_url=t.TRAKT_BASE_URL,event_hooks={"request":[public]},timeout=30) as http:
+              api=dict(http=http,client_id=key,access_token="",user=user,movie_ids=t._MovieIds(rows,desired))
+              lists=t._get_list_page(http=http,path=f"/users/{user}/lists",headers=t._auth_headers("",key),page=1).json()
+              parts,_,_=t._plan_parts(lists,"dolby-vision-fel-1","dolby-vision-fel-2",desired,1000,len(lists),api)
+              assert [p.number for p in parts]==[2]
+              print("Plan",len(desired),parts[0].slug,len(parts[0].current),"add",parts[0].additions,"remove",parts[0].removals)
           PY

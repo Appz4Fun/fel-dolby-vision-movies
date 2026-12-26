@@ -443,26 +443,42 @@ def _plan_parts(
             raise TraktError("ambiguous Trakt overflow list or visibility mismatch")
         managed[number] = row
 
+    # A pinned second list makes the first a read-only baseline. Protect the
+    # grandfathered FEL list even when invoked outside the scheduled workflow.
+    frozen = (
+        second_slug is not None
+        or slug in {"dolby-vision-fel", "dolby-vision-fel-1"}
+        or primary[0]["ids"].get("trakt") == 34854686
+    )
     missing = set(desired)
     parts = []
     for number, row in sorted(managed.items()):
         key = row["ids"]["slug"]
         current = fetch_list_imdb_ids(slug=key, **api)
-        # Keep grandfathered lists intact. Prefer the first copy of any duplicate.
+        if number == 1 and frozen:
+            print(
+                f"Trakt primary read-only movies={len(current)} outside_catalog={len(current - desired)}"
+            )
+            missing -= current
+            continue
+        # Prefer the first copy of any duplicate.
         occupied = max(len(current), row.get("item_count", 0))
         parts.append(
             _Part(number, key, occupied, current, [], sorted(current - missing))
         )
         missing -= current
 
+    existing = len(parts)
     unassigned = sorted(missing)
     for part in parts:
         space = max(0, capacity - part.occupied)
         part.additions = unassigned[:space]
         del unassigned[:space]
     for batch in _batched(unassigned, capacity):
-        parts.append(_Part(parts[-1].number + 1, "", 0, set(), batch, []))
-    extra = len(parts) - len(managed)
+        parts.append(
+            _Part(parts[-1].number + 1 if parts else 2, "", 0, set(), batch, [])
+        )
+    extra = len(parts) - existing
     if extra and len(lists) + extra > maximum:
         raise TraktError(
             f"need {extra} more Trakt lists, account allows {maximum} total"
@@ -566,11 +582,14 @@ def run_sync(
     capacity, maximum, lists = _account_lists(
         http, _auth_headers(tokens.access_token, client_id), user
     )
+    capacity = min(capacity, 1000)
     parts, marker, privacy = _plan_parts(
         lists, slug, second_slug, desired, capacity, maximum, api
     )
     added = sum(len(part.additions) for part in parts)
-    print(f"Trakt plan movies={len(desired)} per_list={capacity} lists={len(parts)}")
+    print(
+        f"Trakt plan movies={len(desired)} per_list={capacity} writable_lists={len(parts)}"
+    )
     if not dry_run:
         _apply_parts(parts, marker, privacy, slug, api)
     return SyncSummary(
