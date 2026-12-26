@@ -12,6 +12,8 @@ from typing import Iterable, TypedDict
 import httpx
 
 
+FROZEN_LIST_ID = 34854686
+FROZEN_SLUGS = {"dolby-vision-fel", "dolby-vision-fel-1"}
 TRAKT_BASE_URL = "https://api.trakt.tv"
 TRAKT_REDIRECT_URI = "urn:ietf:wg:oauth:2.0:oob"
 TRAKT_API_VERSION = "2"
@@ -447,15 +449,21 @@ def _plan_parts(
     # grandfathered FEL list even when invoked outside the scheduled workflow.
     frozen = (
         second_slug is not None
-        or slug in {"dolby-vision-fel", "dolby-vision-fel-1"}
-        or primary[0]["ids"].get("trakt") == 34854686
+        or slug in FROZEN_SLUGS
+        or primary[0]["ids"].get("trakt") == FROZEN_LIST_ID
     )
     missing = set(desired)
     parts = []
     for number, row in sorted(managed.items()):
         key = row["ids"]["slug"]
+        if number != 1 and (
+            key in FROZEN_SLUGS or row["ids"].get("trakt") == FROZEN_LIST_ID
+        ):
+            raise TraktError("read-only Trakt list configured as overflow")
         current = fetch_list_imdb_ids(slug=key, **api)
         if number == 1 and frozen:
+            if row.get("item_count", len(current)) != len(current):
+                raise TraktError("incomplete read-only Trakt movie inventory")
             print(
                 f"Trakt primary read-only movies={len(current)} outside_catalog={len(current - desired)}"
             )
@@ -582,6 +590,8 @@ def run_sync(
     capacity, maximum, lists = _account_lists(
         http, _auth_headers(tokens.access_token, client_id), user
     )
+    if slug in FROZEN_SLUGS and second_slug is None:
+        second_slug = "dolby-vision-fel-2"
     capacity = min(capacity, 1000)
     parts, marker, privacy = _plan_parts(
         lists, slug, second_slug, desired, capacity, maximum, api

@@ -6,37 +6,6 @@ permissions:
 env:
   PYTHONPATH: src
 jobs:
-  verify-reddit:
-    permissions:
-      contents: read
-    runs-on: [self-hosted, reddit-scraper]
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
-      - uses: astral-sh/setup-uv@v8.1.0
-        with:
-          enable-cache: false
-      - name: Verify live CoreElecOS list without writing releases
-        run: |
-          uv run --with-requirements requirements.txt python - <<'PY'
-          from tempfile import TemporaryDirectory
-          from fetcher import Fetcher
-          from reddit_source import fetch_master_list
-          with TemporaryDirectory() as directory, Fetcher(cache_dir=directory) as client:
-              from reddit_source import MASTER_URL
-              import xml.etree.ElementTree as ET
-              try:
-                  feed=client.fetch(MASTER_URL.replace("old.","www.")+".rss?limit=1").text
-                  post=ET.fromstring(feed).find("{*}entry")
-                  print("Feed entry",post.findtext("{*}id")=="t3_1j3lgw2",post.findtext("{*}content","").count("<li>"))
-              except (RuntimeError,ET.ParseError) as e:
-                  print("Feed unavailable",getattr(getattr(e.__cause__,"response",None),"status_code",None))
-          PY
   plan:
     runs-on: [self-hosted, home-linux-small]
     timeout-minutes: 5
