@@ -226,3 +226,22 @@ def test_workflow_runs_on_main_with_only_mdblist_secret():
     assert step.count("secrets.") == 1
     assert "MDBLIST_API_KEY: ${{ secrets.MDBLIST_API_KEY }}" in step
     assert "python -m mdblist_sync --releases data/releases.json" in step
+
+
+@pytest.mark.parametrize(
+    "row",
+    [dict(movie(22), media_type=v) for v in (None, False, "")]
+    + [{"movie_title": "Film", "tmdb_id": "22"}],
+)
+def test_ambiguous_movie_cannot_default_to_confirmed(api, run, row):
+    with pytest.raises(sync.SyncError):
+        run([*catalog(), row])
+    assert not api.writes
+
+
+@pytest.mark.parametrize("count,removed", [(300, 11), (20, 2)])
+def test_each_removal_limit_prevents_even_additions(api, run, count, removed):
+    api.movies = list(range(1, count + 1))
+    with pytest.raises(sync.SyncError):
+        run([movie(i) for i in range(removed + 1, count + 2)])
+    assert not api.writes

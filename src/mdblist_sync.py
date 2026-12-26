@@ -2,6 +2,7 @@
 
 import argparse
 from itertools import batched
+import json
 import os
 from pathlib import Path
 import re
@@ -10,7 +11,7 @@ import sys
 import httpx
 
 from artifacts import _sort_key
-from release_delta import load_releases
+from models import release_from_dict
 
 LIST_ID = 261876
 ITEMS = f"/lists/{LIST_ID}/items"
@@ -21,17 +22,22 @@ class SyncError(Exception):
 
 
 def catalog_movies(path: Path) -> list[int]:
-    movies = {}
-    for row in sorted(load_releases(path), key=_sort_key):
-        if row.media_type == "tv":
+    # Validate before the general loader applies permissive legacy defaults.
+    rows = []
+    for data in json.loads(path.read_text(encoding="utf-8")):
+        media_type = data.get("media_type", "movie")
+        if media_type == "tv":
             continue
         if (
-            row.media_type != "movie"
-            or row.fel_confirmed is not True
-            or not re.fullmatch(r"[1-9][0-9]*", str(row.tmdb_id))
+            media_type != "movie"
+            or data.get("fel_confirmed") is not True
+            or not re.fullmatch(r"[1-9][0-9]*", str(data.get("tmdb_id")))
         ):
             raise SyncError("Invalid movie in catalog")
-        movies[row.tmdb_identity] = int(row.tmdb_id)
+        rows.append(release_from_dict(data))
+    movies = {
+        row.tmdb_identity: int(row.tmdb_id) for row in sorted(rows, key=_sort_key)
+    }
     if not movies:
         raise SyncError("Empty movie catalog")
     return list(movies.values())
