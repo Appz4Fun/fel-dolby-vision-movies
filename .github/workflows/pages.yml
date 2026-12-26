@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       verify_astra:
-        description: Check Astra with two unpublished examples if Opus has no candidates
+        description: Check each idle Astra and Fable pass with two unpublished FEL and MEL examples
         type: boolean
         default: false
   schedule:

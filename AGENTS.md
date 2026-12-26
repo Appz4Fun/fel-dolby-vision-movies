@@ -67,9 +67,12 @@ change tracked data or queue downloads. Read the recipe and its flags first.
 - Require explicit maintainer approval for `evidence_type="maintainer-attestation"`
   or edits to `tests/fixtures/maintainer_attestations.json`. Quote what the
   source shows and what the maintainer verified personally. Never generate
-  exceptions from the scraper. Preserve only *Interstellar* and *The Shawshank
-  Redemption* as hybrids, with empty disc links and quotes explaining the
-  HDR10-only discs and streaming Dolby Vision grades.
+  exceptions from the scraper.
+- Exclude hybrids. Enforce exclusions and quarantine in `data/withheld.json`
+  on every refresh. Release a hold only after checking the physical edition.
+- Give every reviewer the complete BDInfo report. Require 2160p HDR10 and
+  1080p Dolby Vision streams on one playlist with matching frame rates and
+  an enhancement layer above 2100 kbps. Publish both rates and playlist.
 - Compare **nonempty `FelRelease.tmdb_identity`** values. Movie and TV IDs
   overlap. Legacy rows without a media type default to movies. Preserve IDs,
   media type, poster path, release and disc URLs, disc date, HDR formats and
@@ -93,10 +96,12 @@ change tracked data or queue downloads. Read the recipe and its flags first.
   reconciliation reports separate from the catalog and preserve useful
   `just compare-found` CSV and text reports for manual comparison.
 - In that workflow `FEL_AI_PROVIDER=anthropic` selects `claude-opus-5-6`
-  with `ANTHROPIC_API_KEY`. After evidence checks and deduplication send
-  only candidate title, year and evidence quote to `gpt-6.3-astra` at high
-  reasoning effort. Use `OPENAI_API_KEY` only at
-  `https://api.openai.com/v1/responses`. Astra may only remove candidates.
+  with `ANTHROPIC_API_KEY`. After evidence checks and deduplication,
+  `review_opus_releases` sends only title, year and evidence to
+  `gpt-6.3-astra` (high), `claude-fable-5-2` (xhigh), then
+  `gpt-6.3-astra` (xhigh). Each pass may only remove candidates.
+  Opus and Fable use Anthropic Messages. Use `OPENAI_API_KEY` only at
+  `https://api.openai.com/v1/responses` for Astra.
   Stop publication on failed validation. Skip an empty shortlist unless
   manual `verify_astra` requests the two unpublished FEL/MEL controls.
   Keep `src/ai_scrape.py` and `tests/test_astra.py` aligned.
@@ -135,7 +140,7 @@ and missing regression test. Flag these risks in particular.
 - A parser borrows FEL evidence from an adjacent title or another disc,
   accepts MEL or generic DV, or promotes an unreviewed source. Compare the
   quote to the source. Flag unapproved attestations or fixture changes,
-  new hybrids and any disc link on a hybrid.
+  hybrids and any reintroduced hold.
 - Reconciliation matches bare TMDB IDs across media types or treats two
   missing identities as equal. Check for lost enrichment and legacy movies.
 - AI output skips evidence checks or required review, grows during review
