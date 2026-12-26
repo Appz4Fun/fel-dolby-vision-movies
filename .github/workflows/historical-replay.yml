@@ -1,0 +1,50 @@
+name: Historical FEL replay
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: historical-fel-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONPATH: src
+      SNAPSHOT: 84df0872486791a38dee511cbc711ad212929cef
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.SNAPSHOT }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v8.1.0
+        with:
+          enable-cache: false
+      - name: Verify snapshot and mocked recovery before spending quota
+        run: uv run --with-requirements requirements-dev.txt pytest -q tests/test_recheck.py
+      - uses: actions/cache/restore@v4
+        with:
+          path: fel-votes.json
+          key: historical-${{ env.SNAPSHOT }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: historical-${{ env.SNAPSHOT }}-
+      - name: Replay historical evidence
+        id: audit
+        env:
+          AUDIT_ANTHROPIC_API_KEY: ${{ secrets.AUDIT_ANTHROPIC_API_KEY }}
+          AUDIT_OPENAI_API_KEY: ${{ secrets.AUDIT_OPENAI_API_KEY }}
+        run: uv run --offline --with-requirements requirements-dev.txt python -u scripts/recheck.py --live
+      - name: Preserve completed votes after success or provider failure
+        if: always() && steps.audit.outcome != 'skipped' && hashFiles('fel-votes.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: fel-votes.json
+          key: historical-${{ env.SNAPSHOT }}-${{ github.run_id }}-${{ github.run_attempt }}
