@@ -277,7 +277,7 @@ def _build_parser() -> argparse.ArgumentParser:
     compare_found.add_argument(
         "--use-ai",
         action="store_true",
-        help="call the configured OpenAI-compatible API for AI extraction",
+        help="call the configured AI provider for extraction",
     )
     compare_found.add_argument(
         "--ai-limit",
@@ -297,7 +297,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     ai_scrape_parser = subparsers.add_parser(
         "ai-scrape",
-        help="AI-assisted source discovery and FEL extraction via codex",
+        help="AI-assisted source discovery and FEL extraction",
     )
     ai_scrape_parser.add_argument(
         "--sources", type=Path, default=Path("data/sources_needs_evidence.txt")

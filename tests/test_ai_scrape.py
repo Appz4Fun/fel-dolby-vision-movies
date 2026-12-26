@@ -22,6 +22,12 @@ from enrich import StaticTmdbResolver, enrich_releases
 from models import FelEvidence, FelRelease
 
 
+@pytest.fixture(autouse=True)
+def isolate_ai_provider(monkeypatch):
+    monkeypatch.setenv("FEL_AI_PROVIDER", "openai")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
+
 class FakeAIClient:
     def __init__(self, complete_text: str = "", candidates=None) -> None:
         self._complete_text = complete_text
@@ -584,7 +590,7 @@ def test_ai_extract_releases_fails_globally_on_configuration_status(
     assert sleeps == []
 
 
-@pytest.mark.parametrize("status_code", [408, 409, 425, 429, 500, 502, 503, 504])
+@pytest.mark.parametrize("status_code", [408, 409, 425, 429, 500, 502, 503, 504, 529])
 def test_ai_extraction_keeps_transient_statuses_retryable(status_code):
     request = httpx.Request("POST", "https://api.example.test/extract")
     response = httpx.Response(status_code, request=request)
@@ -1054,6 +1060,23 @@ def test_publish_ai_releases_forwards_review_path(monkeypatch, tmp_path):
     ]
     assert mod._publish_ai_releases(releases, tmp_path, review) == releases
     assert seen["review_output_path"] == review
+
+
+@pytest.mark.parametrize(
+    "provider,error",
+    [
+        ("anthropic", "ANTHROPIC_API_KEY is not configured"),
+        ("invalid", "unsupported FEL_AI_PROVIDER"),
+    ],
+)
+def test_scrape_fails_on_provider_config_error(
+    tmp_path, monkeypatch, capsys, provider, error
+):
+    monkeypatch.setenv("FEL_AI_PROVIDER", provider)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
+    monkeypatch.setenv("OPENAI_API_KEY", "unused")
+    assert ai_scrape_mod.run_ai_scrape(tmp_path / "forums.txt", tmp_path, tmp_path) == 1
+    assert capsys.readouterr().out.strip() == f"ai-scrape failed; {error}"
 
 
 def test_run_ai_scrape_missing_credentials_writes_canonical_review(

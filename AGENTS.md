@@ -102,9 +102,11 @@ updating the symlink.
 
 - AI-assisted extraction (`ai-scrape`) runs in the daily Pages workflow after
   the deterministic `run` command.
-- CI passes `secrets.CODEX_API_KEY` as `OPENAI_API_KEY` for `ai-scrape`.
-  Local runs may use `OPENAI_API_KEY` or `CODEX_API_KEY`; tests must not require
-  either secret.
+- CI sets `FEL_AI_PROVIDER=anthropic` and passes `secrets.ANTHROPIC_API_KEY`
+  as `ANTHROPIC_API_KEY` for `ai-scrape`. It uses `claude-opus-5-6` at
+  `https://api.anthropic.com/v1/messages`. Local runs can use the same settings
+  or leave the provider unset to use `OPENAI_API_KEY` or `CODEX_API_KEY`.
+  Tests must not require any secret.
 - AI-discovered releases must be tagged with `evidence_type="ai-extracted"` and
   `source_label="codex-ai"`.
 - `ai-scrape` must merge into existing `data/releases.json`; it must never
