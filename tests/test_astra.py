@@ -70,7 +70,11 @@ def mock_api(monkeypatch, requests, *responses):
 
 def test_only_grounded_deduplicated_opus_rows_reach_astra(api, monkeypatch, tmp_path):
     monkeypatch.setenv("FEL_VERIFY_ASTRA", "true")
-    page = "Nobody (2021) Profile 7 FEL\nOther Film (2021) Profile 7 FEL\nReject (2021) MEL"
+    page = (
+        "Nobody (2021) Profile 7 FEL\nOther Film (2021) Profile 7 FEL\n"
+        "Reject (2021) Profile 7 FEL corrected to MEL\n"
+        "Low (2021) Profile 7 FEL EL 1900 kbps"
+    )
 
     def item(title):
         return {
@@ -79,7 +83,13 @@ def test_only_grounded_deduplicated_opus_rows_reach_astra(api, monkeypatch, tmp_
             "evidence": f"{title} (2021) Profile 7 FEL",
         }
 
-    items = [item("Nobody"), item("Nobody"), item("Other Film"), item("Reject")]
+    items = [
+        item("Nobody"),
+        item("Nobody"),
+        item("Other Film"),
+        item("Reject"),
+        {**item("Low"), "evidence": page.splitlines()[-1]},
+    ]
     opus = httpx.Response(
         200,
         json={
