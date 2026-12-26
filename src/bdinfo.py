@@ -444,6 +444,8 @@ def _bound(title: str, year: str, labels: list[str]) -> bool:
         r"|(?:truehd|dts hd ?ma|dts hd|dts x|lpcm|atmos)(?: ?(?:1 0|2 0|4 0|5 1|7 1))?)"
     )
     exact = False
+    discs: set[str] = set()
+    cuts: set[str] = set()
     for raw in labels:
         label = _disc_words(raw)
         # A studio prefix or omitted article needs a second, full identifier.
@@ -480,6 +482,26 @@ def _bound(title: str, year: str, labels: list[str]) -> bool:
                     return False
                 token = token[len(remaining.pop(0)) :]
         if label and not re.fullmatch(rf"{qualifier}(?: {qualifier})*", label):
+            return False
+        # Compare only suffixes so numbers and cut names in a film title
+        # cannot be mistaken for pressing metadata.
+        discs.update(
+            "1" if n == "one" else str(int(n))
+            for n in re.findall(r"\bdisc ?(one|0?[12])\b", label)
+        )
+        label = label.replace("director s cut", "directors cut").replace(
+            "dc", "directors cut"
+        )
+        label = label.replace("unrated directors cut", "directors cut")
+        if (name, year) == ("almost famous", "2000"):
+            label = label.replace("bootleg cut", "extended")
+        cuts.update(
+            re.findall(
+                r"\b(?:theatrical|extended|directors cut|unrated|producers cut|reconstructed|bootleg cut|the naughty cut)\b",
+                label,
+            )
+        )
+        if len(discs) > 1 or len(cuts) > 1:
             return False
         exact |= not joined
     return exact

@@ -438,6 +438,8 @@ class AIClient:
         )
         try:
             body = body.removeprefix("\ufeff").strip()
+            if _sse_transient_failure(body):
+                raise AIServiceUnavailableError()
             if _looks_like_sse(body):
                 # Apply the same strict message checks to the terminal envelope.
                 completed: list[dict[str, Any]] = []

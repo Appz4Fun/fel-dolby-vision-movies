@@ -411,3 +411,32 @@ def test_alternate_names_require_the_entire_pressing():
                 name, year, body.replace("Disc Label:", "Disc Title:")
             )
             assert not bdinfo._paired_disc(name, year, "Disc Title: Other " + body)
+
+
+@pytest.mark.parametrize(
+    "first,second",
+    [("Disc 1", "DISC_02"), ("Theatrical Cut", "EXTENDED_CUT"), ("DC", "THEATRICAL")],
+)
+def test_conflicting_pressings(first, second):
+    bad = QUOTE.replace("Example Disc Label", f"Example {first} Disc Label").replace(
+        "1998_UHD", f"1998_{second}_UHD"
+    )
+    assert not compare._opus_records(bad)
+    assert not compare.validate_ai_candidates([replace(ROW, evidence=bad)], bad)
+
+
+def test_bdinfo_failed_stream_is_retryable(monkeypatch):
+    body = 'event: response.failed\ndata: {"type":"response.failed","response":{"error":{"type":"server_error","code":"service_unavailable"}}}\n\n'
+    monkeypatch.setattr(compare.AIClient, "_post_response", lambda self, payload: body)
+    with compare.AIClient(compare.AISettings("test")) as client:
+        with pytest.raises(compare.AIServiceUnavailableError) as caught:
+            client.extract_candidates(ROW.source_url, SOURCE)
+    assert ai_scrape._is_retryable_extraction_error(caught.value)
+
+
+def test_almost_famous_extended_alias():
+    import bdinfo
+
+    labels = ["Almost Famous Extended Version", "Almost Famous Bootleg Cut"]
+    assert bdinfo._bound("Almost Famous", "2000", labels)
+    assert not bdinfo._bound("Almost Famous", "2001", labels)
