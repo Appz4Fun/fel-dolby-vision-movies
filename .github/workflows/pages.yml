@@ -2,6 +2,11 @@ name: Scrape and Propose Data Refresh
 
 on:
   workflow_dispatch:
+    inputs:
+      verify_astra:
+        description: Check Astra with two unpublished examples if Opus has no candidates
+        type: boolean
+        default: false
   schedule:
     - cron: "23 10 * * *"
 
@@ -84,6 +89,8 @@ jobs:
         env:
           FEL_AI_PROVIDER: anthropic
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FEL_VERIFY_ASTRA: ${{ inputs.verify_astra && 'true' || 'false' }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: >
           uv run --with-requirements requirements.txt

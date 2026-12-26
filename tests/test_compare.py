@@ -81,8 +81,13 @@ def anthropic_client(monkeypatch):
 
 def test_anthropic_discovery_and_extraction(anthropic_client):
     client, requests, replies = anthropic_client
-    item = {"title": "Nobody", "year": "2021", "evidence": "Nobody (2021) FEL"}
-    for payload in [[], {"items": [item]}]:
+    item = {
+        "title": "Nobody",
+        "year": "2021",
+        "evidence": "Nobody (2021) Profile 7 FEL",
+    }
+    clipped = {"title": "Heat", "year": "1995", "evidence": "Heat (1995) P7 FEL"}
+    for payload in [[], {"items": [item, clipped]}]:
         replies.append(
             {
                 "type": "message",
@@ -98,11 +103,21 @@ def test_anthropic_discovery_and_extraction(anthropic_client):
     assert requests[0]["system"] == "discover"
     assert requests[0]["messages"] == [{"role": "user", "content": "find URLs"}]
     url = "https://example.test/list"
-    assert client.extract_candidates(url, "x" * 21000) == [
+    source = (
+        "<p>" + "x" * 21000 + "</p><p>FEL only</p>"
+        "<p>Profile 7</p><p>Nobody (2021) Profile 7 FEL</p>"
+        "<p>Heat (1995) P7 FEL disputed, actually MEL</p>"
+    )
+    assert client.extract_candidates(url, source) == [
         compare.FoundCandidate(**item, source_url=url, extraction_method="ai")
     ]
     assert requests[1]["system"] == compare.AI_EXTRACTION_SYSTEM_PROMPT
-    assert requests[1]["messages"] == [{"role": "user", "content": "x" * 20000}]
+    assert requests[1]["messages"] == [
+        {
+            "role": "user",
+            "content": "Nobody (2021) Profile 7 FEL\nHeat (1995) P7 FEL disputed, actually MEL",
+        }
+    ]
     assert requests[1]["output_config"]["format"]["type"] == "json_schema"
 
 
@@ -145,7 +160,66 @@ def test_anthropic_rejects_incomplete_or_invalid_output(
         }
     )
     with pytest.raises(compare.AIResponseFormatError):
-        client.extract_candidates("https://example.test", "source")
+        client.extract_candidates("https://example.test", "Film (2025) Profile 7 FEL")
+
+
+def test_opus_preserves_qualifiers_in_adjacent_cells():
+    table = (
+        "<table><tr><td><p>Alpha (2024) Profile 7 FEL</p></td>\n"
+        "<td>Disputed, actually MEL</td></tr>\n"
+        "<tr><td>Beta (2025)</td>\n<td>Profile 7 FEL</td></tr></table>"
+    )
+    assert list(compare._opus_records(table)) == [
+        "Alpha (2024) Profile 7 FEL Disputed, actually MEL",
+        "Beta (2025) Profile 7 FEL",
+    ]
+
+
+def test_opus_skips_unusable_rows_without_sending_fragments(anthropic_client):
+    client, requests, _ = anthropic_client
+    text = (
+        "Film (2025) Profile 7\nOther (2025) FEL\nFilm P7 FEL "
+        + "x" * 20000
+        + " actually MEL"
+    )
+    candidates = client.extract_candidates("https://example.test", text)
+    assert candidates == []
+    assert compare.validate_ai_candidates(candidates, text) == []
+    assert requests == []
+
+
+@pytest.mark.parametrize(
+    "rate",
+    [
+        "EL 2.1 Mbps",
+        "enhancement layer: 1.9 Mb/s",
+        "EL bitrate 2,100 kbps",
+        "EL 1900 kb/s",
+        "EL (1.9 Mbps)",
+        "EL 1950,1 kbps",
+        "- 2,0 Mb/s",
+    ],
+)
+def test_ai_rejects_mel_rate_even_when_labeled_fel(rate):
+    evidence = f"Alpha (2024) Profile 7 FEL {rate}"
+    row = compare.FoundCandidate("Alpha", "2024", "https://src.test", evidence, "ai")
+    diagnostics = []
+    assert compare.validate_ai_candidates([row], evidence, diagnostics) == []
+    assert diagnostics == ["mel-bitrate"]
+
+
+def test_ai_requires_a_distinct_el_bitrate_for_bdinfo():
+    evidence = "Alpha (2024) Profile 7 FEL BDInfo video 60 Mbps audio 5 Mbps"
+    row = compare.FoundCandidate("Alpha", "2024", "https://src.test", evidence, "ai")
+    diagnostics = []
+    assert compare.validate_ai_candidates([row], evidence, diagnostics) == []
+    assert diagnostics == ["missing-el-bitrate"]
+
+
+def test_ai_retains_direct_fel_quote_with_el_bitrate():
+    evidence = "Alpha (2024) Profile 7 FEL BDInfo EL 8700 kbps"
+    row = compare.FoundCandidate("Alpha", "2024", "https://src.test", evidence, "ai")
+    assert compare.validate_ai_candidates([row], evidence) == [row]
 
 
 def release(title: str, year: str, source_url: str, quote: str) -> FelRelease:
