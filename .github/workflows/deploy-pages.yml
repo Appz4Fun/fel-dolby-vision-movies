@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: cloudflare-${{ github.ref }}
-  cancel-in-progress: false
+  group: cloudflare-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
