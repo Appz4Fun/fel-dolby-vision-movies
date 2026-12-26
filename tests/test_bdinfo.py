@@ -336,3 +336,72 @@ def test_paired_disc_identity_is_specific(case):
         assert not compare._opus_records(bad)
         candidate = replace(ROW, title=case["title"], year=case["year"], evidence=bad)
         assert not compare.validate_ai_candidates([candidate], bad)
+
+
+@pytest.mark.parametrize(
+    "name,disc,label",
+    [
+        (
+            "The Example II",
+            "Example II, The – 4K Ultra HD™",
+            "The Example 2 1998 GER UHD",
+        ),
+        (
+            "Bill & Ted's Adventure",
+            "Bill and Ted’s Adventure",
+            "Bill and Teds Adventure 1998 theatrical cut",
+        ),
+        ("Example?", "Example? – Ultra HD", "Example 1998 KOR UHD"),
+        (
+            "Example",
+            "Example Unrated Director's Cut",
+            "Example 1998 2160p EUR DTS:X 7.1",
+        ),
+    ],
+)
+def test_pressing_variants(name, disc, label):
+    import bdinfo
+
+    q = (
+        QUOTE.replace(HEADER, name + " (1998)")
+        .replace("Title: Example", "Title: " + disc)
+        .replace("EXAMPLE_1998_UHD", label)
+        .replace("HDR10 /", "HDR10+ v1 Profile B /")
+    )
+    assert bdinfo.parse(q)
+    assert compare._opus_records(q)
+    assert not bdinfo.parse(q + " FEL?")
+    assert not bdinfo.parse(
+        q.replace(label + " Disc Size:", label + " 2001 Disc Size:")
+    )
+    assert not bdinfo.parse(q.replace("Title: " + disc, "Title: Another Film"))
+
+
+@pytest.mark.parametrize(
+    "name,disc",
+    [
+        ("Star Trek II The Wrath of Khan", "Star Trek II The Wrath of Khan"),
+        ("Saw II", "Saw II Ultra HD Blu-ray"),
+        ("Example", "Marvel Studios Example Ultra HD"),
+        ("Sirât", "SirÃ¢t"),
+        ("The Example", "Example"),
+    ],
+)
+def test_alternate_disc_spelling(name, disc):
+    import bdinfo
+
+    assert bdinfo._bound(name, "1998", [disc, name + " 1998 UHD"])
+    assert not bdinfo._bound(name, "1998", [disc, "Another Movie"])
+    assert not bdinfo._bound("Example", "1998", ["ÃΩ"])
+
+
+def test_alternate_names_require_the_entire_pressing():
+    import bdinfo
+
+    for (name, year), (title, label, playlist, length) in bdinfo._PAIRED_DISCS.items():
+        body = f"Disc Title: {title} Disc Label: {label} Disc Size: 123 Name: {playlist} Length: {length}"
+        assert bdinfo._paired_disc(name, year, body)
+        assert not bdinfo._paired_disc(name, year, body + "0")
+        assert not bdinfo._paired_disc(
+            name, year, body.replace("Disc Label:", "Disc Label: Other ")
+        )
