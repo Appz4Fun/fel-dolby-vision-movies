@@ -136,7 +136,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 2
 
         user = args.user or os.environ.get("TRAKT_LIST_USER", "yellowbrick242")
-        slug = args.slug or os.environ.get("TRAKT_LIST_SLUG", "dolby-vision-fel")
+        slug = args.slug or os.environ.get("TRAKT_LIST_SLUG", "dolby-vision-fel-1")
         token_out_env = os.environ.get("TRAKT_REFRESH_TOKEN_OUT")
         token_out = Path(token_out_env) if token_out_env else None
 
@@ -342,7 +342,7 @@ def _build_parser() -> argparse.ArgumentParser:
     trakt.add_argument(
         "--slug",
         default=None,
-        help="trakt list slug (default: $TRAKT_LIST_SLUG or dolby-vision-fel)",
+        help="trakt list slug (default: $TRAKT_LIST_SLUG or dolby-vision-fel-1)",
     )
     trakt.add_argument(
         "--dry-run",
