@@ -1,109 +1,282 @@
 # FEL Dolby Vision Movies
 
-This Python pipeline publishes a catalog of Dolby Vision Profile 7 Full
-Enhancement Layer (FEL) Blu-rays. When evidence is ambiguous, leave the
-release out.
+Publish a newest-first catalog of Dolby Vision Profile 7 Full Enhancement Layer
+(FEL) Blu-rays. **Omit ambiguous releases.** A wrong match can propagate from
+one source into the site and multiple public lists.
 
-## Working in this repository
+Keep durable guidance here. `CLAUDE.md` imports this file. Apply more specific
+instructions in the relevant subdirectory. Keep task history in issues and
+PRs, and treat ignored `CONTEXT.md` as historical background.
 
-- Check `git status --short --branch` before editing. Read the files relevant
-  to the change. Treat ignored `CONTEXT.md` as historical background.
-- Use Superpowers brainstorming before changing behavior or expanding scope.
-  Keep Python modules flat under `src/` and standalone scripts in `scripts/`.
-- Fetch the latest `main` before branching for a PR. Prefer a separate worktree
-  if unrelated edits exist. Preserve those edits and stage only your changes.
-- Keep `.env`, credentials, cookies and fetched HTML out of Git. Never expose
-  secrets in logs or replies. Use `FORUM_COOKIE_HEADER` only for sources that
-  require cookies. Brave discovery is optional via `BRAVE_SEARCH_API_KEY`.
+## Start here
 
-## Local checks
+- Read the issue, inspect `git status --short --branch` and follow the delivery
+  workflow below before editing. Use Superpowers brainstorming before changing
+  behavior or expanding scope.
+- Use Python 3.13 as in CI, Bash, `uv` and `just`. Run `just --list` from the root.
+  Recipes set `PYTHONPATH=src` and load a local `.env` if present. Let
+  `uv run --with-requirements` provision dependencies on demand. Follow
+  `requirements.txt` for runtime and `requirements-dev.txt` for checks.
+  Reconcile changes with `pyproject.toml`.
+- Keep flat modules in `src/` and standalone tools in `scripts/`. Start at
+  `src/main.py` for CLI routing. Discovery and fetching feed parsers, then
+  enrichment and reconciliation feed catalog artifacts. Inspect
+  `src/models.py`, `src/reconcile.py` and `src/artifacts.py` together for
+  identity or output changes. See `README.md` for optional library probes.
+- Never publish credentials, authenticated URLs, cookies, fetched HTML,
+  private infrastructure, internal hostnames or machine configuration in Git,
+  logs, replies, issues or PRs. Keep `.env` ignored. Use environment variables
+  or Actions secrets. Report failures with sanitized diagnostics and a failing exit status.
 
-Use Python 3.13, `uv` and `just`. Run `just --list` for recipes. They set
-`PYTHONPATH=src`. To run a single test file, for example, use
-`PYTHONPATH=src uv run --with-requirements requirements-dev.txt pytest tests/test_astra.py`.
+## Local validation
 
-- Run local checks, fix regressions from your change and rerun affected tests
-  without asking. Mock external services, including AI. CI needs no secrets.
-- Run `just ci` before finishing unless the user narrows validation. It runs
-  Ruff lint and format checks, pytest with 100% coverage required, and the
-  parser benchmark against `tests/fixtures/benchmark_cases.json`. Report the
-  commands, results and any gaps.
-- Use fixtures for validation. Live scrapes, AI calls and Trakt sync can
-  change data or consume credentials. Run them only when the task calls for it.
+| Purpose | Command |
+| --- | --- |
+| Fast Ruff lint and format check | `just lint` |
+| Format Python after edits | `uv run --with-requirements requirements-dev.txt ruff format src tests` (limit paths to your changes) |
+| Targeted regression example | `PYTHONPATH=src uv run --with-requirements requirements-dev.txt pytest tests/test_astra.py` |
+| Unit, integration and end-to-end fixtures with 100% coverage required | `just test` |
+| Parser benchmark alone | `PYTHONPATH=src uv run --with-requirements requirements-dev.txt python -m benchmark tests/fixtures/benchmark_cases.json` |
+| Render committed data into ignored `dist/` without scraping | `PYTHONPATH=src uv run --python 3.13 python -m build_pages` |
 
-## Source and evidence rules
+Run **`just ci`** before finishing unless the user narrows validation. It runs
+lint, format checks, the full test suite and benchmark. PR CI checks Ruff
+lint, coverage and the benchmark. Also check formatting locally. Use fixtures
+and mock external services including AI. Tests need no secrets. Report
+skips and validation gaps. FIFO tests need `os.mkfifo`. The UDF image test
+needs macOS `hdiutil` and `libudfread`. Check site changes with the render above
+and the PR upload dry run (Node 24 in `deploy-pages.yml`).
 
-- Discovery may append to `data/sources_needs_evidence.txt` (the default
-  `--sources`). Test both accepted and rejected URLs before widening filters.
-  The sibling `data/sources_always_fel.txt` trusts every listed title. Only
-  add sources after human review. Never write discoveries there.
-- For unvetted sources, tie explicit Profile 7 FEL evidence to the exact
-  release. Generic Dolby Vision, REMUX and `dvhe.07` alone are insufficient.
-  For BDInfo, quote the enhancement layer bitrate. Treat about 2.1 Mbps or
-  less as MEL.
-- Only the maintainer can authorize `evidence_type="maintainer-attestation"`.
-  Quote what the source shows and what the maintainer personally verified.
-- Preserve the only two hybrid exceptions, *Interstellar* and *The Shawshank
-  Redemption*. Their quotes explain the HDR10-only discs and streaming Dolby
-  Vision grades. Keep disc links empty. Never add another hybrid.
-- For parser changes, write mocked HTML tests first where practical. Include
-  adjacent titles, false positives, malformed input, audio and output artifacts.
+Only run live scrapes, AI calls, credential checks, syncs or library scans
+when the task calls for them. They can consume quota, rotate credentials,
+change tracked data or queue downloads. Read the recipe and its flags first.
+
+## Catalog and publication safeguards
+
+### Evidence and identity
+
+- Discovery may append to the default `--sources` file,
+  `data/sources_needs_evidence.txt`. Test accepted and rejected URLs before
+  widening filters. Never send discoveries to `data/sources_always_fel.txt`.
+  Every title there is trusted, so additions need human review.
+- Require explicit Profile 7 FEL evidence for the exact release on unvetted
+  sources. Generic Dolby Vision, REMUX or `dvhe.07` alone is insufficient.
+  For BDInfo quote the enhancement-layer bitrate. Treat about 2.1 Mbps
+  or less as MEL. Match the disc table, title and year. Hold conflicts for
+  review. Keep the evidence URL consistent with the row's source URL.
+- Require explicit maintainer approval for `evidence_type="maintainer-attestation"`
+  or edits to `tests/fixtures/maintainer_attestations.json`. Quote what the
+  source shows and what the maintainer verified personally. Never generate
+  exceptions from the scraper. Preserve only *Interstellar* and *The Shawshank
+  Redemption* as hybrids, with empty disc links and quotes explaining the
+  HDR10-only discs and streaming Dolby Vision grades.
+- Compare **nonempty `FelRelease.tmdb_identity`** values. Movie and TV IDs
+  overlap. Legacy rows without a media type default to movies. Preserve IDs,
+  media type, poster path, release and disc URLs, disc date, HDR formats and
+  audio languages through enrichment and merging. Normalize free text such
+  as `TrueHD Atmos`, `DD+ Atmos`, `TrueHD`, `DTS-HD MA`, `DD+` and `DTS:X`.
+  Preserve richer Blu-ray.com labels such as `Dolby TrueHD/Atmos 7.1` unless
+  explicitly approved and tested.
+- Start parser changes with mocked HTML tests where practical. Exercise
+  adjacent titles, false positives, malformed input, audio and output
+  artifacts. Use `tests/test_data_integrity.py` for committed catalog checks.
+
+### Fetch, review and publish
+
+- Preserve public URL validation, address pinning, redirect checks, response
+  limits and per-domain throttling. Restrict `FORUM_COOKIE_HEADER` to trusted
+  sources requiring cookies. Brave discovery via `BRAVE_SEARCH_API_KEY` is
+  optional. Enrichment can use `TMDB_API_KEY`.
+- Under `.github/workflows/`, `pages.yml` tests, runs the deterministic
+  scraper, then runs `ai-scrape`. Preserve deterministic results. Route
+  refresh additions through the existing `daily-fel-refresh` PR. Keep
+  reconciliation reports separate from the catalog and preserve useful
+  `just compare-found` CSV and text reports for manual comparison.
+- In that workflow `FEL_AI_PROVIDER=anthropic` selects `claude-opus-5-6`
+  with `ANTHROPIC_API_KEY`. After evidence checks and deduplication send
+  only candidate title, year and evidence quote to `gpt-6.3-astra` at high
+  reasoning effort. Use `OPENAI_API_KEY` only at
+  `https://api.openai.com/v1/responses`. Astra may only remove candidates.
+  Stop publication on failed validation. Skip an empty shortlist unless
+  manual `verify_astra` requests the two unpublished FEL/MEL controls.
+  Keep `src/ai_scrape.py` and `tests/test_astra.py` aligned.
+- Merge approved AI rows with `evidence_type="ai-extracted"` and
+  `source_label="codex-ai"`. Track `data/releases.json` and `data/posters/`.
+  Omit release groups unless explicitly requested. Keep `dist/` ignored.
+  Maintain `README.md` by hand. `FEL.txt` and `raw_fel.txt` are migration inputs only.
+- `deploy-pages.yml` renders committed data without scraping or AI. PRs
+  check the upload. Main publishes to Cloudflare and compares live HTTPS
+  HTML with the build. Preserve deployment behavior and GitHub Pages
+  settings. Leave the centrally managed Oxide block below intact.
+
+### List sync
+
+- Let `trakt-sync.yml` rotate `TRAKT_REFRESH_TOKEN`. While CI is healthy,
+  avoid both `just trakt-sync` and `just trakt-sync-dry`. Both consume the
+  token without updating the CI secret. Use `just trakt-bootstrap` once for
+  setup and repeat only after confirming token failure. Wait the full
+  `Retry-After` on HTTP 429.
+- In `src/trakt_sync.py` stop before writing if either configured list is
+  missing. Respect account limits, existing movie placements, primary list
+  visibility and managed descriptions for numbered overflow lists. Verify
+  additions before removing stale or duplicate entries. Recheck delayed
+  writes before considering another mutation.
+- `mdblist-sync.yml` syncs movies from the latest main on catalog
+  pushes, on a schedule and on manual dispatch from main.
+  `just mdblist-sync-dry` reads the live list with `MDBLIST_API_KEY`.
+  Preserve the owned static list, unique movie IDs, removal limits and
+  newest-first readback in `src/mdblist_sync.py`.
 
 ## Code Review Rules
 
-- Flag releases that lack evidence for the exact title or treat MEL, generic
-  DV or REMUX as proof of FEL. Flag any new hybrid or disc link on a hybrid.
-  Changes to `tests/fixtures/maintainer_attestations.json` need explicit
-  maintainer approval. Check the quoted evidence against the source.
-- Flag comparisons of bare TMDB IDs across movies and TV. Use nonempty
-  `FelRelease.tmdb_identity` values so unrelated works cannot merge.
-- Flag AI publication paths that skip evidence checks or required reviews,
-  add candidates during review, or publish after a reviewer fails. Require
-  mocked regression tests for changes to these paths.
+Prioritize concrete regressions. Identify the failing input or path, impact
+and missing regression test. Flag these risks in particular.
 
-## Catalog and publishing
+- A parser borrows FEL evidence from an adjacent title or another disc,
+  accepts MEL or generic DV, or promotes an unreviewed source. Compare the
+  quote to the source. Flag unapproved attestations or fixture changes,
+  new hybrids and any disc link on a hybrid.
+- Reconciliation matches bare TMDB IDs across media types or treats two
+  missing identities as equal. Check for lost enrichment and legacy movies.
+- AI output skips evidence checks or required review, grows during review
+  or publishes after reviewer failure. Require mocked tests for these paths.
+- Redirects bypass address checks, cookies reach an unrelated host, or
+  errors expose secrets. Watch for unbounded requests and downloads.
+- List sync writes to the wrong list, deletes on partial reads or unverified
+  additions, races token rotation or trusts a successful POST without
+  checking resulting state. Test failures and delayed visibility.
+- Refreshes bypass PR review, deployment scrapes or runs AI, or the site
+  renders unescaped source text, loses poster links or breaks Oxide contrast.
 
-- Preserve `FelRelease` enrichment in `src/models.py`, including IDs, media type,
-  poster path, release and disc URLs, disc date, HDR formats and audio languages.
-  Compare `FelRelease.tmdb_identity` across movies and TV because numeric IDs
-  overlap. Legacy rows default to movies.
-- Normalize free-text audio (e.g. `TrueHD Atmos`, `DD+ Atmos`, `TrueHD`,
-  `DTS-HD MA`, `DD+`, `DTS:X`). Preserve richer Blu-ray.com labels such as
-  `Dolby TrueHD/Atmos 7.1` unless explicitly approved and covered by tests.
-- Publish newest releases first. Omit release groups unless explicitly requested.
-  Track `data/releases.json` and `data/posters/`. Keep generated `dist/` ignored
-  and maintain `README.md` by hand. `FEL.txt` and `raw_fel.txt` are migration
-  inputs only.
-- Under `.github/workflows/`, `pages.yml` tests, runs the deterministic scraper,
-  then runs `ai-scrape`. Propose additions through the existing
-  `daily-fel-refresh` PR. Never push refreshes directly to `main`.
-  `deploy-pages.yml` publishes merged data without scraping or calling AI.
+## Development Workflow and Definition of Done
 
-## AI extraction and review
+Apply this Appz4Fun lifecycle to every change, including features, fixes,
+refactors, performance, dependencies and docs, unless the user explicitly
+narrows scope. Respect local-only, review-only, no-merge and no-deploy limits.
+Within authorization, own delivery through verification, closure and reporting.
 
-- In the scrape workflow, `FEL_AI_PROVIDER=anthropic` selects `claude-opus-5-6`
-  with `ANTHROPIC_API_KEY`. After evidence checks and deduplication, send
-  survivors to `gpt-6.3-astra` with high reasoning effort via OpenAI Responses.
-  Use `OPENAI_API_KEY` only at `https://api.openai.com/v1/responses`.
-- Keep `src/ai_scrape.py` and `tests/test_astra.py` aligned. Send Astra only
-  the title, year and evidence quote. It may only remove candidates. Stop
-  publication on validation failure. Skip empty shortlists unless manual
-  `verify_astra` requests the two unpublished FEL/MEL controls.
-- Merge approved rows into `data/releases.json` with `evidence_type="ai-extracted"`
-  and `source_label="codex-ai"`. Preserve deterministic results and keep
-  `just compare-found` CSV and text reports useful for manual comparison.
+### 1–3. Claim, synchronize and plan
 
-## Trakt sync
+1. **Claim before implementation.** Search GitHub issues, branches, PRs and
+   work in progress to avoid duplication. Reuse a matching issue or create
+   one. Give it a meaningful title, problem description, expected behavior,
+   acceptance criteria and applicable bug reproduction steps. Comment that
+   you are starting. Claim only the current issue in a queue. Reference it
+   throughout delivery.
+2. **Sync.** Inspect status, preserve all unrelated and uncommitted work,
+   fetch `origin/main` and start a dedicated branch from its current tip.
+   Follow branch naming conventions and use an isolated worktree for concurrent
+   or unrelated work. Never overwrite another contributor's work or push
+   directly to main.
+3. **Plan.** Review acceptance criteria, implementation, tests, downstream
+   dependencies and compatibility risks. Find the root cause of bugs. Choose
+   a focused approach consistent with existing architecture. Plan complex
+   implementation and validation before editing.
 
-- Let `.github/workflows/trakt-sync.yml` rotate `TRAKT_REFRESH_TOKEN`. While
-  CI is healthy, avoid local `just trakt-sync` and even `just trakt-sync-dry`.
-  Both consume the token without updating the CI secret. Run `just trakt-bootstrap`
-  once for setup. Repeat only after confirming the token is broken. On a 429,
-  wait the full `Retry-After` interval.
-- In `src/trakt_sync.py`, stop before writing if either configured list is
-  missing. Respect account limits, keep existing catalog movies in place and
-  verify additions before removing stale or duplicate entries. Preserve the
-  primary list's visibility and managed descriptions for numbered overflow lists.
+### 4–6. Implement, test and self-review
+
+4. **Implement.** Fix causes with straightforward, maintainable changes.
+   Follow project conventions. Avoid unrelated refactors and unnecessary
+   dependencies. Preserve compatibility unless breaking changes are explicitly
+   authorized. Protect security, privacy and integrity. Handle edge cases
+   and failures with useful diagnostics. Update docs and examples. Remove
+   temporary debugging code.
+5. **Validate locally.** Use the local validation section. Run all applicable
+   formatting, lint, static and type checks, builds, unit, integration, regression,
+   end-to-end, coverage, benchmark and platform tests.
+   - For bugs, reproduce and show a failing regression test when practical.
+     Add regression coverage and confirm it passes after the fix.
+   - Test features for expected behavior, invalid input, boundaries,
+     failure paths and integration with existing functionality.
+   - For performance work measure before and after with comparable inputs
+     and equivalent hardware. Check correctness and resource consumption.
+   - Investigate unexpected failures, distinguish pre-existing problems,
+     fix regressions and rerun affected checks. Report failures, unavailable
+     checks and skips accurately.
+6. **Self-review before committing.** Read the entire diff against acceptance
+   criteria. Check unintended behavior, unrelated files, sensitive content,
+   tests, docs and generated artifacts. Run `git diff --check`. Fix issues.
+
+### 7–11. Publish and obtain independent review
+
+7. **Commit and push.** Stage only task changes. Follow repository commit
+   conventions with meaningful messages. Sign when required or configured.
+   Push the feature branch to GitHub and verify the expected commits there.
+8. **Open a PR to main.** Use a descriptive title. Link the issue and explain
+   the problem, implementation, design choices, validation, compatibility,
+   limitations and risks. Include relevant measurements and visual demos
+   or screenshots for UI changes.
+9. **Review alongside CI when practical.** Request Codex review unless
+   automatic review already covers the push. Avoid duplicates. Wait for
+   completion and verify the reviewed SHA against the latest remote head.
+   Self-review, silence and timeouts never satisfy independent review.
+   - Only if Codex is demonstrably unavailable, malfunctioning or out of
+     tokens, use a fresh independent cleanroom reviewer. Provide the original
+     issue and acceptance criteria without implementation conclusions.
+     Require the reviewer to read applicable instructions, the full diff,
+     surrounding code and tests, assess correctness and regressions independently
+     and report actionable findings. Record the fallback reason and results
+     in the PR.
+10. **Answer every human and automated comment individually.** Investigate
+    each finding. For valid issues fix, add applicable regression coverage,
+    rerun affected checks, commit and push, then reply directly explaining
+    the resolution. For false positives verify behavior and reply with
+    evidence. Resolve each resolvable thread only after addressing it.
+    Acknowledge general comments, including those without a resolve button.
+11. **Repeat after every push.** Verify the remote head, obtain fresh review
+    and repeat the response and correction cycle until the current revision
+    is independently reviewed and all findings addressed.
+
+### 12–16. Integrate, verify and close
+
+12. **Monitor CI/CD** until every applicable check succeeds. Inspect actual
+    logs, diagnose flakes before retrying, fix failures, revalidate and
+    push corrections through review. Continue after polling timeouts. Never
+    weaken tests, skip required gates or bypass branch protections.
+13. **Immediately before merge** fetch remote main. Verify it is an ancestor
+    of the PR head and check for conflicts. If behind, integrate the latest
+    main, resolve conflicts carefully, retest, push and repeat review and CI.
+    Recheck synchronization if another PR lands first. Confirm the head is
+    exactly the reviewed and validated commit, all feedback addressed and
+    answered, applicable threads resolved, CI/CD green, protections met and
+    required approvals present.
+14. **Squash and merge** into main on GitHub via the UI, API or CLI with a
+    meaningful title and description. Never squash locally, push a local
+    merge to main or use administrative overrides. Verify GitHub reports
+    the PR merged.
+15. **Verify delivery.** Record the squash SHA, fetch remote main and verify
+    both commit inclusion and expected changes. Monitor applicable post-merge
+    CI/CD to success. Investigate and fix failures through this workflow.
+    Verify actual deployment before claiming it. Never trigger additional
+    deployments outside scope.
+16. **Close the issue** after verification. Post what changed, root cause
+    if applicable, how it works, test results, behavior or performance
+    improvements, merged PR link, squash SHA and follow-ups. Close and
+    verify closed status. Always comment and verify even after auto-close.
+
+### 17. Definition of Done
+
+Check every applicable gate before declaring completion.
+
+- [ ] Issue identified and claimed by comment. Dedicated branch based on current main.
+- [ ] Implementation meets acceptance criteria. Tests and docs updated, local checks passed and full diff self-reviewed.
+- [ ] Changes committed, pushed and linked to the issue in a PR.
+- [ ] Latest head independently reviewed, findings addressed, comments answered and threads resolved.
+- [ ] Synchronized with latest main, CI/CD green and approvals satisfied.
+- [ ] GitHub squash merge verified on remote main and post-merge checks passed.
+- [ ] Issue updated and closed. Final report delivered.
+
+### 18–19. Ownership and reporting
+
+18. **Continue autonomously.** Make routine decisions and complete all
+    authorized steps without handing them back. Implementation, passing
+    tests, commits, pushes, open PRs, pending reviews, change requests,
+    running CI, timeouts and merge readiness are intermediate states.
+    If genuinely blocked, report progress, blocker, attempts, remaining
+    work and required intervention. Never claim incomplete work is done.
+19. **Report concisely.** Link issue and PR. Summarize changes, commands and results,
+    independent review, findings and resolutions, CI/CD, squash SHA, merge
+    verification, issue closure and remaining limitations or follow-ups.
 
 <!-- oxide:start -->
 ## Design system (Oxide)
