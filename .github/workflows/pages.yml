@@ -1,204 +1,59 @@
-name: Scrape and Propose Data Refresh
-
+name: Verify FEL sources
 on:
   workflow_dispatch:
-    inputs:
-      verify_astra:
-        description: Check each idle Astra and Fable pass with two unpublished FEL and MEL examples
-        type: boolean
-        default: false
-  schedule:
-    - cron: "23 10 * * *"
-
 permissions:
-  actions: write
-  contents: write
-  pull-requests: write
-
-concurrency:
-  group: data-refresh-pr
-  cancel-in-progress: false
-
+  contents: read
 env:
   PYTHONPATH: src
-  PR_BRANCH: daily-fel-refresh
-
 jobs:
-  scrape:
-    # Keep Reddit source collection on its designated runner.
+  verify-reddit:
+    permissions:
+      contents: read
     runs-on: [self-hosted, reddit-scraper]
+    timeout-minutes: 5
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
-          ref: main
-          fetch-depth: 0
-
-      - name: Prepare refresh branch
-        id: prepare_branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git fetch origin main:refs/remotes/origin/main
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          pr_number="$(gh pr list \
-            --base main \
-            --head "$PR_BRANCH" \
-            --state open \
-            --json number \
-            --jq '.[0].number // ""')"
-          if [ -n "$pr_number" ]; then
-            git fetch origin "$PR_BRANCH:refs/remotes/origin/$PR_BRANCH"
-            git checkout -B "$PR_BRANCH" "origin/$PR_BRANCH"
-            git rebase origin/main
-          else
-            git checkout -B "$PR_BRANCH" origin/main
-          fi
-          git show origin/main:data/releases.json > "$RUNNER_TEMP/base-releases.json"
-          cp data/releases.json "$RUNNER_TEMP/previous-releases.json"
-          cp "$RUNNER_TEMP/base-releases.json" data/releases.json
-          git checkout origin/main -- data/posters
-          echo "pr_number=$pr_number" >> "$GITHUB_OUTPUT"
-
-      - name: Set up Python
-        uses: actions/setup-python@v6
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v8.1.0
+      - uses: astral-sh/setup-uv@v8.1.0
         with:
-          enable-cache: true
-
-      - name: Run tests before scraping
-        run: >
-          uv run --with-requirements requirements-dev.txt
-          pytest --cov=src --cov-report=term-missing
-
-      - name: Run scraper
-        env:
-          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
-          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-        run: >
-          uv run --with-requirements requirements.txt
-          python -m main run --sources data/sources_needs_evidence.txt
-          --review-output "$RUNNER_TEMP/python-reconciliation-review.json"
-
-      - name: Run AI discovery and scraping
-        env:
-          FEL_AI_PROVIDER: anthropic
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          FEL_VERIFY_ASTRA: ${{ inputs.verify_astra && 'true' || 'false' }}
-          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-        run: >
-          uv run --with-requirements requirements.txt
-          python -m main ai-scrape --sources data/sources_needs_evidence.txt
-          --review-output "$RUNNER_TEMP/ai-reconciliation-review.json"
-
-      - name: Upload reconciliation reviews
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: fel-reconciliation-review
-          path: |
-            ${{ runner.temp }}/python-reconciliation-review.json
-            ${{ runner.temp }}/ai-reconciliation-review.json
-          if-no-files-found: ignore
-          retention-days: 14
-
-      - name: Restore source registry from main
-        run: git checkout origin/main -- data/sources_needs_evidence.txt
-
-      - name: Prune refresh-only stale posters
-        run: >
-          uv run --with-requirements requirements.txt
-          python -m main prune-posters
-          --releases data/releases.json
-          --poster-dir data/posters
-          --base-ref origin/main
-          --include-added
-          --include-untracked
-
-      - name: Summarize release additions
-        id: release_delta
-        run: >
-          uv run --with-requirements requirements.txt
-          python -m main pr-summary
-          --base-releases "$RUNNER_TEMP/base-releases.json"
-          --previous-releases "$RUNNER_TEMP/previous-releases.json"
-          --head-releases data/releases.json
-          --body-output "$RUNNER_TEMP/pr-body.md"
-          --github-output "$GITHUB_OUTPUT"
-
-      - name: Check refresh branch changes
-        id: refresh_changes
+          enable-cache: false
+      - name: Verify live CoreElecOS list without writing releases
         run: |
-          git add data/releases.json data/posters data/sources_needs_evidence.txt
-          if git diff --cached --quiet; then
-            echo "has_tracked_changes=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_tracked_changes=true" >> "$GITHUB_OUTPUT"
-          fi
+          uv run --with-requirements requirements.txt python - <<'PY'
+          from tempfile import TemporaryDirectory
+          from fetcher import Fetcher
+          from reddit_source import fetch_master_list
+          with TemporaryDirectory() as directory, Fetcher(cache_dir=directory) as client:
+              if not fetch_master_list(client):
+                  raise SystemExit("No complete CoreElecOS list")
+          PY
 
-      - name: Update refresh branch and PR
-        if: >
-          steps.refresh_changes.outputs.has_tracked_changes == 'true' &&
-          steps.release_delta.outputs.pending_release_count != '0'
+  public-lists:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read public FEL metadata
         env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ steps.prepare_branch.outputs.pr_number }}
+          CLIENT_ID: ${{ secrets.TRAKT_APP_CLIENT_ID }}
         run: |
-          git add data/releases.json data/posters data/sources_needs_evidence.txt
-          if git diff --cached --quiet; then
-            echo "new releases were detected, but no tracked files changed"
-          else
-            git commit -m "chore: refresh FEL releases data"
-            # The refresh branch is deleted whenever its PR merges/closes, so on
-            # the next run it does not exist on the remote yet. A plain fetch of a
-            # missing ref exits 128 and, under `bash -e`, aborts before the push
-            # below -- leaving the branch/PR permanently uncreated. Tolerate the
-            # miss; force-with-lease still creates the branch from scratch.
-            git fetch origin "$PR_BRANCH:refs/remotes/origin/$PR_BRANCH" || true
-            git push --force-with-lease origin "HEAD:$PR_BRANCH"
-            if [ -n "$PR_NUMBER" ]; then
-              gh pr edit "$PR_NUMBER" --body-file "$RUNNER_TEMP/pr-body.md"
-            else
-              gh pr create \
-                --base main \
-                --head "$PR_BRANCH" \
-                --title "chore: refresh FEL releases data" \
-                --body-file "$RUNNER_TEMP/pr-body.md"
-            fi
-            gh workflow run ci.yml --ref "$PR_BRANCH"
-          fi
-
-      - name: Close empty refresh PR
-        if: >
-          steps.release_delta.outputs.pending_release_count == '0' &&
-          steps.prepare_branch.outputs.pr_number != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ steps.prepare_branch.outputs.pr_number }}
-        run: |
-          git add data/releases.json data/posters data/sources_needs_evidence.txt
-          if git diff --cached --quiet; then
-            echo "refresh branch already has no pending release additions"
-          else
-            git commit -m "chore: clear empty FEL refresh"
-            git fetch origin "$PR_BRANCH:refs/remotes/origin/$PR_BRANCH" || true
-            git push --force-with-lease origin "HEAD:$PR_BRANCH"
-          fi
-          gh pr close "$PR_NUMBER" \
-            --delete-branch \
-            --comment "No pending FEL release additions remain after the latest refresh; closing this stale refresh PR."
-
-      - name: No new FEL releases
-        if: >
-          steps.prepare_branch.outputs.pr_number == '' &&
-          (
-            steps.refresh_changes.outputs.has_tracked_changes != 'true' ||
-            steps.release_delta.outputs.pending_release_count == '0'
-          )
-        run: echo "No refresh PR data changes found; leaving the refresh PR unchanged."
+          python3 - <<'PY'
+          import os,json,urllib.request
+          base="https://api.trakt.tv/users/yellowbrick242/lists"
+          def read(url):
+              req=urllib.request.Request(url,headers={"trakt-api-key":os.environ["CLIENT_ID"],"trakt-api-version":"2"})
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  return json.load(r)
+          for row in read(base+"?limit=100&page=1"):
+              if "fel" in (row["name"]+row["ids"]["slug"]).lower():
+                  print("FEL list",row["ids"]["slug"],row["ids"]["trakt"],row.get("privacy"),row.get("item_count"))
+          for slug in ["dolby-vision-fel","dolby-vision-fel-2"]:
+              try:
+                  row=read(base+"/"+slug)
+                  print("Direct",slug,row["ids"],row.get("privacy"),row.get("item_count"))
+              except urllib.error.HTTPError as e:
+                  print("Direct",slug,e.code)
+          PY
