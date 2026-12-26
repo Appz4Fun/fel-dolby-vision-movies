@@ -86,7 +86,8 @@ jobs:
 
       - name: Run AI discovery and scraping
         env:
-          OPENAI_API_KEY: ${{ secrets.CODEX_API_KEY }}
+          FEL_AI_PROVIDER: anthropic
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: >
           uv run --with-requirements requirements.txt

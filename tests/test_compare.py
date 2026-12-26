@@ -24,11 +24,128 @@ def isolate_ai_credentials(monkeypatch):
     dotenv.load_dotenv = load_dotenv
     monkeypatch.setitem(sys.modules, "dotenv", dotenv)
     for name in (
+        "FEL_AI_PROVIDER",
+        "ANTHROPIC_API_KEY",
         "OPENAI_API_KEY",
         "CODEX_API_KEY",
         "THECLAWBAY_API_KEY",
     ):
         monkeypatch.delenv(name, raising=False)
+
+
+def test_anthropic_requires_its_own_key(monkeypatch):
+    monkeypatch.setenv("FEL_AI_PROVIDER", "anthropic")
+    monkeypatch.setenv("OPENAI_API_KEY", "legacy")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "  ")
+    with pytest.raises(RuntimeError, match="ANTHROPIC_API_KEY"):
+        compare.AISettings.from_env()
+
+
+@pytest.fixture
+def anthropic_client(monkeypatch):
+    monkeypatch.setenv("FEL_AI_PROVIDER", "anthropic")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", " test-key ")
+    monkeypatch.setenv("OPENAI_API_KEY", "legacy")
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://legacy.example.test")
+    monkeypatch.setenv("OPENAI_MODEL", "legacy-model")
+    replies = []
+    requests = []
+
+    def respond(request):
+        assert request.method == "POST"
+        assert str(request.url) == "https://api.anthropic.com/v1/messages"
+        assert request.headers["x-api-key"] == "test-key"
+        assert request.headers["anthropic-version"] == "2023-06-01"
+        assert "authorization" not in request.headers
+        body = json.loads(request.content)
+        assert body["model"] == "claude-opus-5-6"
+        assert body["max_tokens"] > 0
+        assert "reasoning" not in body and "input" not in body
+        requests.append(body)
+        reply = replies.pop(0)
+        return (
+            reply
+            if isinstance(reply, httpx.Response)
+            else httpx.Response(200, json=reply)
+        )
+
+    client_cls = httpx.Client
+    monkeypatch.setattr(
+        httpx,
+        "Client",
+        lambda **kw: client_cls(transport=httpx.MockTransport(respond), **kw),
+    )
+    with compare.AIClient(compare.AISettings.from_env()) as client:
+        yield client, requests, replies
+
+
+def test_anthropic_discovery_and_extraction(anthropic_client):
+    client, requests, replies = anthropic_client
+    item = {"title": "Nobody", "year": "2021", "evidence": "Nobody (2021) FEL"}
+    for payload in [[], {"items": [item]}]:
+        replies.append(
+            {
+                "type": "message",
+                "role": "assistant",
+                "stop_reason": "end_turn",
+                "content": [
+                    {"type": "thinking", "thinking": "ignore this"},
+                    {"type": "text", "text": json.dumps(payload)},
+                ],
+            }
+        )
+    assert client.complete("discover", "find URLs") == "[]"
+    assert requests[0]["system"] == "discover"
+    assert requests[0]["messages"] == [{"role": "user", "content": "find URLs"}]
+    url = "https://example.test/list"
+    assert client.extract_candidates(url, "x" * 21000) == [
+        compare.FoundCandidate(**item, source_url=url, extraction_method="ai")
+    ]
+    assert requests[1]["system"] == compare.AI_EXTRACTION_SYSTEM_PROMPT
+    assert requests[1]["messages"] == [{"role": "user", "content": "x" * 20000}]
+    assert requests[1]["output_config"]["format"]["type"] == "json_schema"
+
+
+def test_anthropic_rejects_malformed_body(anthropic_client):
+    client, _, replies = anthropic_client
+    replies.append(httpx.Response(200, text="invalid JSON"))
+    with pytest.raises(compare.AIResponseFormatError):
+        client.complete("system", "user")
+
+
+def test_anthropic_overload_preserves_retryable_status(anthropic_client):
+    client, _, replies = anthropic_client
+    replies.append(httpx.Response(529))
+    with pytest.raises(httpx.HTTPStatusError) as exc:
+        client.complete("system", "user")
+    assert exc.value.response.status_code == 529
+
+
+@pytest.mark.parametrize(
+    "reason,content",
+    [
+        ("max_tokens", [{"type": "text", "text": "[]"}]),
+        ("refusal", [{"type": "text", "text": "[]"}]),
+        ("end_turn", [None]),
+        ("end_turn", [{"type": "text", "text": 123}]),
+        ("end_turn", [{"type": "thinking", "thinking": "[]"}]),
+        ("end_turn", [{"type": "text", "text": "malformed"}]),
+    ],
+)
+def test_anthropic_rejects_incomplete_or_invalid_output(
+    anthropic_client, reason, content
+):
+    client, _, replies = anthropic_client
+    replies.append(
+        {
+            "type": "message",
+            "role": "assistant",
+            "stop_reason": reason,
+            "content": content,
+        }
+    )
+    with pytest.raises(compare.AIResponseFormatError):
+        client.extract_candidates("https://example.test", "source")
 
 
 def release(title: str, year: str, source_url: str, quote: str) -> FelRelease:

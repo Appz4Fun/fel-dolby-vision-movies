@@ -1,6 +1,6 @@
-"""AI-assisted (codex) source discovery and FEL extraction.
+"""AI-assisted source discovery and FEL extraction.
 
-Runs on top of the deterministic Python scrape: the codex model is asked to
+Runs on top of the deterministic Python scrape: the configured model is asked to
 discover new FEL source pages and to extract FEL releases from fetched pages.
 AI-found releases are tagged ``evidence_type="ai-extracted"`` and merged into
 ``data/releases.json`` through the normal merge/enrich/publish machinery.
@@ -22,6 +22,7 @@ import httpx
 from compare import (
     AIClient,
     AIGlobalHTTPError,
+    AIProviderConfigError,
     AIResponseFormatError,
     AIServiceUnavailableError,
     AISettings,
@@ -49,7 +50,7 @@ _DISCOVERY_USER = (
 )
 AI_EXTRACTION_ATTEMPTS = 3
 AI_EXTRACTION_RETRY_BASE_DELAY_SECONDS = 1.0
-AI_EXTRACTION_RETRYABLE_STATUS_CODES = {408, 409, 425, 429, 500, 502, 503, 504}
+AI_EXTRACTION_RETRYABLE_STATUS_CODES = {408, 409, 425, 429, 500, 502, 503, 504, 529}
 MAX_AI_DISCOVERY_ITEMS = 100
 
 
@@ -332,9 +333,12 @@ def run_ai_scrape(
 
     try:
         settings = AISettings.from_env()
-    except RuntimeError:
+    except RuntimeError as exc:
         if review_output_path is not None:
             artifacts.write_empty_review_output(review_output_path)
+        if isinstance(exc, AIProviderConfigError):
+            print(f"ai-scrape failed; {exc}")
+            return 1
         print(
             "ai-scrape skipped; OPENAI_API_KEY / CODEX_API_KEY / "
             "THECLAWBAY_API_KEY is not configured"

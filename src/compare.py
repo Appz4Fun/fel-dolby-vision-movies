@@ -37,6 +37,28 @@ from normalize import normalize_fel_title
 DEFAULT_AI_MODEL = "gpt-5.5"
 DEFAULT_AI_REASONING_EFFORT = "xhigh"
 DEFAULT_AI_BASE_URL = "https://api.theclawbay.com/backend-api/codex"
+ANTHROPIC_BASE_URL = "https://api.anthropic.com/v1"
+ANTHROPIC_MODEL = "claude-opus-5-6"
+ANTHROPIC_EXTRACTION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "title": {"type": "string"},
+                    "year": {"type": "string"},
+                    "evidence": {"type": "string"},
+                },
+                "required": ["title", "year", "evidence"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["items"],
+    "additionalProperties": False,
+}
 MAX_AI_RESPONSE_BYTES = 5 * 1024 * 1024
 MAX_AI_CANDIDATE_ITEMS = 500
 AI_RETRYABLE_CLIENT_HTTP_STATUS_CODES = frozenset({408, 409, 425, 429})
@@ -66,6 +88,10 @@ AI_EXTRACTION_SYSTEM_PROMPT = (
     "set-top boxes, TVs, chipsets, or AV equipment (for example Ugoos, Zidoo, "
     "Dune HD) - even when a page calls the device Profile 7 FEL capable."
 )
+
+
+class AIProviderConfigError(RuntimeError):
+    """A provider selection error safe to show without credentials."""
 
 
 class AIResponseFormatError(httpx.HTTPError):
@@ -148,6 +174,7 @@ class AISettings:
     base_url: str = DEFAULT_AI_BASE_URL
     model: str = DEFAULT_AI_MODEL
     reasoning_effort: str = DEFAULT_AI_REASONING_EFFORT
+    anthropic: bool = False
 
     @classmethod
     def from_env(cls) -> AISettings:
@@ -160,6 +187,19 @@ class AISettings:
                 "warning: dotenv configuration could not be loaded",
                 file=sys.stderr,
             )
+        provider = os.environ.get("FEL_AI_PROVIDER", "openai")
+        if provider == "anthropic":
+            api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+            if not api_key:
+                raise AIProviderConfigError("ANTHROPIC_API_KEY is not configured")
+            return cls(
+                api_key=api_key,
+                base_url=ANTHROPIC_BASE_URL,
+                model=ANTHROPIC_MODEL,
+                anthropic=True,
+            )
+        if provider != "openai":
+            raise AIProviderConfigError("unsupported FEL_AI_PROVIDER")
         api_key = next(
             (
                 value
@@ -187,14 +227,21 @@ class AISettings:
         )
 
 
-class AIClient:  # pragma: no cover - exercised via live OpenAI-compatible API only
+class AIClient:
     def __init__(self, settings: AISettings) -> None:
         self.settings = settings
+        auth_headers = (
+            {"x-api-key": settings.api_key, "anthropic-version": "2023-06-01"}
+            if settings.anthropic
+            else {"Authorization": f"Bearer {settings.api_key}"}
+        )
         try:
             self.client = httpx.Client(
-                timeout=httpx.Timeout(90.0, connect=20.0, read=90.0),
+                timeout=httpx.Timeout(
+                    90.0, connect=20.0, read=300.0 if settings.anthropic else 90.0
+                ),
                 headers={
-                    "Authorization": f"Bearer {settings.api_key}",
+                    **auth_headers,
                     "Content-Type": "application/json",
                     "User-Agent": "fel-dolby-vision-movies/0.1",
                 },
@@ -203,10 +250,11 @@ class AIClient:  # pragma: no cover - exercised via live OpenAI-compatible API o
             raise AIGlobalHTTPError() from None
 
     def _post_response(self, payload: dict[str, Any]) -> str:
+        endpoint = "messages" if self.settings.anthropic else "responses"
         try:
             with self.client.stream(
                 "POST",
-                f"{self.settings.base_url.rstrip('/')}/responses",
+                f"{self.settings.base_url.rstrip('/')}/{endpoint}",
                 json=payload,
             ) as response:
                 try:
@@ -219,7 +267,57 @@ class AIClient:  # pragma: no cover - exercised via live OpenAI-compatible API o
         except (httpx.UnsupportedProtocol, httpx.InvalidURL):
             raise AIGlobalHTTPError() from None
 
+    def _anthropic_message(
+        self, system: str, user: str, *, schema: dict[str, Any] | None = None
+    ) -> str:
+        payload: dict[str, Any] = {
+            "model": self.settings.model,
+            "max_tokens": 16384,
+            "system": system,
+            "messages": [{"role": "user", "content": user}],
+        }
+        if schema is not None:
+            payload["output_config"] = {
+                "format": {"type": "json_schema", "schema": schema}
+            }
+        body = self._post_response(payload)
+        try:
+            message = json.loads(body)
+        except (ValueError, RecursionError):
+            raise AIResponseFormatError() from None
+        if (
+            not isinstance(message, dict)
+            or message.get("type") != "message"
+            or message.get("role") != "assistant"
+            or message.get("stop_reason") != "end_turn"
+            or not isinstance(message.get("content"), list)
+        ):
+            raise AIResponseFormatError()
+        parts = []
+        for block in message["content"]:
+            if not isinstance(block, dict):
+                raise AIResponseFormatError()
+            if block.get("type") in ("thinking", "redacted_thinking"):
+                continue
+            if block.get("type") != "text" or not isinstance(block.get("text"), str):
+                raise AIResponseFormatError()
+            parts.append(block["text"])
+        text = "".join(parts).strip()
+        if not text:
+            raise AIResponseFormatError()
+        return text
+
     def extract_candidates(self, source_url: str, text: str) -> list[FoundCandidate]:
+        if self.settings.anthropic:
+            output = self._anthropic_message(
+                AI_EXTRACTION_SYSTEM_PROMPT,
+                text[:20000],
+                schema=ANTHROPIC_EXTRACTION_SCHEMA,
+            )
+            candidates, valid = _parse_candidates_from_payload_text(output, source_url)
+            if not valid:
+                raise AIResponseFormatError()
+            return candidates
         payload = {
             "model": self.settings.model,
             "reasoning": {"effort": self.settings.reasoning_effort},
@@ -244,6 +342,8 @@ class AIClient:  # pragma: no cover - exercised via live OpenAI-compatible API o
 
     def complete(self, system_prompt: str, user_prompt: str) -> str:
         """Send a single prompt to the model and return its text output."""
+        if self.settings.anthropic:
+            return self._anthropic_message(system_prompt, user_prompt)
         payload = {
             "model": self.settings.model,
             "reasoning": {"effort": self.settings.reasoning_effort},
