@@ -16,12 +16,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      PYTHONPATH: src
-      SNAPSHOT: 84df0872486791a38dee511cbc711ad212929cef
+      PYTHONPATH: filters/src
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ env.SNAPSHOT }}
+          persist-credentials: false
+      - name: Load the original 344 reports
+        uses: actions/checkout@v6
+        with:
+          ref: 84df0872486791a38dee511cbc711ad212929cef
+          path: evidence
+          sparse-checkout: scripts/inputs.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Load the filters used in run 51943026983
+        uses: actions/checkout@v6
+        with:
+          ref: d80fce98e7382c972bfb0816c5865dd813247e54
+          path: filters
+          sparse-checkout: src
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
@@ -29,22 +42,10 @@ jobs:
       - uses: astral-sh/setup-uv@v8.1.0
         with:
           enable-cache: false
-      - name: Verify snapshot and mocked recovery before spending quota
-        run: uv run --with-requirements requirements-dev.txt pytest -q tests/test_recheck.py
-      - uses: actions/cache/restore@v4
-        with:
-          path: fel-votes.json
-          key: historical-${{ env.SNAPSHOT }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: historical-${{ env.SNAPSHOT }}-
-      - name: Replay historical evidence
-        id: audit
-        env:
-          AUDIT_ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          AUDIT_OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: uv run --offline --with-requirements requirements-dev.txt python -u scripts/recheck.py --live
-      - name: Preserve completed votes after success or provider failure
-        if: always() && steps.audit.outcome != 'skipped' && hashFiles('fel-votes.json') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: fel-votes.json
-          key: historical-${{ env.SNAPSHOT }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Install dependencies
+        run: uv venv && uv pip install -r filters/requirements.txt
+      - name: Verify all four stages from recorded decisions only
+        run: >-
+          sudo unshare --net -- runuser -u "$(id -un)" --
+          env PYTHONPATH="$PYTHONPATH"
+          .venv/bin/python scripts/historical_replay.py evidence/scripts/inputs.json
