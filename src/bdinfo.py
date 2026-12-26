@@ -67,6 +67,72 @@ def _words(text: str) -> str:
 # runtime together. In particular the Slumber Party double feature has
 # two films on one disc and Kill Bill's label identifies only disc one.
 _PAIRED_DISCS = {
+    ("blue is the warmest color", "2013"): (
+        "",
+        "blue is the warmest colour 2013 2160p kor uhd blu ray dovi hdr10 hevc dts hd ma 5 1",
+        "00002.MPLS",
+        "2:59:48.778",
+    ),
+    ("death line", "1972"): (
+        "",
+        "death line aka raw meat 1972 2160p usa uhd blu ray dv hdr hevc truehd 7 1 atmos",
+        "00000.MPLS",
+        "1:27:22.070",
+    ),
+    ("escape from mogadishu", "2021"): (
+        "escape to mogadishu 4k uhd blu ray",
+        "escape from mogadishu 2021 complete uhd bluray",
+        "00002.MPLS",
+        "2:01:09.720",
+    ),
+    ("good fortune", "2025"): (
+        "good fortune ultra hd blu rayt",
+        "good fortune 2025 complete uhd bluray",
+        "00800.MPLS",
+        "1:37:34.848",
+    ),
+    ("le cercle rouge", "1970"): (
+        "",
+        "le cercle rouge 1970 complete uhd bluray internal",
+        "00010.MPLS",
+        "2:20:30.208",
+    ),
+    ("port of shadows", "1938"): (
+        "",
+        "port of shadows aka le quai des brumes 1938 2160p uhd blu ray dv hdr hevc dts hd ma 2 0",
+        "00010.MPLS",
+        "1:30:59.125",
+    ),
+    ("the expendables", "2010"): (
+        "blu ray uhd",
+        "expendables 2010 complete uhd bluray",
+        "00000.MPLS",
+        "1:43:36.168",
+    ),
+    ("the expendables 3", "2014"): (
+        "blu ray uhd",
+        "expendables 3 2014 complete uhd bluray",
+        "00000.MPLS",
+        "2:06:26.537",
+    ),
+    ("the hunger games", "2012"): (
+        "hungergames uhd",
+        "the hunger games 2012 2160p ita uhd blu ray hevc hdr10 dovi truehd 7 1",
+        "00004.MPLS",
+        "2:22:30.667",
+    ),
+    ("the tall t", "1957"): (
+        "the ranown westerns disc one",
+        "the tall t 1957 2160p uhd blu ray dovi hdr10 hevc lpcm 1 0",
+        "00001.MPLS",
+        "1:17:46.453",
+    ),
+    ("total recall", "1990"): (
+        "",
+        "total recall die totale erinnerung 1990 multi complete uhd bluray",
+        "00010.MPLS",
+        "1:53:16.708",
+    ),
     ("a shaun the sheep movie farmageddon", "2019"): (
         "a shaun the sheep movie farmageddon",
         "shaun the sheep 2",
@@ -337,6 +403,9 @@ _PAIRED_DISCS = {
 def _paired_disc(title: str, year: str, body: str) -> bool:
     expected = _PAIRED_DISCS.get((_words(title), year))
     labels = _DISC.findall(body)
+    # A label-only fingerprint must never match a disc title or a conflicting pair.
+    if len(labels) == 1 and body.lstrip().lower().startswith("disc label: "):
+        labels.insert(0, "")
     playlist = _PLAYLIST.search(body)
     lengths = re.findall(r"\bLength: *(\S+)", body, re.I)
     return bool(

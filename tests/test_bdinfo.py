@@ -399,9 +399,15 @@ def test_alternate_names_require_the_entire_pressing():
     import bdinfo
 
     for (name, year), (title, label, playlist, length) in bdinfo._PAIRED_DISCS.items():
-        body = f"Disc Title: {title} Disc Label: {label} Disc Size: 123 Name: {playlist} Length: {length}"
+        prefix = f"Disc Title: {title} " if title else ""
+        body = f"{prefix}Disc Label: {label} Disc Size: 123 Name: {playlist} Length: {length}"
         assert bdinfo._paired_disc(name, year, body)
         assert not bdinfo._paired_disc(name, year, body + "0")
         assert not bdinfo._paired_disc(
             name, year, body.replace("Disc Label:", "Disc Label: Other ")
         )
+        if not title:
+            assert not bdinfo._paired_disc(
+                name, year, body.replace("Disc Label:", "Disc Title:")
+            )
+            assert not bdinfo._paired_disc(name, year, "Disc Title: Other " + body)
