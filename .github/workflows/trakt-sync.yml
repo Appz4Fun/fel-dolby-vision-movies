@@ -42,7 +42,7 @@ jobs:
           TRAKT_APP_CLIENT_SECRET: ${{ secrets.TRAKT_APP_CLIENT_SECRET }}
           TRAKT_REFRESH_TOKEN:     ${{ secrets.TRAKT_REFRESH_TOKEN }}
           TRAKT_LIST_USER: yellowbrick242
-          TRAKT_LIST_SLUG: dolby-vision-fel
+          TRAKT_LIST_SLUG: dolby-vision-fel-1
           TRAKT_SECOND_LIST_SLUG: dolby-vision-fel-2
           TRAKT_REFRESH_TOKEN_OUT: ${{ runner.temp }}/new-refresh-token
         run: >

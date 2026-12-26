@@ -295,3 +295,54 @@ def test_stale_reads_after_add_and_remove_only_retry_gets(tmp_path, waits, monke
         "/users/u/lists/part-2/items",
         "/users/u/lists/fel/items/remove",
     ]
+
+
+@pytest.mark.parametrize("capacity", [2, 5])
+def test_primary_is_read_only_even_with_stale_movies_or_free_space(tmp_path, capacity):
+    a = Account()
+    a.limits["item_count"] = capacity
+    a.lists[1]["privacy"] = "private"
+    result = a.run(tmp_path, "124", second="other")
+    assert a.movies["fel"] == {"tt1", "tt2", "tt3"}
+    assert a.movies["other"] == {"tt4"}
+    assert (result.added, result.removed) == (1, 1)
+    assert all("/fel/" not in path for path in a.writes)
+    a.writes.clear()
+    a.run(tmp_path, "124", second="other")
+    assert not a.writes
+
+
+def test_grandfathered_id_is_protected_even_after_rename_without_second(tmp_path):
+    a = Account()
+    a.lists[0]["ids"]["trakt"] = 34854686
+    a.run(tmp_path, "124")
+    assert a.movies["fel"] == {"tt1", "tt2", "tt3"}
+    assert a.movies["part-2"] == {"tt4"}
+    assert a.lists[-1]["description"].endswith("part 2")
+
+
+def test_frozen_id_cannot_be_selected_as_overflow(tmp_path):
+    a = Account()
+    a.lists[1].update(privacy="private", ids={"slug": "other", "trakt": 34854686})
+    with pytest.raises(sync.TraktError, match="configured as overflow"):
+        a.run(tmp_path, second="other")
+    assert not a.writes
+
+
+def test_incomplete_primary_aborts_before_writes(tmp_path):
+    a = Account()
+    a.lists[1]["privacy"] = "private"
+    a.lists[0]["item_count"] = 1165
+    with pytest.raises(sync.TraktError, match="incomplete read-only"):
+        a.run(tmp_path, second="other")
+    assert not a.writes
+
+
+def test_default_primary_targets_existing_part_two(tmp_path, monkeypatch):
+    a = Account()
+    monkeypatch.setattr(sync, "FROZEN_SLUGS", {"fel"})
+    a.lists[1].update(privacy="private", ids={"slug": "dolby-vision-fel-2"})
+    a.movies["dolby-vision-fel-2"] = a.movies.pop("other")
+    a.run(tmp_path, "124")
+    assert a.movies["dolby-vision-fel-2"] == {"tt4"}
+    assert a.movies["fel"] == {"tt1", "tt2", "tt3"}
