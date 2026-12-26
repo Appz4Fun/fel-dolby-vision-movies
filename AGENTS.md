@@ -158,7 +158,11 @@ updating the symlink.
 ## Trakt List Sync
 
 `.github/workflows/trakt-sync.yml` mirrors `data/releases.json` into the Trakt
-list `yellowbrick242/xbmc4lyfe-fel-content`. It runs on push to `main` whenever
+list `yellowbrick242/xbmc4lyfe-fel-content` and numbered overflow lists with
+the same visibility. The sync reads account limits, keeps existing movies in
+place and verifies additions before removing stale or duplicate entries.
+Keep the managed description on each overflow list so later runs reuse it.
+It runs on push to `main` whenever
 `data/releases.json` changes and twice daily at 10:53 and 22:53 UTC as a
 safety net.
 The sync code lives in `src/trakt_sync.py` and is invoked via
