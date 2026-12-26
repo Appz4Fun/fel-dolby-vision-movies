@@ -437,7 +437,16 @@ class AIClient:
             }
         )
         try:
-            result = json.loads(body)
+            body = body.removeprefix("\ufeff").strip()
+            if _looks_like_sse(body):
+                # Apply the same strict message checks to the terminal envelope.
+                completed: list[dict[str, Any]] = []
+                _, valid = _parse_response_text_from_sse(body, completed=completed)
+                if not valid:
+                    raise AIResponseFormatError()
+                (result,) = completed
+            else:
+                result = json.loads(body)
             if (
                 result["status"] != "completed"
                 or result.get("error")
@@ -1448,6 +1457,8 @@ def _response_text_from_sse(response_text: str) -> str:  # pragma: no cover - SS
 
 def _parse_response_text_from_sse(  # pragma: no cover - SSE parser
     response_text: str,
+    *,
+    completed: list[dict[str, Any]] | None = None,
 ) -> tuple[str, bool]:
     delta_chunks: list[str] = []
     done_chunks: list[str] = []
@@ -1505,6 +1516,8 @@ def _parse_response_text_from_sse(  # pragma: no cover - SSE parser
             completed_text, valid = _parse_response_json(nested_response)
             if nested_is_completed and valid:
                 has_completed = True
+                if completed is not None:
+                    completed.append(nested_response)
             else:
                 invalid_terminal = True
             continue

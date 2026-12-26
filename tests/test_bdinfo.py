@@ -59,6 +59,8 @@ def test_report_survives_both_filters(source):
         SOURCE.replace("EXAMPLE_1998", "EXAMPLE_2000"),
         SOURCE.replace("Disc Title: Example", "Disc Title: Other"),
         SOURCE.replace("EXAMPLE_1998", "OTHER_1998"),
+        SOURCE.replace("EXAMPLE_1998_UHD", "EXAMPLE_UHD_2000"),
+        SOURCE.replace("EXAMPLE_1998_UHD", "EXAMPLE_1998_UHD_2000"),
         SOURCE.replace("Example (1998)", "Example (1998) | Other (1998)"),
         SOURCE.replace("* MPEG", "AUDIO: * MPEG"),
         SOURCE + "\nNot FEL",
@@ -180,13 +182,14 @@ def test_report_exclusions_outside_pre(notice):
 
 
 @pytest.mark.parametrize("source", [SOURCE, f"<h1>{HEADER}</h1><pre>{REPORT}</pre>"])
-def test_openai_votes_on_canonical_report(monkeypatch, source):
+@pytest.mark.parametrize("stream", [True, False])
+def test_openai_votes_on_canonical_report(monkeypatch, source, stream):
     calls = []
 
     def respond(self, payload):
         calls.append(payload)
         assert json.loads(payload["input"])["0"]["evidence"] == QUOTE
-        return json.dumps(
+        body = json.dumps(
             {
                 "status": "completed",
                 "output": [
@@ -199,6 +202,14 @@ def test_openai_votes_on_canonical_report(monkeypatch, source):
                 ],
             }
         )
+
+        if stream:
+            return (
+                'event: response.completed\ndata: {"type":"response.completed","response":'
+                + body
+                + "}\n\n"
+            )
+        return body
 
     monkeypatch.setattr(compare.AIClient, "_post_response", respond)
     with compare.AIClient(compare.AISettings("test")) as client:
@@ -240,3 +251,16 @@ def test_dotted_heading_context(html):
     row = replace(ROW, evidence=evidence)
     assert compare.validate_ai_candidates([row], source(heading)) == [row]
     assert not compare.validate_ai_candidates([ROW], source(heading))
+
+
+def test_streamed_vote_requires_completion(monkeypatch):
+    monkeypatch.setattr(
+        compare.AIClient,
+        "_post_response",
+        lambda *_: 'event: response.failed\ndata: {"type":"response.failed"}\n\n',
+    )
+    with (
+        compare.AIClient(compare.AISettings("test")) as client,
+        pytest.raises(compare.AIResponseFormatError),
+    ):
+        client.extract_candidates(ROW.source_url, SOURCE)

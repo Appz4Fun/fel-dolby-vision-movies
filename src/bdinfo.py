@@ -67,14 +67,12 @@ def _bound(title: str, year: str, labels: list[str]) -> bool:
     name = _words(title)
     if not name:
         return False
+    qualifier = (
+        rf"(?:{year}|disc|uhd|ultra hd|4k|blu ray|remastered|director s cut|extended)"
+    )
     for raw in labels:
         label = _words(raw)
-        if label == name:
-            continue
-        if not label.startswith(name + " ") or not re.match(
-            rf"(?:{year}|disc|uhd|ultra|4k|blu ray|remastered|director s cut|extended)\b",
-            label[len(name) + 1 :],
-        ):
+        if not re.fullmatch(rf"{re.escape(name)}(?: {qualifier})*", label):
             return False
     return bool(labels)
 
