@@ -6,10 +6,11 @@ the snapshot's mocked recovery test first. The 150 eligible reports enter Opus
 in groups of ten. Only survivors proceed through Astra, Fable and final Astra.
 The run logs report indices and votes. No catalog or list updates are made.
 
-Set repository secrets AUDIT_ANTHROPIC_API_KEY and AUDIT_OPENAI_API_KEY using
-accounts with quota independent of production. Different keys on a shared
-billing account can still exhaust production capacity. Never reuse production
-credentials. Only dispatch after confirming independent limits.
+The live step maps the existing ANTHROPIC_API_KEY and OPENAI_API_KEY
+repository secrets to the pinned script’s AUDIT_ environment variables.
+No additional secrets are needed. The daily scraper shares this budget.
+Check available quota and avoid overlapping audits or daily scrapes.
+Batching and checkpoints reduce repeated work but cannot reserve quota.
 
 After a provider error, restore capacity and dispatch again on main. Completed
 batches are reused while the snapshot's Actions cache survives. Eviction or an

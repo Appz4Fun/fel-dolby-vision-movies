@@ -39,8 +39,8 @@ jobs:
       - name: Replay historical evidence
         id: audit
         env:
-          AUDIT_ANTHROPIC_API_KEY: ${{ secrets.AUDIT_ANTHROPIC_API_KEY }}
-          AUDIT_OPENAI_API_KEY: ${{ secrets.AUDIT_OPENAI_API_KEY }}
+          AUDIT_ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AUDIT_OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: uv run --offline --with-requirements requirements-dev.txt python -u scripts/recheck.py --live
       - name: Preserve completed votes after success or provider failure
         if: always() && steps.audit.outcome != 'skipped' && hashFiles('fel-votes.json') != ''
