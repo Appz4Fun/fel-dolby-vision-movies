@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import httpx
 import pytest
@@ -205,3 +206,23 @@ def test_cli_hides_key(tmp_path, monkeypatch, capsys, respx_mock, failure):
     assert not api.writes
     if not failure:
         assert "add=1 remove=1" in output.out
+
+
+def test_workflow_runs_on_main_with_only_mdblist_secret():
+    workflows = Path(".github/workflows")
+    mdb = (workflows / "mdblist-sync.yml").read_text()
+    trakt = (workflows / "trakt-sync.yml").read_text()
+
+    def triggers(text):
+        return text.split("\non:\n")[1].split("\npermissions:")[0]
+
+    assert triggers(mdb) == triggers(trakt)
+    assert "permissions:\n  contents: read" in mdb
+    assert "group: mdblist-sync" in mdb
+    assert "cancel-in-progress: false" in mdb
+    assert "if: github.ref == 'refs/heads/main'" in mdb
+    setup, step = mdb.split("- name: Sync MDBList")
+    assert "secrets." not in setup
+    assert step.count("secrets.") == 1
+    assert "MDBLIST_API_KEY: ${{ secrets.MDBLIST_API_KEY }}" in step
+    assert "python -m mdblist_sync --releases data/releases.json" in step
