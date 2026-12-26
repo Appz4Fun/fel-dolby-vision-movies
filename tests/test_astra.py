@@ -69,6 +69,7 @@ def mock_api(monkeypatch, requests, *responses):
 
 
 def test_only_grounded_deduplicated_opus_rows_reach_astra(api, monkeypatch, tmp_path):
+    monkeypatch.setenv("FEL_VERIFY_ASTRA", "true")
     page = "Nobody (2021) Profile 7 FEL\nOther Film (2021) Profile 7 FEL\nReject (2021) MEL"
 
     def item(title):
@@ -213,11 +214,39 @@ def test_validation_failure_stops_before_publish(
     assert "private response" not in output and "astra-key" not in output
 
 
+@pytest.mark.parametrize(
+    "verify,approved,expected",
+    [("true", True, 0), ("true", False, 1), ("false", True, 0)],
+)
+def test_empty_shortlist_live_check_never_publishes_examples(
+    api, monkeypatch, tmp_path, capsys, verify, approved, expected
+):
+    monkeypatch.setenv("FEL_VERIFY_ASTRA", verify)
+    mock_api(monkeypatch, api, response(json.dumps({"0": approved, "1": False})))
+    monkeypatch.setattr(ai_scrape, "ai_discover_sources", lambda *_: [])
+    monkeypatch.setattr(ai_scrape, "ai_scrape_releases", lambda *_: [])
+    published = []
+    monkeypatch.setattr(
+        ai_scrape,
+        "_publish_ai_releases",
+        lambda rows, *_: published.append(rows) or rows,
+    )
+    source = tmp_path / "sources.txt"
+    source.write_text("")
+    assert ai_scrape.run_ai_scrape(source, tmp_path, tmp_path / "cache") == expected
+    assert published == ([] if expected else [[]])
+    assert len(api) == int(verify == "true")
+    assert ("Astra live check passed" in capsys.readouterr().out) == (
+        verify == "true" and approved
+    )
+
+
 def test_openai_key_scoped_to_ai_step():
     workflow = Path(".github/workflows/pages.yml").read_text()
     step = workflow.split("- name: Run AI discovery and scraping")[1].split("- name:")[
         0
     ]
     assert "FEL_AI_PROVIDER: anthropic" in step
+    assert "inputs.verify_astra" in step
     assert "OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}" in step
     assert workflow.count("secrets.OPENAI_API_KEY") == 1

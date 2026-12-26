@@ -290,6 +290,24 @@ def validate_with_astra(releases: list[FelRelease]) -> list[FelRelease]:
     return approved
 
 
+def _verify_astra() -> None:
+    """Exercise the real validator on an empty manual run, outside publication."""
+
+    def example(title: str, layer: str) -> FelRelease:
+        quote = f"{title} (2025) UHD Blu-ray confirmed Dolby Vision Profile 7 {layer}."
+        return FelRelease(
+            movie_title=title,
+            release_date="2025",
+            fel_evidence=FelEvidence("", quote, "smoke-test"),
+        )
+
+    fel = example("Example One", "FEL (enhancement layer 8.0 Mbps)")
+    mel = example("Example Two", "MEL (enhancement layer 1.9 Mbps)")
+    if validate_with_astra([fel, mel]) != [fel]:
+        raise AIResponseFormatError()
+    print("Astra live check passed: FEL accepted, MEL rejected, no examples published")
+
+
 def _extract_candidates_with_retries(
     ai_client: AIClient, source_url: str, text: str
 ) -> list[FoundCandidate]:
@@ -443,6 +461,8 @@ def run_ai_scrape(
         count = len(ai_releases)
         try:
             ai_releases = validate_with_astra(ai_releases)
+            if not count and os.environ.get("FEL_VERIFY_ASTRA") == "true":
+                _verify_astra()
         except AIProviderConfigError as exc:
             print(f"ai-scrape failed during Astra validation; {exc}")
             return 1
