@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          ref: e53842f55a941078378cc9332800373883e876fd
+          ref: ab3a7c4dbfc38a3615ea228938ca32d4310e88a1
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
@@ -27,9 +27,25 @@ jobs:
           uv run --with-requirements requirements.txt python - <<'PY'
           from tempfile import TemporaryDirectory
           from fetcher import Fetcher
-          from reddit_source import fetch_master_list
-          with TemporaryDirectory() as directory, Fetcher(cache_dir=directory) as client:
-              if not fetch_master_list(client):
-                  raise SystemExit("No complete CoreElecOS list")
+          import hashlib
+          from reddit_source import fetch_master_list, MASTER_URL
+          class OldOnly(Fetcher):
+              def fetch(self,url):
+                  if url != MASTER_URL:
+                      raise SystemExit("Old Reddit did not return a complete list")
+                  return super().fetch(url)
+              def _send_single_request(self,url,headers):
+                  response=super()._send_single_request(url,headers)
+                  text=response.text.lower()
+                  print("old.reddit.com",response.status_code,"bytes",len(response.content),
+                        "network_policy", "network security" in text or "network policy" in text,
+                        "login_required","log in to your reddit account" in text,
+                        "blocked","blocked" in text, "post_present","t3_1j3lgw2" in text)
+                  return response
+          with TemporaryDirectory() as directory, OldOnly(cache_dir=directory) as client:
+              client.client.headers.update({"Accept":"text/html,application/xhtml+xml", "User-Agent":"linux:com.github.Appz4Fun.fel-dolby-vision-movies:v1.0 (public CoreElecOS list check; https://github.com/Appz4Fun/fel-dolby-vision-movies)"})
+              rows=fetch_master_list(client)
+              digest=hashlib.sha256(chr(10).join(r.fel_evidence.quote for r in rows).encode()).hexdigest()
+              print("Matches reviewed snapshot in order",digest=="9c86f3fe4d3e55a6336f752ec95e5ff0f8a7b64ee177b004bd74d18b9f069e23")
+              assert len(rows)>=1220
           PY
-
