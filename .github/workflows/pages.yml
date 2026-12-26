@@ -10,21 +10,24 @@ jobs:
     runs-on: [self-hosted, home-linux-small]
     timeout-minutes: 3
     steps:
+      - uses: astral-sh/setup-uv@v8.1.0
+        with:
+          enable-cache: false
       - name: Read public FEL metadata
         env:
           CLIENT_ID: ${{ secrets.TRAKT_APP_CLIENT_ID }}
         run: |
-          python3 - <<'PY'
-          import os,json,urllib.request
+          uv run --no-project --with httpx python - <<'PY'
+          import os,httpx
           base="https://api.trakt.tv/users/yellowbrick242/lists"
           def read(url):
-              req=urllib.request.Request(url,headers={"trakt-api-key":os.environ["CLIENT_ID"],"trakt-api-version":"2"})
-              with urllib.request.urlopen(req,timeout=20) as r:
-                  return json.load(r)
+              r=httpx.get(url,headers={"trakt-api-key":os.environ["CLIENT_ID"],"trakt-api-version":"2"},timeout=20)
+              r.raise_for_status()
+              return r.json()
           try:
               public=read(base+"?limit=100&page=1")
-          except urllib.error.HTTPError as e:
-              print("Inventory",e.code)
+          except httpx.HTTPStatusError as e:
+              print("Inventory",e.response.status_code)
               public=[]
           for row in public:
               if "fel" in (row["name"]+row["ids"]["slug"]).lower():
@@ -33,6 +36,6 @@ jobs:
               try:
                   row=read(base+"/"+slug)
                   print("Direct",slug,row["ids"],row.get("privacy"),row.get("item_count"))
-              except urllib.error.HTTPError as e:
-                  print("Direct",slug,e.code)
+              except httpx.HTTPStatusError as e:
+                  print("Direct",slug,e.response.status_code)
           PY
