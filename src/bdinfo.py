@@ -146,11 +146,19 @@ def source_record(text: str) -> str | None:
             return None
         text = blocks[0].extract().get_text(" ", strip=True)
         headings = page.find_all("h1")
-        if len(headings) == 1:
-            heading = headings[0].extract().get_text(" ", strip=True)
+        if len(headings) > 1:
+            return None
+        if headings:
+            heading = headings[0].get_text(" ", strip=True)
             if EXCLUDED.search(heading) or _DENIAL.search(heading):
                 return None
-            if not _HEADER.match(text):
+            if header := _HEADER.match(text):
+                # The report cannot establish any extra edition claims in
+                # the page heading. Keep matching headings in source context.
+                if _words(heading) != _words(f"{header[1]} ({header[2]})"):
+                    return None
+            else:
+                headings[0].extract()
                 text = heading + "\n" + text
         # Keep surrounding disclosures, but never let them supply missing
         # report fields. Navigation and script text are not release evidence.

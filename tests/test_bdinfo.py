@@ -70,6 +70,10 @@ def test_report_survives_both_filters(source):
         SOURCE.replace("* MPEG", "Disc Title: Example * MPEG"),
         f"<h1>{HEADER}</h1><pre>{REPORT}</pre><pre>{REPORT}</pre>",
         f"<h1>[BD]Example.1998.Hybrid.REMUX</h1><pre>{REPORT}</pre>",
+        f"<h1>{HEADER} UK edition, report below is for the US edition only</h1><pre>{SOURCE}</pre>",
+        f"<h1>Other (1998)</h1><pre>{SOURCE}</pre>",
+        f"<h1>Example (1999)</h1><pre>{SOURCE}</pre>",
+        f"<h1>{HEADER}</h1><h1>Other (1998)</h1><pre>{SOURCE}</pre>",
         SOURCE + "x" * 20001,
     ],
 )
@@ -206,8 +210,8 @@ def test_openai_votes_on_canonical_report(monkeypatch, source):
 
 
 def test_context_is_preserved_but_cannot_supply_missing_report_fields():
-    source = f"<nav>REMUX</nav><article><pre>{SOURCE}</pre><p>UK disc.</p></article>"
-    evidence = QUOTE + " | Source context: UK disc."
+    source = f"<h1>{HEADER}</h1><nav>REMUX</nav><article><pre>{SOURCE}</pre><p>UK disc.</p></article>"
+    evidence = QUOTE + " | Source context: Example (1998) UK disc."
     assert list(compare._opus_records(source)) == [evidence]
     row = replace(ROW, evidence=evidence)
     assert compare.validate_ai_candidates([row], source) == [row]
