@@ -1,5 +1,32 @@
 [
   {
+    "movie_title": "Minions and Monsters",
+    "fel_confirmed": true,
+    "release_date": "2026-06-24",
+    "studio": "Universal Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "1315772",
+    "media_type": "movie",
+    "imdb_id": "tt32890033",
+    "poster_path": "data/posters/1315772.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1315772",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Minions and Monsters 2026 | BD FEL",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T04:50:10+00:00"
+  },
+  {
     "movie_title": "Pressure",
     "fel_confirmed": true,
     "release_date": "2026-05-25",
@@ -602,8 +629,8 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "reddit",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "1228246",
     "media_type": "movie",
     "imdb_id": "tt30274401",
@@ -621,9 +648,9 @@
       "French (Canada)"
     ],
     "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Five Nights at Freddy's 2 [2025]",
-      "evidence_type": "reddit-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Five Nights at Freddys 2 2025 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
@@ -4175,8 +4202,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "codex-ai",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "519182",
     "media_type": "movie",
     "imdb_id": "tt7510222",
@@ -4194,9 +4221,9 @@
       "French"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Listed on 'List of Dolby Vision P7-FEL Films' as 'Despicable Me 4 [2024]'.",
-      "evidence_type": "ai-extracted",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Despicable Me 4 2024 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -8544,8 +8571,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "codex-ai",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "763285",
     "media_type": "movie",
     "imdb_id": "tt4998632",
@@ -8563,9 +8590,9 @@
       "Spanish"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Listed on 'List of Dolby Vision P7-FEL Films' as 'Ambulance [2022]'.",
-      "evidence_type": "ai-extracted",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Ambulance 2022 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -8833,8 +8860,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=164",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "438695",
     "media_type": "movie",
     "imdb_id": "tt6467266",
@@ -8852,9 +8879,9 @@
       "French (Canada)"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=164",
-      "quote": "Sing 2 (2021) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Sing 2 2021 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -9125,8 +9152,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=160",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "610253",
     "media_type": "movie",
     "imdb_id": "tt10665338",
@@ -9144,9 +9171,9 @@
       "Spanish"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=160",
-      "quote": "Halloween Kills (2021) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Halloween Kills 2021 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -9811,8 +9838,8 @@
         "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
       ]
     },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "codex-ai",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "385128",
     "media_type": "movie",
     "imdb_id": "tt5433138",
@@ -9830,9 +9857,9 @@
       "French"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Listed on 'List of Dolby Vision P7-FEL Films' as 'F9: The Fast Saga [2021]'.",
-      "evidence_type": "ai-extracted",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Fast And Furious 9 2021 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -19441,6 +19468,33 @@
     "collected_at": "2026-05-26T13:26:51.556270+00:00"
   },
   {
+    "movie_title": "Little Fockers",
+    "fel_confirmed": true,
+    "release_date": "2010-12-21",
+    "studio": "Universal Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "39451",
+    "media_type": "movie",
+    "imdb_id": "tt0970866",
+    "poster_path": "data/posters/39451.jpg",
+    "release_url": "https://www.themoviedb.org/movie/39451",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Little Fockers 2010 | BD FEL",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T04:50:10+00:00"
+  },
+  {
     "movie_title": "TRON: Legacy",
     "fel_confirmed": true,
     "release_date": "2010-12-14",
@@ -22939,8 +22993,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "10476",
     "media_type": "movie",
     "imdb_id": "tt0410097",
@@ -22957,9 +23011,9 @@
       "French"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Hustle & Flow (2005) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Hustle And Flow 2005 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -23364,8 +23418,8 @@
         "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
       ]
     },
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "693",
     "media_type": "movie",
     "imdb_id": "tt0290002",
@@ -23381,9 +23435,9 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Meet the Fockers (2004) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Meet the Fockers 2004 | BD FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -25707,7 +25761,7 @@
       ]
     },
     "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
-    "source_label": "codex-ai",
+    "source_label": "google-sheet",
     "tmdb_id": "453",
     "media_type": "movie",
     "imdb_id": "tt0268978",
@@ -25725,8 +25779,8 @@
     ],
     "fel_evidence": {
       "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
-      "quote": "Note states it can only be played on a FEL device and cannot be converted to P8 without baking FEL into BL; comparison listed as HDR COMP/sample.",
-      "evidence_type": "ai-extracted",
+      "quote": "A Beautiful Mind 2001 | BD FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -25980,6 +26034,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "The Fast and the Furious",
+    "fel_confirmed": true,
+    "release_date": "2001-06-22",
+    "studio": "Ardustry Entertainment",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "9799",
+    "media_type": "movie",
+    "imdb_id": "tt0232500",
+    "poster_path": "data/posters/9799.jpg",
+    "release_url": "https://www.themoviedb.org/movie/9799",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "The Fast and the Furious 2001 | BD FEL",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T04:50:10+00:00"
   },
   {
     "movie_title": "Lara Croft: Tomb Raider",
@@ -29697,6 +29778,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "The Saint",
+    "fel_confirmed": true,
+    "release_date": "1997-04-03",
+    "studio": "Paramount Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "10003",
+    "media_type": "movie",
+    "imdb_id": "tt0120053",
+    "poster_path": "data/posters/10003.jpg",
+    "release_url": "https://www.themoviedb.org/movie/10003",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "The Saint 1997 | BD FEL",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T04:50:10+00:00"
   },
   {
     "movie_title": "Dante's Peak",
