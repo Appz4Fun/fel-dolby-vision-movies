@@ -104,9 +104,11 @@ updating the symlink.
   the deterministic `run` command.
 - CI sets `FEL_AI_PROVIDER=anthropic` and passes `secrets.ANTHROPIC_API_KEY`
   as `ANTHROPIC_API_KEY` for `ai-scrape`. It uses `claude-opus-5-6` at
-  `https://api.anthropic.com/v1/messages`. Local runs can use the same settings
-  or leave the provider unset to use `OPENAI_API_KEY` or `CODEX_API_KEY`.
-  Tests must not require any secret.
+  `https://api.anthropic.com/v1/messages`. After evidence checks and deduplication,
+  nonempty Opus results require `OPENAI_API_KEY` for a final yes/no check with
+  `gpt-6.3-astra` at `https://api.openai.com/v1/responses` using high reasoning
+  effort. Send only the title, year and evidence quote per candidate. A failed
+  check must stop publication. Tests must not require any secret.
 - AI-discovered releases must be tagged with `evidence_type="ai-extracted"` and
   `source_label="codex-ai"`.
 - `ai-scrape` must merge into existing `data/releases.json`; it must never

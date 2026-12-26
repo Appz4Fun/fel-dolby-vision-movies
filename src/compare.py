@@ -360,6 +360,51 @@ class AIClient:
             raise AIResponseFormatError()
         return text
 
+    def structured_response(
+        self, instructions: str, data: str, schema: dict[str, Any]
+    ) -> str:
+        """Require a single complete, non-refusal Responses API message."""
+        body = self._post_response(
+            {
+                "model": self.settings.model,
+                "reasoning": {"effort": self.settings.reasoning_effort},
+                "store": False,
+                "instructions": instructions,
+                "input": data,
+                "text": {
+                    "format": {
+                        "type": "json_schema",
+                        "name": "fel_verdicts",
+                        "strict": True,
+                        "schema": schema,
+                    }
+                },
+            }
+        )
+        try:
+            result = json.loads(body)
+            if (
+                result["status"] != "completed"
+                or result.get("error")
+                or result.get("incomplete_details")
+            ):
+                raise AIResponseFormatError()
+            (message,) = (
+                item for item in result["output"] if item["type"] != "reasoning"
+            )
+        except (KeyError, TypeError, ValueError, RecursionError):
+            raise AIResponseFormatError() from None
+        match message:
+            case {
+                "type": "message",
+                "role": "assistant",
+                "status": "completed",
+                "content": [{"type": "output_text", "text": str(text)}],
+            }:
+                return text
+            case _:
+                raise AIResponseFormatError()
+
     def close(self) -> None:
         self.client.close()
 
