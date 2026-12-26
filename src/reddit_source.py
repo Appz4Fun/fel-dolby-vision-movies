@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 import html
 from html.parser import HTMLParser
 import json
+import os
 from bs4 import BeautifulSoup
 from fetcher import Fetcher
 import re
@@ -178,6 +179,7 @@ def _post_items(text: str, mode: str) -> list[str]:
 def fetch_master_list(client: Fetcher) -> list[FelRelease]:
     """Trust only numbered items in the approved post, never discussion replies."""
     modern = MASTER_URL.replace("old.", "www.")
+    minimum = max(MIN_FILMS, int(os.getenv("FEL_REDDIT_MINIMUM") or "0"))
     for mode, url in (
         ("old", MASTER_URL),
         ("www", modern),
@@ -189,6 +191,7 @@ def fetch_master_list(client: Fetcher) -> list[FelRelease]:
             print(f"CoreElecOS {mode} failed ({type(exc).__name__})")
             continue
         rows = {}
+        valid = 0
         collected = datetime.now(timezone.utc).isoformat()
         for item in items:
             match = re.fullmatch(r"([^\[\]]+?)\s+\[((?:19|20)\d{2})\]", item)
@@ -197,8 +200,9 @@ def fetch_master_list(client: Fetcher) -> list[FelRelease]:
             name, year = match.groups()
             title = normalize_fel_title(name)
             if title:
+                valid += 1
                 rows[title.casefold(), year] = FelRelease(
-                    movie_title=title,
+                    movie_title=name,
                     release_date=year,
                     fel_evidence=FelEvidence(
                         source_url=MASTER_URL, quote=item, evidence_type="reddit-list"
@@ -206,9 +210,11 @@ def fetch_master_list(client: Fetcher) -> list[FelRelease]:
                     source_label="reddit",
                     collected_at=collected,
                 )
+        complete = len(rows) == len(items) and len(rows) >= minimum
         print(
-            f"CoreElecOS {mode} items={len(items)} parsed={len(rows)} minimum={MIN_FILMS}"
+            f"CoreElecOS {mode} items={len(items)} parsed={len(rows)} minimum={minimum} "
+            f"invalid={len(items) - valid} duplicates={valid - len(rows)} complete={complete}"
         )
-        if len(rows) == len(items) and len(rows) >= MIN_FILMS:
+        if complete:
             return list(rows.values())
     return []

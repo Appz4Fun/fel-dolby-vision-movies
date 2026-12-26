@@ -25,7 +25,12 @@ Submit suggestions in the thread. Only entries added to the numbered post
 qualify through this source. The refresh checks old Reddit, current Reddit
 and then JSON as needed. It stops before AI and publication unless every
 list item parses and at least 1,220 distinct title and year pairs remain.
-Review the post before lowering this minimum.
+Numbered entries are discovery leads. The daily review artifact compares
+them with the catalog before and after independent evidence checks. A
+title and year alone cannot add a disc or lift a hold. After verifying a
+larger complete list, raise the repository variable `FEL_REDDIT_MINIMUM`
+to that count. Review upstream removals before adjusting it. The built-in
+floor of 1,220 always applies.
 
 ## Check releases in your own library
 

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from unittest.mock import Mock
 
+import reddit_review
 import main
 import reddit_source as reddit
 
@@ -67,8 +68,22 @@ def test_refresh_requires_master_before_publish(tmp_path, monkeypatch):
     trusted = tmp_path / "sources_always_fel.txt"
     trusted.write_text("https://example.com/")
 
+    monkeypatch.setattr(main, "_search_for_sources", lambda _: 0)
+    candidates = tmp_path / "leads.json"
+    monkeypatch.setenv("FEL_REDDIT_CANDIDATES", str(candidates))
+
     def run():
-        return main._scrape_for_titles(path, tmp_path, tmp_path / "cache", 1)
+        return main.main(
+            [
+                "run",
+                "--sources",
+                str(path),
+                "--output-dir",
+                str(tmp_path),
+                "--cache-dir",
+                str(tmp_path / "cache"),
+            ]
+        )
 
     assert run() == 1
     trusted.write_text(URL)
@@ -80,7 +95,10 @@ def test_refresh_requires_master_before_publish(tmp_path, monkeypatch):
     publish = Mock(return_value=[])
     monkeypatch.setattr(main.artifacts, "publish_outputs", publish)
     assert run() == 0
-    assert len(publish.call_args.args[0]) == 2
+    assert publish.call_args.args[0] == []
+    assert len(json.loads(candidates.read_text())) == 2
+    monkeypatch.delenv("FEL_REDDIT_CANDIDATES")
+    assert run() == 0
 
 
 def test_daily_gate():
@@ -89,3 +107,67 @@ def test_daily_gate():
     assert 'FEL_REQUIRE_REDDIT: "1"' in step
     assert "--cache-dir" in step
     assert "continue-on-error" not in step
+
+
+def test_floor_and_malformed_json(monkeypatch, capsys):
+    monkeypatch.setattr(reddit, "MIN_FILMS", 2)
+    monkeypatch.setenv("FEL_REDDIT_MINIMUM", "3")
+    f = Mock()
+    f.fetch.side_effect = [Mock(text=OLD), Mock(text=""), Mock(text="{")]
+    assert not reddit.fetch_master_list(f)
+    assert "minimum=3" in capsys.readouterr().out
+    monkeypatch.setenv("FEL_REDDIT_MINIMUM", "1")
+    f.fetch.return_value.text = OLD.replace("<li>1917 [2019]</li>", "")
+    f.fetch.side_effect = None
+    assert not reddit.fetch_master_list(f)
+
+
+def test_discovery_only_and_holds(tmp_path, monkeypatch):
+    def row(title, year="2001", identity="", media="movie"):
+        return dict(
+            movie_title=title, release_date=year, tmdb_id=identity, media_type=media
+        )
+
+    leads = [
+        row("Interstellar", "2014"),
+        row("Krull", "1983"),
+        row("First AKA Other"),
+        row("First", "1990"),
+        row("Second"),
+        row("Third"),
+        row("Unknown"),
+    ]
+    base = [
+        row("Other", identity="1"),
+        row("Second", identity="2", media="tv"),
+        row("Third", identity="3"),
+        row("Third", identity="4"),
+        row("Unknown"),
+    ]
+    final = base + [row("Second", identity="2")]
+    files = [tmp_path / name for name in ("leads", "base", "final", "report")]
+    for file, rows in zip(files, [leads, base, final]):
+        file.write_text(json.dumps(rows))
+    reddit_review.compare(*files)
+    assert [r["result"] for r in json.loads(files[-1].read_text())] == [
+        "withheld",
+        "withheld",
+        "existing",
+        "needs_evidence",
+        "eligible",
+        "ambiguous",
+        "ambiguous",
+    ]
+    src = tmp_path / "sources_needs_evidence.txt"
+    src.write_text("")
+    (tmp_path / "sources_always_fel.txt").write_text(URL)
+    monkeypatch.setattr(reddit, "MIN_FILMS", 2)
+    monkeypatch.setenv("FEL_REQUIRE_REDDIT", "1")
+    monkeypatch.setattr(
+        main.fetcher.Fetcher,
+        "fetch",
+        lambda *a: Mock(text=OLD.replace("1917 [2019]", "Interstellar [2014]")),
+    )
+    monkeypatch.setattr(main, "_enrich_if_possible", lambda rows: None)
+    assert main._scrape_for_titles(src, tmp_path, tmp_path / "cache", 1) == 0
+    assert json.loads((tmp_path / "data/releases.json").read_text()) == []

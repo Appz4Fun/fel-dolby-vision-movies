@@ -79,6 +79,8 @@ jobs:
       - name: Run scraper
         env:
           FEL_REQUIRE_REDDIT: "1"
+          FEL_REDDIT_MINIMUM: ${{ vars.FEL_REDDIT_MINIMUM }}
+          FEL_REDDIT_CANDIDATES: ${{ runner.temp }}/coreelec-${{ github.run_id }}-${{ github.run_attempt }}.json
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: >
@@ -99,6 +101,14 @@ jobs:
           python -m main ai-scrape --sources data/sources_needs_evidence.txt
           --review-output "$RUNNER_TEMP/ai-reconciliation-review.json"
 
+      - name: Compare CoreElecOS candidates after independent evidence checks
+        run: >
+          uv run --with-requirements requirements.txt
+          python -c 'import sys, reddit_review; reddit_review.compare(*sys.argv[1:])'
+          "$RUNNER_TEMP/coreelec-${{ github.run_id }}-${{ github.run_attempt }}.json"
+          "$RUNNER_TEMP/base-releases.json" data/releases.json
+          "$RUNNER_TEMP/coreelec-review-${{ github.run_id }}-${{ github.run_attempt }}.json"
+
       - name: Upload reconciliation reviews
         if: always()
         uses: actions/upload-artifact@v7
@@ -107,6 +117,7 @@ jobs:
           path: |
             ${{ runner.temp }}/python-reconciliation-review.json
             ${{ runner.temp }}/ai-reconciliation-review.json
+            ${{ runner.temp }}/coreelec-review-${{ github.run_id }}-${{ github.run_attempt }}.json
           if-no-files-found: ignore
           retention-days: 14
 

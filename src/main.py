@@ -515,6 +515,25 @@ def _scrape_for_titles(
                     errors.append((scrape_result.url, scrape_result.error))
                     continue
                 fetched_count += 1
+                if scrape_result.url == reddit_source.MASTER_URL:
+                    # A numbered entry identifies a film, not a physical pressing.
+                    if destination := os.getenv("FEL_REDDIT_CANDIDATES"):
+                        Path(destination).write_text(
+                            json.dumps(
+                                [
+                                    {
+                                        "movie_title": row.movie_title,
+                                        "release_date": row.release_date,
+                                    }
+                                    for row in scrape_result.releases
+                                ]
+                            ),
+                            encoding="utf-8",
+                        )
+                    print(
+                        f"CoreElecOS discovery candidates={len(scrape_result.releases)}"
+                    )
+                    continue
                 releases.extend(scrape_result.releases)
 
     unique_releases = dedupe_releases(releases, canonical_key)
