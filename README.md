@@ -19,9 +19,13 @@ releases are found. After that PR is manually merged, the Cloudflare workflow pu
 dashboard linked above. The machine-readable data lives in
 [`data/releases.json`](data/releases.json).
 
-For manual entry submit your FEL releases to this reddit thread which will be
-picked up the next day when this scraper runs
-[Master DVP7 FEL - Reddit Thread](https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/)
+The daily refresh reads the numbered list in the
+[CoreElecOS master post](https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/).
+Submit suggestions in the thread. Only entries added to the numbered post
+qualify through this source. The refresh checks old Reddit, current Reddit
+and then JSON as needed. It stops before AI and publication unless every
+list item parses and at least 1,220 distinct title and year pairs remain.
+Review the post before lowering this minimum.
 
 ## Check releases in your own library
 

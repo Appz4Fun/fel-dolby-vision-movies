@@ -78,11 +78,13 @@ jobs:
 
       - name: Run scraper
         env:
+          FEL_REQUIRE_REDDIT: "1"
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: >
           uv run --with-requirements requirements.txt
           python -m main run --sources data/sources_needs_evidence.txt
+          --cache-dir "$RUNNER_TEMP/fel-${{ github.run_id }}-${{ github.run_attempt }}"
           --review-output "$RUNNER_TEMP/python-reconciliation-review.json"
 
       - name: Run AI discovery and scraping
