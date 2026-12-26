@@ -24,7 +24,7 @@
       "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
-    "collected_at": "2026-12-26T03:57:13+00:00"
+    "collected_at": "2026-12-26T04:12:28+00:00"
   },
   {
     "movie_title": "Pressure",
@@ -17708,8 +17708,8 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
-    "source_label": "google-sheet",
+    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
+    "source_label": "codex-ai",
     "tmdb_id": "109428",
     "media_type": "movie",
     "imdb_id": "tt1288558",
@@ -17725,9 +17725,9 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
-      "quote": "Evil Dead (1981) | BD-FEL",
-      "evidence_type": "google-sheet-row",
+      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
+      "quote": "Listed on 'List of Dolby Vision P7-FEL Films' as 'Evil Dead [2013]'.",
+      "evidence_type": "ai-extracted",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -19492,7 +19492,7 @@
       "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
-    "collected_at": "2026-12-26T03:57:13+00:00"
+    "collected_at": "2026-12-26T04:12:28+00:00"
   },
   {
     "movie_title": "TRON: Legacy",
@@ -26060,7 +26060,7 @@
       "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
-    "collected_at": "2026-12-26T03:57:13+00:00"
+    "collected_at": "2026-12-26T04:12:28+00:00"
   },
   {
     "movie_title": "Lara Croft: Tomb Raider",
@@ -29804,7 +29804,7 @@
       "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
-    "collected_at": "2026-12-26T03:57:13+00:00"
+    "collected_at": "2026-12-26T04:12:28+00:00"
   },
   {
     "movie_title": "Dante's Peak",
