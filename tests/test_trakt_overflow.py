@@ -61,7 +61,7 @@ class Account:
             200, json=[{"movie": {"ids": {"imdb": i}}} for i in self.movies[slug]]
         )
 
-    def run(self, tmp_path, ids="123456", dry=False):
+    def run(self, tmp_path, ids="123456", dry=False, second=None):
         releases = tmp_path / "data.json"
         releases.write_text(json.dumps([{"imdb_id": f"tt{i}"} for i in ids]))
         with httpx.Client(
@@ -71,6 +71,7 @@ class Account:
                 http=client,
                 user="u",
                 slug="fel",
+                second_slug=second,
                 client_id="id",
                 client_secret="secret",
                 refresh_token="old",
@@ -169,3 +170,40 @@ def test_silent_removal_failure_is_detected(tmp_path):
     with pytest.raises(sync.TraktError, match="after removals"):
         a.run(tmp_path, "12")
     assert a.movies["fel"] == {"tt1", "tt2", "tt3"}
+
+
+def test_pinned_second_list_is_reused_without_changing_metadata(tmp_path):
+    a = Account()
+    a.movies["other"].clear()
+    a.lists[1]["privacy"] = "private"
+    a.run(tmp_path, "12345", second="other")
+    assert a.writes == ["/users/u/lists/other/items"]
+    assert a.movies["other"] == {"tt4", "tt5"}
+    a.run(tmp_path, second="other")
+    assert a.lists[-1]["description"].endswith("part 3")
+    assert a.movies["part-2"] == {"tt6"}
+    a.writes.clear()
+    assert a.run(tmp_path, second="other").unchanged == 6
+    assert not a.writes
+
+
+@pytest.mark.parametrize("second", ["fel", "missing", "other"])
+def test_invalid_or_conflicting_second_list_never_creates_a_replacement(
+    tmp_path, second
+):
+    a = Account()
+    if second == "other":
+        a.run(tmp_path)
+        a.lists[1]["privacy"] = "private"
+        a.writes.clear()
+    with pytest.raises(sync.TraktError):
+        a.run(tmp_path, second=second)
+    assert not a.writes
+
+
+def test_pinned_second_can_also_have_the_managed_marker(tmp_path):
+    a = Account()
+    a.run(tmp_path)
+    a.writes.clear()
+    assert a.run(tmp_path, second="part-2").unchanged == 6
+    assert not a.writes

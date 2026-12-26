@@ -345,12 +345,13 @@ def _account_lists(
 def _plan_parts(
     lists: list[dict],
     slug: str,
+    second_slug: str | None,
     desired: set[str],
     capacity: int,
     maximum: int,
     api: _ListAPI,
 ) -> tuple[list[_Part], str, str]:
-    # The description is our ownership marker. Never adopt a similarly named list.
+    # Explicit slugs and exact managed descriptions are the only ownership signals.
     marker = f"Managed FEL catalog overflow for {slug}, part "
     primary = [row for row in lists if row["ids"]["slug"] == slug]
     if len(primary) != 1 or primary[0].get("privacy") not in (
@@ -362,6 +363,18 @@ def _plan_parts(
         raise TraktError("cannot identify primary Trakt list and visibility")
     privacy = primary[0]["privacy"]
     managed = {1: primary[0]}
+    if second_slug is not None:
+        second = next((row for row in lists if row["ids"]["slug"] == second_slug), None)
+        if (
+            not second
+            or second_slug == slug
+            or (
+                privacy != "public"
+                and second.get("privacy") not in {"private", privacy}
+            )
+        ):
+            raise TraktError("cannot identify a distinct, compatible second Trakt list")
+        managed[2] = second
     for row in lists:
         match = re.fullmatch(
             re.escape(marker) + r"([0-9]+)", row.get("description") or ""
@@ -369,11 +382,13 @@ def _plan_parts(
         if not match:
             continue
         number = int(match[1])
+        if number == 2 and row["ids"]["slug"] == second_slug:
+            continue
         if (
             number < 2
             or number in managed
             or row["privacy"] != privacy
-            or row in primary
+            or row in managed.values()
         ):
             raise TraktError("ambiguous Trakt overflow list or visibility mismatch")
         managed[number] = row
@@ -459,6 +474,7 @@ def run_sync(
     refresh_token_out: Path | None,
     dry_run: bool,
     allow_empty: bool,
+    second_slug: str | None = None,
 ) -> SyncSummary:
     releases = json.loads(releases_path.read_text())
     desired_ids, skipped = extract_imdb_ids(releases)
@@ -485,7 +501,9 @@ def run_sync(
         http, _auth_headers(tokens.access_token, client_id), user
     )
     desired = set(desired_ids)
-    parts, marker, privacy = _plan_parts(lists, slug, desired, capacity, maximum, api)
+    parts, marker, privacy = _plan_parts(
+        lists, slug, second_slug, desired, capacity, maximum, api
+    )
     added = sum(len(part.additions) for part in parts)
     print(f"Trakt plan movies={len(desired)} per_list={capacity} lists={len(parts)}")
     if not dry_run:
