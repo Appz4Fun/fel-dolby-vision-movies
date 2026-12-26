@@ -1,0 +1,161 @@
+import json
+from dataclasses import replace
+
+import pytest
+
+import ai_scrape
+import compare
+
+
+HEADER = "Example (1998)"
+REPORT = """Disc Title: Example
+Disc Label: EXAMPLE_1998_UHD
+Disc Size: 84000000000 bytes
+Protection: AACS2
+BDInfo: 0.7.5.5
+PLAYLIST REPORT:
+Name: 00002.MPLS
+Length: 1:52:55.935
+Total Bitrate: 100 Mbps
+VIDEO:
+MPEG-H HEVC Video 79,882 kbps 2160p / 23.976 fps / 10 bits / HDR10 / BT.2020
+* MPEG-H HEVC Video 18,041 kbps 1080p / 23.976 fps / 10 bits / Dolby Vision / BT.2020
+AUDIO:
+English TrueHD 5678 kbps
+SUBTITLES: English"""
+SOURCE = HEADER + "\n" + REPORT
+QUOTE = HEADER + " | " + " ".join(REPORT.split())
+ROW = compare.FoundCandidate("Example", "1998", "https://source.test", QUOTE, "ai")
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        SOURCE,
+        QUOTE,
+        f"<pre>{SOURCE}</pre>",
+        f"<h1>[BD]Example.1998.COMPLETE.UHD.BluRay</h1><pre>{REPORT}</pre>",
+    ],
+)
+def test_report_survives_both_filters(source):
+    assert list(compare._opus_records(source)) == [QUOTE]
+    assert compare.validate_ai_candidates([ROW], source) == [ROW]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        REPORT,
+        SOURCE.replace("18,041", "2,100"),
+        SOURCE.replace("18,041", "2096"),
+        SOURCE.replace("23.976", "24", 1),
+        SOURCE.replace("1080p", "2160p"),
+        SOURCE.replace("HDR10", "SDR"),
+        SOURCE.replace("Dolby Vision", "HDR10"),
+        SOURCE.replace("18,041 kbps", "unknown"),
+        SOURCE.replace("00002.MPLS", "unknown"),
+        SOURCE.replace("18,041", "18,04"),
+        SOURCE.replace("00002.MPLS", "00002.MPLS 00003.MPLS"),
+        SOURCE.replace("Example (1998)", "Other (1998)"),
+        SOURCE.replace("EXAMPLE_1998", "EXAMPLE_2000"),
+        SOURCE.replace("Example (1998)", "Example (1998) | Other (1998)"),
+        SOURCE.replace("* MPEG", "AUDIO: * MPEG"),
+        SOURCE + "\nNot FEL",
+        SOURCE + " MEL",
+        SOURCE + " REMUX",
+        SOURCE + " HYBRID",
+        SOURCE + " HDR10-only",
+        SOURCE + "\n" + REPORT,
+        SOURCE.replace("18,041", "2099") + " Profile 7 FEL",
+        SOURCE.replace("* MPEG", "Disc Title: Example * MPEG"),
+        f"<h1>{HEADER}</h1><pre>{REPORT}</pre><pre>{REPORT}</pre>",
+        f"<h1>[BD]Example.1998.Hybrid.REMUX</h1><pre>{REPORT}</pre>",
+        SOURCE + "x" * 20001,
+    ],
+)
+def test_no_partial_cross_disc_or_mel_reports(bad):
+    assert not compare._opus_records(bad)
+    assert not compare.validate_ai_candidates([replace(ROW, evidence=bad)], bad)
+
+
+def test_full_report_is_required_for_source_binding():
+    for row in (
+        replace(ROW, title="Other"),
+        replace(ROW, year="2000"),
+        replace(ROW, evidence=QUOTE.replace("18,041", "18,045")),
+        replace(ROW, evidence=QUOTE.split(" AUDIO:")[0]),
+    ):
+        assert not compare.validate_ai_candidates([row], SOURCE)
+
+
+@pytest.mark.parametrize(
+    "suffix", ["Hybrid", "HDR10-only", "REMUX", "injected RPU", "EL 2,100 kbps"]
+)
+def test_explicit_fel_label_cannot_override_exclusion(suffix):
+    source = HEADER + " Profile 7 FEL " + suffix
+    assert not compare._opus_records(source)
+    assert not compare.validate_ai_candidates([replace(ROW, evidence=source)], source)
+
+
+def test_all_models_receive_the_same_whole_report(monkeypatch):
+    seen = []
+
+    def check(self, system, data, schema):
+        seen.append(json.loads(data)["0"]["evidence"])
+        return '{"0":true}'
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    monkeypatch.setattr(compare.AIClient, "structured_response", check)
+    settings = compare.AISettings("test", anthropic=True, model=compare.ANTHROPIC_MODEL)
+    with compare.AIClient(settings) as client:
+        rows = ai_scrape.ai_extract_releases(client, [(ROW.source_url, SOURCE)])
+    reviewed = ai_scrape.review_opus_releases(rows, settings)
+    assert seen == [QUOTE] * 4
+    assert len(reviewed) == 1
+
+
+def test_sequel_numerals_match_only_the_same_sequel():
+    source = (
+        SOURCE.replace("Example", "Example II")
+        .replace("EXAMPLE_", "EXAMPLE_II_")
+        .replace("Example II (", "Example 2 (")
+    )
+    assert compare._opus_records(source)
+    assert not compare._opus_records(source.replace("Example 2 (", "Example ("))
+    assert not compare._opus_records(
+        SOURCE.replace("Disc Title: Example", "Disc Title: Example II")
+    )
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        SOURCE.replace(" / Dolby Vision", " / No Dolby Vision"),
+        SOURCE.replace(" / HDR10", " / Not HDR10"),
+        SOURCE.replace("Length:", "Missing:"),
+        SOURCE.replace("VIDEO:", "Comments:"),
+        SOURCE.replace("AUDIO:", "Notes:"),
+        SOURCE.replace("Example (", "!!! ("),
+        HEADER + " Profile 7 FEL MPEG-H HEVC Video 2099 kbps 1080p / Dolby Vision",
+    ],
+)
+def test_unbound_or_incomplete_evidence(bad):
+    assert not compare._opus_records(bad)
+    reasons = []
+    assert not compare.validate_ai_candidates(
+        [replace(ROW, evidence=bad)], bad, reasons
+    )
+    assert reasons
+
+
+def test_publish_only_after_review(monkeypatch, tmp_path):
+    import main
+
+    monkeypatch.setattr(main, "_enrich_if_possible", lambda rows: None)
+    result = ai_scrape._publish_ai_releases(
+        [ai_scrape._candidate_to_release(ROW, "now")], tmp_path
+    )
+    assert result[0].fel_evidence.quote == (
+        "Example (1998) | BDInfo 00002.MPLS | 2160p HEVC HDR10 79882 kbps / 23.976 fps | "
+        "1080p HEVC Dolby Vision EL 18041 kbps / 23.976 fps"
+    )

@@ -1059,8 +1059,10 @@ def test_publish_ai_releases_forwards_review_path(monkeypatch, tmp_path):
     releases = [
         FelRelease(
             "Movie",
-            "2025",
-            FelEvidence("https://src", "Movie (2025) Profile 7 FEL", "ai-extracted"),
+            release_date="2025",
+            fel_evidence=FelEvidence(
+                "https://src", "Movie (2025) Profile 7 FEL", "ai-extracted"
+            ),
         )
     ]
     assert mod._publish_ai_releases(releases, tmp_path, review) == releases

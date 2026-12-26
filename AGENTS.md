@@ -43,16 +43,19 @@ Use Python 3.13, `uv` and `just`. Run `just --list` for recipes. They set
   less as MEL.
 - Only the maintainer can authorize `evidence_type="maintainer-attestation"`.
   Quote what the source shows and what the maintainer personally verified.
-- Preserve the only two hybrid exceptions, *Interstellar* and *The Shawshank
-  Redemption*. Their quotes explain the HDR10-only discs and streaming Dolby
-  Vision grades. Keep disc links empty. Never add another hybrid.
+- Keep hybrids out of the catalog. Both the exclusions and pending
+  reviews in `data/withheld.json` apply to every refresh. Release a hold
+  only after checking evidence for the specific physical edition.
+- Pass the full BDInfo report to each reviewer. Require matching 2160p
+  HDR10 and 1080p Dolby Vision streams on one playlist, with EL above
+  2100 kbps. Preserve both rates and the playlist in the published quote.
 - For parser changes, write mocked HTML tests first where practical. Include
   adjacent titles, false positives, malformed input, audio and output artifacts.
 
 ## Code Review Rules
 
 - Flag releases that lack evidence for the exact title or treat MEL, generic
-  DV or REMUX as proof of FEL. Flag any new hybrid or disc link on a hybrid.
+  DV or REMUX as proof of FEL. Flag any hybrid or reintroduced hold.
   Changes to `tests/fixtures/maintainer_attestations.json` need explicit
   maintainer approval. Check the quoted evidence against the source.
 - Flag comparisons of bare TMDB IDs across movies and TV. Use nonempty
@@ -81,14 +84,15 @@ Use Python 3.13, `uv` and `just`. Run `just --list` for recipes. They set
 
 ## AI extraction and review
 
-- In the scrape workflow, `FEL_AI_PROVIDER=anthropic` selects `claude-opus-5-6`
-  with `ANTHROPIC_API_KEY`. After evidence checks and deduplication, send
-  survivors to `gpt-6.3-astra` with high reasoning effort via OpenAI Responses.
-  Use `OPENAI_API_KEY` only at `https://api.openai.com/v1/responses`.
-- Keep `src/ai_scrape.py` and `tests/test_astra.py` aligned. Send Astra only
-  the title, year and evidence quote. It may only remove candidates. Stop
-  publication on validation failure. Skip empty shortlists unless manual
-  `verify_astra` requests the two unpublished FEL/MEL controls.
+- Follow `review_opus_releases` in `src/ai_scrape.py` and its contract tests in
+  `tests/test_astra.py`. After `claude-opus-5-6` extraction, evidence checks and
+  deduplication, review survivors in order with `gpt-6.3-astra` (high),
+  `claude-fable-5-2` (xhigh), then `gpt-6.3-astra` (xhigh).
+- CI sets `FEL_AI_PROVIDER=anthropic`. Opus and Fable use Anthropic Messages
+  with `ANTHROPIC_API_KEY`. Astra uses OpenAI Responses with `OPENAI_API_KEY`.
+- Send reviewers only title, year and evidence quote. Each pass may only
+  remove candidates. Stop publication on review failure. Skip empty stages
+  unless manual `verify_astra` requests the two unpublished FEL/MEL controls.
 - Merge approved rows into `data/releases.json` with `evidence_type="ai-extracted"`
   and `source_label="codex-ai"`. Preserve deterministic results and keep
   `just compare-found` CSV and text reports useful for manual comparison.

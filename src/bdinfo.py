@@ -1,0 +1,170 @@
+"""Bind the complete technical report to one film, disc and playlist."""
+
+from dataclasses import dataclass
+import re
+import unicodedata
+
+from bs4 import BeautifulSoup
+
+RULES = (
+    "For BDInfo, a single physical UHD playlist with 2160p HDR10 HEVC and "
+    "a separate 1080p Dolby Vision HEVC stream at the same frame rate is "
+    "dual-layer Profile 7. Use ONLY that 1080p stream's kbps for the EL. "
+    "Under this catalog's rule, above 2100 kbps supports FEL without literal "
+    "P7 or FEL words. Reject <= 2100 kbps, missing rates, MEL, hybrids, REMUX, "
+    "contradictions, unrelated titles or mixed playlists. A star indicates a "
+    "hidden stream, not a different disc. BT.2020 is a color space. "
+)
+EXCLUDED = re.compile(
+    r"(?<![a-z0-9])(?:hybrid|remux|hdr10[\W_]*only|injected (?:dolby vision|dv|rpu))(?![a-z0-9])",
+    re.I,
+)
+_HEADER = re.compile(r"([^|\n]{1,180}?)\s+\(((?:19|20)\d{2})\)\s*(?:\||\n)\s*", re.I)
+_DISC = re.compile(r"Disc (?:Title|Label):\s*(.+?)(?= Disc (?:Label|Size):)", re.I)
+_PLAYLIST = re.compile(r"\b(?:Name|Playlist):\s*(\d{5}\.MPLS)\b", re.I)
+_STREAM = re.compile(
+    r"^MPEG-H HEVC Video (?:/ )?([1-9]\d{0,2},\d{3}|[1-9]\d{0,5}) kbps "
+    r"(?:\([\d.]+%\) )?(?:/ )?(2160p|1080p) / (\d+(?:\.\d+)?) fps / ",
+    re.I,
+)
+
+
+@dataclass(frozen=True)
+class Report:
+    title: str
+    year: str
+    playlist: str
+    base: int
+    enhancement: int
+    fps: str
+
+    def summary(self) -> str:
+        return (
+            f"{self.title} ({self.year}) | BDInfo {self.playlist} | "
+            f"2160p HEVC HDR10 {self.base} kbps / {self.fps} fps | "
+            f"1080p HEVC Dolby Vision EL {self.enhancement} kbps / {self.fps} fps"
+        )
+
+
+def _words(text: str) -> str:
+    folded = unicodedata.normalize("NFKD", text.casefold())
+    words = " ".join(
+        re.findall(
+            r"[^\W_]+", "".join(c for c in folded if not unicodedata.combining(c))
+        )
+    )
+
+    # Align terminal sequel numbers without interpreting ordinary title words.
+    return re.sub(
+        r" (ii|iii)(?=$| (?:19|20)\d{2}\b)", lambda m: " " + str(len(m[1])), words
+    )
+
+
+def _bound(title: str, year: str, labels: list[str]) -> bool:
+    name = _words(title)
+    if not name:
+        return False
+    matched = False
+    for raw in labels:
+        label = _words(raw)
+        if label == name:
+            matched = True
+        elif label.startswith(name + " "):
+            suffix = label[len(name) + 1 :]
+            if re.match(
+                r"(?:\d{1,2}|(?:19|20)\d\d)\b", suffix
+            ) and not suffix.startswith(year):
+                return False
+            if re.match(
+                rf"(?:{year}|disc|uhd|ultra|4k|blu ray|remastered|director s cut|extended)\b",
+                suffix,
+            ):
+                matched = True
+    return matched
+
+
+def parse(record: str) -> Report | None:
+    """A bitrate is meaningful only inside the correct stream description."""
+    header = _HEADER.match(record)
+    if not header or len(record) > 20000 or EXCLUDED.search(record):
+        return None
+    title, year = header.groups()
+    body = record[header.end() :]
+    if (
+        not _DISC.match(body)
+        or len(re.findall(r"Disc Size:", body, re.I)) != 1
+        or len(re.findall(r"Disc Title:", body, re.I)) > 1
+        or len(re.findall(r"Disc Label:", body, re.I)) > 1
+        or not _bound(title, year, _DISC.findall(body))
+        or re.search(
+            r"\b(?:MEL|not FEL|no FEL|disputed|correction|FEL denied)\b|\?",
+            record,
+            re.I,
+        )
+        or len(re.findall(r"\.MPLS\b", body, re.I)) != 1
+    ):
+        return None
+    playlist = _PLAYLIST.search(body)
+    if not playlist or not re.search(r"\bLength: *\d+:\d\d:\d\d", body, re.I):
+        return None
+    section = re.search(r"\bVIDEO: (.+?)\bAUDIO:", body[playlist.end() :], re.I)
+    if not section:
+        return None
+    video = section[1]
+    streams = re.split(r"(?=MPEG-H HEVC Video )", video, flags=re.I)
+    if len(streams) != 3 or len(re.findall("HEVC Video", body, re.I)) != 2:
+        return None
+    base, el = (_STREAM.match(stream) for stream in streams[1:])
+    if (
+        not base
+        or not el
+        or base[2] != "2160p"
+        or el[2] != "1080p"
+        or base[3] != el[3]
+        or not re.search(r"/ HDR10\+? /", streams[1], re.I)
+        or not re.search(r"/ Dolby Vision(?: FEL)? /", streams[2], re.I)
+    ):
+        return None
+    return Report(
+        title,
+        year,
+        playlist[1],
+        int(base[1].replace(",", "")),
+        int(el[1].replace(",", "")),
+        el[3],
+    )
+
+
+def source_record(text: str) -> str | None:
+    """Read a single report. Never stitch HTML cells, posts or separate pre blocks."""
+    if not re.search(r"Disc (?:Title|Label):", text, re.I):
+        return None
+    if re.search(r"<[a-z]", text, re.I):
+        page = BeautifulSoup(text, "html.parser")
+        blocks = page.find_all("pre")
+        if len(blocks) != 1:
+            return None
+        text = blocks[0].get_text(" ", strip=True)
+        headings = page.find_all("h1")
+        if len(headings) == 1:
+            heading = headings[0].get_text(" ", strip=True)
+            if EXCLUDED.search(heading):
+                return None
+            if not _HEADER.match(text):
+                text = heading + "\n" + text
+    text = text.strip()
+    # Some single-disc pages put the release name and film year in a dotted h1.
+    dotted = re.match(r"^\[BD\](.+?)\.((?:19|20)\d{2})\.[^\n]+\n", text, re.I)
+    if dotted and not EXCLUDED.search(dotted[0]):
+        text = (
+            dotted[1].replace(".", " ")
+            + " ("
+            + dotted[2]
+            + ")\n"
+            + text[dotted.end() :]
+        )
+    header = _HEADER.match(text)
+    if not header:
+        return None
+    body = " ".join(text[header.end() :].split())
+    return f"{header[1]} ({header[2]}) | {body}"

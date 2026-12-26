@@ -203,6 +203,42 @@ def write_empty_review_output(path: Path | str) -> None:
     )
 
 
+def _catalog_inputs(
+    existing: list[FelRelease], incoming: list[FelRelease]
+) -> tuple[list[FelRelease], list[FelRelease]]:
+    """Respect explicit withdrawals even when refreshing an older output tree."""
+    path = Path(__file__).resolve().parents[1] / "data" / "withheld.json"
+    policy = json.loads(path.read_text(encoding="utf-8"))
+    withheld = {
+        **policy["excluded"],
+        **{
+            identity: entry["release"]
+            for identity, entry in policy["quarantined"].items()
+        },
+    }
+    imdb = {row["imdb_id"] for row in withheld.values()}
+    years = {canonical_key(release_from_dict(row)) for row in withheld.values()}
+
+    def allowed(release: FelRelease) -> bool:
+        if _is_stale_google_sheet_release(release):
+            return False
+        if release.media_type != "movie":
+            return True
+        if release.tmdb_identity in withheld or release.imdb_id in imdb:
+            return False
+        if not release.tmdb_identity and not release.imdb_id:
+            title, year = canonical_key(release)
+            return not any(
+                name == title and (not year or year == date) for name, date in years
+            )
+        return True
+
+    return (
+        [r for r in _normalize_release_titles(existing) if allowed(r)],
+        [r for r in _normalize_release_titles(incoming) if allowed(r)],
+    )
+
+
 def write_artifacts(
     releases: list[FelRelease],
     output_dir: Path | str = ".",
@@ -227,15 +263,7 @@ def write_artifacts(
             for item in json.loads(releases_path.read_text(encoding="utf-8"))
         ]
 
-    existing = [
-        release for release in existing if not _is_stale_google_sheet_release(release)
-    ]
-    existing = _normalize_release_titles(existing)
-    releases = _normalize_release_titles(releases)
-    releases = [
-        release for release in releases if not _is_stale_google_sheet_release(release)
-    ]
-
+    existing, releases = _catalog_inputs(existing, releases)
     reconciliation = reconcile_releases(existing, releases)
     # Reconciliation is edition-aware; only collapse exact title/URL duplicates
     # defensively. A title/year-only dedupe would erase distinct physical cuts.

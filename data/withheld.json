@@ -1,0 +1,179 @@
+{
+  "excluded": {
+    "movie/157336": {
+      "movie_title": "Interstellar",
+      "release_date": "2014-11-05",
+      "imdb_id": "tt0816692"
+    },
+    "movie/278": {
+      "movie_title": "The Shawshank Redemption",
+      "release_date": "1994-09-23",
+      "imdb_id": "tt0111161"
+    }
+  },
+  "quarantined": {
+    "movie/120": {
+      "reason": "Extended edition spans two discs with EL rates of 2099 and 2101 kbps. Verify both parts independently.",
+      "release": {
+        "movie_title": "The Lord of the Rings The Fellowship of the Ring",
+        "fel_confirmed": false,
+        "release_date": "2001-12-18",
+        "studio": "New Line Cinema",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {},
+        "source_url": "https://hdencode.org/bdthe-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-complete-uhd-bluray-boredor/",
+        "source_label": "hdencode",
+        "tmdb_id": "120",
+        "media_type": "movie",
+        "imdb_id": "tt0120737",
+        "poster_path": "data/posters/120.jpg",
+        "release_url": "https://www.themoviedb.org/movie/120",
+        "bluray_url": "https://www.blu-ray.com/movies/The-Lord-of-the-Rings-The-Fellowship-of-the-Ring-4K-Blu-ray/262476/",
+        "bluray_release_date": "2020-12-01",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "French",
+          "German",
+          "Italian",
+          "Spanish",
+          "Japanese"
+        ],
+        "fel_evidence": {
+          "source_url": "https://hdencode.org/bdthe-lord-of-the-rings-the-fellowship-of-the-ring-2001-extended-complete-uhd-bluray-boredor/",
+          "quote": "MPEG-H HEVC Video 2099 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 67684 kbps 2160p HDR10 base layer); the maintainer verified this disc as Profile 7 FEL",
+          "evidence_type": "maintainer-attestation",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-07-24T21:30:00+00:00"
+      }
+    },
+    "movie/2024": {
+      "reason": "The reported EL is 2100 kbps, at the MEL cutoff.",
+      "release": {
+        "movie_title": "The Patriot",
+        "fel_confirmed": false,
+        "release_date": "2000-06-28",
+        "studio": "Columbia Pictures",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1",
+          "DTS-HD MA 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {},
+        "source_url": "https://hdencode.org/bdthe-patriot-2000-extended-cut-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-blochead-86-9-gb/",
+        "source_label": "hdencode",
+        "tmdb_id": "2024",
+        "media_type": "movie",
+        "imdb_id": "tt0187393",
+        "poster_path": "data/posters/2024.jpg",
+        "release_url": "https://www.themoviedb.org/movie/2024",
+        "bluray_url": "https://www.blu-ray.com/movies/The-Patriot-4K-Blu-ray/407397/",
+        "bluray_release_date": "2026-06-09",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "French",
+          "German",
+          "Italian",
+          "Spanish"
+        ],
+        "fel_evidence": {
+          "source_url": "https://hdencode.org/bdthe-patriot-2000-extended-cut-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-blochead-86-9-gb/",
+          "quote": "MPEG-H HEVC Video 2100 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 51225 kbps 2160p HDR10 base layer); the maintainer verified this disc as Profile 7 FEL",
+          "evidence_type": "maintainer-attestation",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-07-24T21:30:00+00:00"
+      }
+    },
+    "movie/849": {
+      "reason": "The reported EL is 2096 kbps, below the FEL threshold.",
+      "release": {
+        "movie_title": "Krull",
+        "fel_confirmed": false,
+        "release_date": "1983-07-29",
+        "studio": "Barclays Mercantile Industrial Finance",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1",
+          "DTS-HD MA 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {},
+        "source_url": "https://hdencode.org/bdkrull-1983-2160p-complete-uhd-bluray-b0mbardiers-78-9-gb/",
+        "source_label": "hdencode",
+        "tmdb_id": "849",
+        "media_type": "movie",
+        "imdb_id": "tt0085811",
+        "poster_path": "data/posters/849.jpg",
+        "release_url": "https://www.themoviedb.org/movie/849",
+        "bluray_url": "https://www.blu-ray.com/movies/Krull-4K-Blu-ray/390253/",
+        "bluray_release_date": "2025-09-16",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "French",
+          "German",
+          "Italian",
+          "Spanish"
+        ],
+        "fel_evidence": {
+          "source_url": "https://hdencode.org/bdkrull-1983-2160p-complete-uhd-bluray-b0mbardiers-78-9-gb/",
+          "quote": "MPEG-H HEVC Video 2096 kbps 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020 (enhancement layer, alongside the 67527 kbps 2160p HDR10 base layer); the maintainer verified this disc as Profile 7 FEL",
+          "evidence_type": "maintainer-attestation",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-07-24T21:30:00+00:00"
+      }
+    },
+    "movie/29343": {
+      "reason": "The source identifies a remux. A matching UHD disc report is missing.",
+      "release": {
+        "movie_title": "Humanoids from the Deep",
+        "fel_confirmed": false,
+        "release_date": "1980-05-01",
+        "studio": "New World Pictures",
+        "audio_formats": [
+          "DTS-HD MA 2.0 Mono"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {},
+        "source_url": "https://hdencode.org/humanoids-from-the-deep-1980-uncut-uhd-bluray-2160p-flac-2-0-dv-hevc-remux-framestor-43-4-gb/",
+        "source_label": "hdencode",
+        "tmdb_id": "29343",
+        "media_type": "movie",
+        "imdb_id": "tt0080904",
+        "poster_path": "data/posters/29343.jpg",
+        "release_url": "https://www.themoviedb.org/movie/29343",
+        "bluray_url": "https://www.blu-ray.com/movies/Humanoids-from-the-Deep-4K-Blu-ray/376979/",
+        "bluray_release_date": "2025-02-18",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English"
+        ],
+        "fel_evidence": {
+          "source_url": "https://hdencode.org/humanoids-from-the-deep-1980-uncut-uhd-bluray-2160p-flac-2-0-dv-hevc-remux-framestor-43-4-gb/",
+          "quote": "Humanoids.from.the.Deep.1980.Uncut.UHD.BluRay.2160p.FLAC.2.0.DV.HEVC.REMUX-FraMeSToR (maintainer-verified FEL; all 4 known releases of this title are FEL)",
+          "evidence_type": "maintainer-attestation",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-07-25T04:30:00+00:00"
+      }
+    }
+  }
+}
