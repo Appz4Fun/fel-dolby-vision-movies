@@ -1,4 +1,4 @@
-"""Sync the FEL releases dataset to a Trakt custom list."""
+"""Sync the FEL releases dataset across a Trakt list and its managed overflow lists."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, TypedDict
 
 import httpx
 
@@ -297,6 +297,171 @@ class SyncSummary:
     rotated_refresh_token: str
 
 
+@dataclass
+class _Part:
+    number: int
+    slug: str
+    occupied: int
+    current: set[str]
+    additions: list[str]
+    removals: list[str]
+
+
+class _ListAPI(TypedDict):
+    http: httpx.Client
+    user: str
+    access_token: str
+    client_id: str
+
+
+def _account_lists(
+    http: httpx.Client, headers: dict[str, str], user: str
+) -> tuple[int, int, list[dict]]:
+    settings = http.get("/users/settings", headers=headers)
+    if not settings.is_success:
+        raise TraktError(f"cannot read Trakt account limits ({settings.status_code})")
+    limits = settings.json().get("limits", {}).get("list", {})
+    capacity, maximum = limits.get("item_count"), limits.get("count")
+    if any(type(value) is not int or value <= 0 for value in (capacity, maximum)):
+        raise TraktError("missing or invalid Trakt list limits")
+    lists = []
+    for page in range(1, MAX_LIST_FETCH_PAGES + 1):
+        response = _get_list_page(
+            http=http, path=f"/users/{user}/lists", headers=headers, page=page
+        )
+        rows = response.json()
+        lists.extend(rows)
+        pages = _parse_pagination_total_pages(response)
+        if (pages is not None and page >= pages) or (
+            pages is None and len(rows) < LIST_FETCH_PAGE_LIMIT
+        ):
+            slugs = [row["ids"].get("slug") for row in lists]
+            if not all(slugs) or len(set(slugs)) != len(slugs):
+                raise TraktError("ambiguous Trakt list inventory")
+            return capacity, maximum, lists
+    raise TraktError("incomplete Trakt list inventory")
+
+
+def _plan_parts(
+    lists: list[dict],
+    slug: str,
+    second_slug: str | None,
+    desired: set[str],
+    capacity: int,
+    maximum: int,
+    api: _ListAPI,
+) -> tuple[list[_Part], str, str]:
+    # Explicit slugs and exact managed descriptions are the only ownership signals.
+    marker = f"Managed FEL catalog overflow for {slug}, part "
+    primary = [row for row in lists if row["ids"]["slug"] == slug]
+    if len(primary) != 1 or primary[0].get("privacy") not in (
+        "private",
+        "friends",
+        "public",
+        "link",
+    ):
+        raise TraktError("cannot identify primary Trakt list and visibility")
+    privacy = primary[0]["privacy"]
+    managed = {1: primary[0]}
+    if second_slug is not None:
+        second = next((row for row in lists if row["ids"]["slug"] == second_slug), None)
+        if (
+            not second
+            or second_slug == slug
+            or (
+                privacy != "public"
+                and second.get("privacy") not in {"private", privacy}
+            )
+        ):
+            raise TraktError("cannot identify a distinct, compatible second Trakt list")
+        managed[2] = second
+    for row in lists:
+        match = re.fullmatch(
+            re.escape(marker) + r"([0-9]+)", row.get("description") or ""
+        )
+        if not match:
+            continue
+        number = int(match[1])
+        if number == 2 and row["ids"]["slug"] == second_slug:
+            continue
+        if (
+            number < 2
+            or number in managed
+            or row["privacy"] != privacy
+            or row in managed.values()
+        ):
+            raise TraktError("ambiguous Trakt overflow list or visibility mismatch")
+        managed[number] = row
+
+    missing = set(desired)
+    parts = []
+    for number, row in sorted(managed.items()):
+        key = row["ids"]["slug"]
+        current = fetch_list_imdb_ids(slug=key, **api)
+        # Keep grandfathered lists intact. Prefer the first copy of any duplicate.
+        occupied = max(len(current), row.get("item_count", 0))
+        parts.append(
+            _Part(number, key, occupied, current, [], sorted(current - missing))
+        )
+        missing -= current
+
+    unassigned = sorted(missing)
+    for part in parts:
+        space = max(0, capacity - part.occupied)
+        part.additions = unassigned[:space]
+        del unassigned[:space]
+    for batch in _batched(unassigned, capacity):
+        parts.append(_Part(parts[-1].number + 1, "", 0, set(), batch, []))
+    extra = len(parts) - len(managed)
+    if extra and len(lists) + extra > maximum:
+        raise TraktError(
+            f"need {extra} more Trakt lists, account allows {maximum} total"
+        )
+    return parts, marker, privacy
+
+
+def _apply_parts(
+    parts: list[_Part], marker: str, privacy: str, slug: str, api: _ListAPI
+) -> None:
+    for part in parts:
+        if not part.slug:
+            response = api["http"].post(
+                f"/users/{api['user']}/lists",
+                headers=_auth_headers(api["access_token"], api["client_id"]),
+                json={
+                    "name": f"{slug} (Part {part.number})",
+                    "description": f"{marker}{part.number}",
+                    "privacy": privacy,
+                },
+            )
+            if response.status_code != 201 or response.json().get("privacy") != privacy:
+                raise TraktError(
+                    f"could not create Trakt part {part.number} ({response.status_code})"
+                )
+            part.slug = response.json()["ids"]["slug"]
+        if part.additions:
+            add_items(slug=part.slug, imdb_ids=part.additions, **api)
+            # Trakt can return 201 with missing movies in not_found.
+            observed = fetch_list_imdb_ids(slug=part.slug, **api)
+            expected = part.current | set(part.additions)
+            if observed != expected:
+                raise TraktError(
+                    f"Trakt part {part.number} verification failed after additions ({len(expected - observed)} missing); keeping existing entries"
+                )
+    for part in parts:
+        if part.removals:
+            remove_items(slug=part.slug, imdb_ids=part.removals, **api)
+            if fetch_list_imdb_ids(slug=part.slug, **api) != (
+                part.current - set(part.removals)
+            ) | set(part.additions):
+                raise TraktError(
+                    f"Trakt part {part.number} verification failed after removals"
+                )
+        print(
+            f"Trakt list {part.slug} movies={len(part.current) + len(part.additions) - len(part.removals)}"
+        )
+
+
 def run_sync(
     *,
     http: httpx.Client,
@@ -309,6 +474,7 @@ def run_sync(
     refresh_token_out: Path | None,
     dry_run: bool,
     allow_empty: bool,
+    second_slug: str | None = None,
 ) -> SyncSummary:
     releases = json.loads(releases_path.read_text())
     desired_ids, skipped = extract_imdb_ids(releases)
@@ -328,41 +494,24 @@ def run_sync(
     if refresh_token_out is not None:
         refresh_token_out.write_text(tokens.refresh_token)
 
-    current_ids = fetch_list_imdb_ids(
-        http=http,
-        user=user,
-        slug=slug,
-        access_token=tokens.access_token,
-        client_id=client_id,
+    api = _ListAPI(
+        http=http, user=user, access_token=tokens.access_token, client_id=client_id
     )
-    to_add, to_remove = compute_diff(
-        current=current_ids,
-        desired=set(desired_ids),
+    capacity, maximum, lists = _account_lists(
+        http, _auth_headers(tokens.access_token, client_id), user
     )
-    unchanged = len(set(desired_ids) & current_ids)
-
+    desired = set(desired_ids)
+    parts, marker, privacy = _plan_parts(
+        lists, slug, second_slug, desired, capacity, maximum, api
+    )
+    added = sum(len(part.additions) for part in parts)
+    print(f"Trakt plan movies={len(desired)} per_list={capacity} lists={len(parts)}")
     if not dry_run:
-        add_items(
-            http=http,
-            user=user,
-            slug=slug,
-            access_token=tokens.access_token,
-            client_id=client_id,
-            imdb_ids=to_add,
-        )
-        remove_items(
-            http=http,
-            user=user,
-            slug=slug,
-            access_token=tokens.access_token,
-            client_id=client_id,
-            imdb_ids=to_remove,
-        )
-
+        _apply_parts(parts, marker, privacy, slug, api)
     return SyncSummary(
-        added=len(to_add),
-        removed=len(to_remove),
-        unchanged=unchanged,
+        added=added,
+        removed=sum(len(part.removals) for part in parts),
+        unchanged=len(desired) - added,
         skipped=skipped,
         rotated_refresh_token=tokens.refresh_token,
     )

@@ -158,7 +158,14 @@ updating the symlink.
 ## Trakt List Sync
 
 `.github/workflows/trakt-sync.yml` mirrors `data/releases.json` into the Trakt
-list `yellowbrick242/xbmc4lyfe-fel-content`. It runs on push to `main` whenever
+lists `yellowbrick242/dolby-vision-fel` and `yellowbrick242/dolby-vision-fel-2`.
+The workflow selects the second list with `TRAKT_SECOND_LIST_SLUG` and stops
+before writing if either configured list is missing. It reads account limits,
+keeps existing catalog movies in place, and verifies additions before
+removing stale or duplicate entries. It creates further numbered lists with
+the primary list's visibility as needed. Keep their managed descriptions so
+later runs reuse them.
+It runs on push to `main` whenever
 `data/releases.json` changes and twice daily at 10:53 and 22:53 UTC as a
 safety net.
 The sync code lives in `src/trakt_sync.py` and is invoked via

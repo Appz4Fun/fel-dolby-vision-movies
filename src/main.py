@@ -136,7 +136,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 2
 
         user = args.user or os.environ.get("TRAKT_LIST_USER", "yellowbrick242")
-        slug = args.slug or os.environ.get("TRAKT_LIST_SLUG", "xbmc4lyfe-fel-content")
+        slug = args.slug or os.environ.get("TRAKT_LIST_SLUG", "dolby-vision-fel")
         token_out_env = os.environ.get("TRAKT_REFRESH_TOKEN_OUT")
         token_out = Path(token_out_env) if token_out_env else None
 
@@ -149,6 +149,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     refresh_token=required["TRAKT_REFRESH_TOKEN"],
                     user=user,
                     slug=slug,
+                    second_slug=os.environ.get("TRAKT_SECOND_LIST_SLUG"),
                     releases_path=args.releases,
                     refresh_token_out=token_out,
                     dry_run=args.dry_run,
@@ -341,7 +342,7 @@ def _build_parser() -> argparse.ArgumentParser:
     trakt.add_argument(
         "--slug",
         default=None,
-        help="trakt list slug (default: $TRAKT_LIST_SLUG or xbmc4lyfe-fel-content)",
+        help="trakt list slug (default: $TRAKT_LIST_SLUG or dolby-vision-fel)",
     )
     trakt.add_argument(
         "--dry-run",
