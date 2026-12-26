@@ -67,23 +67,16 @@ def _bound(title: str, year: str, labels: list[str]) -> bool:
     name = _words(title)
     if not name:
         return False
-    matched = False
     for raw in labels:
         label = _words(raw)
         if label == name:
-            matched = True
-        elif label.startswith(name + " "):
-            suffix = label[len(name) + 1 :]
-            if re.match(
-                r"(?:\d{1,2}|(?:19|20)\d\d)\b", suffix
-            ) and not suffix.startswith(year):
-                return False
-            if re.match(
-                rf"(?:{year}|disc|uhd|ultra|4k|blu ray|remastered|director s cut|extended)\b",
-                suffix,
-            ):
-                matched = True
-    return matched
+            continue
+        if not label.startswith(name + " ") or not re.match(
+            rf"(?:{year}|disc|uhd|ultra|4k|blu ray|remastered|director s cut|extended)\b",
+            label[len(name) + 1 :],
+        ):
+            return False
+    return bool(labels)
 
 
 def parse(record: str) -> Report | None:

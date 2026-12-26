@@ -58,6 +58,8 @@ def test_report_survives_both_filters(source):
         SOURCE.replace("00002.MPLS", "00002.MPLS 00003.MPLS"),
         SOURCE.replace("Example (1998)", "Other (1998)"),
         SOURCE.replace("EXAMPLE_1998", "EXAMPLE_2000"),
+        SOURCE.replace("Disc Title: Example", "Disc Title: Other"),
+        SOURCE.replace("EXAMPLE_1998", "OTHER_1998"),
         SOURCE.replace("Example (1998)", "Example (1998) | Other (1998)"),
         SOURCE.replace("* MPEG", "AUDIO: * MPEG"),
         SOURCE + "\nNot FEL",
