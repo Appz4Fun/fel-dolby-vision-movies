@@ -63,6 +63,70 @@ def _words(text: str) -> str:
     )
 
 
+# Alternate names are pressing-specific. Match both fields, playlist and
+# runtime together. In particular the Slumber Party double feature has
+# two films on one disc and Kill Bill's label identifies only disc one.
+_PAIRED_DISCS = {
+    ("corrective measures", "2022"): (
+        "maximum security",
+        "corrective measures 2022 complete uhd bluray",
+        "00001.MPLS",
+        "1:46:50.153",
+    ),
+    ("didi auf vollen touren", "1986"): (
+        "didi auf vollen touren",
+        "didi drives me crazy 1986 multi complete uhd bluray",
+        "00050.MPLS",
+        "1:31:54.416",
+    ),
+    ("didi der doppelganger", "1984"): (
+        "didi der doppelganger",
+        "non stop trouble with my double 1984 multi complete uhd bluray",
+        "00050.MPLS",
+        "1:37:42.375",
+    ),
+    ("didi und die rache der enterbten", "1985"): (
+        "didi und die rache der enterbten",
+        "nonstop trouble with the family 1985 multi complete uhd bluray",
+        "00050.MPLS",
+        "1:31:35.708",
+    ),
+    ("full circle", "1977"): (
+        "the haunting of julia",
+        "full circle 1977 complete uhd bluray",
+        "00002.MPLS",
+        "1:37:06.750",
+    ),
+    ("kill bill the whole bloody affair", "2011"): (
+        "kill bill the whole bloody affair disc 1 ultra hd blu",
+        "the whole bloody affair uhd d1",
+        "00001.MPLS",
+        "1:52:43.840",
+    ),
+    ("the slumber party massacre", "1982"): (
+        "the slumber party massacre slumber party massacre 2",
+        "the slumber party massacre 1982 readnfo complete uhd bluray",
+        "00002.MPLS",
+        "1:16:11.250",
+    ),
+}
+
+
+def _paired_disc(title: str, year: str, body: str) -> bool:
+    expected = _PAIRED_DISCS.get((_words(title), year))
+    labels = _DISC.findall(body)
+    playlist = _PLAYLIST.search(body)
+    lengths = re.findall(r"\bLength: *(\S+)", body, re.I)
+    return bool(
+        expected
+        and len(labels) == 2
+        and playlist
+        and len(lengths) == 1
+        and (_words(labels[0]), _words(labels[1]), playlist[1].upper(), lengths[0])
+        == expected
+    )
+
+
 def _bound(title: str, year: str, labels: list[str]) -> bool:
     name = _words(title)
     if not name:
@@ -111,7 +175,9 @@ def parse(record: str) -> Report | None:
         or len(re.findall(r"Disc Size:", body, re.I)) != 1
         or len(re.findall(r"Disc Title:", body, re.I)) > 1
         or len(re.findall(r"Disc Label:", body, re.I)) > 1
-        or not _bound(title, year, _DISC.findall(body))
+        or not (
+            _bound(title, year, _DISC.findall(body)) or _paired_disc(title, year, body)
+        )
         or _DENIAL.search(record)
         or len(re.findall(r"\.MPLS\b", body, re.I)) != 1
     ):

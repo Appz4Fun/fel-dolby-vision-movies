@@ -307,3 +307,32 @@ def test_generic_disc_needs_exact_other_field(label):
     assert not compare.validate_ai_candidates(
         [replace(ROW, title="A Child", evidence=source)], source
     )
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        r
+        for r in REPLAY
+        if r["title"].startswith(
+            ("Kill Bill", "Didi", "Full Circle", "Corrective", "The Slumber")
+        )
+    ],
+    ids=lambda r: r["title"],
+)
+def test_paired_disc_identity_is_specific(case):
+    import re
+
+    record = case["record"]
+    for bad in (
+        re.sub(r"Disc Title: .*? Disc Label:", "Disc Title: Other Disc Label:", record),
+        re.sub(r"Disc Label: .*? Disc Size:", "Disc Label: Other Disc Size:", record),
+        re.sub(r"\d{5}\.MPLS", "99999.MPLS", record),
+        re.sub(r"Length: \S+", "Length: 0:01:00.000", record),
+        record.replace("(" + case["year"] + ")", "(1901)"),
+        re.sub(r"[\d,]+ kbps (?:\([\d.]+%\) )?1080p", "2100 kbps 1080p", record),
+    ):
+        assert bad != record
+        assert not compare._opus_records(bad)
+        candidate = replace(ROW, title=case["title"], year=case["year"], evidence=bad)
+        assert not compare.validate_ai_candidates([candidate], bad)
