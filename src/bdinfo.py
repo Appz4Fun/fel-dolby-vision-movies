@@ -161,7 +161,17 @@ def source_record(text: str) -> str | None:
     text = text.strip()
     # Some single-disc pages put the release name and film year in a dotted h1.
     dotted = re.match(r"^\[BD\](.+?)\.((?:19|20)\d{2})\.[^\n]+\n", text, re.I)
-    if dotted and not EXCLUDED.search(dotted[0]):
+    if dotted:
+        # Only format tags can be separated from the identity safely.
+        # Retain the complete heading for every downstream reviewer.
+        suffix = text[dotted.end(2) : dotted.end()].strip()
+        if not re.fullmatch(
+            r"(?:\.(?:complete|uhd|blu-?ray|2160p|4k|hevc|hdr10|dv|bd66|bd100))+",
+            suffix,
+            re.I,
+        ):
+            return None
+        context = (dotted[0].strip() + " " + context).strip()
         text = (
             dotted[1].replace(".", " ")
             + " ("

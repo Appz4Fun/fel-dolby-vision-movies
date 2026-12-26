@@ -34,7 +34,6 @@ ROW = compare.FoundCandidate("Example", "1998", "https://source.test", QUOTE, "a
         SOURCE,
         QUOTE,
         f"<pre>{SOURCE}</pre>",
-        f"<h1>[BD]Example.1998.COMPLETE.UHD.BluRay</h1><pre>{REPORT}</pre>",
     ],
 )
 def test_report_survives_both_filters(source):
@@ -219,3 +218,25 @@ def test_context_is_preserved_but_cannot_supply_missing_report_fields():
     assert compare.validate_ai_candidates([row], source) == [row]
     assert not compare.validate_ai_candidates([ROW], source)
     assert not compare._opus_records(source.replace("AUDIO:", ""))
+
+
+@pytest.mark.parametrize("html", [True, False])
+def test_dotted_heading_context(html):
+    def source(heading):
+        return (
+            f"<h1>{heading}</h1><pre>{REPORT}</pre>"
+            if html
+            else heading + "\n" + REPORT
+        )
+
+    conflict = source(
+        "[BD]Example.1998.UK.edition; report below is for the US edition only"
+    )
+    assert not compare._opus_records(conflict)
+    assert not compare.validate_ai_candidates([ROW], conflict)
+    heading = "[BD]Example.1998.COMPLETE.UHD.BluRay"
+    evidence = QUOTE + " | Source context: " + heading
+    assert list(compare._opus_records(source(heading))) == [evidence]
+    row = replace(ROW, evidence=evidence)
+    assert compare.validate_ai_candidates([row], source(heading)) == [row]
+    assert not compare.validate_ai_candidates([ROW], source(heading))
