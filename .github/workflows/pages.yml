@@ -1,6 +1,7 @@
 name: Verify CoreElecOS
 on:
-  workflow_dispatch:
+  push:
+    branches: [diagnose/coreelec-final-ccff1c]
 permissions:
   contents: read
 env:
