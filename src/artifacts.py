@@ -10,16 +10,13 @@ import stat
 import tempfile
 from typing import Iterable
 
+from google_sheets import is_collection_title
 from merge import canonical_key, dedupe_releases, title_bluray_key
 from models import UNKNOWN, FelRelease, release_from_dict
 from normalize import normalize_fel_title
 from reconcile import ReconciliationResult, reconcile_releases
 
 
-STALE_SHEET_COLLECTION_RE = re.compile(
-    r"\b(?:collection|trilogy|duology|quadrilogy|tetralogy|saga|box\s*set|boxset)$",
-    re.IGNORECASE,
-)
 STALE_DOTTED_YEAR_TITLE_RE = re.compile(r"[._-](?:19|20)\d{2}[.\s_-]*$")
 REVIEW_OUTPUT_COLLISION_MESSAGE = "review output must not refer to data/releases.json"
 REVIEW_OUTPUT_INVALID_MESSAGE = "review output must be a regular file path"
@@ -618,7 +615,7 @@ def _normalize_release_titles(releases: list[FelRelease]) -> list[FelRelease]:
 def _is_stale_google_sheet_release(release: FelRelease) -> bool:
     if release.fel_evidence.evidence_type != "google-sheet-row":
         return False
-    if STALE_SHEET_COLLECTION_RE.search(release.movie_title):
+    if is_collection_title(release.movie_title):
         return True
     return bool(STALE_DOTTED_YEAR_TITLE_RE.search(release.movie_title))
 

@@ -215,11 +215,9 @@ def test_scrape_for_titles_fetches_sources_and_writes_artifacts(
     )
 
     assert exit_code == 0
-    assert calls == [
-        ("init", cache_dir, "session=secret"),
-        ("fetch", urls[0]),
-        ("fetch", urls[1]),
-    ]
+    assert calls[0] == ("init", cache_dir, "session=secret")
+    # Parallel workers may start either fetch first.
+    assert sorted(calls[1:]) == [("fetch", urls[0]), ("fetch", urls[1])]
     data = json.loads((output_dir / "data/releases.json").read_text(encoding="utf-8"))
     assert [(release["movie_title"], release["release_date"]) for release in data] == [
         ("Beta", "2024"),

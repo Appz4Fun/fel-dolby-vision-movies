@@ -2057,3 +2057,18 @@ def test_prune_unreferenced_posters_noops_when_poster_dir_is_missing(tmp_path: P
     )
 
     assert removed == []
+
+
+def test_google_sheet_preserves_f9_after_republishing(tmp_path: Path):
+    film = release("F9: The Fast Saga", "2021")
+    film.tmdb_id = "385128"
+    film.fel_evidence = FelEvidence(
+        source_url="https://docs.example.test/sheet",
+        quote="Fast And Furious 9 2021 | BD-FEL",
+        evidence_type="google-sheet-row",
+    )
+    write_artifacts([film], output_dir=tmp_path)
+    write_artifacts([], output_dir=tmp_path)
+
+    data = json.loads((tmp_path / "data/releases.json").read_text(encoding="utf-8"))
+    assert [item["movie_title"] for item in data] == [film.movie_title]

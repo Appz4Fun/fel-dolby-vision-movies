@@ -152,3 +152,35 @@ Specific Movie 2020,BD FEL
     releases = parse_google_sheet_releases(csv_text, "https://docs.example.test/sheet")
 
     assert releases[0].source_label == "google-sheet"
+
+
+def test_google_sheet_keeps_disc_and_streaming_tables_separate():
+    csv_text = """List of movies that can't be converted to profile 8 Title,DV Source,Notes,Title,Sync,DV Source
+The Emoji Movie 2017,WEB,static DV metadata,Passengers 2016,0,iTunes
+Little Fockers 2010,BD FEL,,Another Film 2020,0,WEB
+The Predator 2018,WEB,Static DV,Scary Movie 2026,0,iTunes
+The Princess Bride (1987),BD-FEL,Only on a FEL device,Scoob 2020,0,MAX
+"""
+
+    releases = parse_google_sheet_releases(csv_text, "https://docs.example.test/sheet")
+
+    assert [(r.movie_title, r.fel_evidence.quote) for r in releases] == [
+        ("Little Fockers", "Little Fockers 2010 | BD FEL"),
+        ("The Princess Bride", "The Princess Bride (1987) | BD-FEL"),
+    ]
+
+
+def test_google_sheet_requires_an_affirmative_marker_in_the_same_table():
+    csv_text = """Title,DV Source
+Negative 2000,not FEL
+Uncertain 2001,MEL/FEL
+Hardware 2002,FEL device
+F9: The Fast Saga 2021,Profile 7 FEL
+Some Saga 2022,BD FEL
+Title,Notes,Title,DV Source
+Unrelated 2003,BD FEL,Different 2004,BD FEL
+"""
+
+    releases = parse_google_sheet_releases(csv_text, "https://docs.example.test/sheet")
+
+    assert [r.movie_title for r in releases] == ["F9: The Fast Saga"]

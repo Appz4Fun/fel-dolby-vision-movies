@@ -250,6 +250,11 @@ def ai_scrape_releases(
                 if result.error:
                     print("ai-scrape: fetch failed")
                     continue
+                if _is_google_doc_url(
+                    fetch_url
+                ) and google_sheets.has_parallel_dv_tables(result.text):
+                    # The deterministic sheet parser handles these column by column.
+                    continue
                 yield source_url, result.text
 
         return ai_extract_releases(ai_client, fetched_pages())

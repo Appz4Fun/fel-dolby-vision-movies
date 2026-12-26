@@ -83,3 +83,9 @@ def test_parse_always_fel_sheet_takes_every_titled_row():
     assert [r.movie_title for r in releases] == ["Back to the Future", "Heat"]
     assert releases[0].fel_evidence.evidence_type == "google-sheet-list"
     assert releases[0].source_label == "google-sheet"
+
+
+def test_parse_always_fel_sheet_finds_a_compound_header_after_a_preamble():
+    releases = parse_always_fel_sheet("Disc list\nFilm title,Notes\nHeat 1995,ok", "u")
+
+    assert [r.movie_title for r in releases] == ["Heat"]
