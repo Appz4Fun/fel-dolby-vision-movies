@@ -6,36 +6,41 @@ permissions:
 env:
   PYTHONPATH: src
 jobs:
-  public-lists:
-    runs-on: [self-hosted, home-linux-small]
-    timeout-minutes: 3
+  verify-reddit:
+    permissions:
+      contents: read
+    runs-on: [self-hosted, reddit-scraper]
+    timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
       - uses: astral-sh/setup-uv@v8.1.0
         with:
           enable-cache: false
-      - name: Read public FEL metadata
-        env:
-          CLIENT_ID: ${{ secrets.TRAKT_APP_CLIENT_ID }}
+      - name: Verify live CoreElecOS list without writing releases
         run: |
-          uv run --no-project --with httpx python - <<'PY'
-          import os,httpx
-          base="https://api.trakt.tv/users/yellowbrick242/lists"
-          def read(url):
-              r=httpx.get(url,headers={"trakt-api-key":os.environ["CLIENT_ID"],"trakt-api-version":"2"},timeout=20)
-              r.raise_for_status()
-              return r.json()
-          try:
-              public=read(base+"?limit=100&page=1")
-          except httpx.HTTPStatusError as e:
-              print("Inventory",e.response.status_code)
-              public=[]
-          for row in public:
-              if "fel" in (row["name"]+row["ids"]["slug"]).lower():
-                  print("FEL list",row["ids"]["slug"],row["ids"]["trakt"],row.get("privacy"),row.get("item_count"))
-          for slug in ["dolby-vision-fel","dolby-vision-fel-2"]:
-              try:
-                  row=read(base+"/"+slug)
-                  print("Direct",slug,row["ids"],row.get("privacy"),row.get("item_count"))
-              except httpx.HTTPStatusError as e:
-                  print("Direct",slug,e.response.status_code)
+          uv run --with-requirements requirements.txt python - <<'PY'
+          from tempfile import TemporaryDirectory
+          from fetcher import Fetcher
+          from reddit_source import fetch_master_list
+          with TemporaryDirectory() as directory, Fetcher(cache_dir=directory) as client:
+              from reddit_source import MASTER_URL,BeautifulSoup
+              import re
+              url=MASTER_URL.replace("old.", "www.")
+              for target in [MASTER_URL,url,url+".json?limit=1"]:
+                  try:
+                      text=client.fetch(target).text
+                  except RuntimeError as e:
+                      print("Fetch failed",type(e.__cause__).__name__,getattr(getattr(e.__cause__,"response",None),"status_code",None))
+                      continue
+                  page=BeautifulSoup(text,"html.parser")
+                  print("Body",len(text),"post ID",text.count("1j3lgw2"),"years",len(re.findall(r"\[\d{4}\]",text)))
+                  for tag in ["shreddit-post","ol","li","[slot=text-body]","article","script","faceplate-async-loader"]:
+                      print(tag,len(page.select(tag)))
+                  for li in page.select("ol li")[:1]:
+                      print("Parents",[(x.name,x.get("slot"),x.get("id")=="t3_1j3lgw2") for x in li.parents])
           PY
