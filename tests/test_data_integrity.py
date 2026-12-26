@@ -133,7 +133,16 @@ def test_refresh_cannot_restore_withheld_movies(tmp_path):
     assert not publish_outputs(
         [replace(r, tmdb_id="", imdb_id="") for r in blocked], tmp_path
     )
-    other = replace(blocked[0], tmdb_id="", imdb_id="", release_date="1930")
+    # A different year is a distinct edition only with independent evidence.
+    other = replace(
+        blocked[0],
+        tmdb_id="",
+        imdb_id="",
+        release_date="1930",
+        fel_evidence=FelEvidence(
+            "https://example.org/1930", "Earlier film", "ai-extracted"
+        ),
+    )
     tv = replace(
         blocked[0],
         movie_title="A Series",
@@ -148,3 +157,24 @@ def test_refresh_cannot_restore_withheld_movies(tmp_path):
         tv.movie_title,
         other.movie_title,
     }
+
+
+def test_quarantine_blocks_unresolved_edition_aliases_by_either_link(tmp_path):
+    from dataclasses import replace
+    from artifacts import publish_outputs
+
+    policy = json.loads(Path("data/withheld.json").read_text())
+    patriot = release_from_dict(policy["quarantined"]["movie/2024"]["release"])
+    alias = replace(
+        patriot, movie_title="The Patriot (Extended Cut)", tmdb_id="", imdb_id=""
+    )
+    source_only = replace(alias, bluray_url="")
+    disc_only = replace(
+        alias,
+        fel_evidence=replace(
+            alias.fel_evidence, source_url="https://example.org/other"
+        ),
+        bluray_url=alias.bluray_url + "?ref=other",
+    )
+    assert not publish_outputs([source_only, disc_only], tmp_path)
+    assert publish_outputs([replace(disc_only, bluray_url="")], tmp_path)

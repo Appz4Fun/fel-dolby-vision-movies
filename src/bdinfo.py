@@ -19,6 +19,9 @@ EXCLUDED = re.compile(
     r"(?<![a-z0-9])(?:hybrid|remux|hdr10[\W_]*only|injected (?:dolby vision|dv|rpu))(?![a-z0-9])",
     re.I,
 )
+_DENIAL = re.compile(
+    r"\b(?:MEL|not FEL|no FEL|disputed|correction|FEL denied)\b|\?", re.I
+)
 _HEADER = re.compile(r"([^|\n]{1,180}?)\s+\(((?:19|20)\d{2})\)\s*(?:\||\n)\s*", re.I)
 _DISC = re.compile(r"Disc (?:Title|Label):\s*(.+?)(?= Disc (?:Label|Size):)", re.I)
 _PLAYLIST = re.compile(r"\b(?:Name|Playlist):\s*(\d{5}\.MPLS)\b", re.I)
@@ -96,11 +99,7 @@ def parse(record: str) -> Report | None:
         or len(re.findall(r"Disc Title:", body, re.I)) > 1
         or len(re.findall(r"Disc Label:", body, re.I)) > 1
         or not _bound(title, year, _DISC.findall(body))
-        or re.search(
-            r"\b(?:MEL|not FEL|no FEL|disputed|correction|FEL denied)\b|\?",
-            record,
-            re.I,
-        )
+        or _DENIAL.search(record)
         or len(re.findall(r"\.MPLS\b", body, re.I)) != 1
     ):
         return None
@@ -139,19 +138,25 @@ def source_record(text: str) -> str | None:
     """Read a single report. Never stitch HTML cells, posts or separate pre blocks."""
     if not re.search(r"Disc (?:Title|Label):", text, re.I):
         return None
+    context = ""
     if re.search(r"<[a-z]", text, re.I):
         page = BeautifulSoup(text, "html.parser")
         blocks = page.find_all("pre")
         if len(blocks) != 1:
             return None
-        text = blocks[0].get_text(" ", strip=True)
+        text = blocks[0].extract().get_text(" ", strip=True)
         headings = page.find_all("h1")
         if len(headings) == 1:
-            heading = headings[0].get_text(" ", strip=True)
-            if EXCLUDED.search(heading):
+            heading = headings[0].extract().get_text(" ", strip=True)
+            if EXCLUDED.search(heading) or _DENIAL.search(heading):
                 return None
             if not _HEADER.match(text):
                 text = heading + "\n" + text
+        # Keep surrounding disclosures, but never let them supply missing
+        # report fields. Navigation and script text are not release evidence.
+        for node in page.select("head, nav, script, style"):
+            node.decompose()
+        context = " ".join(page.get_text(" ", strip=True).split())
     text = text.strip()
     # Some single-disc pages put the release name and film year in a dotted h1.
     dotted = re.match(r"^\[BD\](.+?)\.((?:19|20)\d{2})\.[^\n]+\n", text, re.I)
@@ -167,4 +172,9 @@ def source_record(text: str) -> str | None:
     if not header:
         return None
     body = " ".join(text[header.end() :].split())
-    return f"{header[1]} ({header[2]}) | {body}"
+    record = f"{header[1]} ({header[2]}) | {body}"
+    if context:
+        if not parse(record):
+            return None
+        record += " | Source context: " + context
+    return record

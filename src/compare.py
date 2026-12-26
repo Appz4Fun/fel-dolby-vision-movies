@@ -324,7 +324,9 @@ class AIClient:
         return text
 
     def extract_candidates(self, source_url: str, text: str) -> list[FoundCandidate]:
-        if self.settings.anthropic:
+        # Both providers vote on the same complete report. Only ordinary
+        # free text uses the provider-specific line extraction prompts.
+        if self.settings.anthropic or _has_disc_fields(text):
             records = _opus_records(text)
             if not records:
                 return []

@@ -11,7 +11,7 @@ import tempfile
 from typing import Iterable
 
 from google_sheets import is_collection_title
-from merge import canonical_key, dedupe_releases, title_bluray_key
+from merge import canonical_key, canonical_url_key, dedupe_releases, title_bluray_key
 from models import UNKNOWN, FelRelease, release_from_dict
 from normalize import normalize_fel_title
 from reconcile import ReconciliationResult, reconcile_releases
@@ -217,6 +217,12 @@ def _catalog_inputs(
         },
     }
     imdb = {row["imdb_id"] for row in withheld.values()}
+    held_urls = {
+        key
+        for entry in policy["quarantined"].values()
+        for field in ("source_url", "bluray_url")
+        if (key := canonical_url_key(entry["release"].get(field, "")))
+    }
     years = {canonical_key(release_from_dict(row)) for row in withheld.values()}
 
     def allowed(release: FelRelease) -> bool:
@@ -225,6 +231,11 @@ def _catalog_inputs(
         if release.media_type != "movie":
             return True
         if release.tmdb_identity in withheld or release.imdb_id in imdb:
+            return False
+        if any(
+            canonical_url_key(url) in held_urls
+            for url in (release.source_url, release.bluray_url)
+        ):
             return False
         if not release.tmdb_identity and not release.imdb_id:
             title, year = canonical_key(release)

@@ -159,3 +159,57 @@ def test_publish_only_after_review(monkeypatch, tmp_path):
         "Example (1998) | BDInfo 00002.MPLS | 2160p HEVC HDR10 79882 kbps / 23.976 fps | "
         "1080p HEVC Dolby Vision EL 18041 kbps / 23.976 fps"
     )
+
+
+@pytest.mark.parametrize(
+    "notice",
+    ["Correction: not FEL on the physical UHD.", "Streaming <b>hybrid</b>", "MEL"],
+)
+def test_report_exclusions_outside_pre(notice):
+    for source in (
+        f"<article><pre>{SOURCE}</pre><p>{notice}</p></article>",
+        f"<p>{notice}</p><div><pre>{SOURCE}</pre></div>",
+    ):
+        assert not compare._opus_records(source)
+        assert not compare.validate_ai_candidates([ROW], source)
+
+
+@pytest.mark.parametrize("source", [SOURCE, f"<h1>{HEADER}</h1><pre>{REPORT}</pre>"])
+def test_openai_votes_on_canonical_report(monkeypatch, source):
+    calls = []
+
+    def respond(self, payload):
+        calls.append(payload)
+        assert json.loads(payload["input"])["0"]["evidence"] == QUOTE
+        return json.dumps(
+            {
+                "status": "completed",
+                "output": [
+                    {
+                        "type": "message",
+                        "role": "assistant",
+                        "status": "completed",
+                        "content": [{"type": "output_text", "text": '{"0":true}'}],
+                    }
+                ],
+            }
+        )
+
+    monkeypatch.setattr(compare.AIClient, "_post_response", respond)
+    with compare.AIClient(compare.AISettings("test")) as client:
+        rows = client.extract_candidates(ROW.source_url, source)
+        assert compare.validate_ai_candidates(rows, source) == [ROW]
+        assert not client.extract_candidates(
+            ROW.source_url, source.replace("18,041", "2,100")
+        )
+    assert len(calls) == 1
+
+
+def test_context_is_preserved_but_cannot_supply_missing_report_fields():
+    source = f"<nav>REMUX</nav><article><pre>{SOURCE}</pre><p>UK disc.</p></article>"
+    evidence = QUOTE + " | Source context: UK disc."
+    assert list(compare._opus_records(source)) == [evidence]
+    row = replace(ROW, evidence=evidence)
+    assert compare.validate_ai_candidates([row], source) == [row]
+    assert not compare.validate_ai_candidates([ROW], source)
+    assert not compare._opus_records(source.replace("AUDIO:", ""))
