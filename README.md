@@ -19,6 +19,14 @@ releases are found. After that PR is manually merged, the Cloudflare workflow pu
 dashboard linked above. The machine-readable data lives in
 [`data/releases.json`](data/releases.json).
 
+Before opening the refresh PR, the job retries missing studios and posters
+by TMDB movie ID for new movies. It searches Blu-ray.com across countries
+for missing UHD links and dates. Only a single matching dated 2160p Dolby
+Vision listing qualifies. When both title searches return no UHD links,
+Opus may suggest one alternate search term per run. The disc page must
+still match the original title and year. Ambiguous results stay blank.
+This step cannot add movies or change FEL evidence.
+
 The daily refresh reads the numbered list in the
 [CoreElecOS master post](https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/).
 This is the only Reddit source. The numbered post and loaded replies are
