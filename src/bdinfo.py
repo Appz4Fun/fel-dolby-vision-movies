@@ -662,12 +662,20 @@ def source_record(text: str) -> str | None:
         for node in page.select("head, nav, script, style, .imdb-plot"):
             node.decompose()
         # Reader requests for other formats are not part of the post.
-        # Retain explicit corrections and technical disputes.
+        # Only exempt standalone requests. A longer message may disclose
+        # an excluded release even when it also requests another format.
         for comment in page.select(".wc-comment-text"):
-            if not re.search(
-                r"\b(?:FEL|MEL|BDInfo|correction|hybrid|disputed|EL|layer)\b",
-                comment.get_text(" "),
-                re.I,
+            message = " ".join(comment.get_text(" ", strip=True).split())
+            request = re.fullmatch(
+                r"(?:please remux|remux please) *[?.!]*", message, re.I
+            )
+            if request or not (
+                EXCLUDED.search(message)
+                or re.search(
+                    r"\b(?:FEL|MEL|BDInfo|correction|hybrid|disputed|EL|layer)\b",
+                    message,
+                    re.I,
+                )
             ):
                 comment.decompose()
         context = " ".join(page.get_text(" ", strip=True).split())

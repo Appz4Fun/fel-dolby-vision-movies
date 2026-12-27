@@ -461,6 +461,20 @@ def test_reader_requests_and_plot_are_separate_from_disc_corrections():
 
     page = f'<h1>{HEADER}</h1><pre>{REPORT}</pre><div class="imdb-plot">Why?</div><div class="wc-comment-text">Remux please?</div>'
     assert bdinfo.parse(bdinfo.source_record(page))
+    assert bdinfo.parse(
+        bdinfo.source_record(page.replace("Remux please?", "Please <b>REMUX</b>!"))
+    )
+    for warning in (
+        "Injected  <b>RPU</b>",
+        "This upload is a REMUX with injected RPU.",
+        "REMUX",
+        "Injected DV",
+        "HDR10-only",
+        "Remux please? This upload is a REMUX.",
+    ):
+        assert not bdinfo.parse(
+            bdinfo.source_record(page.replace("Remux please?", warning))
+        )
     assert not bdinfo.parse(
         bdinfo.source_record(page.replace("Remux please?", "Correction: MEL"))
     )
