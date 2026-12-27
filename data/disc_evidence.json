@@ -1,0 +1,3574 @@
+{
+  "movie/10003": {
+    "reddit": "The Saint [1997]"
+  },
+  "movie/10047": {
+    "kbps": 6043,
+    "reddit": "Joan of Arc AKA The Messenger: The Story of Joan of Arc [1999]",
+    "report": "Disc Size:      97,206,867,060 bytes\nProtection:     AACS2\nExtras:         Ultra HD, 50Hz Content\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00000.MPLS\nLength:                 2:39:52.000 (h:m:s.ms)\nSize:                   83,067,977,856 bytes\nTotal Bitrate:          69.28 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       53998 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     6043 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             French          3615 kbps       5.1 / 48 kHz /  3615 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2106 kbps       5.1 / 48 kHz /  2106 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           French          27.831 kbps                     \nPresentation Graphics           French          22.948 kbps                     \nPresentation Graphics           English         22.563 kbps                     \nPresentation Graphics           English         0.357 kbps",
+    "url": "https://hdencode.org/bdthe-messenger-the-story-of-joan-of-arc-1999-2160p-multi-complete-uhd-bluray-mmclx-90-5-gb/"
+  },
+  "movie/10056": {
+    "kbps": 4846,
+    "report": "Disc Title:     Killer's Kiss\nDisc Size:      47,143,996,650 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00001.MPLS\nLength:                 1:06:56.625 (h:m:s.ms)\nSize:                   44,863,986,432 bytes\nTotal Bitrate:          89.36 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76492 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     4846 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1813 kbps       2.0 / 48 kHz /  1813 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1889 kbps       2.0 / 48 kHz /  1889 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         24.442 kbps",
+    "url": "https://hdencode.org/bdkillers-kiss-1955-2160p-uhd-blu-ray-hdr10-dovi-hevc-dts-hd-ma-2-0-kruppe-43-9-gb/"
+  },
+  "movie/10061": {
+    "reddit": "Escape from L.A. [1996]"
+  },
+  "movie/10065": {
+    "reddit": "The Amityville Horror [2005]"
+  },
+  "movie/1007734": {
+    "reddit": "Nobody 2 [2025]"
+  },
+  "movie/10083": {
+    "reddit": "No Way Out [1987]"
+  },
+  "movie/101": {
+    "reddit": "Léon AKA Léon: The Professional [1994]"
+  },
+  "movie/1010600": {
+    "reddit": "The Strangers: Chapter 1 [2024]"
+  },
+  "movie/1011985": {
+    "reddit": "Kung Fu Panda 4 [2024]"
+  },
+  "movie/101299": {
+    "reddit": "The Hunger Games: Catching Fire [2013]"
+  },
+  "movie/10133": {
+    "reddit": "Cypher [2002]"
+  },
+  "movie/10150": {
+    "reddit": "The Last Unicorn [1982]"
+  },
+  "movie/10159": {
+    "reddit": "The Rundown AKA Welcome to the Jungle [2003]"
+  },
+  "movie/10165": {
+    "reddit": "Fear and Desire [1953]"
+  },
+  "movie/10216": {
+    "reddit": "Species II [1998]"
+  },
+  "movie/10222": {
+    "reddit": "Kickboxer [1989]"
+  },
+  "movie/1022787": {
+    "reddit": "Elio [2025]"
+  },
+  "movie/102283": {
+    "kbps": 8540,
+    "report": "Disc Title:     The Haunting of Julia\nDisc Size:      67,305,085,962 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:37:06.750 (h:m:s.ms)\nSize:                   66,442,437,888 bytes\nTotal Bitrate:          91.22 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76474 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8540 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1821 kbps       2.0 / 48 kHz /  1821 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         32.625 kbps",
+    "url": "https://hdencode.org/bdfull-circle-1977-2160p-complete-uhd-bluray-b0mbardiers-62-7-gb/"
+  },
+  "movie/1023730": {
+    "reddit": "Kaseki no kouya AKA Fossilized Wilderness [1982]"
+  },
+  "movie/1023922": {
+    "reddit": "MaXXXine [2024]"
+  },
+  "movie/10275": {
+    "reddit": "Shao Lin Si AKA The Shaolin Temple [1982]"
+  },
+  "movie/10315": {
+    "reddit": "Fantastic Mr. Fox [2009]"
+  },
+  "movie/10320": {
+    "reddit": "The Ring Two [2005]"
+  },
+  "movie/1034541": {
+    "reddit": "Terrifier 3 [2024]"
+  },
+  "movie/1035259": {
+    "reddit": "The Naked Gun [2025]"
+  },
+  "movie/10364": {
+    "reddit": "Catch-22 [1970]"
+  },
+  "movie/10388": {
+    "reddit": "The Limey [1999]"
+  },
+  "movie/10398": {
+    "reddit": "Double Jeopardy [1999]"
+  },
+  "movie/10423": {
+    "kbps": 8541,
+    "report": "Disc Title:     Dragon: The Bruce Lee Story\nDisc Size:      87,569,157,462 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 2:00:05.833 (h:m:s.ms)\nSize:                   86,471,265,024 bytes\nTotal Bitrate:          96.00 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76494 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8541 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         4117 kbps       5.1 / 48 kHz /  4117 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2039 kbps       2.0 / 48 kHz /  2039 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         29.284 kbps",
+    "url": "https://hdencode.org/bddragon-the-bruce-lee-story-1993-2160p-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-coys-81-6-gb/"
+  },
+  "movie/104259": {
+    "reddit": "Seng fat dak ging AKA The Big Heat [1988]"
+  },
+  "movie/10466": {
+    "reddit": "The Money Pit [1986]"
+  },
+  "movie/10476": {
+    "reddit": "Hustle & Flow [2005]"
+  },
+  "movie/10479": {
+    "kbps": 15043,
+    "report": "Disc Title:     Rules of Engagement\nDisc Size:      80,650,744,061 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 2:07:23.010 (h:m:s.ms)\nSize:                   79,686,150,912 bytes\nTotal Bitrate:          83.41 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       59998 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     15043 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         2504 kbps       5.1 / 48 kHz /  2504 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1566 kbps       2.0 / 48 kHz /  1566 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         37.659 kbps",
+    "url": "https://hdencode.org/bdrules-of-engagement-2000-2160p-complete-uhd-bluray-b0mbardiers-75-1-gb/"
+  },
+  "movie/10489": {
+    "reddit": "Cujo [1983]"
+  },
+  "movie/105": {
+    "reddit": "Back to the Future [1985]"
+  },
+  "movie/10518": {
+    "reddit": "Marathon Man [1976]"
+  },
+  "movie/10527": {
+    "kbps": 6731,
+    "report": "Disc Title:     Madagascar: Escape 2 Africa\nDisc Size:      63,777,712,584 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00800.MPLS\nLength:                 1:29:44.462 (h:m:s.ms)\nSize:                   50,231,175,552 bytes\nTotal Bitrate:          74.63 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       59942 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     6731 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         3539 kbps       7.1 / 48 kHz /  3091 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   448 kbps / DN -27dB)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         43.630 kbps                     \nPresentation Graphics           English         73.978 kbps",
+    "url": "https://hdencode.org/bdmadagascar-escape-2-africa-2008-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-59-4-gb/"
+  },
+  "movie/10536": {
+    "reddit": "The Italian Job [1969]"
+  },
+  "movie/10537": {
+    "reddit": "The Doors [1991]"
+  },
+  "movie/10547": {
+    "reddit": "The Arrival [1996]"
+  },
+  "movie/10553": {
+    "reddit": "Remo Williams: The Adventure Begins... [1985]"
+  },
+  "movie/10590": {
+    "reddit": "We Were Soldiers [2002]"
+  },
+  "movie/10625": {
+    "reddit": "Mean Girls [2004]"
+  },
+  "movie/10632": {
+    "reddit": "The Hunted [2003]"
+  },
+  "movie/10656": {
+    "reddit": "Subway [1985]"
+  },
+  "movie/10657": {
+    "reddit": "Needful Things [1993]"
+  },
+  "movie/10665": {
+    "reddit": "The Strangers [2008]"
+  },
+  "movie/10676": {
+    "reddit": "Halloween III: Season of the Witch [1982]"
+  },
+  "movie/10681": {
+    "reddit": "WALL·E [2008]"
+  },
+  "movie/10683": {
+    "reddit": "Happiness [1998]"
+  },
+  "movie/1071215": {
+    "kbps": 11850,
+    "report": "Disc Title:     Thanksgiving\nDisc Size:      74,543,241,630 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00005.MPLS\nLength:                 1:46:13.208 (h:m:s.ms)\nSize:                   74,388,273,024 bytes\nTotal Bitrate:          93.38 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       71767 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     11850 kbps          1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         2471 kbps       5.1 / 48 kHz /  2471 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             Italian         2519 kbps       5.1 / 48 kHz /  2519 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           Italian         29.141 kbps                     \nPresentation Graphics           Italian         0.240 kbps                      \nPresentation Graphics           Italian         62.448 kbps",
+    "url": "https://hdencode.org/bdthanksgiving-2023-2160p-ita-uhd-blu-ray-hevc-dts-hd-ma-5-1-lfi-69-4-gb/"
+  },
+  "movie/1071585": {
+    "reddit": "M3GAN 2.0 [2025]"
+  },
+  "movie/10730": {
+    "reddit": "King Kong [1976]"
+  },
+  "movie/10734": {
+    "reddit": "Escape from Alcatraz [1979]"
+  },
+  "movie/10740": {
+    "reddit": "Birth [2004]"
+  },
+  "movie/1075": {
+    "reddit": "Crna mačka, beli mačor AKA Black Cat, White Cat [1998]"
+  },
+  "movie/1076897": {
+    "reddit": "Kaamelott - Deuxième volet: Partie 1 [2025]"
+  },
+  "movie/107846": {
+    "reddit": "Escape Plan [2013]"
+  },
+  "movie/108": {
+    "reddit": "Trois couleurs: Bleu AKA Three Colors: Blue [1993]"
+  },
+  "movie/10805": {
+    "reddit": "Staying Alive [1983]"
+  },
+  "movie/10806": {
+    "reddit": "In & Out [1997]"
+  },
+  "movie/10835": {
+    "reddit": "Dip huet seung hung AKA The Killer [1989]"
+  },
+  "movie/1084242": {
+    "reddit": "Zootopia 2 [2025]"
+  },
+  "movie/10843": {
+    "reddit": "After Hours [1985]"
+  },
+  "movie/1084736": {
+    "reddit": "Le comte de Monte-Cristo AKA The Count of Monte-Cristo [2024]"
+  },
+  "movie/1087192": {
+    "reddit": "How to Train Your Dragon [2025]"
+  },
+  "movie/1087891": {
+    "reddit": "The Amateur [2025]"
+  },
+  "movie/109": {
+    "reddit": "Trois couleurs: Blanc AKA Three Colors: White [1994]"
+  },
+  "movie/10925": {
+    "kbps": 18037,
+    "report": "Disc Title:     The Return of the Living Dead\nDisc Size:      69,926,851,888 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:30:26.583 (h:m:s.ms)\nSize:                   68,734,384,128 bytes\nTotal Bitrate:          101.33 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       70000 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     18037 kbps          1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1830 kbps       2.0 / 48 kHz /  1830 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2052 kbps       2.0 / 48 kHz /  2052 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         3437 kbps       5.1 / 48 kHz /  3437 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         42.386 kbps                     \nPresentation Graphics           English         1.039 kbps                      \nPresentation Graphics           English         8.007 kbps",
+    "url": "https://hdencode.org/bdthe-return-of-the-living-dead-1985-2160p-uhd-blu-ray-hevc-dts-hd-ma-5-1-junglist-65-1-gb/"
+  },
+  "movie/109428": {
+    "reddit": "Evil Dead [2013]"
+  },
+  "movie/1097549": {
+    "reddit": "Babygirl [2024]"
+  },
+  "movie/10987": {
+    "reddit": "Halloween: The Curse of Michael Myers [1995]"
+  },
+  "movie/10998": {
+    "reddit": "Fatal Attraction [1987]"
+  },
+  "movie/110": {
+    "reddit": "Trois couleurs: Rouge AKA Three Colors: Red [1994]"
+  },
+  "movie/1100782": {
+    "reddit": "Smile 2 [2024]"
+  },
+  "movie/1100795": {
+    "reddit": "Mr. Monk's Last Case: A Monk Movie [2023]"
+  },
+  "movie/11009": {
+    "reddit": "Saturday Night Fever [1977]"
+  },
+  "movie/11017": {
+    "reddit": "Billy Madison [1995]"
+  },
+  "movie/1103": {
+    "reddit": "Escape from New York [1981]"
+  },
+  "movie/11031": {
+    "reddit": "This Is Spinal Tap [1984]"
+  },
+  "movie/110415": {
+    "reddit": "Snowpiercer [2013]"
+  },
+  "movie/11044": {
+    "reddit": "Arizona Dream [1993]"
+  },
+  "movie/11050": {
+    "reddit": "Terms of Endearment [1983]"
+  },
+  "movie/11060": {
+    "reddit": "Internal Affairs [1990]"
+  },
+  "movie/11071": {
+    "reddit": "Them! [1954]"
+  },
+  "movie/11113": {
+    "reddit": "My Fair Lady [1964]"
+  },
+  "movie/11133": {
+    "reddit": "Poltergeist II: The Other Side [1986]"
+  },
+  "movie/1114513": {
+    "reddit": "Speak No Evil [2024]"
+  },
+  "movie/1114894": {
+    "reddit": "Star Trek: Section 31 [2025]"
+  },
+  "movie/1114967": {
+    "reddit": "Good Fortune [2025]"
+  },
+  "movie/11186": {
+    "kbps": 7803,
+    "report": "Disc Title:     Child's Play 2\nDisc Size:      61,366,377,354 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:24:09.208 (h:m:s.ms)\nSize:                   61,036,788,480 bytes\nTotal Bitrate:          96.71 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76494 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     7803 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         4683 kbps       7.1 / 48 kHz /  4299 kbps / 24-bit (AC3 Embedded: 5.1 / 48 kHz /   384 kbps / DN -27dB)\nDTS-HD Master Audio             English         2048 kbps       2.0 / 48 kHz /  2048 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         25.828 kbps",
+    "url": "https://hdencode.org/bdchilds-play-2-1990-2160p-uhd-blu-ray-hevc-truehd-7-1-mixer-57-2-gb/"
+  },
+  "movie/11187": {
+    "kbps": 5279,
+    "report": "Disc Title:     Child's Play 3\nDisc Size:      63,827,418,803 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:29:52.666 (h:m:s.ms)\nSize:                   63,482,395,392 bytes\nTotal Bitrate:          94.18 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76492 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     5279 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         4495 kbps       7.1 / 48 kHz /  4111 kbps / 24-bit (AC3 Embedded: 5.1 / 48 kHz /   384 kbps / DN -27dB)\nDTS-HD Master Audio             English         2026 kbps       2.0 / 48 kHz /  2026 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         30.006 kbps",
+    "url": "https://hdencode.org/bdchilds-play-3-1991-2160p-uhd-blu-ray-hevc-truehd-7-1-mixer-59-4-gb/"
+  },
+  "movie/1119449": {
+    "reddit": "Good Luck, Have Fun, Don't Die [2025]"
+  },
+  "movie/1120025": {
+    "reddit": "Arbor Day [1990]"
+  },
+  "movie/11228": {
+    "base_mbps": "76.52",
+    "date": "2025-03-11",
+    "disc": "https://www.blu-ray.com/movies/Daylight-4K-Blu-ray/372528/",
+    "kbps": 18298,
+    "report": "Disc Title:     Daylight\nDisc Size:      90,152,320,676 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:54:26.901 (h:m:s.ms)\nSize:                   89,285,416,896 bytes\nTotal Bitrate:          104.02 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76518 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     18298 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         2484 kbps       5.1 / 48 kHz /  2484 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1567 kbps       2.0 / 48 kHz /  1567 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         33.854 kbps",
+    "url": "https://hdencode.org/bddaylight-1996-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-84-0-gb/"
+  },
+  "movie/11249": {
+    "kbps": 8543,
+    "report": "Disc Title:     Seed of Chucky\nDisc Size:      61,567,122,429 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:26:12.333 (h:m:s.ms)\nSize:                   61,277,190,912 bytes\nTotal Bitrate:          94.78 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76496 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8543 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         3156 kbps       5.1 / 48 kHz /  3156 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2039 kbps       2.0 / 48 kHz /  2039 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         41.196 kbps",
+    "url": "https://hdencode.org/bdseed-of-chucky-2004-2160p-complete-uhd-bluray-b0mbardiers-57-3-gb/"
+  },
+  "movie/1125311": {
+    "reddit": "Imaginary [2024]"
+  },
+  "movie/11259": {
+    "reddit": "Far and Away [1992]"
+  },
+  "movie/11281": {
+    "reddit": "Halloween II [1981]"
+  },
+  "movie/1128650": {
+    "reddit": "Ng poon AKA The Prosecutor [2024]"
+  },
+  "movie/11293": {
+    "reddit": "Paper Moon [1973]"
+  },
+  "movie/11298": {
+    "reddit": "The Howling [1981]"
+  },
+  "movie/11324": {
+    "reddit": "Shutter Island [2010]"
+  },
+  "movie/11326": {
+    "reddit": "Tommy [1975]"
+  },
+  "movie/11336": {
+    "reddit": "The Dead Zone [1983]"
+  },
+  "movie/11353": {
+    "reddit": "Bowfinger [1999]"
+  },
+  "movie/11357": {
+    "reddit": "Halloween 4: The Return of Michael Myers [1988]"
+  },
+  "movie/11358": {
+    "reddit": "Walking Tall [2004]"
+  },
+  "movie/11361": {
+    "reddit": "Halloween 5: The Revenge of Michael Myers [1989]"
+  },
+  "movie/11371": {
+    "reddit": "The Score [2001]"
+  },
+  "movie/1137350": {
+    "reddit": "The Phoenician Scheme [2025]"
+  },
+  "movie/11381": {
+    "reddit": "Tommy Boy [1995]"
+  },
+  "movie/1138194": {
+    "reddit": "Heretic [2024]"
+  },
+  "movie/11385": {
+    "reddit": "Hatari! [1962]"
+  },
+  "movie/1140498": {
+    "reddit": "Is This Thing On? [2025]"
+  },
+  "movie/11442": {
+    "reddit": "Halloween: Resurrection [2002]"
+  },
+  "movie/11452": {
+    "reddit": "Van Wilder [2002]"
+  },
+  "movie/11460": {
+    "reddit": "Red Eye [2005]"
+  },
+  "movie/11471": {
+    "reddit": "Ying hung boon sik AKA A Better Tomorrow [1986]"
+  },
+  "movie/11484": {
+    "reddit": "Rollerball [1975]"
+  },
+  "movie/11498": {
+    "reddit": "Dead Again [1991]"
+  },
+  "movie/1151031": {
+    "reddit": "Bring Her Back [2025]"
+  },
+  "movie/1151272": {
+    "reddit": "Sirât [2025]"
+  },
+  "movie/11522": {
+    "reddit": "Pretty in Pink [1986]"
+  },
+  "movie/11542": {
+    "reddit": "Altered States [1980]"
+  },
+  "movie/11543": {
+    "reddit": "Kingpin [1996]"
+  },
+  "movie/11544": {
+    "reddit": "Lilo & Stitch [2002]"
+  },
+  "movie/11545": {
+    "reddit": "Rushmore [1998]"
+  },
+  "movie/11549": {
+    "reddit": "Invasion of the Body Snatchers [1956]"
+  },
+  "movie/11551": {
+    "reddit": "Small Soldiers [1998]"
+  },
+  "movie/11577": {
+    "reddit": "Pat Garrett & Billy the Kid [1973]"
+  },
+  "movie/11587": {
+    "reddit": "The Exorcist III [1990]"
+  },
+  "movie/11593": {
+    "reddit": "Nobody's Fool [1994]"
+  },
+  "movie/11595": {
+    "reddit": "Another 48 Hrs. [1990]"
+  },
+  "movie/1159559": {
+    "reddit": "Scream 7 [2026]"
+  },
+  "movie/11601": {
+    "reddit": "Stir of Echoes [1999]"
+  },
+  "movie/11607": {
+    "reddit": "DeepStar Six [1989]"
+  },
+  "movie/116149": {
+    "reddit": "Paddington [2014]"
+  },
+  "movie/11618": {
+    "reddit": "The Haunting [1999]"
+  },
+  "movie/11639": {
+    "reddit": "The Dark Crystal [1982]"
+  },
+  "movie/11644": {
+    "reddit": "Blow Out [1981]"
+  },
+  "movie/11645": {
+    "reddit": "Ran [1985]"
+  },
+  "movie/11655": {
+    "reddit": "Cronos [1993]"
+  },
+  "movie/11657": {
+    "reddit": "Le cercle rouge AKA The Red Circle [1970]"
+  },
+  "movie/11675": {
+    "reddit": "Halloween H20: 20 Years Later [1998]"
+  },
+  "movie/11683": {
+    "reddit": "Land of the Dead [2005]"
+  },
+  "movie/11688": {
+    "reddit": "The Emperor's New Groove [2000]"
+  },
+  "movie/11697": {
+    "reddit": "The Man Who Shot Liberty Valance [1962]"
+  },
+  "movie/117": {
+    "reddit": "The Untouchables [1987]"
+  },
+  "movie/11703": {
+    "reddit": "Kiss of the Spider Woman [1985]"
+  },
+  "movie/117263": {
+    "reddit": "Olympus Has Fallen [2013]"
+  },
+  "movie/1175942": {
+    "reddit": "The Bad Guys 2 [2025]"
+  },
+  "movie/11772": {
+    "reddit": "The Haunting [1963]"
+  },
+  "movie/11778": {
+    "reddit": "The Deer Hunter [1978]"
+  },
+  "movie/11782": {
+    "reddit": "Lat sau san taam AKA Hard Boiled [1992]"
+  },
+  "movie/11787": {
+    "reddit": "Harvey [1950]"
+  },
+  "movie/11811": {
+    "reddit": "Leprechaun [1993]"
+  },
+  "movie/11836": {
+    "reddit": "The SpongeBob SquarePants Movie [2004]"
+  },
+  "movie/11843": {
+    "kbps": 18041,
+    "reddit": "The Return of the Pink Panther [1975]",
+    "report": "Disc Title:     The Return of the Pink Panther\nDisc Size:      91,804,232,771 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:52:55.935 (h:m:s.ms)\nSize:                   90,760,857,600 bytes\nTotal Bitrate:          107.16 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       79882 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     18041 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1563 kbps       2.0 / 48 kHz /  1563 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2375 kbps       5.1 / 48 kHz /  2375 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         26.984 kbps",
+    "url": "https://hdencode.org/bdthe-return-of-the-pink-panther-1975-2160p-complete-uhd-bluray-b0mbardiers-85-5-gb/"
+  },
+  "movie/1184918": {
+    "reddit": "The Wild Robot [2024]"
+  },
+  "movie/11850": {
+    "kbps": 10949,
+    "report": "Disc Title:     Invasion of the Body Snatchers\nDisc Size:      87,743,228,611 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00001.MPLS\nLength:                 1:55:23.416 (h:m:s.ms)\nSize:                   87,081,326,976 bytes\nTotal Bitrate:          100.62 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       75964 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     10949 kbps          1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         3355 kbps       5.1 / 48 kHz /  3355 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1991 kbps       2.0 / 48 kHz /  1991 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1557 kbps       2.0 / 48 kHz /  1557 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1563 kbps       2.0 / 48 kHz /  1563 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         22.728 kbps",
+    "url": "https://hdencode.org/bdinvasion-of-the-body-snatchers-1978-2160p-uhd-blu-ray-hevc-dts-hd-ma-5-1-kruppe-81-7-gb/"
+  },
+  "movie/11856": {
+    "reddit": "Air America [1990]"
+  },
+  "movie/11893": {
+    "reddit": "Runaway Train [1985]"
+  },
+  "movie/11896": {
+    "reddit": "Throw Momma from the Train [1987]"
+  },
+  "movie/11901": {
+    "reddit": "High Plains Drifter [1973]"
+  },
+  "movie/11909": {
+    "reddit": "Die xue jie tou AKA Bullet in the Head [1990]"
+  },
+  "movie/11916": {
+    "reddit": "Two Mules for Sister Sara [1970]"
+  },
+  "movie/11932": {
+    "kbps": 7580,
+    "report": "Disc Title:     Bride of Chucky\nDisc Size:      63,874,482,684 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:28:44.360 (h:m:s.ms)\nSize:                   63,560,841,984 bytes\nTotal Bitrate:          95.50 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76494 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     7580 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         4337 kbps       5.1 / 48 kHz /  4337 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2068 kbps       2.0 / 48 kHz /  2068 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         34.762 kbps",
+    "url": "https://hdencode.org/bdbride-of-chucky-1998-2160p-complete-uhd-bluray-b0mbardiers-59-5-gb/"
+  },
+  "movie/1195506": {
+    "reddit": "Novocaine [2025]"
+  },
+  "movie/11959": {
+    "reddit": "UHF [1989]"
+  },
+  "movie/11963": {
+    "reddit": "Three Days of the Condor [1975]"
+  },
+  "movie/11967": {
+    "reddit": "Young Guns [1988]"
+  },
+  "movie/11969": {
+    "reddit": "Tombstone [1993]"
+  },
+  "movie/1197137": {
+    "reddit": "Black Phone 2 [2025]"
+  },
+  "movie/11974": {
+    "reddit": "The 'Burbs [1989]"
+  },
+  "movie/1198994": {
+    "reddit": "Send Help [2026]"
+  },
+  "movie/120467": {
+    "reddit": "The Grand Budapest Hotel [2014]"
+  },
+  "movie/12092": {
+    "reddit": "Alice in Wonderland [1951]"
+  },
+  "movie/12122": {
+    "reddit": "Village of the Damned [1995]"
+  },
+  "movie/12143": {
+    "reddit": "Bad Lieutenant [1992]"
+  },
+  "movie/1214931": {
+    "reddit": "Nuremberg [2025]"
+  },
+  "movie/12150": {
+    "reddit": "Sea of Love [1989]"
+  },
+  "movie/12159": {
+    "reddit": "What Dreams May Come [1998]"
+  },
+  "movie/12162": {
+    "reddit": "The Hurt Locker [2008]"
+  },
+  "movie/12241": {
+    "reddit": "Curdled [1996]"
+  },
+  "movie/1226406": {
+    "reddit": "Love Hurts [2025]"
+  },
+  "movie/12268": {
+    "reddit": "The Pink Panther Strikes Again [1976]"
+  },
+  "movie/1226863": {
+    "reddit": "The Super Mario Galaxy Movie [2026]"
+  },
+  "movie/1228246": {
+    "reddit": "Five Nights at Freddy's 2 [2025]"
+  },
+  "movie/1230368": {
+    "reddit": "Springsteen: Deliver Me from Nowhere [2025]"
+  },
+  "movie/1234821": {
+    "reddit": "Jurassic World: Rebirth [2025]"
+  },
+  "movie/1241982": {
+    "reddit": "Moana 2 [2024]"
+  },
+  "movie/1242419": {
+    "reddit": "Roofman [2025]"
+  },
+  "movie/1242434": {
+    "reddit": "Highest 2 Lowest [2025]"
+  },
+  "movie/1242898": {
+    "reddit": "Predator: Badlands [2025]"
+  },
+  "movie/124310": {
+    "reddit": "Gipeun bam gabjagi AKA Suddenly in the Dark AKA Suddenly at Midnight [1981]"
+  },
+  "movie/1249213": {
+    "reddit": "Drop [2025]"
+  },
+  "movie/1253000": {
+    "reddit": "Deathstalker [2025]"
+  },
+  "movie/12590": {
+    "reddit": "Below [2002]"
+  },
+  "movie/1259983": {
+    "reddit": "Gourou AKA Guru [2025]"
+  },
+  "movie/1266798": {
+    "reddit": "Chien 51 AKA Dog 51 [2025]"
+  },
+  "movie/12707": {
+    "reddit": "Orca [1977]"
+  },
+  "movie/12888": {
+    "reddit": "Belly [1998]"
+  },
+  "movie/1289936": {
+    "reddit": "Downton Abbey: The Grand Finale [2025]"
+  },
+  "movie/1292415": {
+    "reddit": "Beast [2026]"
+  },
+  "movie/13": {
+    "reddit": "Forrest Gump [1994]"
+  },
+  "movie/13056": {
+    "reddit": "Punisher: War Zone [2008]"
+  },
+  "movie/1310682": {
+    "reddit": "11 no Zokugun AKA 11 Rebels [2024]"
+  },
+  "movie/13122": {
+    "reddit": "The People Under the Stairs [1991]"
+  },
+  "movie/1314481": {
+    "kbps": 4979,
+    "reddit": "The Devil Wears Prada 2 [2026]",
+    "report": "Disc Title:     The Devil Wears Prada 2 - Ultra HD\nDisc Size:      60,512,184,816 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00800.MPLS\nLength:                 1:59:07.849 (h:m:s.ms)\nSize:                   59,495,227,392 bytes\nTotal Bitrate:          66.59 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       46124 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     4979 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         4842 kbps       7.1 / 48 kHz /  4202 kbps / 24-bit (AC3 Embedded: 5.1 / 48 kHz /   640 kbps / DN -27dB)\nDolby Digital Plus Audio        French          576 kbps        5.1 / 48 kHz /   576 kbps / DN -27dB\nDolby Digital Plus Audio        French          576 kbps        5.1 / 48 kHz /   576 kbps / DN -27dB\nDolby Digital Plus Audio        German          576 kbps        5.1 / 48 kHz /   576 kbps / DN -27dB\nDolby Digital Plus Audio        Italian         576 kbps        5.1 / 48 kHz /   576 kbps / DN -27dB\nDolby Digital Plus Audio        Spanish         576 kbps        5.1 / 48 kHz /   576 kbps / DN -27dB\nDolby Digital Audio             English         320 kbps        2.0 / 48 kHz /   320 kbps / DN -27dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         62.398 kbps                     \nPresentation Graphics           English         92.481 kbps                     \nPresentation Graphics           French          42.465 kbps                     \nPresentation Graphics           French          44.202 kbps                     \nPresentation Graphics           French          63.449 kbps                     \nPresentation Graphics           French          63.634 kbps                     \nPresentation Graphics           French          0.508 kbps                      \nPresentation Graphics           French          0.746 kbps                      \nPresentation Graphics           German          46.891 kbps                     \nPresentation Graphics           German          74.306 kbps                     \nPresentation Graphics           German          0.248 kbps                      \nPresentation Graphics           Italian         45.104 kbps                     \nPresentation Graphics           Italian         65.266 kbps                     \nPresentation Graphics           Italian         0.295 kbps                      \nPresentation Graphics           Spanish         47.275 kbps                     \nPresentation Graphics           Spanish         65.717 kbps                     \nPresentation Graphics           Spanish         0.830 kbps",
+    "url": "https://hdencode.org/bdthe-devil-wears-prada-2-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-56-4-gb/"
+  },
+  "movie/1315772": {
+    "reddit": "Minions & Monsters [2026]"
+  },
+  "movie/131631": {
+    "reddit": "The Hunger Games: Mockingjay - Part 1 [2014]"
+  },
+  "movie/131634": {
+    "reddit": "The Hunger Games: Mockingjay - Part 2 [2015]"
+  },
+  "movie/13183": {
+    "reddit": "Watchmen [2009]"
+  },
+  "movie/1318413": {
+    "base_mbps": "60.67",
+    "date": "2026-07-28",
+    "disc": "https://www.blu-ray.com/movies/Pressure-4K-Blu-ray/413832/",
+    "kbps": 6868,
+    "reddit": "Pressure [2026]",
+    "report": "Disc Title:     Pressure\nDisc Size:      64,034,845,639 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00800.MPLS\nLength:                 1:40:08.669 (h:m:s.ms)\nSize:                   56,941,863,744 bytes\nTotal Bitrate:          75.81 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       60667 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     6868 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         2999 kbps       7.1 / 48 kHz /  2551 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   448 kbps / DN -27dB)\nDolby Digital Plus Audio        French          448 kbps        5.1 / 48 kHz /   448 kbps / DN -27dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         39.891 kbps                     \nPresentation Graphics           French          32.822 kbps                     \nPresentation Graphics           French          1.378 kbps                      \nPresentation Graphics           Spanish         33.121 kbps",
+    "url": "https://hdencode.org/bdpressure-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-59-6-gb/"
+  },
+  "movie/13204": {
+    "reddit": "Hellboy Animated: Blood and Iron [2007]"
+  },
+  "movie/132232": {
+    "reddit": "Mama [2013]"
+  },
+  "movie/1325734": {
+    "reddit": "The Drama [2026]"
+  },
+  "movie/1327819": {
+    "reddit": "Hoppers [2026]"
+  },
+  "movie/13368": {
+    "reddit": "White Christmas [1954]"
+  },
+  "movie/133805": {
+    "reddit": "Carrie [2013]"
+  },
+  "movie/13387": {
+    "reddit": "Transporter 3 [2008]"
+  },
+  "movie/13455": {
+    "reddit": "Push [2009]"
+  },
+  "movie/134575": {
+    "reddit": "Tian shu qi tan AKA The Legend of Sealed Book [1983]"
+  },
+  "movie/13460": {
+    "kbps": 9636,
+    "report": "Disc Title:     Doomsday\nDisc Size:      78,789,703,117 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:48:53.458 (h:m:s.ms)\nSize:                   78,222,821,376 bytes\nTotal Bitrate:          95.78 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       74841 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     9636 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         4414 kbps       5.1 / 48 kHz /  4414 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2092 kbps       2.0 / 48 kHz /  2092 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         35.296 kbps",
+    "url": "https://hdencode.org/bddoomsday-2008-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-73-4-gb/"
+  },
+  "movie/13510": {
+    "reddit": "Eden Lake [2008]"
+  },
+  "movie/135397": {
+    "reddit": "Jurassic World [2015]"
+  },
+  "movie/13555": {
+    "kbps": 7561,
+    "report": "Disc Title:     The Funhouse - Blu-ray\nDisc Size:      60,256,562,029 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00003.MPLS\nLength:                 1:35:05.157 (h:m:s.ms)\nSize:                   60,226,259,904 bytes\nTotal Bitrate:          84.45 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       67477 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     7561 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1563 kbps       2.0 / 48 kHz /  1563 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1960 kbps       5.1 / 48 kHz /  1960 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1559 kbps       2.0 / 48 kHz /  1559 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         24.028 kbps",
+    "url": "https://hdencode.org/bdthe-funhouse-1981-2160p-complete-uhd-bluray-b0mbardiers-56-1-gb/"
+  },
+  "movie/1359": {
+    "reddit": "American Psycho [2000]"
+  },
+  "movie/13597": {
+    "reddit": "Labyrinth [1986]"
+  },
+  "movie/1364608": {
+    "kbps": 3828,
+    "report": "Disc Title:     Anemone\nDisc Size:      65,656,504,219 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00040.MPLS\nLength:                 2:05:22.473 (h:m:s.ms)\nSize:                   63,704,530,944 bytes\nTotal Bitrate:          67.75 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       56370 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     3828 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         3652 kbps       7.1 / 48 kHz /  3204 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   448 kbps / DN -27dB)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         25.790 kbps                     \nPresentation Graphics           Spanish         20.384 kbps                     \nPresentation Graphics           French          21.445 kbps",
+    "url": "https://hdencode.org/bdanemone-2025-2160p-complete-uhd-bluray-b0mbardiers-61-1-gb/"
+  },
+  "movie/13667": {
+    "reddit": "Better Off Dead... [1985]"
+  },
+  "movie/1368": {
+    "reddit": "First Blood [1982]"
+  },
+  "movie/1368166": {
+    "reddit": "The Housemaid [2025]"
+  },
+  "movie/13685": {
+    "reddit": "Bottle Rocket [1996]"
+  },
+  "movie/1369": {
+    "reddit": "Rambo: First Blood Part II [1985]"
+  },
+  "movie/1370": {
+    "reddit": "Rambo III [1988]"
+  },
+  "movie/137094": {
+    "reddit": "Jack Ryan: Shadow Recruit [2014]"
+  },
+  "movie/138103": {
+    "reddit": "The Expendables 3 [2014]"
+  },
+  "movie/13811": {
+    "reddit": "Knowing [2009]"
+  },
+  "movie/13820": {
+    "reddit": "Repo Man [1984]"
+  },
+  "movie/13885": {
+    "reddit": "Sweeney Todd: The Demon Barber of Fleet Street [2007]"
+  },
+  "movie/1389": {
+    "reddit": "Out of Sight [1998]"
+  },
+  "movie/13939": {
+    "reddit": "Death Wish [1974]"
+  },
+  "movie/13945": {
+    "reddit": "The Sword and the Sorcerer [1982]"
+  },
+  "movie/13963": {
+    "reddit": "The Last Waltz [1978]"
+  },
+  "movie/13997": {
+    "reddit": "Black Sheep [1996]"
+  },
+  "movie/14001": {
+    "reddit": "Dead Silence [2007]"
+  },
+  "movie/140300": {
+    "reddit": "Kung Fu Panda 3 [2016]"
+  },
+  "movie/14035": {
+    "reddit": "Meatballs [1979]"
+  },
+  "movie/14069": {
+    "reddit": "Toki o kakeru shôjo AKA The Girl Who Leapt Through Time [2006]"
+  },
+  "movie/1408": {
+    "kbps": 12811,
+    "report": "Disc Title:     CUTTHROAT ISLAND\nDisc Size:      83,345,299,481 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00011.MPLS\nLength:                 2:04:06.791 (h:m:s.ms)\nSize:                   82,200,477,120 bytes\nTotal Bitrate:          88.31 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       54796 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     12811 kbps          1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \n* DTS-HD Master Audio           German          4442 kbps       5.1 / 48 kHz /  4442 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\n* LPCM Audio                    English         2304 kbps       2.0 / 48 kHz /  2304 kbps / 24-bit\n* DTS-HD Master Audio           English         4513 kbps       5.1 / 48 kHz /  4513 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\n* DTS-HD Master Audio           French          4537 kbps       5.1 / 48 kHz /  4537 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \n* Presentation Graphics         German          20.075 kbps                     \n* Presentation Graphics         English         28.200 kbps                     \n* Presentation Graphics         French          16.201 kbps                     \n* Presentation Graphics         German          0.338 kbps                      \n* Presentation Graphics         French          0.353 kbps                      \nPresentation Graphics           German          48.040 kbps                     \n* Presentation Graphics         French          41.624 kbps",
+    "url": "https://hdencode.org/bdcutthroat-island-1995-2160p-complete-uhd-bluray-surcode-77-6-gb/"
+  },
+  "movie/1410": {
+    "reddit": "Dark Star [1974]"
+  },
+  "movie/14168": {
+    "reddit": "3:10 to Yuma [1957]"
+  },
+  "movie/142": {
+    "reddit": "Brokeback Mountain [2005]"
+  },
+  "movie/1422096": {
+    "reddit": "Good Boy [2025]"
+  },
+  "movie/14295": {
+    "reddit": "You Can Count on Me [2000]"
+  },
+  "movie/14372": {
+    "reddit": "Leviathan [1989]"
+  },
+  "movie/14384": {
+    "kbps": 12744,
+    "report": "Disc Title:     SOLDIER BLUE\nDisc Size:      83,946,748,449 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00010.MPLS\nLength:                 1:55:20.000 (h:m:s.ms)\nSize:                   78,107,660,160 bytes\nTotal Bitrate:          90.30 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       64078 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     12744 kbps          1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \n* LPCM Audio                    German          2304 kbps       2.0 / 48 kHz /  2304 kbps / 24-bit\n* LPCM Audio                    English         2304 kbps       2.0 / 48 kHz /  2304 kbps / 24-bit\n* LPCM Audio                    French          2304 kbps       2.0 / 48 kHz /  2304 kbps / 24-bit\nLPCM Audio                      English         2304 kbps       2.0 / 48 kHz /  2304 kbps / 24-bit\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \n* Presentation Graphics         German          19.269 kbps                     \n* Presentation Graphics         English         25.287 kbps                     \n* Presentation Graphics         French          18.521 kbps                     \n* Presentation Graphics         German          1.316 kbps                      \n* Presentation Graphics         French          1.516 kbps                      \nPresentation Graphics           German          63.535 kbps                     \n* Presentation Graphics         French          61.373 kbps",
+    "url": "https://hdencode.org/bdsoldier-blue-1970-2160p-complete-uhd-bluray-surcode-78-2-gb/"
+  },
+  "movie/14462": {
+    "reddit": "The Manchurian Candidate [2004]"
+  },
+  "movie/14475": {
+    "reddit": "Used Cars [1980]"
+  },
+  "movie/14506": {
+    "reddit": "The Adventures of Baron Munchausen [1988]"
+  },
+  "movie/14564": {
+    "reddit": "Rings [2017]"
+  },
+  "movie/14580": {
+    "reddit": "The Big Heat [1953]"
+  },
+  "movie/14604": {
+    "reddit": "Hold That Ghost [1941]"
+  },
+  "movie/146216": {
+    "reddit": "Red 2 [2013]"
+  },
+  "movie/147": {
+    "reddit": "Les quatre cents coups AKA The 400 Blows [1959]"
+  },
+  "movie/14709": {
+    "reddit": "Varsity Blues [1999]"
+  },
+  "movie/14746": {
+    "reddit": "Streets of Fire [1984]"
+  },
+  "movie/14756": {
+    "reddit": "Yip Man AKA Ip Man [2008]"
+  },
+  "movie/1480": {
+    "reddit": "Touch of Evil [1958]"
+  },
+  "movie/14807": {
+    "kbps": 10533,
+    "report": "Disc Title:     THE LONG GOOD FRIDAY\nDisc Size:      90,905,311,799 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00003.MPLS\nLength:                 1:54:20.728 (h:m:s.ms)\nSize:                   88,459,723,776 bytes\nTotal Bitrate:          103.15 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       85606 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     10533 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nLPCM Audio                      English         1152 kbps       1.0 / 48 kHz /  1152 kbps / 24-bit\nDolby Digital Audio             English         192 kbps        1.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         32.915 kbps",
+    "url": "https://hdencode.org/bdthe-long-good-friday-1980-criterion-collection-2160p-usa-uhd-bluray-dv-hdr-hevc-lpcm-1-0-l0st-84-7-gb/"
+  },
+  "movie/14836": {
+    "reddit": "Coraline [2009]"
+  },
+  "movie/14869": {
+    "reddit": "G.I. Joe: The Rise of Cobra [2009]"
+  },
+  "movie/14886": {
+    "reddit": "The Last Detail [1973]"
+  },
+  "movie/1495": {
+    "reddit": "Kingdom of Heaven [2005]"
+  },
+  "movie/15": {
+    "reddit": "Citizen Kane [1941]"
+  },
+  "movie/150": {
+    "reddit": "48 Hrs. AKA 48 Hours [1982]"
+  },
+  "movie/15070": {
+    "reddit": "Undisputed [2002]"
+  },
+  "movie/15121": {
+    "reddit": "The Sound of Music [1965]"
+  },
+  "movie/15196": {
+    "reddit": "Clue [1985]"
+  },
+  "movie/152": {
+    "reddit": "Star Trek: The Motion Picture [1979]"
+  },
+  "movie/152584": {
+    "reddit": "La vie d'Adèle – Chapitres 1 & 2 AKA Blue is the Warmest Colour [2013]"
+  },
+  "movie/1537": {
+    "reddit": "Changing Lanes [2002]"
+  },
+  "movie/1538": {
+    "reddit": "Collateral [2004]"
+  },
+  "movie/15383": {
+    "reddit": "L'armée des ombres AKA Army of Shadows [1969]"
+  },
+  "movie/15393": {
+    "reddit": "Play Misty for Me [1971]"
+  },
+  "movie/154": {
+    "reddit": "Star Trek II: The Wrath of Khan [1982]"
+  },
+  "movie/1541": {
+    "reddit": "Thelma & Louise [1991]"
+  },
+  "movie/154633": {
+    "reddit": "Wutai jiemei AKA Two Stage Sisters [1964]"
+  },
+  "movie/1552": {
+    "reddit": "Parenthood [1989]"
+  },
+  "movie/15659": {
+    "reddit": "Foul Play [1978]"
+  },
+  "movie/15668": {
+    "reddit": "Xanadu [1980]"
+  },
+  "movie/157": {
+    "reddit": "Star Trek III: The Search for Spock [1984]"
+  },
+  "movie/157350": {
+    "reddit": "Divergent [2014]"
+  },
+  "movie/157433": {
+    "reddit": "Pet Sematary [2019]"
+  },
+  "movie/1576": {
+    "reddit": "Resident Evil [2002]"
+  },
+  "movie/15762": {
+    "reddit": "Night of the Creeps [1986]"
+  },
+  "movie/1577": {
+    "reddit": "Resident Evil: Apocalypse [2004]"
+  },
+  "movie/1585": {
+    "reddit": "It's a Wonderful Life [1946]"
+  },
+  "movie/15875": {
+    "reddit": "Donovan's Reef [1963]"
+  },
+  "movie/1588": {
+    "reddit": "Bring It On [2000]"
+  },
+  "movie/15895": {
+    "reddit": "Deathstalker [1983]"
+  },
+  "movie/1592": {
+    "reddit": "Primal Fear [1996]"
+  },
+  "movie/1594": {
+    "reddit": "A Shot in the Dark [1964]"
+  },
+  "movie/1597": {
+    "reddit": "Meet the Parents [2000]"
+  },
+  "movie/1600": {
+    "reddit": "La double vie de Véronique AKA The Double Life of Veronique [1991]"
+  },
+  "movie/1607": {
+    "reddit": "A Bronx Tale [1993]"
+  },
+  "movie/16085": {
+    "reddit": "Funny Girl [1968]"
+  },
+  "movie/16094": {
+    "reddit": "House Party [1990]"
+  },
+  "movie/16113": {
+    "reddit": "The Delta Force [1986]"
+  },
+  "movie/16136": {
+    "reddit": "Juice [1992]"
+  },
+  "movie/1619": {
+    "reddit": "The Way of the Gun [2000]"
+  },
+  "movie/162": {
+    "reddit": "Edward Scissorhands [1990]"
+  },
+  "movie/1621": {
+    "reddit": "Trading Places [1983]"
+  },
+  "movie/16270": {
+    "reddit": "Career Opportunities [1991]"
+  },
+  "movie/16281": {
+    "reddit": "Creepshow [1982]"
+  },
+  "movie/16296": {
+    "reddit": "Killer Klowns from Outer Space [1988]"
+  },
+  "movie/1649": {
+    "reddit": "Bill & Ted's Bogus Journey [1991]"
+  },
+  "movie/165": {
+    "reddit": "Back to the Future Part II [1989]"
+  },
+  "movie/16633": {
+    "reddit": "Somewhere in Time [1980]"
+  },
+  "movie/16642": {
+    "reddit": "Days of Heaven [1978]"
+  },
+  "movie/166424": {
+    "reddit": "Fantastic Four [2015]"
+  },
+  "movie/1669": {
+    "reddit": "The Hunt for Red October [1990]"
+  },
+  "movie/167032": {
+    "kbps": 8301,
+    "report": "Disc Title:     Curse of Chucky\nDisc Size:      70,032,816,114 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:36:42.296 (h:m:s.ms)\nSize:                   69,570,427,008 bytes\nTotal Bitrate:          95.92 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       77247 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8301 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         3547 kbps       5.1 / 48 kHz /  3547 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2015 kbps       2.0 / 48 kHz /  2015 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         30.895 kbps",
+    "url": "https://hdencode.org/bdcurse-of-chucky-2013-2160p-complete-uhd-bluray-b0mbardiers-65-2-gb/"
+  },
+  "movie/1673": {
+    "reddit": "Comanche Station [1960]"
+  },
+  "movie/16769": {
+    "reddit": "Coal Miner's Daughter [1980]"
+  },
+  "movie/1677": {
+    "reddit": "Ray [2004]"
+  },
+  "movie/168": {
+    "reddit": "Star Trek IV: The Voyage Home [1986]"
+  },
+  "movie/16871": {
+    "reddit": "Drag Me to Hell [2009]"
+  },
+  "movie/1689": {
+    "reddit": "Little Buddha [1993]"
+  },
+  "movie/16938": {
+    "reddit": "Black Christmas [1974]"
+  },
+  "movie/1696": {
+    "reddit": "The Devil's Rejects [2005]"
+  },
+  "movie/1700": {
+    "reddit": "Misery [1990]"
+  },
+  "movie/17058": {
+    "reddit": "Scarlet Street [1945]"
+  },
+  "movie/170687": {
+    "reddit": "The Boxtrolls [2014]"
+  },
+  "movie/170804": {
+    "reddit": "Lung foo chuk gang II AKA Tiger on the Beat II [1990]"
+  },
+  "movie/172": {
+    "reddit": "Star Trek V: The Final Frontier [1989]"
+  },
+  "movie/17205": {
+    "reddit": "Enter the Ninja [1981]"
+  },
+  "movie/1724": {
+    "reddit": "The Incredible Hulk [2008]"
+  },
+  "movie/1726": {
+    "reddit": "Iron Man [2008]"
+  },
+  "movie/1729": {
+    "reddit": "The Forbidden Kingdom [2008]"
+  },
+  "movie/17386": {
+    "reddit": "Revenge of the Ninja [1983]"
+  },
+  "movie/174": {
+    "reddit": "Star Trek VI: The Undiscovered Country [1991]"
+  },
+  "movie/17494": {
+    "kbps": 11625,
+    "reddit": "Unlawful Entry [1992]",
+    "report": "Disc Title:     Unlawful Entry\nDisc Size:      81,511,999,579 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00003.MPLS\nLength:                 1:51:24.594 (h:m:s.ms)\nSize:                   81,253,259,136 bytes\nTotal Bitrate:          97.24 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       73700 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     11625 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         2120 kbps       5.1 / 48 kHz /  2120 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1560 kbps       2.0 / 48 kHz /  1560 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1558 kbps       2.0 / 48 kHz /  1558 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1559 kbps       2.0 / 48 kHz /  1559 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         33.359 kbps",
+    "url": "https://hdencode.org/bdunlawful-entry-1992-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-75-9-gb/"
+  },
+  "movie/175": {
+    "reddit": "Le grand bleu AKA The Big Blue [1988]"
+  },
+  "movie/176": {
+    "reddit": "Saw [2004]"
+  },
+  "movie/177": {
+    "reddit": "The Fisher King [1991]"
+  },
+  "movie/177677": {
+    "reddit": "Mission: Impossible - Rogue Nation [2015]"
+  },
+  "movie/178": {
+    "reddit": "Blown Away [1994]"
+  },
+  "movie/1788": {
+    "reddit": "Footloose [1984]"
+  },
+  "movie/17898": {
+    "reddit": "Silver Bullet [1985]"
+  },
+  "movie/17918": {
+    "reddit": "Swamp Thing [1982]"
+  },
+  "movie/180": {
+    "reddit": "Minority Report [2002]"
+  },
+  "movie/18129": {
+    "reddit": "The Grifters [1990]"
+  },
+  "movie/1813": {
+    "reddit": "The Devil's Advocate [1997]"
+  },
+  "movie/18228": {
+    "base_mbps": "62.39",
+    "date": "2022-11-15",
+    "disc": "https://www.blu-ray.com/movies/Blue-Hawaii-4K-Blu-ray/322549/",
+    "kbps": 15666,
+    "report": "Disc Title:     Blue Hawaii (Remastered)\nDisc Size:      65,916,807,890 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00100.MPLS\nLength:                 1:41:07.561 (h:m:s.ms)\nSize:                   65,579,778,048 bytes\nTotal Bitrate:          86.47 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       62394 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     15666 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD Audio              English         3115 kbps       5.1 / 48 kHz /  2475 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   640 kbps / DN -30dB)\nDolby Digital Audio             German          224 kbps        2.0 / 48 kHz /   224 kbps / DN -26dB\nDolby Digital Audio             French          224 kbps        2.0 / 48 kHz /   224 kbps / DN -26dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         34.757 kbps                     \nPresentation Graphics           English         46.235 kbps                     \nPresentation Graphics           French          27.322 kbps",
+    "url": "https://hdencode.org/bdblue-hawaii-1961-2160p-complete-uhd-bluray-b0mbardiers-61-4-gb/"
+  },
+  "movie/18239": {
+    "reddit": "The Twilight Saga: New Moon [2009]"
+  },
+  "movie/1830": {
+    "reddit": "Lord of War [2005]"
+  },
+  "movie/18305": {
+    "reddit": "Ying hung boon sik II AKA A Better Tomorrow II AKA A Better Tomorrow 2 [1987]"
+  },
+  "movie/18331": {
+    "reddit": "The Nutty Professor [1963]"
+  },
+  "movie/184": {
+    "reddit": "Jackie Brown [1997]"
+  },
+  "movie/18415": {
+    "reddit": "Gummo [1997]"
+  },
+  "movie/18462": {
+    "reddit": "Night of the Comet [1984]"
+  },
+  "movie/1852": {
+    "reddit": "World Trade Center [2006]"
+  },
+  "movie/1857": {
+    "reddit": "The Transformers: The Movie [1986]"
+  },
+  "movie/1858": {
+    "reddit": "Transformers [2007]"
+  },
+  "movie/18587": {
+    "reddit": "10 to Midnight [1983]"
+  },
+  "movie/1878": {
+    "reddit": "Fear and Loathing in Las Vegas [1998]"
+  },
+  "movie/1880": {
+    "reddit": "Red Dawn [1984]"
+  },
+  "movie/18860": {
+    "reddit": "Siu ngo gong woo AKA The Swordsman [1990]"
+  },
+  "movie/1903": {
+    "reddit": "Vanilla Sky [2001]"
+  },
+  "movie/19142": {
+    "reddit": "The Return of Swamp Thing [1989]"
+  },
+  "movie/19158": {
+    "reddit": "Graveyard Shift [1990]"
+  },
+  "movie/193": {
+    "reddit": "Star Trek: Generations [1994]"
+  },
+  "movie/193756": {
+    "reddit": "Lone Survivor [2013]"
+  },
+  "movie/19384": {
+    "reddit": "Dark Angel AKA I Come in Peace [1990]"
+  },
+  "movie/19403": {
+    "reddit": "The Mechanic [1972]"
+  },
+  "movie/1948": {
+    "reddit": "Crank [2006]"
+  },
+  "movie/1949": {
+    "reddit": "Zodiac [2007]"
+  },
+  "movie/19562": {
+    "reddit": "Le magnifique AKA The Beautiful AKA The Man from Acapulco [1973]"
+  },
+  "movie/196": {
+    "reddit": "Back to the Future Part III [1990]"
+  },
+  "movie/197": {
+    "reddit": "Braveheart [1995]"
+  },
+  "movie/199": {
+    "reddit": "Star Trek: First Contact [1996]"
+  },
+  "movie/1995": {
+    "reddit": "Lara Croft: Tomb Raider [2001]"
+  },
+  "movie/1996": {
+    "reddit": "Lara Croft Tomb Raider: The Cradle of Life [2003]"
+  },
+  "movie/19995": {
+    "reddit": "Avatar [2009]"
+  },
+  "movie/200": {
+    "reddit": "Star Trek: Insurrection [1998]"
+  },
+  "movie/201": {
+    "reddit": "Star Trek: Nemesis [2002]"
+  },
+  "movie/20187": {
+    "reddit": "The Eiger Sanction [1975]"
+  },
+  "movie/2019": {
+    "reddit": "Hard Target [1993]"
+  },
+  "movie/20352": {
+    "reddit": "Despicable Me [2010]"
+  },
+  "movie/203801": {
+    "reddit": "The Man from U.N.C.L.E. [2015]"
+  },
+  "movie/20391": {
+    "reddit": "Paint Your Wagon [1969]"
+  },
+  "movie/20423": {
+    "reddit": "For All Mankind [1989]"
+  },
+  "movie/2046": {
+    "kbps": 8538,
+    "reddit": "The Gift [2000]",
+    "report": "Disc Title:     The Gift\nDisc Size:      80,878,262,077 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:51:46.866 (h:m:s.ms)\nSize:                   80,341,031,808 bytes\nTotal Bitrate:          95.83 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76496 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8538 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1972 kbps       5.1 / 48 kHz /  1972 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1559 kbps       2.0 / 48 kHz /  1559 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1970 kbps       2.0 / 48 kHz /  1970 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         38.467 kbps",
+    "url": "https://hdencode.org/bdthe-gift-2000-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-75-3-gb/"
+  },
+  "movie/20526": {
+    "reddit": "TRON: Legacy [2010]"
+  },
+  "movie/20701": {
+    "reddit": "Tales from the Darkside: The Movie [1990]"
+  },
+  "movie/20762": {
+    "kbps": 8517,
+    "report": "Disc Title:     The Substitute - Ultra HD Blu-ray\nDisc Size:      87,550,891,668 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00001.MPLS\nLength:                 1:54:40.081 (h:m:s.ms)\nSize:                   80,639,755,776 bytes\nTotal Bitrate:          93.77 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76113 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8517 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         4044 kbps       7.1 / 48 kHz /  3404 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   640 kbps / DN -31dB)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         47.930 kbps                     \nPresentation Graphics           Spanish         40.997 kbps",
+    "url": "https://hdencode.org/bdthe-substitute-1996-2160p-complete-uhd-bluray-b0mbardiers-81-5-gb/"
+  },
+  "movie/2099": {
+    "reddit": "Raw Deal [1986]"
+  },
+  "movie/2100": {
+    "reddit": "The Last Castle [2001]"
+  },
+  "movie/2108": {
+    "reddit": "The Breakfast Club [1985]"
+  },
+  "movie/21128": {
+    "reddit": "One False Move [1991]"
+  },
+  "movie/2119": {
+    "reddit": "Days of Thunder [1990]"
+  },
+  "movie/21338": {
+    "reddit": "Stone Cold [1991]"
+  },
+  "movie/214": {
+    "reddit": "Saw III [2006]"
+  },
+  "movie/215": {
+    "reddit": "Saw II [2005]"
+  },
+  "movie/2155": {
+    "reddit": "Reindeer Games [2000]"
+  },
+  "movie/2163": {
+    "reddit": "Breakdown [1997]"
+  },
+  "movie/217": {
+    "reddit": "Indiana Jones and the Kingdom of the Crystal Skull [2008]"
+  },
+  "movie/21948": {
+    "reddit": "Rolling Thunder [1977]"
+  },
+  "movie/22201": {
+    "reddit": "Gunfight at the O.K. Corral [1957]"
+  },
+  "movie/2252": {
+    "reddit": "Eastern Promises [2007]"
+  },
+  "movie/22538": {
+    "reddit": "Scott Pilgrim vs. the World [2010]"
+  },
+  "movie/226860": {
+    "reddit": "Tomo yo shizukani nemure AKA Let Him Rest in Peace [1985]"
+  },
+  "movie/2270": {
+    "reddit": "Stardust [2007]"
+  },
+  "movie/2275": {
+    "reddit": "The General's Daughter [1999]"
+  },
+  "movie/22803": {
+    "reddit": "Law Abiding Citizen [2009]"
+  },
+  "movie/2291": {
+    "reddit": "Jacob's Ladder [1990]"
+  },
+  "movie/2322": {
+    "reddit": "Sneakers [1992]"
+  },
+  "movie/23483": {
+    "reddit": "Kick-Ass [2010]"
+  },
+  "movie/238": {
+    "reddit": "The Godfather [1972]"
+  },
+  "movie/239": {
+    "reddit": "Some Like It Hot [1959]"
+  },
+  "movie/24": {
+    "reddit": "Kill Bill: Vol. 1 [2003]"
+  },
+  "movie/240": {
+    "reddit": "The Godfather: Part II [1974]"
+  },
+  "movie/24021": {
+    "reddit": "The Twilight Saga: Eclipse [2010]"
+  },
+  "movie/241": {
+    "reddit": "Natural Born Killers [1994]"
+  },
+  "movie/24124": {
+    "reddit": "The Burning [1981]"
+  },
+  "movie/24128": {
+    "reddit": "Stop Making Sense [1984]"
+  },
+  "movie/242": {
+    "reddit": "The Godfather: Part III [1990]"
+  },
+  "movie/242512": {
+    "reddit": "Ouija [2014]"
+  },
+  "movie/242582": {
+    "reddit": "Nightcrawler [2014]"
+  },
+  "movie/24274": {
+    "reddit": "Dead & Buried [1981]"
+  },
+  "movie/245891": {
+    "reddit": "John Wick [2014]"
+  },
+  "movie/247": {
+    "reddit": "The Killing [1956]"
+  },
+  "movie/24734": {
+    "reddit": "K2 [1991]"
+  },
+  "movie/24831": {
+    "reddit": "Piranha [1978]"
+  },
+  "movie/24873": {
+    "reddit": "Death Wish 3 [1985]"
+  },
+  "movie/24913": {
+    "reddit": "April Fool's Day [1986]"
+  },
+  "movie/24924": {
+    "reddit": "Night of the Demons [1988]"
+  },
+  "movie/2493": {
+    "reddit": "The Princess Bride [1987]"
+  },
+  "movie/24961": {
+    "reddit": "The Wiz [1978]"
+  },
+  "movie/25": {
+    "reddit": "Jarhead [2005]"
+  },
+  "movie/251": {
+    "reddit": "Ghost [1990]"
+  },
+  "movie/25155": {
+    "reddit": "The Stepfather [1987]"
+  },
+  "movie/25188": {
+    "reddit": "The Last Picture Show [1971]"
+  },
+  "movie/25389": {
+    "reddit": "Matinee [1993]"
+  },
+  "movie/255": {
+    "reddit": "Baisers volés AKA Stolen Kisses [1968]"
+  },
+  "movie/256": {
+    "reddit": "Antoine et Colette AKA Antoine and Colette [1962]"
+  },
+  "movie/25664": {
+    "reddit": "Yau doh lung fu bong AKA Throw Down [2004]"
+  },
+  "movie/257088": {
+    "reddit": "Point Break [2015]"
+  },
+  "movie/258": {
+    "reddit": "Domicile conjugal AKA Bed & Board [1970]"
+  },
+  "movie/259": {
+    "reddit": "L'amour en fuite AKA Love on the Run [1979]"
+  },
+  "movie/2604": {
+    "reddit": "Born on the Fourth of July [1989]"
+  },
+  "movie/2609": {
+    "reddit": "Planes, Trains & Automobiles [1987]"
+  },
+  "movie/2616": {
+    "reddit": "Uncle Buck [1989]"
+  },
+  "movie/2617": {
+    "reddit": "The Great Outdoors [1988]"
+  },
+  "movie/262500": {
+    "reddit": "Insurgent [2015]"
+  },
+  "movie/262504": {
+    "reddit": "Allegiant [2016]"
+  },
+  "movie/263472": {
+    "reddit": "Knock Knock [2015]"
+  },
+  "movie/26515": {
+    "reddit": "Pumpkinhead [1988]"
+  },
+  "movie/2655": {
+    "reddit": "What Lies Beneath [2000]"
+  },
+  "movie/2657": {
+    "kbps": 11237,
+    "reddit": "Pleasantville [1998]",
+    "report": "Disc Title:     Pleasantville\nDisc Size:      91,271,368,417 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00003.MPLS\nLength:                 2:04:28.794 (h:m:s.ms)\nSize:                   90,907,559,808 bytes\nTotal Bitrate:          97.37 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       74295 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     11237 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1902 kbps       5.1 / 48 kHz /  1902 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1714 kbps       5.1 / 48 kHz /  1714 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1557 kbps       2.0 / 48 kHz /  1557 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1557 kbps       2.0 / 48 kHz /  1557 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         26.792 kbps",
+    "url": "https://hdencode.org/bdpleasantville-1998-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tmt-85-0-gb/"
+  },
+  "movie/266": {
+    "reddit": "Le mépris AKA Contempt [1963]"
+  },
+  "movie/26606": {
+    "reddit": "Performance [1970]"
+  },
+  "movie/2665": {
+    "reddit": "Airplane II: The Sequel [1982]"
+  },
+  "movie/26661": {
+    "kbps": 18034,
+    "report": "Disc Title:     Abbott and Costello Meet the Mummy\nDisc Size:      61,217,688,180 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:19:28.472 (h:m:s.ms)\nSize:                   59,430,561,792 bytes\nTotal Bitrate:          99.71 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       74910 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     18034 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1783 kbps       2.0 / 48 kHz /  1783 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         32.656 kbps",
+    "url": "https://hdencode.org/bdabbott-and-costello-meet-the-mummy-1955-2160p-complete-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-2-0-bloz-57-0-gb/"
+  },
+  "movie/2668": {
+    "reddit": "Sleepy Hollow [1999]"
+  },
+  "movie/26748": {
+    "reddit": "Lone Star [1996]"
+  },
+  "movie/267860": {
+    "reddit": "London Has Fallen [2016]"
+  },
+  "movie/26842": {
+    "reddit": "The Message [1976]"
+  },
+  "movie/26868": {
+    "reddit": "Yasei no shômei AKA Never Give Up [1978]"
+  },
+  "movie/268896": {
+    "reddit": "Pacific Rim: Uprising [2018]"
+  },
+  "movie/269": {
+    "reddit": "À bout de souffle AKA Breathless [1960]"
+  },
+  "movie/270487": {
+    "reddit": "Hail, Caesar! [2016]"
+  },
+  "movie/27073": {
+    "kbps": 11448,
+    "reddit": "Xia dao Gao Fei AKA Full Contact [1992]",
+    "report": "Disc Title:     Full Contact\nDisc Size:      73,397,202,663 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00003.MPLS\nLength:                 1:39:03.979 (h:m:s.ms)\nSize:                   73,042,902,912 bytes\nTotal Bitrate:          98.31 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       75414 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     11448 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1561 kbps       2.0 / 48 kHz /  1561 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1566 kbps       2.0 / 48 kHz /  1566 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             Chinese         1579 kbps       2.0 / 48 kHz /  1579 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             Chinese         1563 kbps       2.0 / 48 kHz /  1563 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         13.977 kbps                     \nPresentation Graphics           English         14.254 kbps                     \nPresentation Graphics           English         19.307 kbps                     \nPresentation Graphics           English         0.091 kbps",
+    "url": "https://hdencode.org/bdfull-contact-1992-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-68-4-gb/"
+  },
+  "movie/27292": {
+    "reddit": "Prime Cut [1972]"
+  },
+  "movie/27346": {
+    "reddit": "Maniac [1980]"
+  },
+  "movie/27397": {
+    "reddit": "Crossing Delancey [1988]"
+  },
+  "movie/274167": {
+    "reddit": "Daddy's Home [2015]"
+  },
+  "movie/27475": {
+    "kbps": 5357,
+    "report": "Disc Title:     The Slumber Party Massacre - Slumber Party Massacre II\nDisc Size:      96,488,708,213 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:16:11.250 (h:m:s.ms)\nSize:                   47,562,056,448 bytes\nTotal Bitrate:          83.24 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       71995 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     5357 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1833 kbps       2.0 / 48 kHz /  1833 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         34.088 kbps",
+    "url": "https://hdencode.org/bdthe-slumber-party-massacre-1982-readnfo-complete-uhd-bluray-b0mbardiers-89-9-gb/"
+  },
+  "movie/274854": {
+    "reddit": "The Last Witch Hunter [2015]"
+  },
+  "movie/27495": {
+    "reddit": "The Toolbox Murders [1978]"
+  },
+  "movie/27578": {
+    "reddit": "The Expendables [2010]"
+  },
+  "movie/2758": {
+    "reddit": "Addams Family Values [1993]"
+  },
+  "movie/27582": {
+    "reddit": "The Mechanic [2011]"
+  },
+  "movie/2759": {
+    "reddit": "The Adventures of Priscilla, Queen of the Desert [1994]"
+  },
+  "movie/27644": {
+    "reddit": "Ride Lonesome [1959]"
+  },
+  "movie/28090": {
+    "reddit": "Maniac Cop 2 [1990]"
+  },
+  "movie/28148": {
+    "reddit": "Ninja III: The Domination [1984]"
+  },
+  "movie/28218": {
+    "reddit": "Deathstalker II [1987]"
+  },
+  "movie/284054": {
+    "reddit": "Black Panther [2018]"
+  },
+  "movie/28605": {
+    "kbps": 5474,
+    "report": "Disc Title:     Ghoulies II\nDisc Size:      94,902,114,407 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:31:19.500 (h:m:s.ms)\nSize:                   47,007,715,008 bytes\nTotal Bitrate:          68.63 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       57955 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     5474 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         2011 kbps       2.0 / 48 kHz /  2011 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         21.590 kbps",
+    "url": "https://hdencode.org/bdghoulies-ii-1987-2160p-complete-uhd-bluray-b0mbardiers-88-4-gb/"
+  },
+  "movie/287765": {
+    "reddit": "Ningen no shômei AKA Proof of the Man [1977]"
+  },
+  "movie/287903": {
+    "reddit": "Krampus [2015]"
+  },
+  "movie/28794": {
+    "reddit": "Quella villa accanto al cimitero AKA The House by the Cemetery [1981]"
+  },
+  "movie/288": {
+    "reddit": "High Noon [1952]"
+  },
+  "movie/28893": {
+    "reddit": "Galaxy of Terror [1981]"
+  },
+  "movie/2899": {
+    "reddit": "Astérix & Obélix: Mission Cléopâtre AKA Asterix and Obelix Meet Cleopatra [2002]"
+  },
+  "movie/2907": {
+    "reddit": "The Addams Family [1991]"
+  },
+  "movie/290859": {
+    "reddit": "Terminator: Dark Fate [2019]"
+  },
+  "movie/291870": {
+    "reddit": "Dirty Grandpa [2016]"
+  },
+  "movie/2926": {
+    "reddit": "The Three Musketeers [1973]"
+  },
+  "movie/292674": {
+    "reddit": "Tantei monogatari AKA Detective Story [1983]"
+  },
+  "movie/293670": {
+    "reddit": "Goksung AKA The Wailing [2016]"
+  },
+  "movie/29427": {
+    "kbps": 7579,
+    "report": "Disc Title:     The Crazies - Ultra HD Blu-ray\nDisc Size:      83,905,340,222 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00001.MPLS\nLength:                 1:40:47.666 (h:m:s.ms)\nSize:                   67,205,490,432 bytes\nTotal Bitrate:          88.90 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       67493 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     7579 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         4131 kbps       7.1 / 48 kHz /  3491 kbps / 24-bit (AC3 Embedded: 5.1 / 48 kHz /   640 kbps / DN -31dB)\nDTS-HD Master Audio             English         4105 kbps       5.1 / 48 kHz /  4105 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         36.079 kbps                     \nPresentation Graphics           Spanish         25.023 kbps",
+    "url": "https://hdencode.org/bdthe-crazies-2010-2160p-complete-uhd-bluray-b0mbardiers-78-1-gb/"
+  },
+  "movie/29437": {
+    "reddit": "Rabid [1977]"
+  },
+  "movie/29514": {
+    "reddit": "Due occhi diabolici AKA Two Evil Eyes [1990]"
+  },
+  "movie/296524": {
+    "reddit": "Deepwater Horizon [2016]"
+  },
+  "movie/29786": {
+    "reddit": "North Dallas Forty [1979]"
+  },
+  "movie/29787": {
+    "reddit": "Monkey Shines [1988]"
+  },
+  "movie/298250": {
+    "reddit": "Jigsaw [2017]"
+  },
+  "movie/298312": {
+    "kbps": 19279,
+    "report": "Disc Title:     The Visit\nDisc Size:      75,752,266,003 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:34:06.182 (h:m:s.ms)\nSize:                   74,411,181,504 bytes\nTotal Bitrate:          105.43 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       77168 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     19279 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         2186 kbps       5.1 / 48 kHz /  2186 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1560 kbps       2.0 / 48 kHz /  1560 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         37.931 kbps",
+    "url": "https://hdencode.org/bdthe-visit-2015-2160p-complete-uhd-bluray-b0mbardiers-70-5-gb/"
+  },
+  "movie/299054": {
+    "reddit": "Expend4bles AKA The Expendables 4 [2023]"
+  },
+  "movie/29960": {
+    "reddit": "Vampire Circus [1972]"
+  },
+  "movie/300668": {
+    "reddit": "Annihilation [2018]"
+  },
+  "movie/300671": {
+    "reddit": "13 Hours: The Secret Soldiers of Benghazi [2016]"
+  },
+  "movie/3009": {
+    "reddit": "Le procès AKA The Trial [1962]"
+  },
+  "movie/301337": {
+    "reddit": "Downsizing [2017]"
+  },
+  "movie/3021": {
+    "reddit": "1408 [2007]"
+  },
+  "movie/3023": {
+    "reddit": "Abbott and Costello Meet Dr. Jekyll and Mr. Hyde [1953]"
+  },
+  "movie/302401": {
+    "reddit": "Snowden [2016]"
+  },
+  "movie/30421": {
+    "kbps": 8155,
+    "reddit": "Sien lui yau wan AKA A Chinese Ghost Story [1987]",
+    "report": "Disc Title:     BLU-RAY UHD\nDisc Size:      85,040,890,005 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00000.MPLS\nLength:                 1:35:55.499 (h:m:s.ms)\nSize:                   72,380,549,184 bytes\nTotal Bitrate:          100.61 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       79110 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8155 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             French          3304 kbps       5.1 / 48 kHz /  3304 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             French          940 kbps        2.0 / 48 kHz /   940 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 16-bit)\nDTS-HD Master Audio             Chinese         890 kbps        2.0 / 48 kHz /   890 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 16-bit)\nDTS-HD Master Audio             Chinese         3144 kbps       5.1 / 48 kHz /  3144 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           French          1.771 kbps                      \nPresentation Graphics           French          19.601 kbps",
+    "url": "https://hdencode.org/bda-chinese-ghost-story-1987-2160p-fra-uhd-blu-ray-hevc-dts-hd-ma-5-1-p4rt4ge-79-2-gb/"
+  },
+  "movie/3049": {
+    "reddit": "Ace Ventura: Pet Detective [1994]"
+  },
+  "movie/305470": {
+    "reddit": "Power Rangers [2017]"
+  },
+  "movie/306": {
+    "reddit": "Beverly Hills Cop III [1994]"
+  },
+  "movie/307081": {
+    "reddit": "Southpaw [2015]"
+  },
+  "movie/30789": {
+    "reddit": "Venom [1981]"
+  },
+  "movie/3085": {
+    "reddit": "His Girl Friday [1940]"
+  },
+  "movie/30874": {
+    "reddit": "Lo squartatore di New York AKA The New York Ripper [1982]"
+  },
+  "movie/30876": {
+    "reddit": "Ultimo mondo cannibale AKA Jungle Holocaust [1977]"
+  },
+  "movie/3112": {
+    "reddit": "The Night of the Hunter [1955]"
+  },
+  "movie/3116": {
+    "reddit": "Midnight Cowboy [1969]"
+  },
+  "movie/313297": {
+    "reddit": "Kubo and the Two Strings [2016]"
+  },
+  "movie/313369": {
+    "reddit": "La La Land [2016]"
+  },
+  "movie/314365": {
+    "reddit": "Spotlight [2015]"
+  },
+  "movie/315635": {
+    "reddit": "Spider-Man: Homecoming [2017]"
+  },
+  "movie/31579": {
+    "reddit": "God Told Me To [1976]"
+  },
+  "movie/315846": {
+    "reddit": "Umimachi Diary AKA Our Little Sister [2015]"
+  },
+  "movie/3175": {
+    "reddit": "Barry Lyndon [1975]"
+  },
+  "movie/3176": {
+    "kbps": 5820,
+    "report": "Disc Title:     Battle Royale Director's Cut - Ultra HD Blu-ray\nDisc Size:      95,850,994,254 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00001.MPLS\nLength:                 2:01:13.432 (h:m:s.ms)\nSize:                   76,975,614,336 bytes\nTotal Bitrate:          84.66 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       67499 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     5820 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD Audio              Japanese        2279 kbps       5.1 / 48 kHz /  1895 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   384 kbps / DN -26dB)\nDolby TrueHD Audio              English         2569 kbps       5.1 / 48 kHz /  2185 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   384 kbps / DN -21dB)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         25.130 kbps                     \nPresentation Graphics           English         1.853 kbps",
+    "url": "https://hdencode.org/bdbattle-royale-2000-special-edition-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-5-1-bloz-89-3-gb/"
+  },
+  "movie/31915": {
+    "reddit": "Prophecy [1979]"
+  },
+  "movie/32042": {
+    "reddit": "Night Moves [1975]"
+  },
+  "movie/321258": {
+    "reddit": "The Boy [2016]"
+  },
+  "movie/32146": {
+    "reddit": "Body Parts [1991]"
+  },
+  "movie/324552": {
+    "reddit": "John Wick: Chapter 2 [2017]"
+  },
+  "movie/324852": {
+    "reddit": "Despicable Me 3 [2017]"
+  },
+  "movie/329": {
+    "reddit": "Jurassic Park [1993]"
+  },
+  "movie/330": {
+    "reddit": "The Lost World: Jurassic Park [1997]"
+  },
+  "movie/33016": {
+    "kbps": 18047,
+    "reddit": "Deadly Blessing [1981]",
+    "report": "Disc Title:     Deadly Blessing\nDisc Size:      81,735,100,677 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00002.MPLS\nLength:                 1:42:00.113 (h:m:s.ms)\nSize:                   80,201,951,232 bytes\nTotal Bitrate:          104.84 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       77433 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     18047 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         2382 kbps       5.1 / 48 kHz /  2382 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1560 kbps       2.0 / 48 kHz /  1560 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         17.480 kbps",
+    "url": "https://hdencode.org/bddeadly-blessing-1981-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-76-1-gb/"
+  },
+  "movie/331": {
+    "reddit": "Jurassic Park III [2001]"
+  },
+  "movie/333371": {
+    "reddit": "10 Cloverfield Lane [2016]"
+  },
+  "movie/33475": {
+    "reddit": "Abbott and Costello Meet the Invisible Man [1951]"
+  },
+  "movie/335": {
+    "reddit": "C'era una volta il West AKA Once Upon a Time in the West [1968]"
+  },
+  "movie/335988": {
+    "reddit": "Transformers: The Last Knight [2017]"
+  },
+  "movie/33721": {
+    "reddit": "The Boogens [1981]"
+  },
+  "movie/337339": {
+    "reddit": "The Fate of the Furious [2017]"
+  },
+  "movie/338766": {
+    "reddit": "Hell or High Water [2016]"
+  },
+  "movie/338947": {
+    "reddit": "Hellraiser [2022]"
+  },
+  "movie/339964": {
+    "reddit": "Valerian and the City of a Thousand Planets [2017]"
+  },
+  "movie/341013": {
+    "reddit": "Atomic Blonde [2017]"
+  },
+  "movie/34314": {
+    "reddit": "Turbulence [1997]"
+  },
+  "movie/34479": {
+    "reddit": "Scars of Dracula [1970]"
+  },
+  "movie/346648": {
+    "reddit": "Paddington 2 [2017]"
+  },
+  "movie/3478": {
+    "reddit": "Ludwig [1973]"
+  },
+  "movie/3482": {
+    "reddit": "The Train [1964]"
+  },
+  "movie/3483": {
+    "reddit": "The Blood of Fu Manchu [1968]"
+  },
+  "movie/3485": {
+    "reddit": "The Castle of Fu Manchu AKA Sax Rohmer's The Castle of Fu Manchu [1969]"
+  },
+  "movie/351286": {
+    "reddit": "Jurassic World: Fallen Kingdom [2018]"
+  },
+  "movie/353081": {
+    "reddit": "Mission: Impossible - Fallout [2018]"
+  },
+  "movie/353486": {
+    "reddit": "Jumanji: Welcome to the Jungle [2017]"
+  },
+  "movie/3536": {
+    "reddit": "U-571 [2000]"
+  },
+  "movie/357299": {
+    "reddit": "Kyabarê AKA Cabaret [1986]"
+  },
+  "movie/3581": {
+    "reddit": "Death Line AKA Raw Meat [1972]"
+  },
+  "movie/360007": {
+    "reddit": "Patchwork [2015]"
+  },
+  "movie/36040": {
+    "reddit": "Walkabout [1971]"
+  },
+  "movie/360920": {
+    "reddit": "The Grinch [2018]"
+  },
+  "movie/361743": {
+    "reddit": "Top Gun: Maverick [2022]"
+  },
+  "movie/365177": {
+    "reddit": "Borderlands [2024]"
+  },
+  "movie/365222": {
+    "reddit": "Yip Man 3 AKA Ip Man 3 [2015]"
+  },
+  "movie/365620": {
+    "reddit": "Ferrari [2023]"
+  },
+  "movie/36647": {
+    "reddit": "Blade [1998]"
+  },
+  "movie/36685": {
+    "reddit": "The Rocky Horror Picture Show [1975]"
+  },
+  "movie/36819": {
+    "reddit": "Time Bandits [1981]"
+  },
+  "movie/36955": {
+    "reddit": "True Lies [1994]"
+  },
+  "movie/369972": {
+    "reddit": "First Man [2018]"
+  },
+  "movie/370172": {
+    "reddit": "No Time to Die [2021]"
+  },
+  "movie/37136": {
+    "reddit": "The Naked Gun: From the Files of Police Squad! [1988]"
+  },
+  "movie/37165": {
+    "reddit": "The Truman Show [1998]"
+  },
+  "movie/37233": {
+    "reddit": "The Firm [1993]"
+  },
+  "movie/37472": {
+    "reddit": "Yip Man 2 AKA Ip Man 2 [2010]"
+  },
+  "movie/37686": {
+    "reddit": "Super 8 [2011]"
+  },
+  "movie/37698": {
+    "reddit": "The Roaring Twenties [1939]"
+  },
+  "movie/37960": {
+    "reddit": "The Million Eyes of Sumuru [1967]"
+  },
+  "movie/38": {
+    "reddit": "Eternal Sunshine of the Spotless Mind [2004]"
+  },
+  "movie/381": {
+    "reddit": "To Catch a Thief [1955]"
+  },
+  "movie/381283": {
+    "reddit": "Mother! [2017]"
+  },
+  "movie/38356": {
+    "reddit": "Transformers: Dark of the Moon [2011]"
+  },
+  "movie/384018": {
+    "reddit": "Fast & Furious Presents: Hobbs & Shaw [2019]"
+  },
+  "movie/384682": {
+    "reddit": "Office Christmas Party [2016]"
+  },
+  "movie/385128": {
+    "reddit": "F9: The Fast Saga [2021]"
+  },
+  "movie/385687": {
+    "reddit": "Fast X [2023]"
+  },
+  "movie/387426": {
+    "reddit": "Okja [2017]"
+  },
+  "movie/387592": {
+    "reddit": "Early Man [2018]"
+  },
+  "movie/38810": {
+    "reddit": "Kynodontas AKA Dogtooth [2009]"
+  },
+  "movie/389": {
+    "reddit": "12 Angry Men [1957]"
+  },
+  "movie/38985": {
+    "reddit": "Sorcerer [1977]"
+  },
+  "movie/38996": {
+    "reddit": "Deathdream AKA Dead of Night [1974]"
+  },
+  "movie/390043": {
+    "reddit": "The Hitman's Bodyguard [2017]"
+  },
+  "movie/390734": {
+    "reddit": "Kingsglaive: Final Fantasy XV [2016]"
+  },
+  "movie/393": {
+    "reddit": "Kill Bill: Vol. 2 [2004]"
+  },
+  "movie/393345": {
+    "kbps": 8586,
+    "report": "Disc Title:     Cult of Chucky\nDisc Size:      65,834,479,488 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:30:55.324 (h:m:s.ms)\nSize:                   65,544,857,280 bytes\nTotal Bitrate:          96.12 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       77306 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8586 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         3408 kbps       5.1 / 48 kHz /  3408 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2002 kbps       2.0 / 48 kHz /  2002 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         28.742 kbps",
+    "url": "https://hdencode.org/bdcult-of-chucky-2017-2160p-complete-uhd-bluray-b0mbardiers-61-3-gb/"
+  },
+  "movie/39451": {
+    "reddit": "Little Fockers [2010]"
+  },
+  "movie/39507": {
+    "reddit": "The Dead [1987]"
+  },
+  "movie/39513": {
+    "reddit": "Paul [2011]"
+  },
+  "movie/39514": {
+    "reddit": "Red [2010]"
+  },
+  "movie/39557": {
+    "reddit": "Decision at Sundown [1957]"
+  },
+  "movie/39567": {
+    "kbps": 4554,
+    "reddit": "Jack the Ripper [1976]",
+    "report": "Disc Title:     Jack the Ripper\nDisc Size:      65,123,676,265 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:32:00.708 (h:m:s.ms)\nSize:                   64,917,653,376 bytes\nTotal Bitrate:          94.07 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       80967 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     4554 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1617 kbps       5.1 / 48 kHz /  1617 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1980 kbps       2.0 / 48 kHz /  1980 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -23dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -25dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         34.339 kbps",
+    "url": "https://hdencode.org/bdjack-the-ripper-1976-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-bloz-60-7-gb/"
+  },
+  "movie/395834": {
+    "reddit": "Wind River [2017]"
+  },
+  "movie/395990": {
+    "reddit": "Death Wish [2018]"
+  },
+  "movie/395991": {
+    "reddit": "Only the Brave [2017]"
+  },
+  "movie/396535": {
+    "reddit": "Busanhaeng AKA Train to Busan [2016]"
+  },
+  "movie/39776": {
+    "reddit": "Do ma daan AKA Peking Opera Blues [1986]"
+  },
+  "movie/39874": {
+    "reddit": "My Bloody Valentine [1981]"
+  },
+  "movie/3989": {
+    "reddit": "Team America: World Police [2004]"
+  },
+  "movie/399174": {
+    "reddit": "Isle of Dogs [2018]"
+  },
+  "movie/399402": {
+    "reddit": "Hunter Killer [2018]"
+  },
+  "movie/400": {
+    "reddit": "Things to Do in Denver When You're Dead [1995]"
+  },
+  "movie/400535": {
+    "reddit": "Sicario: Day of the Soldado [2018]"
+  },
+  "movie/402": {
+    "reddit": "Basic Instinct [1992]"
+  },
+  "movie/402431": {
+    "reddit": "Wicked: Part I AKA Wicked [2024]"
+  },
+  "movie/406759": {
+    "reddit": "Moonfall [2022]"
+  },
+  "movie/406997": {
+    "reddit": "Wonder [2017]"
+  },
+  "movie/412117": {
+    "reddit": "The Secret Life of Pets 2 [2019]"
+  },
+  "movie/41244": {
+    "reddit": "Ying hung boon sik III jik yeung ji gor AKA A Better Tomorrow III AKA A Better Tomorrow 3 [1989]"
+  },
+  "movie/412656": {
+    "reddit": "Chaos Walking [2021]"
+  },
+  "movie/41446": {
+    "reddit": "Scream 4 [2011]"
+  },
+  "movie/415842": {
+    "reddit": "American Assassin [2017]"
+  },
+  "movie/417384": {
+    "reddit": "Scary Stories to Tell in the Dark [2019]"
+  },
+  "movie/419680": {
+    "reddit": "Daddy's Home 2 [2017]"
+  },
+  "movie/42086": {
+    "reddit": "Choose Me [1984]"
+  },
+  "movie/421": {
+    "reddit": "The Life Aquatic with Steve Zissou [2004]"
+  },
+  "movie/42120": {
+    "kbps": 6879,
+    "report": "Disc Size:      83,155,969,351 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00000.MPLS\nLength:                 1:45:33.285 (h:m:s.ms)\nSize:                   69,515,930,880 bytes\nTotal Bitrate:          87.81 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       67498 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     6879 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             French          3567 kbps       5.1 / 48 kHz /  3567 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             French          1057 kbps       2.0 / 48 kHz /  1057 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 16-bit)\nDTS-HD Master Audio             French          3392 kbps       5.1 / 48 kHz /  3392 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             French          897 kbps        2.0 / 48 kHz /   897 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 16-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           French          0.087 kbps                      \nPresentation Graphics           French          19.828 kbps",
+    "url": "https://hdencode.org/bdcity-on-fire-1987-2160p-fra-uhd-blu-ray-dovi-hdr10-hevc-dts-hd-ma-5-1-skallan-77-4-gb/"
+  },
+  "movie/42251": {
+    "reddit": "Forbidden World AKA Mutant [1982]"
+  },
+  "movie/422803": {
+    "reddit": "A Shaun the Sheep Movie: Farmageddon [2019]"
+  },
+  "movie/423": {
+    "reddit": "The Pianist [2002]"
+  },
+  "movie/4232": {
+    "reddit": "Scream [1996]"
+  },
+  "movie/423204": {
+    "reddit": "Angel Has Fallen [2019]"
+  },
+  "movie/4233": {
+    "reddit": "Scream 2 [1997]"
+  },
+  "movie/4234": {
+    "reddit": "Scream 3 [2000]"
+  },
+  "movie/424": {
+    "reddit": "Schindler's List [1993]"
+  },
+  "movie/424783": {
+    "reddit": "Bumblebee [2018]"
+  },
+  "movie/425274": {
+    "reddit": "Now You See Me: Now You Don't [2025]"
+  },
+  "movie/425505": {
+    "reddit": "Kin [2018]"
+  },
+  "movie/42591": {
+    "kbps": 7077,
+    "report": "Disc Size:      60,724,846,234 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00000.MPLS\nLength:                 1:42:41.822 (h:m:s.ms)\nSize:                   57,999,785,664 bytes\nTotal Bitrate:          75.30 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       62974 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     7077 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1090 kbps       1.0 / 48 kHz /  1090 kbps / 24-bit (DTS Core: 1.0 / 48 kHz /   768 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         29.100 kbps                     \nPresentation Graphics           French          25.466 kbps                     \nPresentation Graphics           Spanish         24.563 kbps                     \nPresentation Graphics           English         0.868 kbps",
+    "url": "https://hdencode.org/bdthe-bloody-judge-1970-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-1-0-junglist-56-6-gb/"
+  },
+  "movie/426063": {
+    "reddit": "Nosferatu [2024]"
+  },
+  "movie/42620": {
+    "reddit": "Die sieben Männer der Sumuru AKA The Girl from Rio AKA Rio 70 [1969]"
+  },
+  "movie/42684": {
+    "reddit": "Skyline [2010]"
+  },
+  "movie/428078": {
+    "reddit": "Mortal Engines [2018]"
+  },
+  "movie/429476": {
+    "reddit": "Hell Fest [2018]"
+  },
+  "movie/43114": {
+    "reddit": "Buchanan Rides Alone [1958]"
+  },
+  "movie/43253": {
+    "reddit": "The Tall T [1957]"
+  },
+  "movie/4348": {
+    "reddit": "Pride & Prejudice [2005]"
+  },
+  "movie/435011": {
+    "reddit": "Hans Zimmer Live in Prague [2017]"
+  },
+  "movie/438148": {
+    "reddit": "Minions: The Rise of Gru [2022]"
+  },
+  "movie/438650": {
+    "reddit": "Cold Pursuit [2019]"
+  },
+  "movie/438695": {
+    "reddit": "Sing 2 [2021]"
+  },
+  "movie/438799": {
+    "reddit": "Overlord [2018]"
+  },
+  "movie/43963": {
+    "reddit": "Yomigaeru kinrô AKA The Resurrection of the Golden Wolf [1979]"
+  },
+  "movie/43964": {
+    "reddit": "Yajû shisubeshi AKA The Beast to Die [1980]"
+  },
+  "movie/44040": {
+    "reddit": "Devil [2010]"
+  },
+  "movie/446893": {
+    "reddit": "Trolls World Tour [2020]"
+  },
+  "movie/447200": {
+    "reddit": "Skyscraper [2018]"
+  },
+  "movie/447273": {
+    "reddit": "Snow White [2025]"
+  },
+  "movie/447332": {
+    "reddit": "A Quiet Place [2018]"
+  },
+  "movie/4478": {
+    "reddit": "Indecent Proposal [1993]"
+  },
+  "movie/448119": {
+    "reddit": "Dolittle [2020]"
+  },
+  "movie/4485": {
+    "reddit": "Diva [1981]"
+  },
+  "movie/4488": {
+    "reddit": "Friday the 13th [1980]"
+  },
+  "movie/44896": {
+    "reddit": "Rango [2011]"
+  },
+  "movie/449443": {
+    "reddit": "Den of Thieves AKA Criminal Squad [2018]"
+  },
+  "movie/449924": {
+    "reddit": "Yip Man 4 AKA Ip Man 4: The Finale [2019]"
+  },
+  "movie/451": {
+    "reddit": "Leaving Las Vegas [1995]"
+  },
+  "movie/45129": {
+    "kbps": 13510,
+    "report": "Disc Title:     SALAAM BOMBAY!\nDisc Size:      89,269,205,622 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00003.MPLS\nLength:                 1:54:45.044 (h:m:s.ms)\nSize:                   88,793,601,792 bytes\nTotal Bitrate:          103.17 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       82329 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     13510 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nLPCM Audio                      Hindi           1152 kbps       1.0 / 48 kHz /  1152 kbps / 24-bit\nDolby Digital Audio             English         192 kbps        1.0 / 48 kHz /   192 kbps / DN -31dB\nDolby Digital Audio             English         192 kbps        1.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         18.141 kbps                     \nPresentation Graphics           English         56.743 kbps                     \nPresentation Graphics           English         46.589 kbps",
+    "url": "https://hdencode.org/bdsalaam-bombay-1988-2160p-usa-uhd-blu-ray-dv-hdr-hevc-lpcm-1-0-tmt-83-1-gb/"
+  },
+  "movie/453": {
+    "reddit": "A Beautiful Mind [2001]"
+  },
+  "movie/4538": {
+    "reddit": "The Darjeeling Limited [2007]"
+  },
+  "movie/454626": {
+    "reddit": "Sonic the Hedgehog [2020]"
+  },
+  "movie/454992": {
+    "reddit": "The Spy Who Dumped Me [2018]"
+  },
+  "movie/45612": {
+    "reddit": "Source Code [2011]"
+  },
+  "movie/456740": {
+    "reddit": "Hellboy III: Rise of the Blood Queen AKA Hellboy [2019]"
+  },
+  "movie/457136": {
+    "reddit": "Mary Queen of Scots [2018]"
+  },
+  "movie/458156": {
+    "reddit": "John Wick: Chapter 3 - Parabellum [2019]"
+  },
+  "movie/458423": {
+    "reddit": "Mamma Mia! Here We Go Again [2018]"
+  },
+  "movie/458723": {
+    "reddit": "Us [2019]"
+  },
+  "movie/459151": {
+    "reddit": "The Boss Baby: Family Business [2021]"
+  },
+  "movie/4614": {
+    "reddit": "The Sum of All Fears [2002]"
+  },
+  "movie/46175": {
+    "reddit": "Les lèvres rouges AKA Daughters of Darkness [1971]"
+  },
+  "movie/462": {
+    "reddit": "Erin Brockovich [2000]"
+  },
+  "movie/46326": {
+    "reddit": "Le Quai des Brumes AKA Port of Shadows [1938]"
+  },
+  "movie/464593": {
+    "reddit": "Earth: One Amazing Day [2017]"
+  },
+  "movie/467905": {
+    "reddit": "How to Make a Killing [2026]"
+  },
+  "movie/4727": {
+    "reddit": "Le gendarme de St. Tropez AKA The Troops of St. Tropez AKA The Gendarme of St. Tropez [1964]"
+  },
+  "movie/473": {
+    "reddit": "Pi AKA π [1998]"
+  },
+  "movie/473033": {
+    "reddit": "Uncut Gems [2019]"
+  },
+  "movie/47423": {
+    "reddit": "Chung hang sei hoi AKA Once a Thief [1991]"
+  },
+  "movie/474335": {
+    "reddit": "Uncle Drew [2018]"
+  },
+  "movie/482": {
+    "reddit": "Shaft [1971]"
+  },
+  "movie/48340": {
+    "reddit": "Sanctum [2011]"
+  },
+  "movie/484247": {
+    "reddit": "A Simple Favor [2018]"
+  },
+  "movie/484641": {
+    "reddit": "Anna [2019]"
+  },
+  "movie/48691": {
+    "reddit": "Addio zio Tom AKA Goodbye Uncle Tom [1971]"
+  },
+  "movie/487558": {
+    "reddit": "BlacKkKlansman AKA Black Klansman [2018]"
+  },
+  "movie/49049": {
+    "reddit": "Dredd [2012]"
+  },
+  "movie/4929": {
+    "reddit": "Hang 'Em High [1968]"
+  },
+  "movie/493529": {
+    "reddit": "Dungeons & Dragons: Honor Among Thieves [2023]"
+  },
+  "movie/493922": {
+    "reddit": "Hereditary [2018]"
+  },
+  "movie/49444": {
+    "reddit": "Kung Fu Panda 2 [2011]"
+  },
+  "movie/4946": {
+    "reddit": "La piscine AKA The Swimming Pool [1969]"
+  },
+  "movie/49517": {
+    "reddit": "Tinker Tailor Soldier Spy [2011]"
+  },
+  "movie/4952": {
+    "base_mbps": "57.42",
+    "date": "2026-07-28",
+    "disc": "https://www.blu-ray.com/movies/Pillow-Talk-4K-Blu-ray/406808/",
+    "kbps": 6460,
+    "reddit": "Pillow Talk [1959]",
+    "report": "Disc Title:     Pillow Talk\nDisc Size:      65,652,102,976 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00800.MPLS\nLength:                 1:42:27.266 (h:m:s.ms)\nSize:                   54,921,204,096 bytes\nTotal Bitrate:          71.47 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       57421 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     6460 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1857 kbps       2.0 / 48 kHz /  1857 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDTS Audio                       German          448 kbps        2.0 / 48 kHz /   448 kbps / 24-bit\nDTS Audio                       Italian         448 kbps        2.0 / 48 kHz /   448 kbps / 24-bit\nDTS Audio                       Spanish         448 kbps        2.0 / 48 kHz /   448 kbps / 24-bit\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         45.057 kbps                     \nPresentation Graphics           English         78.359 kbps                     \nPresentation Graphics           French          40.737 kbps                     \nPresentation Graphics           German          42.666 kbps                     \nPresentation Graphics           German          68.042 kbps                     \nPresentation Graphics           German          1.642 kbps                      \nPresentation Graphics           Italian         38.095 kbps                     \nPresentation Graphics           Italian         63.233 kbps                     \nPresentation Graphics           Italian         1.638 kbps                      \nPresentation Graphics           Spanish         36.876 kbps                     \nPresentation Graphics           Spanish         39.842 kbps                     \nPresentation Graphics           Spanish         63.591 kbps                     \nPresentation Graphics           Spanish         1.505 kbps",
+    "url": "https://hdencode.org/bdpillow-talk-1959-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-61-1-gb/"
+  },
+  "movie/49527": {
+    "reddit": "Man on a Ledge [2012]"
+  },
+  "movie/4961": {
+    "reddit": "Mimic [1997]"
+  },
+  "movie/496243": {
+    "reddit": "Gisaengchung AKA Parasite [2019]"
+  },
+  "movie/4985": {
+    "reddit": "The Longest Yard [1974]"
+  },
+  "movie/500": {
+    "reddit": "Reservoir Dogs [1992]"
+  },
+  "movie/500664": {
+    "reddit": "Upgrade [2018]"
+  },
+  "movie/501979": {
+    "reddit": "Bill & Ted Face the Music [2020]"
+  },
+  "movie/502356": {
+    "reddit": "The Super Mario Bros. Movie [2023]"
+  },
+  "movie/504608": {
+    "reddit": "Rocketman [2019]"
+  },
+  "movie/50619": {
+    "reddit": "The Twilight Saga: Breaking Dawn - Part 1 [2011]"
+  },
+  "movie/50620": {
+    "reddit": "The Twilight Saga: Breaking Dawn - Part 2 [2012]"
+  },
+  "movie/50687": {
+    "reddit": "Maniac Cop 3: Badge of Silence [1992]"
+  },
+  "movie/507086": {
+    "reddit": "Jurassic World: Dominion [2022]"
+  },
+  "movie/507241": {
+    "reddit": "The Killer's Game [2024]"
+  },
+  "movie/508": {
+    "reddit": "Love Actually [2003]"
+  },
+  "movie/508883": {
+    "reddit": "Kimitachi wa dô ikiru ka AKA The Boy and the Heron [2023]"
+  },
+  "movie/509": {
+    "reddit": "Notting Hill [1999]"
+  },
+  "movie/511987": {
+    "reddit": "Crawl [2019]"
+  },
+  "movie/5121": {
+    "reddit": "The Sugarland Express [1974]"
+  },
+  "movie/513310": {
+    "reddit": "Boss Level [2021]"
+  },
+  "movie/513324": {
+    "reddit": "Higher Power [2018]"
+  },
+  "movie/5137": {
+    "reddit": "Sky Captain and the World of Tomorrow [2004]"
+  },
+  "movie/51608": {
+    "reddit": "Ajeossi AKA The Man from Nowhere [2010]"
+  },
+  "movie/516729": {
+    "reddit": "Paddington in Peru [2024]"
+  },
+  "movie/519182": {
+    "reddit": "Despicable Me 4 [2024]"
+  },
+  "movie/520023": {
+    "reddit": "Bodies Bodies Bodies [2022]"
+  },
+  "movie/522016": {
+    "reddit": "The 355 [2022]"
+  },
+  "movie/522039": {
+    "reddit": "The Last Black Man in San Francisco [2019]"
+  },
+  "movie/522162": {
+    "reddit": "Midway [2019]"
+  },
+  "movie/522931": {
+    "reddit": "Hitman's Wife's Bodyguard [2021]"
+  },
+  "movie/522938": {
+    "reddit": "Rambo: Last Blood [2019]"
+  },
+  "movie/526896": {
+    "reddit": "Morbius [2022]"
+  },
+  "movie/529203": {
+    "reddit": "The Croods: A New Age AKA The Croods 2 [2020]"
+  },
+  "movie/52970": {
+    "reddit": "Iga ninpôchô AKA Ninja Wars AKA The Book of Iga Ninja Arts [1982]"
+  },
+  "movie/530385": {
+    "reddit": "Midsommar [2019]"
+  },
+  "movie/530915": {
+    "reddit": "1917 [2019]"
+  },
+  "movie/533514": {
+    "reddit": "Gekijouban Violet Evergarden AKA Violet Evergarden: The Movie [2020]"
+  },
+  "movie/533533": {
+    "reddit": "Tron: Ares [2025]"
+  },
+  "movie/533535": {
+    "reddit": "Deadpool & Wolverine [2024]"
+  },
+  "movie/533642": {
+    "reddit": "Child's Play [2019]"
+  },
+  "movie/535": {
+    "reddit": "Flashdance [1983]"
+  },
+  "movie/535167": {
+    "reddit": "Liu lang di qiu AKA The Wandering Earth [2019]"
+  },
+  "movie/535544": {
+    "reddit": "Downton Abbey [2019]"
+  },
+  "movie/53653": {
+    "reddit": "Gaam yuk fung wan AKA Prison on Fire [1987]"
+  },
+  "movie/541671": {
+    "reddit": "Ballerina [2025]"
+  },
+  "movie/542178": {
+    "reddit": "The French Dispatch [2021]"
+  },
+  "movie/54433": {
+    "reddit": "Gamera daikaijû kuchu kessen AKA Gamera: Guardian of the Universe [1995]"
+  },
+  "movie/545611": {
+    "reddit": "Everything Everywhere All at Once [2022]"
+  },
+  "movie/546554": {
+    "reddit": "Knives Out [2019]"
+  },
+  "movie/547151": {
+    "reddit": "Yogoreta eiyû AKA The Last Hero [1982]"
+  },
+  "movie/549": {
+    "reddit": "Basquiat [1996]"
+  },
+  "movie/55": {
+    "reddit": "Amores perros AKA Love's a Bitch [2000]"
+  },
+  "movie/5511": {
+    "kbps": 7954,
+    "report": "Disc Title:     BLU-RAY UHD\nDisc Size:      78,605,264,850 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00000.MPLS\nLength:                 1:45:17.500 (h:m:s.ms)\nSize:                   77,841,359,616 bytes\nTotal Bitrate:          98.57 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       83675 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     7954 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             French          1145 kbps       2.0 / 48 kHz /  1145 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 24-bit)\nDTS-HD Master Audio             French          1283 kbps       2.0 / 48 kHz /  1283 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 24-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           French          11.112 kbps                     \nPresentation Graphics           English         8.686 kbps",
+    "url": "https://hdencode.org/bdle-samourai-1967-2160p-fra-uhd-blu-ray-hevc-dts-hd-ma-2-0-taipak-73-2-gb/"
+  },
+  "movie/552524": {
+    "reddit": "Lilo & Stitch [2025]"
+  },
+  "movie/5549": {
+    "reddit": "RoboCop 2 [1990]"
+  },
+  "movie/555604": {
+    "reddit": "Guillermo del Toro's Pinocchio [2022]"
+  },
+  "movie/556574": {
+    "reddit": "Hamilton [2020]"
+  },
+  "movie/55721": {
+    "reddit": "Bridesmaids [2011]"
+  },
+  "movie/558449": {
+    "reddit": "Gladiator II [2024]"
+  },
+  "movie/559907": {
+    "reddit": "The Green Knight [2021]"
+  },
+  "movie/56251": {
+    "reddit": "Jian yu feng yun II: Tao fan AKA Prison on Fire II [1991]"
+  },
+  "movie/56292": {
+    "reddit": "Mission: Impossible - Ghost Protocol [2011]"
+  },
+  "movie/565": {
+    "reddit": "The Ring [2002]"
+  },
+  "movie/565770": {
+    "reddit": "Blue Beetle [2023]"
+  },
+  "movie/566466": {
+    "reddit": "Eiga yurukyan AKA Laid-Back Camp: The Movie [2022]"
+  },
+  "movie/567690": {
+    "kbps": 15020,
+    "reddit": "Dear Evan Hansen [2021]",
+    "report": "Disc Size:      94,895,955,168 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 2:17:23.068 (h:m:s.ms)\nSize:                   87,244,462,464 bytes\nTotal Bitrate:          84.67 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       59970 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     15020 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         3213 kbps       7.1 / 48 kHz /  2573 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   640 kbps / DN -28dB)\nDTS-HD Master Audio             English         1538 kbps       2.0 / 48 kHz /  1538 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 24-bit / DN -3dB)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         46.709 kbps",
+    "url": "https://hdencode.org/bddear-evan-hansen-2021-2160p-complete-uhd-bluray-guhzer-88-4-gb/"
+  },
+  "movie/5677": {
+    "kbps": 5275,
+    "report": "Disc Size:      55,519,582,921 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00000.MPLS\nLength:                 1:16:31.962 (h:m:s.ms)\nSize:                   41,514,897,984 bytes\nTotal Bitrate:          72.33 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       62996 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     5275 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby Digital Audio             English         448 kbps        5.1 / 48 kHz /   448 kbps / DN -31dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         26.859 kbps",
+    "url": "https://hdencode.org/bdtrancers-1984-2160p-complete-uhd-bluray-b0mbardiers-51-7-gb/"
+  },
+  "movie/568160": {
+    "reddit": "Tenki no ko AKA Weathering with You [2019]"
+  },
+  "movie/5683": {
+    "reddit": "Pee-wee's Big Adventure [1985]"
+  },
+  "movie/570503": {
+    "reddit": "Yuyeolui eumagaelbeom AKA Tune in for Love [2019]"
+  },
+  "movie/570670": {
+    "reddit": "The Invisible Man [2020]"
+  },
+  "movie/574060": {
+    "reddit": "Gunpowder Milkshake [2021]"
+  },
+  "movie/575264": {
+    "reddit": "Mission: Impossible - Dead Reckoning Part One [2023]"
+  },
+  "movie/575265": {
+    "reddit": "Mission: Impossible - The Final Reckoning [2025]"
+  },
+  "movie/576845": {
+    "reddit": "Last Night in Soho [2021]"
+  },
+  "movie/577": {
+    "reddit": "To Die For [1995]"
+  },
+  "movie/577242": {
+    "reddit": "Kaamelott - Premier volet AKA Kaamelott: First Installment [2021]"
+  },
+  "movie/578": {
+    "reddit": "Jaws [1975]"
+  },
+  "movie/581392": {
+    "reddit": "Train to Busan 2 AKA Train to Busan Presents: Peninsula [2020]"
+  },
+  "movie/581726": {
+    "reddit": "Infinite [2021]"
+  },
+  "movie/5876": {
+    "reddit": "The Mist [2007]"
+  },
+  "movie/59": {
+    "reddit": "A History of Violence [2005]"
+  },
+  "movie/590223": {
+    "reddit": "Monster Problems AKA Love and Monsters [2020]"
+  },
+  "movie/59480": {
+    "reddit": "Gamera 2: Region shurai AKA Gamera 2: Assault of the Legion [1996]"
+  },
+  "movie/595813": {
+    "reddit": "Barb and Star Go to Vista Del Mar [2021]"
+  },
+  "movie/597": {
+    "reddit": "Titanic [1997]"
+  },
+  "movie/597208": {
+    "reddit": "Nightmare Alley [2021]"
+  },
+  "movie/599": {
+    "reddit": "Sunset Blvd. AKA Sunset Boulevard [1950]"
+  },
+  "movie/59967": {
+    "reddit": "Looper [2012]"
+  },
+  "movie/600583": {
+    "reddit": "The Power of the Dog [2021]"
+  },
+  "movie/60159": {
+    "reddit": "Gamera 3: Iris kakusei AKA Gamera 3: Revenge of Iris [1999]"
+  },
+  "movie/60304": {
+    "reddit": "Hansel & Gretel: Witch Hunters [2013]"
+  },
+  "movie/603692": {
+    "reddit": "John Wick: Chapter 4 [2023]"
+  },
+  "movie/604079": {
+    "reddit": "The Long Walk [2025]"
+  },
+  "movie/604685": {
+    "reddit": "Den of Thieves 2: Pantera [2025]"
+  },
+  "movie/606": {
+    "reddit": "Out of Africa [1985]"
+  },
+  "movie/607844": {
+    "reddit": "Mogadisyu AKA Escape from Mogadishu [2021]"
+  },
+  "movie/6081": {
+    "reddit": "Revenge of the Pink Panther [1978]"
+  },
+  "movie/610150": {
+    "reddit": "Doragon bôru sûpâ: Sûpâ hîrô AKA Dragon Ball Super: Super Hero [2022]"
+  },
+  "movie/610253": {
+    "reddit": "Halloween Kills [2021]"
+  },
+  "movie/6106": {
+    "reddit": "Salvador [1986]"
+  },
+  "movie/611698": {
+    "reddit": "Ci sha xiao shuo jia AKA A Writer's Odyssey [2021]"
+  },
+  "movie/614930": {
+    "reddit": "Teenage Mutant Ninja Turtles: Mutant Mayhem [2023]"
+  },
+  "movie/615453": {
+    "reddit": "Ne Zha zhi mo tong jiang shi AKA Ne Zha [2019]"
+  },
+  "movie/615457": {
+    "reddit": "Nobody [2021]"
+  },
+  "movie/615777": {
+    "reddit": "Babylon [2022]"
+  },
+  "movie/616747": {
+    "reddit": "Haunted Mansion [2023]"
+  },
+  "movie/616820": {
+    "reddit": "Halloween Ends [2022]"
+  },
+  "movie/617126": {
+    "reddit": "The Fantastic Four: First Steps [2025]"
+  },
+  "movie/6173": {
+    "reddit": "Sur mes lèvres AKA Read My Lips [2001]"
+  },
+  "movie/618588": {
+    "reddit": "Arthur the King [2024]"
+  },
+  "movie/621": {
+    "reddit": "Grease [1978]"
+  },
+  "movie/6217": {
+    "reddit": "Cat People [1982]"
+  },
+  "movie/622": {
+    "reddit": "The Ninth Gate [1999]"
+  },
+  "movie/62213": {
+    "reddit": "Dark Shadows [2012]"
+  },
+  "movie/623511": {
+    "reddit": "Nordsjøen AKA The Burning Sea [2021]"
+  },
+  "movie/625568": {
+    "reddit": "Unhinged [2020]"
+  },
+  "movie/627290": {
+    "reddit": "Antebellum [2020]"
+  },
+  "movie/62759": {
+    "reddit": "Stille dage i Clichy AKA Quiet Days in Clichy [1970]"
+  },
+  "movie/6283": {
+    "reddit": "Mousehunt [1997]"
+  },
+  "movie/6312": {
+    "reddit": "Le pacte des loups AKA Brotherhood of the Wolf [2001]"
+  },
+  "movie/631842": {
+    "reddit": "Knock at the Cabin [2023]"
+  },
+  "movie/631843": {
+    "reddit": "Old [2021]"
+  },
+  "movie/632": {
+    "reddit": "Stalag 17 [1953]"
+  },
+  "movie/634": {
+    "reddit": "Bridget Jones's Diary [2001]"
+  },
+  "movie/634429": {
+    "reddit": "Shin Ultraman [2022]"
+  },
+  "movie/63510": {
+    "reddit": "Jo Jo Dancer, Your Life Is Calling [1986]"
+  },
+  "movie/635910": {
+    "reddit": "The Last Voyage of the Demeter [2023]"
+  },
+  "movie/638": {
+    "reddit": "Lost Highway [1997]"
+  },
+  "movie/639720": {
+    "reddit": "IF [2024]"
+  },
+  "movie/639933": {
+    "reddit": "The Northman [2022]"
+  },
+  "movie/640": {
+    "reddit": "Catch Me If You Can [2002]"
+  },
+  "movie/64015": {
+    "reddit": "Chau tin dik tung wa AKA An Autumn's Tale [1987]"
+  },
+  "movie/641": {
+    "reddit": "Requiem for a Dream [2000]"
+  },
+  "movie/643215": {
+    "reddit": "Astérix & Obélix: L'Empire du Milieu AKA Asterix & Obelix: The Middle Kingdom [2023]"
+  },
+  "movie/643586": {
+    "reddit": "Willy's Wonderland [2021]"
+  },
+  "movie/644495": {
+    "reddit": "House of Gucci [2021]"
+  },
+  "movie/645788": {
+    "reddit": "The Protégé AKA The Protege [2021]"
+  },
+  "movie/646385": {
+    "reddit": "Scream [2022]"
+  },
+  "movie/646389": {
+    "reddit": "Plane [2023]"
+  },
+  "movie/64690": {
+    "reddit": "Drive [2011]"
+  },
+  "movie/648579": {
+    "reddit": "The Unbearable Weight of Massive Talent [2022]"
+  },
+  "movie/653851": {
+    "kbps": 5449,
+    "report": "Disc Title:     Devotion\nDisc Size:      64,107,397,438 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00040.MPLS\nLength:                 2:19:01.499 (h:m:s.ms)\nSize:                   59,524,079,616 bytes\nTotal Bitrate:          57.09 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       43510 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     5449 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS:X Master Audio              English         3931 kbps       5.1 / 48 kHz /  3931 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         640 kbps        5.1 / 48 kHz /   640 kbps / DN -31dB\nDolby Digital Audio             Spanish         640 kbps        5.1 / 48 kHz /   640 kbps / DN -31dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         27.243 kbps                     \nPresentation Graphics           English         33.108 kbps                     \nPresentation Graphics           French          27.024 kbps                     \nPresentation Graphics           Spanish         26.552 kbps",
+    "url": "https://hdencode.org/bddevotion-2022-2160p-complete-uhd-bluray-douhd-59-7-gb/"
+  },
+  "movie/65649": {
+    "reddit": "Lo foo chut gang AKA Tiger on the Beat [1988]"
+  },
+  "movie/661539": {
+    "reddit": "A Complete Unknown [2024]"
+  },
+  "movie/661595": {
+    "reddit": "Yakuza Princess [2021]"
+  },
+  "movie/6620": {
+    "reddit": "Sabrina [1954]"
+  },
+  "movie/6623": {
+    "reddit": "The Peacemaker [1997]"
+  },
+  "movie/663": {
+    "reddit": "Saw IV [2007]"
+  },
+  "movie/663712": {
+    "kbps": 14034,
+    "report": "Disc Size:      87,345,082,760 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00000.MPLS\nLength:                 2:18:29.926 (h:m:s.ms)\nSize:                   80,686,117,056 bytes\nTotal Bitrate:          77.68 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       55956 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     14034 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby Digital Audio             English         224 kbps        2.0 / 48 kHz /   224 kbps / DN -27dB\nDTS-HD Master Audio             English         3650 kbps       5.1 / 48 kHz /  3650 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         224 kbps        2.0 / 48 kHz /   224 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         16.313 kbps",
+    "url": "https://hdencode.org/bdterrifier-2-2022-2160p-aus-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-cultfilms-81-3-gb/"
+  },
+  "movie/666277": {
+    "reddit": "Past Lives [2023]"
+  },
+  "movie/667538": {
+    "reddit": "Transformers: Rise of the Beasts [2023]"
+  },
+  "movie/6696": {
+    "reddit": "UFOria [1984]"
+  },
+  "movie/672582": {
+    "reddit": "The Deep House [2021]"
+  },
+  "movie/673309": {
+    "reddit": "American Underdog [2021]"
+  },
+  "movie/675353": {
+    "reddit": "Sonic the Hedgehog 2 [2022]"
+  },
+  "movie/676547": {
+    "reddit": "Prey for the Devil [2022]"
+  },
+  "movie/68": {
+    "reddit": "Brazil [1985]"
+  },
+  "movie/680": {
+    "reddit": "Pulp Fiction [1994]"
+  },
+  "movie/693": {
+    "reddit": "Meet the Fockers [2004]"
+  },
+  "movie/6950": {
+    "reddit": "Outbreak [1995]"
+  },
+  "movie/6957": {
+    "reddit": "The 40-Year-Old Virgin [2005]"
+  },
+  "movie/695721": {
+    "reddit": "The Hunger Games: The Ballad of Songbirds & Snakes [2023]"
+  },
+  "movie/696393": {
+    "reddit": "Cold Storage [2026]"
+  },
+  "movie/6977": {
+    "reddit": "No Country for Old Men [2007]"
+  },
+  "movie/69846": {
+    "reddit": "Kimi yo fundo no kawa wo watare AKA Manhunt [1976]"
+  },
+  "movie/698687": {
+    "reddit": "Transformers One [2024]"
+  },
+  "movie/70160": {
+    "reddit": "The Hunger Games [2012]"
+  },
+  "movie/704": {
+    "reddit": "A Hard Day's Night [1964]"
+  },
+  "movie/713": {
+    "reddit": "The Piano [1993]"
+  },
+  "movie/717728": {
+    "reddit": "Jeepers Creepers: Reborn [2022]"
+  },
+  "movie/7191": {
+    "reddit": "Cloverfield [2008]"
+  },
+  "movie/72105": {
+    "reddit": "Ted [2012]"
+  },
+  "movie/72190": {
+    "reddit": "World War Z [2013]"
+  },
+  "movie/7220": {
+    "reddit": "The Punisher [2004]"
+  },
+  "movie/72309": {
+    "reddit": "Marquis de Sade: Justine [1969]"
+  },
+  "movie/72559": {
+    "reddit": "G.I. Joe: Retaliation [2013]"
+  },
+  "movie/7291": {
+    "reddit": "36 Quai des Orfèvres AKA 36th Precinct AKA Department 36 [2004]"
+  },
+  "movie/739405": {
+    "reddit": "Operation Fortune: Ruse de Guerre [2023]"
+  },
+  "movie/73990": {
+    "reddit": "Sengoku jieitai AKA G.I. Samurai AKA Time Slip [1979]"
+  },
+  "movie/74": {
+    "reddit": "War of the Worlds [2005]"
+  },
+  "movie/744": {
+    "reddit": "Top Gun [1986]"
+  },
+  "movie/7446": {
+    "reddit": "Tropic Thunder [2008]"
+  },
+  "movie/746": {
+    "reddit": "The Last Emperor [1987]"
+  },
+  "movie/746036": {
+    "reddit": "The Fall Guy [2024]"
+  },
+  "movie/747": {
+    "reddit": "Shaun of the Dead [2004]"
+  },
+  "movie/7485": {
+    "reddit": "Shooter [2007]"
+  },
+  "movie/752623": {
+    "reddit": "The Lost City [2022]"
+  },
+  "movie/754": {
+    "reddit": "Face/Off [1997]"
+  },
+  "movie/7555": {
+    "reddit": "Rambo [2008]"
+  },
+  "movie/75656": {
+    "reddit": "Now You See Me [2013]"
+  },
+  "movie/75780": {
+    "reddit": "Jack Reacher [2012]"
+  },
+  "movie/758009": {
+    "reddit": "Shotgun Wedding [2022]"
+  },
+  "movie/760104": {
+    "reddit": "X [2022]"
+  },
+  "movie/760329": {
+    "reddit": "The Smashing Machine [2025]"
+  },
+  "movie/76163": {
+    "reddit": "The Expendables 2 [2012]"
+  },
+  "movie/762430": {
+    "reddit": "Retribution [2023]"
+  },
+  "movie/762441": {
+    "reddit": "A Quiet Place: Day One [2024]"
+  },
+  "movie/762509": {
+    "reddit": "Mufasa: The Lion King [2024]"
+  },
+  "movie/763285": {
+    "reddit": "Ambulance [2022]"
+  },
+  "movie/764": {
+    "reddit": "The Evil Dead [1981]"
+  },
+  "movie/765": {
+    "reddit": "Evil Dead II AKA Evil Dead 2: Dead by Dawn [1987]"
+  },
+  "movie/766": {
+    "reddit": "Army of Darkness [1992]"
+  },
+  "movie/76600": {
+    "reddit": "Avatar: The Way of Water [2022]"
+  },
+  "movie/77016": {
+    "reddit": "End of Watch [2012]"
+  },
+  "movie/77174": {
+    "reddit": "ParaNorman [2012]"
+  },
+  "movie/7737": {
+    "reddit": "Resident Evil: Extinction [2007]"
+  },
+  "movie/776305": {
+    "reddit": "Ryu to sobakasu no hime AKA Belle: The Dragon and the Freckled Princess [2021]"
+  },
+  "movie/779816": {
+    "reddit": "White Bird [2023]"
+  },
+  "movie/780609": {
+    "reddit": "Men [2022]"
+  },
+  "movie/78166": {
+    "kbps": 11341,
+    "reddit": "Tit gaap mou dik maa lei aa AKA I Love Maria AKA Roboforce [1988]",
+    "report": "Disc Title:     I Love Maria\nDisc Size:      70,317,012,807 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00003.MPLS\nLength:                 1:40:18.345 (h:m:s.ms)\nSize:                   70,037,030,784 bytes\nTotal Bitrate:          93.10 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       72330 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     11341 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             Chinese         1581 kbps       2.0 / 48 kHz /  1581 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1574 kbps       2.0 / 48 kHz /  1574 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1563 kbps       2.0 / 48 kHz /  1563 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         21.390 kbps                     \nPresentation Graphics           English         24.973 kbps                     \nPresentation Graphics           English         3.933 kbps                      \nPresentation Graphics           English         0.141 kbps",
+    "url": "https://hdencode.org/bdi-love-maria-1988-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-65-5-gb/"
+  },
+  "movie/783675": {
+    "reddit": "The First Slam Dunk [2022]"
+  },
+  "movie/785084": {
+    "reddit": "The Whale [2022]"
+  },
+  "movie/786": {
+    "reddit": "Almost Famous [2000]"
+  },
+  "movie/790": {
+    "reddit": "The Fog [1980]"
+  },
+  "movie/791177": {
+    "base_mbps": "72.00",
+    "date": "2024-11-26",
+    "disc": "https://www.blu-ray.com/movies/Bones-and-All-4K-Blu-ray/369927/",
+    "kbps": 7120,
+    "report": "Disc Title:     Bones and All\nDisc Size:      94,233,862,092 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 2:10:44.962 (h:m:s.ms)\nSize:                   93,553,838,976 bytes\nTotal Bitrate:          95.40 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       71997 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     7120 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         4846 kbps       7.1 / 48 kHz /  4206 kbps / 24-bit (AC3 Embedded: 5.1 / 48 kHz /   640 kbps / DN -27dB)\nDTS-HD Master Audio             English         3707 kbps       5.1 / 48 kHz /  3707 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2022 kbps       2.0 / 48 kHz /  2022 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         30.958 kbps",
+    "url": "https://hdencode.org/bdbones-and-all-2022-2160p-complete-uhd-bluray-b0mbardiers-87-8-gb/"
+  },
+  "movie/792": {
+    "reddit": "Platoon [1986]"
+  },
+  "movie/796185": {
+    "reddit": "Les trois mousquetaires: D'Artagnan AKA The Three Musketeers: D'Artagnan [2023]"
+  },
+  "movie/7978": {
+    "reddit": "The Wolfman [2010]"
+  },
+  "movie/798286": {
+    "reddit": "Beau Is Afraid [2023]"
+  },
+  "movie/798645": {
+    "reddit": "The Running Man [2025]"
+  },
+  "movie/799766": {
+    "reddit": "Better Man [2024]"
+  },
+  "movie/802219": {
+    "reddit": "Bob Marley: One Love [2024]"
+  },
+  "movie/80339": {
+    "kbps": 11837,
+    "report": "Disc Title:     2+5_MissioneHydra\nDisc Size:      59,456,040,920 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00006.MPLS\nLength:                 1:31:05.791 (h:m:s.ms)\nSize:                   59,266,939,968 bytes\nTotal Bitrate:          86.75 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       69400 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     11837 kbps          1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             Italian         1586 kbps       2.0 / 48 kHz /  1586 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)",
+    "url": "https://hdencode.org/bd25-missione-hydra-1966-2160p-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-2-0-55-4-gb/"
+  },
+  "movie/804": {
+    "reddit": "Roman Holiday [1953]"
+  },
+  "movie/804095": {
+    "reddit": "The Fabelmans [2022]"
+  },
+  "movie/804150": {
+    "reddit": "Cocaine Bear [2023]"
+  },
+  "movie/804370": {
+    "reddit": "Arco [2025]"
+  },
+  "movie/805": {
+    "reddit": "Rosemary's Baby [1968]"
+  },
+  "movie/8051": {
+    "reddit": "Punch-Drunk Love [2002]"
+  },
+  "movie/807172": {
+    "reddit": "The Exorcist: Believer [2023]"
+  },
+  "movie/8072": {
+    "reddit": "Alphaville, une étrange aventure de Lemmy Caution AKA Alphaville, A Strange Adventure of Lemmy Caution [1965]"
+  },
+  "movie/8080": {
+    "reddit": "Suspect Zero [2004]"
+  },
+  "movie/81128": {
+    "reddit": "Tian ruo you qing AKA A Moment of Romance [1990]"
+  },
+  "movie/811596": {
+    "reddit": "Notre-Dame brûle AKA Notre Dame on Fire [2022]"
+  },
+  "movie/813": {
+    "reddit": "Airplane! [1980]"
+  },
+  "movie/813477": {
+    "reddit": "Shin Kamen Raidâ AKA Shin Kamen Rider [2023]"
+  },
+  "movie/8195": {
+    "reddit": "Ronin [1998]"
+  },
+  "movie/819876": {
+    "reddit": "Crimes of the Future [2022]"
+  },
+  "movie/820": {
+    "reddit": "JFK [1991]"
+  },
+  "movie/8202": {
+    "reddit": "Æon Flux AKA Aeon Flux [2005]"
+  },
+  "movie/820446": {
+    "reddit": "Downton Abbey: A New Era [2022]"
+  },
+  "movie/822119": {
+    "reddit": "Captain America: Brave New World [2025]"
+  },
+  "movie/823951": {
+    "reddit": "Novembre AKA November [2022]"
+  },
+  "movie/82525": {
+    "reddit": "Savages [2012]"
+  },
+  "movie/82654": {
+    "reddit": "Warm Bodies [2013]"
+  },
+  "movie/829": {
+    "reddit": "Chinatown [1974]"
+  },
+  "movie/829410": {
+    "reddit": "Sick [2022]"
+  },
+  "movie/8321": {
+    "reddit": "In Bruges [2008]"
+  },
+  "movie/8333": {
+    "reddit": "The Taking of Pelham One Two Three [1974]"
+  },
+  "movie/8337": {
+    "reddit": "They Live [1988]"
+  },
+  "movie/8348": {
+    "reddit": "Thunderbolt and Lightfoot [1974]"
+  },
+  "movie/83533": {
+    "reddit": "Avatar: Fire and Ash [2025]"
+  },
+  "movie/83542": {
+    "reddit": "Cloud Atlas [2012]"
+  },
+  "movie/83666": {
+    "reddit": "Moonrise Kingdom [2012]"
+  },
+  "movie/837": {
+    "kbps": 9419,
+    "report": "Disc Title:     VIDEODROME\nDisc Size:      63,593,120,545 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00003.MPLS\nLength:                 1:28:52.827 (h:m:s.ms)\nSize:                   62,156,525,376 bytes\nTotal Bitrate:          93.24 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76999 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     9419 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nLPCM Audio                      English         1152 kbps       1.0 / 48 kHz /  1152 kbps / 24-bit\nDolby Digital Audio             English         192 kbps        1.0 / 48 kHz /   192 kbps / DN -31dB\nDolby Digital Audio             English         192 kbps        1.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         31.761 kbps",
+    "url": "https://hdencode.org/bdvideodrome-1983-2160p-usa-uhd-blu-ray-hevc-lpcm-1-0-taipak-59-2-gb/"
+  },
+  "movie/8373": {
+    "reddit": "Transformers: Revenge of the Fallen [2009]"
+  },
+  "movie/839": {
+    "reddit": "Duel [1971]"
+  },
+  "movie/840326": {
+    "reddit": "Sisu [2022]"
+  },
+  "movie/840430": {
+    "reddit": "The Holdovers [2023]"
+  },
+  "movie/8408": {
+    "reddit": "Day of the Dead [1985]"
+  },
+  "movie/8413": {
+    "reddit": "Event Horizon [1997]"
+  },
+  "movie/842675": {
+    "reddit": "Liu lang di qiu 2 AKA The Wandering Earth II [2023]"
+  },
+  "movie/8438": {
+    "reddit": "Murder in the First [1995]"
+  },
+  "movie/845111": {
+    "reddit": "Les Trois Mousquetaires: Milady AKA The Three Musketeers - Part II: Milady [2023]"
+  },
+  "movie/847": {
+    "reddit": "Willow [1988]"
+  },
+  "movie/848": {
+    "reddit": "Dragonslayer [1981]"
+  },
+  "movie/85": {
+    "reddit": "Raiders of the Lost Ark [1981]"
+  },
+  "movie/850165": {
+    "reddit": "The Iron Claw [2023]"
+  },
+  "movie/8512": {
+    "reddit": "Devil in a Blue Dress [1995]"
+  },
+  "movie/857": {
+    "reddit": "Saving Private Ryan [1998]"
+  },
+  "movie/858024": {
+    "reddit": "Hamnet [2025]"
+  },
+  "movie/859235": {
+    "reddit": "Coup de chance [2023]"
+  },
+  "movie/860": {
+    "base_mbps": "70.00",
+    "date": "2022-12-20",
+    "disc": "https://www.blu-ray.com/movies/WarGames-4K-Blu-ray/320752/",
+    "kbps": 18040,
+    "report": "Disc Title:     WarGames\nDisc Size:      84,516,698,184 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:52:42.500 (h:m:s.ms)\nSize:                   83,637,123,072 bytes\nTotal Bitrate:          98.94 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       69999 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     18040 kbps          1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         3948 kbps       5.1 / 48 kHz /  3948 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2018 kbps       2.0 / 48 kHz /  2018 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -29dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         41.085 kbps",
+    "url": "https://hdencode.org/bdwargames-1983-2160p-uhd-blu-ray-hevc-dts-hd-ma-5-1-78-7-gb/"
+  },
+  "movie/861": {
+    "reddit": "Total Recall [1990]"
+  },
+  "movie/8619": {
+    "reddit": "Master and Commander: The Far Side of the World [2003]"
+  },
+  "movie/8649": {
+    "reddit": "Bringing Out the Dead [1999]"
+  },
+  "movie/865": {
+    "reddit": "The Running Man [1987]"
+  },
+  "movie/8656": {
+    "reddit": "Deep Impact [1998]"
+  },
+  "movie/866398": {
+    "reddit": "The Beekeeper [2024]"
+  },
+  "movie/8665": {
+    "reddit": "K-19: The Widowmaker [2002]"
+  },
+  "movie/8688": {
+    "reddit": "Snake Eyes [1998]"
+  },
+  "movie/8699": {
+    "reddit": "Anchorman: The Legend of Ron Burgundy [2004]"
+  },
+  "movie/87": {
+    "reddit": "Indiana Jones and the Temple of Doom [1984]"
+  },
+  "movie/87101": {
+    "reddit": "Terminator Genisys [2015]"
+  },
+  "movie/872177": {
+    "kbps": 9818,
+    "report": "Disc Title:     Maximum Security\nDisc Size:      61,816,108,051 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00001.MPLS\nLength:                 1:46:50.153 (h:m:s.ms)\nSize:                   60,243,009,792 bytes\nTotal Bitrate:          75.18 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       57874 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     9818 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             German          1863 kbps       5.1 / 48 kHz /  1863 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1899 kbps       5.1 / 48 kHz /  1899 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           German          44.170 kbps                     \nPresentation Graphics           German          1.130 kbps",
+    "url": "https://hdencode.org/bdcorrective-measures-2022-2160p-complete-uhd-bluray-surcode-57-6-gb/"
+  },
+  "movie/87362": {
+    "reddit": "La polizia incrimina la legge assolve AKA High Crime AKA The Marseilles Connection [1973]"
+  },
+  "movie/8738": {
+    "reddit": "The Final Countdown [1980]"
+  },
+  "movie/87421": {
+    "reddit": "Riddick [2013]"
+  },
+  "movie/87503": {
+    "reddit": "De Sade 70 AKA Eugenie... the Story of Her Journey Into Perversion [1970]"
+  },
+  "movie/8764": {
+    "reddit": "Top Secret! [1984]"
+  },
+  "movie/88": {
+    "reddit": "Dirty Dancing [1987]"
+  },
+  "movie/882059": {
+    "kbps": 11035,
+    "report": "Disc Title:     Boy_Kills_World_UHD100\nDisc Size:      95,425,329,698 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00005.MPLS\nLength:                 1:50:38.541 (h:m:s.ms)\nSize:                   70,980,183,744 bytes\nTotal Bitrate:          85.54 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       62176 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     11035 kbps          1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             Italian         4132 kbps       5.1 / 48 kHz /  4132 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         4056 kbps       5.1 / 48 kHz /  4056 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           Italian         21.732 kbps                     \nPresentation Graphics           Italian         0.428 kbps",
+    "url": "https://hdencode.org/bdboy-kills-world-2023-2160p-multi-complete-uhd-bluray-akenaton-88-9-gb/"
+  },
+  "movie/882598": {
+    "reddit": "Smile [2022]"
+  },
+  "movie/8831": {
+    "reddit": "Timecop [1994]"
+  },
+  "movie/8839": {
+    "reddit": "Casper [1995]"
+  },
+  "movie/8840": {
+    "reddit": "Dragonheart [1996]"
+  },
+  "movie/8852": {
+    "reddit": "Prince of Darkness [1987]"
+  },
+  "movie/8871": {
+    "reddit": "How the Grinch Stole Christmas [2000]"
+  },
+  "movie/8872": {
+    "reddit": "Wayne's World [1992]"
+  },
+  "movie/8873": {
+    "reddit": "Wayne's World 2 [1993]"
+  },
+  "movie/888": {
+    "reddit": "The Flintstones [1994]"
+  },
+  "movie/89": {
+    "reddit": "Indiana Jones and the Last Crusade [1989]"
+  },
+  "movie/8909": {
+    "reddit": "Wanted [2008]"
+  },
+  "movie/8913": {
+    "reddit": "Pet Sematary [1989]"
+  },
+  "movie/891699": {
+    "reddit": "Silent Night [2023]"
+  },
+  "movie/892": {
+    "reddit": "Delicatessen [1991]"
+  },
+  "movie/8966": {
+    "reddit": "Twilight [2008]"
+  },
+  "movie/8974": {
+    "reddit": "The War of the Worlds [1953]"
+  },
+  "movie/8989": {
+    "reddit": "Harry and the Hendersons [1987]"
+  },
+  "movie/90": {
+    "reddit": "Beverly Hills Cop [1984]"
+  },
+  "movie/900667": {
+    "kbps": 9934,
+    "report": "Disc Size:      59,395,174,288 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00001.MPLS\nLength:                 1:55:07.025 (h:m:s.ms)\nSize:                   58,507,481,088 bytes\nTotal Bitrate:          67.77 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       45584 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     9934 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        Japanese        5768 kbps       7.1 / 48 kHz /  5128 kbps / 24-bit (AC3 Embedded: 5.1 / 48 kHz /   640 kbps / DN -31dB)\nLPCM Audio                      Japanese        2304 kbps       2.0 / 48 kHz /  2304 kbps / 24-bit\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           Japanese        122.121 kbps",
+    "url": "https://hdencode.org/bdone-piece-film-red-2022-2160p-jpn-uhd-blu-ray-dv-hdr10-hevc-truehd-7-1-atmos-55-3-gb/"
+  },
+  "movie/9013": {
+    "reddit": "Midnight Run [1988]"
+  },
+  "movie/901362": {
+    "kbps": 6934,
+    "report": "Disc Title:     Trolls Band Together\nDisc Size:      96,444,038,506 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00040.MPLS\nLength:                 1:31:29.483 (h:m:s.ms)\nSize:                   49,757,454,336 bytes\nTotal Bitrate:          72.51 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       56257 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     6934 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         3301 kbps       7.1 / 48 kHz /  2853 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   448 kbps / DN -27dB)\nDolby Digital Plus Audio        Spanish         768 kbps        7.1 / 48 kHz /   768 kbps / DN -27dB (AC3 Embedded: 5.1-EX / 48 kHz /   448 kbps / DN -27dB)\nDolby Digital Audio             French          640 kbps        5.1 / 48 kHz /   640 kbps / DN -27dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         67.144 kbps                     \nPresentation Graphics           Spanish         54.495 kbps                     \nPresentation Graphics           French          71.921 kbps                     \nPresentation Graphics           Spanish         0.989 kbps                      \nPresentation Graphics           French          2.016 kbps",
+    "url": "https://hdencode.org/bdtrolls-band-together-2023-2in1-2160p-uhd-blu-ray-dovi-hdr10-hevc-truehd-atmos-7-1-junglist-89-8-gb/"
+  },
+  "movie/9040": {
+    "reddit": "Serpico [1973]"
+  },
+  "movie/9091": {
+    "reddit": "Sudden Death [1995]"
+  },
+  "movie/91314": {
+    "reddit": "Transformers: Age of Extinction [2014]"
+  },
+  "movie/921": {
+    "reddit": "Cinderella Man [2005]"
+  },
+  "movie/923667": {
+    "reddit": "Jiu Long cheng zhai · Wei cheng AKA Twilight of the Warriors: Walled In [2024]"
+  },
+  "movie/924": {
+    "reddit": "Dawn of the Dead [2004]"
+  },
+  "movie/926": {
+    "reddit": "Galaxy Quest [1999]"
+  },
+  "movie/9276": {
+    "reddit": "The Faculty [1998]"
+  },
+  "movie/928344": {
+    "reddit": "Weird: The Al Yankovic Story [2022]"
+  },
+  "movie/9285": {
+    "reddit": "Road Trip [2000]"
+  },
+  "movie/929590": {
+    "reddit": "Civil War [2024]"
+  },
+  "movie/9303": {
+    "reddit": "Bound [1996]"
+  },
+  "movie/931102": {
+    "reddit": "Longma jingshen AKA Ride On [2023]"
+  },
+  "movie/9312": {
+    "reddit": "Mortal Kombat [1995]"
+  },
+  "movie/9313": {
+    "reddit": "The Man in the Iron Mask [1998]"
+  },
+  "movie/9323": {
+    "reddit": "Kôkaku kidôtai AKA Ghost in the Shell [1995]"
+  },
+  "movie/9331": {
+    "reddit": "Clear and Present Danger [1994]"
+  },
+  "movie/933260": {
+    "reddit": "The Substance [2024]"
+  },
+  "movie/9341": {
+    "reddit": "The Core [2003]"
+  },
+  "movie/934433": {
+    "reddit": "Scream VI [2023]"
+  },
+  "movie/93456": {
+    "reddit": "Despicable Me 2 [2013]"
+  },
+  "movie/9346": {
+    "reddit": "Risky Business [1983]"
+  },
+  "movie/9348": {
+    "reddit": "Species [1995]"
+  },
+  "movie/9349": {
+    "reddit": "Universal Soldier [1992]"
+  },
+  "movie/9353": {
+    "reddit": "Nacho Libre [2006]"
+  },
+  "movie/936": {
+    "reddit": "The Pink Panther [1963]"
+  },
+  "movie/936075": {
+    "reddit": "Michael [2026]"
+  },
+  "movie/9374": {
+    "reddit": "Death Becomes Her [1992]"
+  },
+  "movie/9377": {
+    "reddit": "Ferris Bueller's Day Off [1986]"
+  },
+  "movie/9392": {
+    "reddit": "The Descent [2005]"
+  },
+  "movie/939243": {
+    "reddit": "Sonic the Hedgehog 3 [2024]"
+  },
+  "movie/940551": {
+    "reddit": "Migration [2023]"
+  },
+  "movie/940721": {
+    "reddit": "Gojira -1.0 AKA Godzilla Minus One [2023]"
+  },
+  "movie/9428": {
+    "reddit": "The Royal Tenenbaums [2001]"
+  },
+  "movie/943134": {
+    "reddit": "Le règne animal AKA The Animal Kingdom [2023]"
+  },
+  "movie/9447": {
+    "reddit": "Babe: Pig in the City [1998]"
+  },
+  "movie/9451": {
+    "reddit": "Election [1999]"
+  },
+  "movie/9453": {
+    "reddit": "Caligula [1979]"
+  },
+  "movie/945961": {
+    "reddit": "Alien: Romulus [2024]"
+  },
+  "movie/9473": {
+    "reddit": "South Park: Bigger Longer & Uncut [1999]"
+  },
+  "movie/948": {
+    "reddit": "Halloween [1978]"
+  },
+  "movie/9481": {
+    "reddit": "The Bone Collector [1999]"
+  },
+  "movie/948549": {
+    "reddit": "Love Lies Bleeding [2024]"
+  },
+  "movie/9495": {
+    "reddit": "The Crow [1994]"
+  },
+  "movie/9516": {
+    "reddit": "Menace II Society [1993]"
+  },
+  "movie/953": {
+    "reddit": "Madagascar [2005]"
+  },
+  "movie/9533": {
+    "reddit": "Red Dragon [2002]"
+  },
+  "movie/954": {
+    "reddit": "Mission: Impossible [1996]"
+  },
+  "movie/955": {
+    "reddit": "Mission: Impossible II [2000]"
+  },
+  "movie/9556": {
+    "reddit": "Darkman [1990]"
+  },
+  "movie/956": {
+    "reddit": "Mission: Impossible III [2006]"
+  },
+  "movie/957": {
+    "reddit": "Spaceballs [1987]"
+  },
+  "movie/9571": {
+    "reddit": "Dazed and Confused [1993]"
+  },
+  "movie/957452": {
+    "reddit": "The Crow [2024]"
+  },
+  "movie/958006": {
+    "reddit": "The Kill Room [2023]"
+  },
+  "movie/9587": {
+    "reddit": "Little Women [1994]"
+  },
+  "movie/9588": {
+    "reddit": "Quigley Down Under [1990]"
+  },
+  "movie/959604": {
+    "reddit": "L'Amour ouf AKA Beating Hearts [2024]"
+  },
+  "movie/9598": {
+    "reddit": "Babe [1995]"
+  },
+  "movie/96": {
+    "reddit": "Beverly Hills Cop II [1987]"
+  },
+  "movie/9602": {
+    "reddit": "Coming to America [1988]"
+  },
+  "movie/9603": {
+    "reddit": "Clueless [1995]"
+  },
+  "movie/9604": {
+    "reddit": "Red Heat [1988]"
+  },
+  "movie/9612": {
+    "base_mbps": "74.93",
+    "date": "2025-08-19",
+    "disc": "https://www.blu-ray.com/movies/Coneheads-4K-Blu-ray/377432/",
+    "kbps": 18040,
+    "report": "Disc Title:     Coneheads\nDisc Size:      67,867,685,016 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 1:26:49.204 (h:m:s.ms)\nSize:                   66,217,924,608 bytes\nTotal Bitrate:          101.69 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       74928 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     18040 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         2083 kbps       5.1 / 48 kHz /  2083 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1566 kbps       2.0 / 48 kHz /  1566 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         47.412 kbps",
+    "url": "https://hdencode.org/bdconeheads-1993-2160p-complete-uhd-bluray-b0mbardiers-63-2-gb/"
+  },
+  "movie/9614": {
+    "reddit": "Happy Gilmore [1996]"
+  },
+  "movie/9619": {
+    "reddit": "Dante's Peak [1997]"
+  },
+  "movie/9626": {
+    "reddit": "Red Sonja [1985]"
+  },
+  "movie/9647": {
+    "reddit": "Scrooged [1988]"
+  },
+  "movie/9654": {
+    "reddit": "The Italian Job [2003]"
+  },
+  "movie/9659": {
+    "reddit": "Mad Max [1979]"
+  },
+  "movie/966": {
+    "reddit": "The Magnificent Seven [1960]"
+  },
+  "movie/9665": {
+    "reddit": "Glory [1989]"
+  },
+  "movie/96721": {
+    "reddit": "Rush [2013]"
+  },
+  "movie/967941": {
+    "reddit": "Wicked: For Good [2025]"
+  },
+  "movie/9680": {
+    "reddit": "Uncle Sam [1996]"
+  },
+  "movie/97": {
+    "reddit": "TRON [1982]"
+  },
+  "movie/97020": {
+    "reddit": "RoboCop [2014]"
+  },
+  "movie/9707": {
+    "reddit": "Bubba Ho-tep [2002]"
+  },
+  "movie/9725": {
+    "reddit": "Friday the 13th Part 2 [1981]"
+  },
+  "movie/974950": {
+    "reddit": "Emilia Pérez [2024]"
+  },
+  "movie/975": {
+    "kbps": 4091,
+    "report": "Disc Title:     Paths of Glory\nDisc Size:      60,334,537,937 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00001.MPLS\nLength:                 1:27:18.708 (h:m:s.ms)\nSize:                   57,850,639,104 bytes\nTotal Bitrate:          88.34 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76488 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     4091 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1921 kbps       2.0 / 48 kHz /  1921 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1559 kbps       2.0 / 48 kHz /  1559 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         48.775 kbps",
+    "url": "https://hdencode.org/bdpaths-of-glory-1957-2160p-complete-uhd-bluray-b0mbardiers-56-2-gb/"
+  },
+  "movie/9768": {
+    "reddit": "Cry-Baby [1990]"
+  },
+  "movie/976893": {
+    "reddit": "Perfect Days [2023]"
+  },
+  "movie/9799": {
+    "reddit": "The Fast and the Furious [2001]"
+  },
+  "movie/98": {
+    "reddit": "Gladiator [2000]"
+  },
+  "movie/982": {
+    "reddit": "The Manchurian Candidate [1962]"
+  },
+  "movie/9823": {
+    "reddit": "Mortal Kombat: Annihilation [1997]"
+  },
+  "movie/9824": {
+    "reddit": "Mystery Men [1999]"
+  },
+  "movie/9826": {
+    "reddit": "The Phantom [1996]"
+  },
+  "movie/9827": {
+    "reddit": "Phantoms [1998]"
+  },
+  "movie/9846": {
+    "reddit": "To Live and Die in L.A. [1985]"
+  },
+  "movie/98566": {
+    "reddit": "Teenage Mutant Ninja Turtles [2014]"
+  },
+  "movie/986056": {
+    "reddit": "Thunderbolts* [2025]"
+  },
+  "movie/986097": {
+    "reddit": "Him [2025]"
+  },
+  "movie/9869": {
+    "reddit": "Patriot Games [1992]"
+  },
+  "movie/9871": {
+    "reddit": "Ginger Snaps [2000]"
+  },
+  "movie/994108": {
+    "reddit": "All of Us Strangers [2023]"
+  },
+  "movie/9942": {
+    "reddit": "Major League [1989]"
+  },
+  "movie/9945": {
+    "reddit": "Vampires [1998]"
+  },
+  "movie/9946": {
+    "reddit": "End of Days [1999]"
+  },
+  "movie/996": {
+    "reddit": "Double Indemnity [1944]"
+  },
+  "movie/9967": {
+    "reddit": "Uncommon Valor [1983]"
+  },
+  "movie/9972": {
+    "reddit": "Lock Up [1989]"
+  },
+  "movie/998846": {
+    "reddit": "Back to Black [2024]"
+  }
+}
