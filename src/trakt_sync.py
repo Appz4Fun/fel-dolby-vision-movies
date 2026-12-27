@@ -198,6 +198,7 @@ def fetch_list_imdb_ids(
     movie_ids: _MovieIds | None = None,
 ) -> set[str]:
     headers = _auth_headers(access_token, client_id)
+    headers["Cache-Control"] = "no-cache"
     path = f"/users/{user}/lists/{slug}/items/movies"
     imdb_ids: set[str] = set()
     for page in range(1, MAX_LIST_FETCH_PAGES + 1):
@@ -501,7 +502,9 @@ def _verify_part(part: _Part, api: _ListAPI, *, after_removals: bool) -> None:
     if after_removals:
         expected.difference_update(part.removals)
     observed = fetch_list_imdb_ids(slug=part.slug, **api)
-    for delay in (3, 12, 45):
+    # Part 2 has returned the old membership for over a minute after
+    # successful additions. Allow five minutes total without replaying POST.
+    for delay in (3, 12, 45, 90, 150):
         if observed == expected:
             return
         time.sleep(delay)
