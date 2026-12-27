@@ -384,8 +384,8 @@
     "imdb_id": "tt18259538",
     "poster_path": "data/posters/980431.jpg",
     "release_url": "https://www.themoviedb.org/movie/980431",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Avatar-Aang-The-Last-Airbender-4K-Blu-ray/423709/",
+    "bluray_release_date": "2026-11-02",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -559,7 +559,7 @@
     "poster_path": "data/posters/1413976.jpg",
     "release_url": "https://www.themoviedb.org/movie/1413976",
     "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_release_date": "2026-10-15",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -822,8 +822,8 @@
     "imdb_id": "tt30825738",
     "poster_path": "data/posters/1228710.jpg",
     "release_url": "https://www.themoviedb.org/movie/1228710",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Star-Wars-The-Mandalorian-and-Grogu-4K-Blu-ray/417203/",
+    "bluray_release_date": "2026-09-28",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -2047,7 +2047,7 @@
     "poster_path": "data/posters/1253000.jpg",
     "release_url": "https://www.themoviedb.org/movie/1253000",
     "bluray_url": "https://www.blu-ray.com/movies/Deathstalker-4K-Blu-ray/409698/",
-    "bluray_release_date": "",
+    "bluray_release_date": "2026-06-30",
     "hdr_formats": [
       "Dolby Vision"
     ],
@@ -5766,8 +5766,8 @@
     "imdb_id": "tt3758542",
     "poster_path": "data/posters/365620.jpg",
     "release_url": "https://www.themoviedb.org/movie/365620",
-    "bluray_url": "https://www.blu-ray.com/movies/Ferrari-4K-Blu-ray/352764/",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Ferrari-4K-Blu-ray/353440/",
+    "bluray_release_date": "2024-03-21",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -14866,8 +14866,8 @@
     "imdb_id": "tt3829920",
     "poster_path": "data/posters/395991.jpg",
     "release_url": "https://www.themoviedb.org/movie/395991",
-    "bluray_url": "https://www.blu-ray.com/movies/Only-the-Brave-4K-Blu-ray/191398/",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Only-the-Brave-4K-Blu-ray/204658/",
+    "bluray_release_date": "2018-10-11",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -21818,7 +21818,7 @@
     "poster_path": "data/posters/15588.jpg",
     "release_url": "https://www.themoviedb.org/movie/15588",
     "bluray_url": "https://www.blu-ray.com/movies/OSS-117--Le-Caire-Nid-dEspions-4K-and-OSS-117--Rio-ne-repond-plus-4K-Blu-ray/416265/",
-    "bluray_release_date": "2026-09-09",
+    "bluray_release_date": "2026-10-21",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -24126,8 +24126,8 @@
     "imdb_id": "tt0464913",
     "poster_path": "data/posters/15152.jpg",
     "release_url": "https://www.themoviedb.org/movie/15152",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/OSS-117--Le-Caire-Nid-dEspions-4K-and-OSS-117--Rio-ne-repond-plus-4K-Blu-ray/411103/",
+    "bluray_release_date": "2026-10-21",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -26708,33 +26708,6 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
-    "movie_title": "Camp: The Movie",
-    "fel_confirmed": true,
-    "release_date": "2002-08-10",
-    "studio": "Trailer Park Pictures",
-    "audio_formats": [],
-    "english_audio": "Unknown",
-    "additional_characteristics": {},
-    "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/detail/page/2/",
-    "source_label": "letterboxd",
-    "tmdb_id": "580404",
-    "media_type": "movie",
-    "imdb_id": "tt0373740",
-    "poster_path": "data/posters/580404.jpg",
-    "release_url": "https://www.themoviedb.org/movie/580404",
-    "bluray_url": "",
-    "bluray_release_date": "",
-    "hdr_formats": [],
-    "audio_languages": [],
-    "fel_evidence": {
-      "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/detail/page/2/",
-      "quote": "Camp: The Movie (2002)",
-      "evidence_type": "letterboxd-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-26T13:26:54.549021+00:00"
-  },
-  {
     "movie_title": "K-19: The Widowmaker",
     "fel_confirmed": true,
     "release_date": "2002-07-19",
@@ -27035,44 +27008,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:37:17+00:00"
-  },
-  {
-    "movie_title": "Spider-Man",
-    "fel_confirmed": true,
-    "release_date": "2002-05-01",
-    "studio": "Marvel Enterprises",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DD 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
-    "source_label": "FEL.txt",
-    "tmdb_id": "557",
-    "media_type": "movie",
-    "imdb_id": "tt0145487",
-    "poster_path": "data/posters/557.jpg",
-    "release_url": "https://www.themoviedb.org/movie/557",
-    "bluray_url": "https://www.blu-ray.com/movies/Spider-Man-4K-Blu-ray/187505/",
-    "bluray_release_date": "",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "French",
-      "Portuguese",
-      "Spanish"
-    ],
-    "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
-      "quote": "Spider-Man (2002) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
     "movie_title": "Frailty",
@@ -27882,33 +27817,6 @@
       "location": "00100.MPLS"
     },
     "collected_at": "2026-12-27T08:32:15.230765+00:00"
-  },
-  {
-    "movie_title": "Sweet November",
-    "fel_confirmed": true,
-    "release_date": "2001-02-16",
-    "studio": "Bel Air Entertainment",
-    "audio_formats": [],
-    "english_audio": "Unknown",
-    "additional_characteristics": {},
-    "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/detail/page/9/",
-    "source_label": "letterboxd",
-    "tmdb_id": "1921",
-    "media_type": "movie",
-    "imdb_id": "tt0230838",
-    "poster_path": "data/posters/1921.jpg",
-    "release_url": "https://www.themoviedb.org/movie/1921",
-    "bluray_url": "",
-    "bluray_release_date": "",
-    "hdr_formats": [],
-    "audio_languages": [],
-    "fel_evidence": {
-      "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/detail/page/9/",
-      "quote": "Sweet November (2001)",
-      "evidence_type": "letterboxd-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-26T13:27:01.544070+00:00"
   },
   {
     "movie_title": "Hannibal",
@@ -29290,8 +29198,8 @@
     "imdb_id": "tt0151137",
     "poster_path": "data/posters/10047.jpg",
     "release_url": "https://www.themoviedb.org/movie/10047",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Jeanne-dArc-4K-Blu-ray/407288/",
+    "bluray_release_date": "2026-06-03",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -41966,8 +41874,8 @@
     "imdb_id": "tt0093258",
     "poster_path": "data/posters/68883.jpg",
     "release_url": "https://www.themoviedb.org/movie/68883",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Rouge-4K-Blu-ray/392895/",
+    "bluray_release_date": "2026-08-07",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -43000,8 +42908,8 @@
     "imdb_id": "tt0093427",
     "poster_path": "data/posters/142773.jpg",
     "release_url": "https://www.themoviedb.org/movie/142773",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Queen-Budapest-4K-Blu-ray/417494/",
+    "bluray_release_date": "2026-11-06",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -53078,8 +52986,8 @@
     "imdb_id": "tt0062136",
     "poster_path": "data/posters/10227.jpg",
     "release_url": "https://www.themoviedb.org/movie/10227",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Jacques-Tati-Complete-Collection-4K-Blu-ray/422628/",
+    "bluray_release_date": "2026-11-26",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"

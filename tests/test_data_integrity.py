@@ -23,7 +23,9 @@ def test_releases_json_is_sorted_newest_first():
 # Only the maintainer can approve edits to the attestation fixture. Keep it
 # independent of the scraper so a refresh cannot grant itself an exception.
 HYBRIDS = {"movie/157336", "movie/278"}  # Interstellar, The Shawshank Redemption
-QUARANTINED = {"movie/120", "movie/2024", "movie/849", "movie/29343"}
+LIST_ONLY = {"movie/580404", "movie/557", "movie/1921"}
+ATTESTED_QUARANTINE = {"movie/120", "movie/2024", "movie/849", "movie/29343"}
+QUARANTINED = ATTESTED_QUARANTINE | LIST_ONLY
 HYBRID_MARKER = re.compile(
     r"(?<![a-z0-9])hybrid(?![a-z0-9])|hdr10[\W_]*only|injected (?:dolby vision|dv|rpu)",
     re.I,
@@ -50,7 +52,8 @@ def test_catalog_evidence():
         Path("tests/fixtures/maintainer_attestations.json").read_text(encoding="utf-8")
     )
     withdrawn = HYBRIDS | QUARANTINED
-    assert withdrawn <= approved.keys()
+    assert HYBRIDS | ATTESTED_QUARANTINE <= approved.keys()
+    assert LIST_ONLY.isdisjoint(approved)
     seen = set()
     for row in rows:
         title = row["movie_title"]
@@ -100,6 +103,11 @@ def test_withheld_releases_keep_original_evidence_out_of_catalog():
         release = release_from_dict(item["release"])
         assert release.tmdb_identity == identity
         assert release.fel_confirmed is False
+        if identity in LIST_ONLY:
+            assert item["shared_source"] is True
+            _check_evidence_fields(item["release"])
+            assert release.fel_evidence.evidence_type in {"letterboxd-list", "fel-list"}
+            continue
         assert release.fel_evidence.quote == original[identity]["quote"]
         assert release.source_url == original[identity]["source_url"]
 
@@ -122,6 +130,13 @@ def test_refresh_cannot_restore_withheld_movies(tmp_path):
         for identity, item in original.items()
         if identity in HYBRIDS | QUARANTINED
     ]
+    policy = json.loads(Path("data/withheld.json").read_text())
+    blocked.extend(
+        replace(
+            release_from_dict(policy["quarantined"][key]["release"]), fel_confirmed=True
+        )
+        for key in LIST_ONLY
+    )
     directory = tmp_path / "data"
     directory.mkdir()
     (directory / "releases.json").write_text(json.dumps([r.to_dict() for r in blocked]))
@@ -178,3 +193,17 @@ def test_quarantine_blocks_unresolved_edition_aliases_by_either_link(tmp_path):
     )
     assert not publish_outputs([source_only, disc_only], tmp_path)
     assert publish_outputs([replace(disc_only, bluray_url="")], tmp_path)
+
+
+def test_quarantine_preserves_other_films_on_shared_lists():
+    from dataclasses import replace
+    from artifacts import _catalog_inputs
+
+    policy = json.loads(Path("data/withheld.json").read_text())
+    spider = release_from_dict(policy["quarantined"]["movie/557"]["release"])
+    # The shared forum thread identifies many films. The disc URL is specific.
+    alias = replace(
+        spider, movie_title="Alias", tmdb_id="", imdb_id="", fel_confirmed=True
+    )
+    other = replace(alias, movie_title="Another film", bluray_url="")
+    assert _catalog_inputs([other, alias], [other, alias]) == ([other], [other])

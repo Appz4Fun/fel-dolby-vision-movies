@@ -174,6 +174,110 @@
         },
         "collected_at": "2026-07-25T04:30:00+00:00"
       }
+    },
+    "movie/580404": {
+      "reason": "Only a list entry supports Camp: The Movie (2002). Verify a matching UHD and FEL report independently of Laid-Back Camp (2022).",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Camp: The Movie",
+        "fel_confirmed": false,
+        "release_date": "2002-08-10",
+        "studio": "Trailer Park Pictures",
+        "audio_formats": [],
+        "english_audio": "Unknown",
+        "additional_characteristics": {},
+        "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/detail/page/2/",
+        "source_label": "letterboxd",
+        "tmdb_id": "580404",
+        "media_type": "movie",
+        "imdb_id": "tt0373740",
+        "poster_path": "data/posters/580404.jpg",
+        "release_url": "https://www.themoviedb.org/movie/580404",
+        "bluray_url": "",
+        "bluray_release_date": "",
+        "hdr_formats": [],
+        "audio_languages": [],
+        "fel_evidence": {
+          "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/detail/page/2/",
+          "quote": "Camp: The Movie (2002)",
+          "evidence_type": "letterboxd-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-26T13:26:54.549021+00:00"
+      }
+    },
+    "movie/557": {
+      "reason": "The linked US Legacy Collection disc is HDR10. Require an identifiable Dolby Vision FEL pressing for Spider-Man (2002).",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Spider-Man",
+        "fel_confirmed": false,
+        "release_date": "2002-05-01",
+        "studio": "Marvel Enterprises",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1",
+          "DD 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {},
+        "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
+        "source_label": "FEL.txt",
+        "tmdb_id": "557",
+        "media_type": "movie",
+        "imdb_id": "tt0145487",
+        "poster_path": "data/posters/557.jpg",
+        "release_url": "https://www.themoviedb.org/movie/557",
+        "bluray_url": "https://www.blu-ray.com/movies/Spider-Man-4K-Blu-ray/187505/",
+        "bluray_release_date": "",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "French",
+          "Portuguese",
+          "Spanish"
+        ],
+        "fel_evidence": {
+          "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
+          "quote": "Spider-Man (2002) listed as Profile 7 FEL",
+          "evidence_type": "fel-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-21T22:38:03.153713+00:00"
+      }
+    },
+    "movie/1921": {
+      "reason": "Only a list entry supports Sweet November (2001). Require a matching UHD pressing and FEL evidence.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Sweet November",
+        "fel_confirmed": false,
+        "release_date": "2001-02-16",
+        "studio": "Bel Air Entertainment",
+        "audio_formats": [],
+        "english_audio": "Unknown",
+        "additional_characteristics": {},
+        "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/detail/page/9/",
+        "source_label": "letterboxd",
+        "tmdb_id": "1921",
+        "media_type": "movie",
+        "imdb_id": "tt0230838",
+        "poster_path": "data/posters/1921.jpg",
+        "release_url": "https://www.themoviedb.org/movie/1921",
+        "bluray_url": "",
+        "bluray_release_date": "",
+        "hdr_formats": [],
+        "audio_languages": [],
+        "fel_evidence": {
+          "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/detail/page/9/",
+          "quote": "Sweet November (2001)",
+          "evidence_type": "letterboxd-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-26T13:27:01.544070+00:00"
+      }
     }
   }
 }
