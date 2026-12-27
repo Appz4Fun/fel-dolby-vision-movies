@@ -524,7 +524,14 @@ def _bound(title: str, year: str, labels: list[str]) -> bool:
                 lambda m: " " + str(len(m[1])),
                 label,
             )
-            if name.startswith("the ") and label.startswith(name[4:] + " the "):
+            if (
+                name.startswith("the ")
+                and label == name[4:] + " the"
+                and raw.casefold().endswith(", the")
+            ):
+                label = name
+                shortened = True
+            elif name.startswith("the ") and label.startswith(name[4:] + " the "):
                 label = name + label[len(name) :]
             elif name.startswith("the ") and (
                 label == name[4:] or label.startswith(name[4:] + " ")

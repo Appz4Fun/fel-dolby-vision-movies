@@ -476,7 +476,15 @@ def run_ai_scrape(
             discovered = ai_discover_sources(ai_client, existing_urls)
             if discovered:
                 sources.merge_confirmed_sources(source_path, discovered)
-            all_urls = list(dict.fromkeys([*existing_urls, *discovered]))
+            priority = os.getenv("FEL_PRIORITY_REPORTS")
+            first = json.loads(Path(priority).read_text()) if priority else []
+            all_urls = list(
+                dict.fromkeys(
+                    url
+                    for url in [*first, *existing_urls, *discovered]
+                    if not sources.is_reddit(url)
+                )
+            )
             ai_releases = ai_scrape_releases(all_urls, cache_dir, ai_client)
     except AIResponseFormatError:
         print("ai-scrape failed; AI response format is invalid")

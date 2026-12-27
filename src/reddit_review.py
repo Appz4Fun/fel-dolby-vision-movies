@@ -31,7 +31,7 @@ def compare(candidates, base, head, output):
         if r.media_type == "movie":
             for key in keys(r):
                 index[key].add(r.tmdb_identity)
-    rows = load(candidates)
+    raw = json.loads(Path(candidates).read_text(encoding="utf-8"))
     policy = json.loads(
         (Path(__file__).resolve().parents[1] / "data/withheld.json").read_text(
             encoding="utf-8"
@@ -43,7 +43,8 @@ def compare(candidates, base, head, output):
     ]
     held_keys = set().union(*(keys(release_from_dict(item)) for item in held))
     report = []
-    for row in rows:
+    for entry in raw:
+        row = release_from_dict(entry)
         ids = set().union(*(index[k] for k in keys(row)))
         if keys(row) & held_keys:
             result = "withheld"
@@ -57,6 +58,7 @@ def compare(candidates, base, head, output):
             result = "eligible"
         report.append(
             dict(
+                origin=entry.get("origin", "post"),
                 title=row.movie_title,
                 year=row.release_date,
                 result=result,
@@ -72,3 +74,4 @@ def compare(candidates, base, head, output):
         )
     )
     Path(output).write_text(json.dumps(report, indent=2), encoding="utf-8")
+    return report

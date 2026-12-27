@@ -49,7 +49,6 @@ SOURCE_SEARCH_QUERIES = (
     '"Profile 7 FEL" "UHD Blu-ray" list',
     '"Dolby Vision FEL" "UHD Blu-ray" forum',
     'site:forum.blu-ray.com "Dolby Vision" "Profile 7" FEL',
-    'site:reddit.com "Dolby Vision" "Profile 7" FEL',
     'site:github.com "Dolby Vision" FEL "Blu-ray"',
 )
 

@@ -481,6 +481,15 @@ def _scrape_for_titles(
         ],
         *[_SourceJob(url=url, strictness="always-fel") for url in always_fel_urls],
     ]
+    source_jobs = sorted(
+        (
+            job
+            for job in source_jobs
+            if not sources.is_reddit(job.url)
+            or (job.url == reddit_source.MASTER_URL and job.strictness == "always-fel")
+        ),
+        key=lambda job: job.url != reddit_source.MASTER_URL,
+    )
     require_master = os.environ.get("FEL_REQUIRE_REDDIT") == "1"
     if require_master and reddit_source.MASTER_URL not in always_fel_urls:
         print("Missing trusted CoreElecOS master list")
@@ -524,8 +533,13 @@ def _scrape_for_titles(
                                     {
                                         "movie_title": row.movie_title,
                                         "release_date": row.release_date,
+                                        "origin": origin,
                                     }
-                                    for row in scrape_result.releases
+                                    for origin, entries in (
+                                        ("post", scrape_result.releases),
+                                        ("reply", scrape_result.replies),
+                                    )
+                                    for row in entries
                                 ]
                             ),
                             encoding="utf-8",
@@ -673,6 +687,7 @@ class _SourceScrapeResult:
     url: str
     releases: list[FelRelease]
     error: str = ""
+    replies: tuple[FelRelease, ...] = ()
 
 
 def _scrape_source(
@@ -696,11 +711,13 @@ def _scrape_source(
             else:
                 releases = google_sheets.parse_google_sheet_releases(text, url)
         elif always_fel and url == reddit_source.MASTER_URL:
-            releases = reddit_source.fetch_master_list(html_fetcher)
+            replies = []
+            releases = reddit_source.fetch_master_list(html_fetcher, replies=replies)
             if not releases:
                 return _SourceScrapeResult(
                     url=url, releases=[], error="Incomplete Reddit list"
                 )
+            return _SourceScrapeResult(url, releases, replies=tuple(replies))
         elif "reddit.com" in domain:  # pragma: no cover - live reddit path
             releases = reddit_source.parse_reddit_releases(
                 html_fetcher.fetch(url).text, url

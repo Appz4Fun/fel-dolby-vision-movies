@@ -134,3 +134,10 @@ def merge_confirmed_sources(path: Path | str, confirmed_urls: list[str]) -> bool
         return False
     write_source_urls(source_path, merged)
     return True
+
+
+def is_reddit(url: str) -> bool:
+    host = (urllib.parse.urlsplit(url).hostname or "").rstrip(".")
+    return host in {"reddit.com", "redd.it"} or host.endswith(
+        (".reddit.com", ".redd.it")
+    )
