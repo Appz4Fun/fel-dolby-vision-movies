@@ -136,7 +136,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 2
 
         user = args.user or os.environ.get("TRAKT_LIST_USER", "yellowbrick242")
-        slug = args.slug or os.environ.get("TRAKT_LIST_SLUG", "xbmc4lyfe-fel-content")
+        slug = args.slug or os.environ.get("TRAKT_LIST_SLUG", "dolby-vision-fel-1")
         token_out_env = os.environ.get("TRAKT_REFRESH_TOKEN_OUT")
         token_out = Path(token_out_env) if token_out_env else None
 
@@ -149,6 +149,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     refresh_token=required["TRAKT_REFRESH_TOKEN"],
                     user=user,
                     slug=slug,
+                    second_slug=os.environ.get("TRAKT_SECOND_LIST_SLUG"),
                     releases_path=args.releases,
                     refresh_token_out=token_out,
                     dry_run=args.dry_run,
@@ -341,7 +342,7 @@ def _build_parser() -> argparse.ArgumentParser:
     trakt.add_argument(
         "--slug",
         default=None,
-        help="trakt list slug (default: $TRAKT_LIST_SLUG or xbmc4lyfe-fel-content)",
+        help="trakt list slug (default: $TRAKT_LIST_SLUG or dolby-vision-fel-1)",
     )
     trakt.add_argument(
         "--dry-run",
@@ -480,6 +481,10 @@ def _scrape_for_titles(
         ],
         *[_SourceJob(url=url, strictness="always-fel") for url in always_fel_urls],
     ]
+    require_master = os.environ.get("FEL_REQUIRE_REDDIT") == "1"
+    if require_master and reddit_source.MASTER_URL not in always_fel_urls:
+        print("Missing trusted CoreElecOS master list")
+        return 1
     if not source_jobs:  # pragma: no cover - empty sources file
         print(f"scrape failed; no sources found in {source_path}")
         return 1
@@ -497,10 +502,38 @@ def _scrape_for_titles(
             for scrape_result in executor.map(
                 lambda job: _scrape_source(job, html_fetcher), source_jobs
             ):
+                if (
+                    require_master
+                    and scrape_result.url == reddit_source.MASTER_URL
+                    and not scrape_result.releases
+                ):
+                    print(
+                        "Required CoreElecOS list unavailable or incomplete. Stopping refresh."
+                    )
+                    return 1
                 if scrape_result.error:
                     errors.append((scrape_result.url, scrape_result.error))
                     continue
                 fetched_count += 1
+                if scrape_result.url == reddit_source.MASTER_URL:
+                    # A numbered entry identifies a film, not a physical pressing.
+                    if destination := os.getenv("FEL_REDDIT_CANDIDATES"):
+                        Path(destination).write_text(
+                            json.dumps(
+                                [
+                                    {
+                                        "movie_title": row.movie_title,
+                                        "release_date": row.release_date,
+                                    }
+                                    for row in scrape_result.releases
+                                ]
+                            ),
+                            encoding="utf-8",
+                        )
+                    print(
+                        f"CoreElecOS discovery candidates={len(scrape_result.releases)}"
+                    )
+                    continue
                 releases.extend(scrape_result.releases)
 
     unique_releases = dedupe_releases(releases, canonical_key)
@@ -662,6 +695,12 @@ def _scrape_source(
                 )  # pragma: no cover - live google-sheets path
             else:
                 releases = google_sheets.parse_google_sheet_releases(text, url)
+        elif always_fel and url == reddit_source.MASTER_URL:
+            releases = reddit_source.fetch_master_list(html_fetcher)
+            if not releases:
+                return _SourceScrapeResult(
+                    url=url, releases=[], error="Incomplete Reddit list"
+                )
         elif "reddit.com" in domain:  # pragma: no cover - live reddit path
             releases = reddit_source.parse_reddit_releases(
                 html_fetcher.fetch(url).text, url

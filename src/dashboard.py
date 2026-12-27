@@ -159,28 +159,25 @@ data-search="{escape(search_text, quote=True)}">
 def _render_html(cards: str, payload: str, total: int) -> str:
     script_payload = payload.replace("<", "\\u003c")
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en" data-product="fel-dv">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FEL Dolby Vision Movies</title>
+  <link rel="icon" href="https://appz4fun.xbmc4lyfe.com/assets/glyphs/fel-dv.svg">
+  <link rel="stylesheet" href="https://appz4fun.xbmc4lyfe.com/oxide/oxide.css">
   <style>
     :root {{
-      color-scheme: dark;
-      --bg: #101214;
-      --panel: #191d21;
-      --text: #eef2f4;
-      --muted: #aab4bd;
-      --accent: #4dd3c9;
-      --line: #2c343a;
+      --bg: var(--paper);
+      --panel: var(--surface);
+      --text: var(--ink);
     }}
     * {{ box-sizing: border-box; }}
     body {{
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--font-sans);
     }}
     main {{
       width: calc(100% - 32px);
@@ -194,9 +191,9 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     input {{
       width: 100%;
       border: 1px solid var(--line);
-      background: #0c0e10;
+      background: var(--sunken);
       color: var(--text);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       padding: 11px 12px;
       font: inherit;
     }}
@@ -205,7 +202,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       border: 1px solid var(--line);
       background: var(--panel);
       color: var(--text);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       padding: 8px 14px;
       font: inherit;
       cursor: pointer;
@@ -238,7 +235,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       height: 69px;
       display: grid;
       place-items: center;
-      background: #222a30;
+      background: var(--sunken);
       color: var(--muted);
       font-size: 11px;
       font-weight: 700;
@@ -249,7 +246,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     article {{
       border: 1px solid var(--line);
       background: var(--panel);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       overflow: hidden;
       min-height: 100%;
     }}
@@ -257,7 +254,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       aspect-ratio: 2 / 3;
       display: grid;
       place-items: center;
-      background: #222a30;
+      background: var(--sunken);
       color: var(--muted);
       font-weight: 700;
       text-align: center;
@@ -295,12 +292,12 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     .src-toggle::after {{ content: " ▸"; font-size: 10px; }}
     .src-toggle.open::after {{ content: " ▾"; }}
     .src-count {{ color: var(--muted); }}
-    .evidence-row td.evidence-cell {{ background: #0c0e10; padding: 6px 10px; }}
+    .evidence-row td.evidence-cell {{ background: var(--sunken); padding: 6px 10px; }}
     .evidence-box {{
       margin: 6px 0;
       border: 1px solid var(--line);
-      background: #0c0e10;
-      border-radius: 8px;
+      background: var(--sunken);
+      border-radius: var(--radius-sm);
       padding: 12px;
       display: grid;
       gap: 10px;
@@ -375,7 +372,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
 <body>
   <main>
     <header>
-      <h1>FEL Dolby Vision Movies</h1>
+      <h1><img src="https://appz4fun.xbmc4lyfe.com/assets/glyphs/fel-dv.svg" width="32" height="32" alt=""> FEL Dolby Vision Movies</h1>
       <div class="count">{total} confirmed Profile 7 FEL releases</div>
       <label>Filter <input id="filter" type="search" placeholder="Title, studio, audio"></label>
     </header>

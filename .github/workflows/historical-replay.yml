@@ -1,0 +1,51 @@
+name: Historical FEL replay
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: historical-fel-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONPATH: filters/src
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Load the original 344 reports
+        uses: actions/checkout@v6
+        with:
+          ref: 84df0872486791a38dee511cbc711ad212929cef
+          path: evidence
+          sparse-checkout: scripts/inputs.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Load the filters used in run 51943026983
+        uses: actions/checkout@v6
+        with:
+          ref: d80fce98e7382c972bfb0816c5865dd813247e54
+          path: filters
+          sparse-checkout: src
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v8.1.0
+        with:
+          enable-cache: false
+      - name: Install dependencies
+        run: uv venv && uv pip install -r filters/requirements.txt
+      - name: Verify all four stages from recorded decisions only
+        run: >-
+          sudo unshare --net -- runuser -u "$(id -un)" --
+          env PYTHONPATH="$PYTHONPATH"
+          .venv/bin/python scripts/historical_replay.py evidence/scripts/inputs.json

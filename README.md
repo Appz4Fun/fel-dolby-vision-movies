@@ -1,6 +1,11 @@
 # FEL Dolby Vision Movies
 
-### 👉 [Browse the full catalog on GitHub Pages](https://appz4fun.github.io/fel-dolby-vision-movies/)
+<a href="https://fel-dolby-vision-movies.xbmc4lyfe.com/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://appz4fun.xbmc4lyfe.com/assets/cards/fel-dv-dark.svg">
+  <img src="https://appz4fun.xbmc4lyfe.com/assets/cards/fel-dv-light.svg" width="49%" alt="Open the project site">
+</picture></a>
+
+[Browse the full catalog](https://fel-dolby-vision-movies.xbmc4lyfe.com/)
 
 A continuously updated catalog of 4K UHD Blu-ray releases that ship with a
 Dolby Vision **Profile 7 FEL** (Full Enhancement Layer) video track. Two
@@ -10,13 +15,26 @@ remuxes of HDR10-only discs, with Dolby Vision added from a streaming grade.
 A daily automated pipeline scrapes physical-media forums and curated lists,
 verifies each release against Profile 7 FEL evidence, enriches it with TMDB
 and blu-ray.com metadata, and opens a data-refresh pull request when new
-releases are found. After that PR is manually merged, GitHub Pages renders the
+releases are found. After that PR is manually merged, the Cloudflare workflow publishes the
 dashboard linked above. The machine-readable data lives in
 [`data/releases.json`](data/releases.json).
 
-For manual entry submit your FEL releases to this reddit thread which will be
-picked up the next day when this scraper runs
-[Master DVP7 FEL - Reddit Thread](https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/)
+The daily refresh reads the numbered list in the
+[CoreElecOS master post](https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/).
+Submit suggestions in the thread. Only entries added to the numbered post
+qualify through this source. The refresh first requests a fresh JavaScript render
+of the current post through the runner's fixed-post CRW socket
+(`FEL_CRW_SOCKET`). If unavailable or incomplete, it checks old Reddit,
+current Reddit and then JSON. The manual `verify_reddit` option tests
+only the rendered post on the selected revision and skips the refresh.
+The daily refresh stops before AI and publication unless every
+list item parses and at least 1,220 distinct title and year pairs remain.
+Numbered entries are discovery leads. The daily review artifact compares
+them with the catalog before and after independent evidence checks. A
+title and year alone cannot add a disc or lift a hold. After verifying a
+larger complete list, raise the repository variable `FEL_REDDIT_MINIMUM`
+to that count. Review upstream removals before adjusting it. The built-in
+floor of 1,220 always applies.
 
 ## Check releases in your own library
 

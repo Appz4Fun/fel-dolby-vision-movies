@@ -229,6 +229,15 @@ def test_add_items_raises_trakt_error_on_non_2xx():
             )
 
 
+def _list_metadata(path):
+    if path == "/users/settings":
+        return httpx.Response(
+            200, json={"limits": {"list": {"item_count": 1000, "count": 10}}}
+        )
+    if path == "/users/u/lists":
+        return httpx.Response(200, json=[{"ids": {"slug": "s"}, "privacy": "private"}])
+
+
 def _build_handler(
     *,
     list_imdb_ids: list[str],
@@ -248,14 +257,21 @@ def _build_handler(
                     "token_type": "Bearer",
                 },
             )
+        if metadata := _list_metadata(request.url.path):
+            return metadata
         if request.url.path.endswith("/items/movies") and request.method == "GET":
             return httpx.Response(
                 200,
                 json=[{"movie": {"ids": {"imdb": i}}} for i in list_imdb_ids],
             )
         if request.url.path.endswith("/items") and request.method == "POST":
+            list_imdb_ids.extend(
+                m["ids"]["imdb"] for m in json.loads(request.content)["movies"]
+            )
             return httpx.Response(201, json={"added": {"movies": 0}})
         if request.url.path.endswith("/items/remove") and request.method == "POST":
+            for movie in json.loads(request.content)["movies"]:
+                list_imdb_ids.remove(movie["ids"]["imdb"])
             return httpx.Response(200, json={"deleted": {"movies": 0}})
         return httpx.Response(404)
 
@@ -401,6 +417,8 @@ def test_run_sync_persists_rotated_token_even_when_mutations_fail(tmp_path: Path
                     "token_type": "Bearer",
                 },
             )
+        if metadata := _list_metadata(request.url.path):
+            return metadata
         if request.url.path.endswith("/items/movies") and request.method == "GET":
             return httpx.Response(200, json=[])
         if request.url.path.endswith("/items") and request.method == "POST":

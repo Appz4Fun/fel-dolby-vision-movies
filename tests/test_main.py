@@ -1258,6 +1258,7 @@ def test_main_trakt_sync_invokes_run_sync_and_prints_summary(
     monkeypatch.setenv("TRAKT_REFRESH_TOKEN", "rtok")
     monkeypatch.setenv("TRAKT_LIST_USER", "u")
     monkeypatch.setenv("TRAKT_LIST_SLUG", "s")
+    monkeypatch.setenv("TRAKT_SECOND_LIST_SLUG", "s2")
     token_out = tmp_path / "new-refresh"
     monkeypatch.setenv("TRAKT_REFRESH_TOKEN_OUT", str(token_out))
 
@@ -1286,6 +1287,7 @@ def test_main_trakt_sync_invokes_run_sync_and_prints_summary(
     assert captured["refresh_token"] == "rtok"
     assert captured["user"] == "u"
     assert captured["slug"] == "s"
+    assert captured["second_slug"] == "s2"
     assert captured["releases_path"] == releases
     assert captured["refresh_token_out"] == token_out
     assert captured["dry_run"] is False

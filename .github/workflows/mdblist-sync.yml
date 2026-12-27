@@ -1,0 +1,45 @@
+name: Sync MDBList FEL List
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/releases.json
+  schedule:
+    - cron: "53 10,22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mdblist-sync
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: src
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out latest merged catalog
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v8.1.0
+
+      - name: Sync MDBList
+        env:
+          MDBLIST_API_KEY: ${{ secrets.MDBLIST_API_KEY }}
+        run: uv run --with-requirements requirements.txt python -m mdblist_sync --releases data/releases.json

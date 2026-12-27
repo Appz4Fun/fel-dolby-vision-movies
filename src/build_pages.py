@@ -12,7 +12,7 @@ def build_pages(
     output_dir: Path | str = "dist",
     poster_src: Path | str = "data/posters",
 ) -> int:
-    """Render the GitHub Pages site from the committed release data.
+    """Render the static site from the committed release data.
 
     No scraping, AI extraction, or network access: this only re-renders the
     dashboard so changes pushed to main reach the live site quickly. Daily

@@ -37,6 +37,12 @@ lint:
     @paths="src"; test ! -d tests || paths="$paths tests"; uv run --with-requirements requirements-dev.txt ruff check $paths
     @paths="src"; test ! -d tests || paths="$paths tests"; uv run --with-requirements requirements-dev.txt ruff format --check $paths
 
+mdblist-sync:
+    uv run --with-requirements requirements.txt python -m mdblist_sync
+
+mdblist-sync-dry:
+    uv run --with-requirements requirements.txt python -m mdblist_sync --dry-run
+
 trakt-sync:
     uv run --with-requirements requirements.txt python -m main trakt-sync
 
