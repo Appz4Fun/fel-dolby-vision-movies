@@ -1,7 +1,7 @@
 import html
 import json
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock
 
 import reddit_review
 import main
@@ -171,3 +171,68 @@ def test_discovery_only_and_holds(tmp_path, monkeypatch):
     monkeypatch.setattr(main, "_enrich_if_possible", lambda rows: None)
     assert main._scrape_for_titles(src, tmp_path, tmp_path / "cache", 1) == 0
     assert json.loads((tmp_path / "data/releases.json").read_text()) == []
+
+
+def test_rendered_master(monkeypatch, capsys):
+    monkeypatch.setattr(reddit, "MIN_FILMS", 2)
+    monkeypatch.setenv("FEL_CRW_SOCKET", "private")
+    sock = MagicMock()
+    monkeypatch.setattr(reddit.socket, "socket", sock)
+    stream = sock.return_value.__enter__.return_value.makefile.return_value.__enter__.return_value
+    data = dict(
+        rawHtml=MODERN,
+        metadata=dict(
+            sourceURL=URL.replace("old.", "www."),
+            statusCode=200,
+            renderedWith="lightpanda",
+        ),
+    )
+
+    def render(**changes):
+        stream.read.return_value = json.dumps(
+            dict(success=True, data=data | changes)
+        ).encode()
+
+    render()
+    client = Mock()
+    assert len(reddit.fetch_master_list(client)) == 2
+    client.fetch.assert_not_called()
+    client.fetch.return_value.text = ""
+    for changes in (
+        dict(rawHtml=MODERN.replace("1j3lgw2", "other")),
+        dict(rawHtml=""),
+        dict(metadata={}),
+        dict(metadata=data["metadata"] | dict(renderedWith="http")),
+        dict(metadata=data["metadata"] | dict(sourceURL="other")),
+        dict(rawHtml=MODERN.replace("1917", "MEL")),
+    ):
+        render(**changes)
+        assert not reddit.fetch_master_list(client, crw_only=True)
+    for payload in (b"{", b"null", b"x" * (8 * 1024 * 1024 + 1)):
+        stream.read.return_value = payload
+        assert not reddit.fetch_master_list(client, crw_only=True)
+    sock.side_effect = OSError("private")
+    client.fetch.return_value.text = OLD
+    assert len(reddit.fetch_master_list(client)) == 2
+    monkeypatch.delenv("FEL_CRW_SOCKET")
+    assert not reddit.fetch_master_list(client, crw_only=True)
+    assert "private" not in capsys.readouterr().out
+
+
+def test_render_diagnostic_isolated():
+    workflow = Path(".github/workflows/pages.yml").read_text()
+    assert (
+        "FEL_CRW_SOCKET:"
+        in workflow.split("- name: Run scraper\n")[1].split("- name: Run AI")[0]
+    )
+    assert "if: github.ref == 'refs/heads/main' && !inputs.verify_reddit" in workflow
+    diagnostic = workflow.split("  verify-reddit:\n")[1]
+    for required in (
+        "contents: read",
+        "persist-credentials: false",
+        "crw_only=True",
+        "reddit-scraper",
+        "if: inputs.verify_reddit",
+    ):
+        assert required in diagnostic
+    assert "ai-scrape" not in diagnostic and "API_KEY" not in diagnostic
