@@ -456,6 +456,12 @@
   "movie/1140498": {
     "reddit": "Is This Thing On? [2025]"
   },
+  "movie/11422": {
+    "kbps": 11695,
+    "reddit": "Midway [1976]",
+    "report": "Disc Title:     Midway\nDisc Size:      86,259,484,888 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00003.MPLS\nLength:                 2:11:25.544 (h:m:s.ms)\nSize:                   85,844,602,752 bytes\nTotal Bitrate:          87.09 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       66234 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     11695 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1582 kbps       5.1 / 48 kHz /  1582 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1561 kbps       2.0 / 48 kHz /  1561 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1559 kbps       2.0 / 48 kHz /  1559 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         37.859 kbps",
+    "url": "https://hdencode.org/bdmidway-1976-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-80-3-gb/"
+  },
   "movie/11442": {
     "reddit": "Halloween: Resurrection [2002]"
   },
@@ -964,6 +970,12 @@
   "movie/14001": {
     "reddit": "Dead Silence [2007]"
   },
+  "movie/1401459": {
+    "kbps": 6644,
+    "reddit": "Fjord [2026]",
+    "report": "Disc Title:     BLU-RAY UHD\nDisc Size:      93,749,048,993 bytes\nProtection:     AACS2\nExtras:         Ultra HD, 50Hz Content\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00000.MPLS\nLength:                 2:25:34.000 (h:m:s.ms)\nSize:                   84,626,709,504 bytes\nTotal Bitrate:          77.51 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       59398 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     6644 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             French          3392 kbps       5.1 / 48 kHz /  3392 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             Multiple languages3407 kbps       5.1 / 48 kHz /  3407 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS Audio                       French          768 kbps        2.0 / 48 kHz /   768 kbps / 16-bit\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           French          1.538 kbps                      \nPresentation Graphics           French          26.658 kbps                     \nPresentation Graphics           French          30.896 kbps",
+    "url": "https://hdencode.org/bdfjord-2026-2160p-fra-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-hyperion-87-3-gb/"
+  },
   "movie/140300": {
     "reddit": "Kung Fu Panda 3 [2016]"
   },
@@ -995,6 +1007,12 @@
   },
   "movie/1422096": {
     "reddit": "Good Boy [2025]"
+  },
+  "movie/1423191": {
+    "kbps": 15528,
+    "reddit": "Resident Evil [2026]",
+    "report": "Disc Size:      65,094,545,724 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00002.MPLS\nLength:                 1:33:45.328 (h:m:s.ms)\nSize:                   64,327,262,592 bytes\nTotal Bitrate:          91.48 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       61962 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     15528 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         3839 kbps       7.1 / 48 kHz /  3199 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   640 kbps / DN -27dB)\nDolby TrueHD/Atmos Audio        German          3852 kbps       7.1 / 48 kHz /  3212 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   640 kbps / DN -27dB)\nDTS Audio                       English         320 kbps        2.0 / 48 kHz /   320 kbps / 24-bit / DN -5dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           German          20.439 kbps                     \nPresentation Graphics           German          0.102 kbps",
+    "url": "https://hdencode.org/bdresident-evil-2026-2160p-multi-complete-uhd-bluray-monument-60-6-gb/"
   },
   "movie/142773": {
     "kbps": 16605,
@@ -3531,6 +3549,12 @@
   "movie/819876": {
     "reddit": "Crimes of the Future [2022]"
   },
+  "movie/82": {
+    "kbps": 8176,
+    "reddit": "Miami Vice [2006]",
+    "report": "Disc Title:     Miami Vice: Director's Cut\nDisc Size:      91,615,616,442 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00002.MPLS\nLength:                 2:12:47.793 (h:m:s.ms)\nSize:                   91,097,531,328 bytes\nTotal Bitrate:          91.47 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       73273 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8176 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         3598 kbps       5.1 / 48 kHz /  3598 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2029 kbps       2.0 / 48 kHz /  2029 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         28.005 kbps",
+    "url": "https://hdencode.org/bdmiami-vice-2006-2160p-complete-uhd-bluray-b0mbardiers-85-3-gb/"
+  },
   "movie/820": {
     "reddit": "JFK [1991]"
   },
@@ -3960,6 +3984,12 @@
   "movie/9495": {
     "reddit": "The Crow [1994]"
   },
+  "movie/950028": {
+    "kbps": 8180,
+    "reddit": "The Invite [2026]",
+    "report": "Disc Title:     Invite, The\nDisc Size:      85,574,555,322 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00800.MPLS\nLength:                 1:47:08.421 (h:m:s.ms)\nSize:                   76,949,336,064 bytes\nTotal Bitrate:          95.76 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       79281 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8180 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         2920 kbps       5.1 / 48 kHz /  2920 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         640 kbps        5.1 / 48 kHz /   640 kbps / DN -31dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         73.270 kbps                     \nPresentation Graphics           Spanish         72.458 kbps",
+    "url": "https://hdencode.org/bdthe-invite-2026-2160p-complete-uhd-bluray-b0mbardiers-79-7-gb/"
+  },
   "movie/9516": {
     "reddit": "Menace II Society [1993]"
   },
@@ -4054,6 +4084,12 @@
   },
   "movie/9665": {
     "reddit": "Glory [1989]"
+  },
+  "movie/9671": {
+    "kbps": 8173,
+    "reddit": "Crocodile Dundee [1986]",
+    "report": "Disc Title:     Crocodile Dundee\nDisc Size:      65,595,961,296 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00100.MPLS\nLength:                 1:37:36.892 (h:m:s.ms)\nSize:                   65,242,872,192 bytes\nTotal Bitrate:          89.12 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       72898 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8173 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         3230 kbps       5.1 / 48 kHz /  3230 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         224 kbps        2.0 / 48 kHz /   224 kbps / DN -31dB\nDolby Digital Audio             French          224 kbps        2.0 / 48 kHz /   224 kbps / DN -27dB\nDolby Digital Audio             Spanish         224 kbps        2.0 / 48 kHz /   224 kbps / DN -31dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         33.995 kbps                     \nPresentation Graphics           French          26.699 kbps                     \nPresentation Graphics           French          0.230 kbps                      \nPresentation Graphics           Spanish         24.601 kbps                     \nPresentation Graphics           Spanish         0.092 kbps",
+    "url": "https://hdencode.org/bdcrocodile-dundee-1986-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-bloz-61-1-gb/"
   },
   "movie/96721": {
     "reddit": "Rush [2013]"

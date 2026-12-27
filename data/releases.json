@@ -3,7 +3,7 @@
     "movie_title": "De Gaulle: Résistance",
     "fel_confirmed": true,
     "release_date": "2026-11-06",
-    "studio": "Unknown",
+    "studio": "Pathe Distribution",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS-HD MA 2.0",
@@ -16,7 +16,7 @@
     "tmdb_id": "1165366",
     "media_type": "movie",
     "imdb_id": "tt28553375",
-    "poster_path": "",
+    "poster_path": "data/posters/1165366.jpg",
     "release_url": "https://www.themoviedb.org/movie/1165366",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -36,10 +36,45 @@
     "collected_at": "2026-12-27T08:32:07.788813+00:00"
   },
   {
+    "movie_title": "Fjord",
+    "fel_confirmed": true,
+    "release_date": "2026-10-23",
+    "studio": "Mobra Films",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdfjord-2026-2160p-fra-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-hyperion-87-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1401459",
+    "media_type": "movie",
+    "imdb_id": "tt35410859",
+    "poster_path": "data/posters/1401459.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1401459",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdfjord-2026-2160p-fra-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-hyperion-87-3-gb/",
+      "quote": "Fjord (2026) | BDInfo 00000.MPLS | 2160p HEVC HDR10 59398 kbps / 24 fps | 1080p HEVC Dolby Vision EL 6644 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T09:05:00.209899+00:00"
+  },
+  {
     "movie_title": "Forgotten Island",
     "fel_confirmed": true,
     "release_date": "2026-09-25",
-    "studio": "Unknown",
+    "studio": "Universal Studios",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital Plus 5.1",
@@ -52,7 +87,7 @@
     "tmdb_id": "1465063",
     "media_type": "movie",
     "imdb_id": "tt36583977",
-    "poster_path": "",
+    "poster_path": "data/posters/1465063.jpg",
     "release_url": "https://www.themoviedb.org/movie/1465063",
     "bluray_url": "https://www.blu-ray.com/movies/Forgotten-Island-4K-Blu-ray/416244/",
     "bluray_release_date": "2026-12-01",
@@ -74,10 +109,46 @@
     "collected_at": "2026-12-27T08:32:23.841077+00:00"
   },
   {
+    "movie_title": "Resident Evil",
+    "fel_confirmed": true,
+    "release_date": "2026-09-18",
+    "studio": "Sony Pictures",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdresident-evil-2026-2160p-multi-complete-uhd-bluray-monument-60-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1423191",
+    "media_type": "movie",
+    "imdb_id": "tt35538033",
+    "poster_path": "data/posters/1423191.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1423191",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "German"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdresident-evil-2026-2160p-multi-complete-uhd-bluray-monument-60-6-gb/",
+      "quote": "Resident Evil (2026) | BDInfo 00002.MPLS | 2160p HEVC HDR10 61962 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 15528 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T09:05:00.461676+00:00"
+  },
+  {
     "movie_title": "The Uprising",
     "fel_confirmed": true,
     "release_date": "2026-09-11",
-    "studio": "Unknown",
+    "studio": "Universal Studios",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital 5.1"
@@ -89,10 +160,10 @@
     "tmdb_id": "977942",
     "media_type": "movie",
     "imdb_id": "tt36983905",
-    "poster_path": "",
+    "poster_path": "data/posters/977942.jpg",
     "release_url": "https://www.themoviedb.org/movie/977942",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Uprising-4K-Blu-ray/420782/",
+    "bluray_release_date": "2026-11-03",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -114,7 +185,7 @@
     "movie_title": "Fall 2: Deadpoint",
     "fel_confirmed": true,
     "release_date": "2026-09-02",
-    "studio": "Unknown",
+    "studio": "Lionsgate Films",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "LPCM 2.0"
@@ -126,10 +197,10 @@
     "tmdb_id": "1101412",
     "media_type": "movie",
     "imdb_id": "tt31192372",
-    "poster_path": "",
+    "poster_path": "data/posters/1101412.jpg",
     "release_url": "https://www.themoviedb.org/movie/1101412",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Fall-2-Deadpoint-4K-Blu-ray/424554/",
+    "bluray_release_date": "2026-12-01",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -149,7 +220,7 @@
     "movie_title": "Coyote vs. Acme",
     "fel_confirmed": true,
     "release_date": "2026-08-28",
-    "studio": "Unknown",
+    "studio": "Ketchup",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital 5.1"
@@ -161,10 +232,10 @@
     "tmdb_id": "1204680",
     "media_type": "movie",
     "imdb_id": "tt1756855",
-    "poster_path": "",
+    "poster_path": "data/posters/1204680.jpg",
     "release_url": "https://www.themoviedb.org/movie/1204680",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Coyote-vs-Acme-4K-Blu-ray/420786/",
+    "bluray_release_date": "2026-12-01",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -184,7 +255,7 @@
     "movie_title": "The Dog Stars",
     "fel_confirmed": true,
     "release_date": "2026-08-28",
-    "studio": "Unknown",
+    "studio": "Disney / Buena Vista",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital Plus 5.1",
@@ -198,7 +269,7 @@
     "tmdb_id": "1384216",
     "media_type": "movie",
     "imdb_id": "tt21285562",
-    "poster_path": "",
+    "poster_path": "data/posters/1384216.jpg",
     "release_url": "https://www.themoviedb.org/movie/1384216",
     "bluray_url": "https://www.blu-ray.com/movies/The-Dog-Stars-4K-Blu-ray/423534/",
     "bluray_release_date": "2026-12-01",
@@ -239,7 +310,7 @@
     "tmdb_id": "1477712",
     "media_type": "movie",
     "imdb_id": "tt36893729",
-    "poster_path": "",
+    "poster_path": "data/posters/1477712.jpg",
     "release_url": "https://www.themoviedb.org/movie/1477712",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -263,7 +334,7 @@
     "movie_title": "I Want Your Sex",
     "fel_confirmed": true,
     "release_date": "2026-07-31",
-    "studio": "Unknown",
+    "studio": "Magnolia Pictures",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS-HD MA 5.1"
@@ -275,7 +346,7 @@
     "tmdb_id": "1288059",
     "media_type": "movie",
     "imdb_id": "tt32332915",
-    "poster_path": "",
+    "poster_path": "data/posters/1288059.jpg",
     "release_url": "https://www.themoviedb.org/movie/1288059",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -299,7 +370,7 @@
     "movie_title": "Avatar Aang: The Last Airbender",
     "fel_confirmed": true,
     "release_date": "2026-07-25",
-    "studio": "Unknown",
+    "studio": "Paramount Pictures",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital 5.1"
@@ -311,7 +382,7 @@
     "tmdb_id": "980431",
     "media_type": "movie",
     "imdb_id": "tt18259538",
-    "poster_path": "",
+    "poster_path": "data/posters/980431.jpg",
     "release_url": "https://www.themoviedb.org/movie/980431",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -336,7 +407,7 @@
     "movie_title": "Moana",
     "fel_confirmed": true,
     "release_date": "2026-07-10",
-    "studio": "Unknown",
+    "studio": "Disney / Buena Vista",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital Plus 5.1",
@@ -349,7 +420,7 @@
     "tmdb_id": "1108427",
     "media_type": "movie",
     "imdb_id": "tt27419466",
-    "poster_path": "",
+    "poster_path": "data/posters/1108427.jpg",
     "release_url": "https://www.themoviedb.org/movie/1108427",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -371,10 +442,46 @@
     "collected_at": "2026-12-27T08:32:52.842844+00:00"
   },
   {
+    "movie_title": "The Invite",
+    "fel_confirmed": true,
+    "release_date": "2026-07-10",
+    "studio": "A24",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-invite-2026-2160p-complete-uhd-bluray-b0mbardiers-79-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "950028",
+    "media_type": "movie",
+    "imdb_id": "tt14173636",
+    "poster_path": "data/posters/950028.jpg",
+    "release_url": "https://www.themoviedb.org/movie/950028",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-invite-2026-2160p-complete-uhd-bluray-b0mbardiers-79-7-gb/",
+      "quote": "The Invite (2026) | BDInfo 00800.MPLS | 2160p HEVC HDR10 79281 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 8180 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-27T09:05:00.326491+00:00"
+  },
+  {
     "movie_title": "De Gaulle: Liberté",
     "fel_confirmed": true,
     "release_date": "2026-06-26",
-    "studio": "Unknown",
+    "studio": "Pathé",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS-HD MA 2.0",
@@ -387,7 +494,7 @@
     "tmdb_id": "1165369",
     "media_type": "movie",
     "imdb_id": "tt35856133",
-    "poster_path": "",
+    "poster_path": "data/posters/1165369.jpg",
     "release_url": "https://www.themoviedb.org/movie/1165369",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -449,7 +556,7 @@
     "tmdb_id": "1413976",
     "media_type": "movie",
     "imdb_id": "tt35309713",
-    "poster_path": "",
+    "poster_path": "data/posters/1413976.jpg",
     "release_url": "https://www.themoviedb.org/movie/1413976",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -473,7 +580,7 @@
     "movie_title": "Toy Story 5",
     "fel_confirmed": true,
     "release_date": "2026-06-19",
-    "studio": "Unknown",
+    "studio": "Disney / Buena Vista",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital Plus 5.1",
@@ -487,7 +594,7 @@
     "tmdb_id": "1084244",
     "media_type": "movie",
     "imdb_id": "tt29355505",
-    "poster_path": "",
+    "poster_path": "data/posters/1084244.jpg",
     "release_url": "https://www.themoviedb.org/movie/1084244",
     "bluray_url": "https://www.blu-ray.com/movies/Toy-Story-5-4K-Blu-ray/418715/",
     "bluray_release_date": "2026-09-22",
@@ -512,7 +619,7 @@
     "movie_title": "Disclosure Day",
     "fel_confirmed": true,
     "release_date": "2026-06-12",
-    "studio": "Unknown",
+    "studio": "Universal Studios",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital Plus 5.1"
@@ -524,7 +631,7 @@
     "tmdb_id": "1275779",
     "media_type": "movie",
     "imdb_id": "tt15047880",
-    "poster_path": "",
+    "poster_path": "data/posters/1275779.jpg",
     "release_url": "https://www.themoviedb.org/movie/1275779",
     "bluray_url": "https://www.blu-ray.com/movies/Disclosure-Day-4K-Blu-ray/414566/",
     "bluray_release_date": "2026-10-06",
@@ -549,7 +656,7 @@
     "movie_title": "Scary Movie",
     "fel_confirmed": true,
     "release_date": "2026-06-05",
-    "studio": "Unknown",
+    "studio": "Paramount Pictures",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital 5.1"
@@ -561,7 +668,7 @@
     "tmdb_id": "1273221",
     "media_type": "movie",
     "imdb_id": "tt32093575",
-    "poster_path": "",
+    "poster_path": "data/posters/1273221.jpg",
     "release_url": "https://www.themoviedb.org/movie/1273221",
     "bluray_url": "https://www.blu-ray.com/movies/Scary-Movie-4K-Blu-ray/416335/",
     "bluray_release_date": "2026-09-22",
@@ -592,7 +699,7 @@
     "movie_title": "Backrooms",
     "fel_confirmed": true,
     "release_date": "2026-05-29",
-    "studio": "Unknown",
+    "studio": "A24",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS 2.0"
@@ -604,7 +711,7 @@
     "tmdb_id": "1083381",
     "media_type": "movie",
     "imdb_id": "tt26657236",
-    "poster_path": "",
+    "poster_path": "data/posters/1083381.jpg",
     "release_url": "https://www.themoviedb.org/movie/1083381",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -663,7 +770,7 @@
     "movie_title": "I Love Boosters",
     "fel_confirmed": true,
     "release_date": "2026-05-22",
-    "studio": "Unknown",
+    "studio": "Decal Releasing",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0"
@@ -675,7 +782,7 @@
     "tmdb_id": "1227877",
     "media_type": "movie",
     "imdb_id": "tt30827810",
-    "poster_path": "",
+    "poster_path": "data/posters/1227877.jpg",
     "release_url": "https://www.themoviedb.org/movie/1227877",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -698,7 +805,7 @@
     "movie_title": "Star Wars: The Mandalorian and Grogu",
     "fel_confirmed": true,
     "release_date": "2026-05-22",
-    "studio": "Unknown",
+    "studio": "Disney / Buena Vista",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital Plus 5.1",
@@ -713,7 +820,7 @@
     "tmdb_id": "1228710",
     "media_type": "movie",
     "imdb_id": "tt30825738",
-    "poster_path": "",
+    "poster_path": "data/posters/1228710.jpg",
     "release_url": "https://www.themoviedb.org/movie/1228710",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -751,7 +858,7 @@
     "tmdb_id": "1122573",
     "media_type": "movie",
     "imdb_id": "tt27681354",
-    "poster_path": "",
+    "poster_path": "data/posters/1122573.jpg",
     "release_url": "https://www.themoviedb.org/movie/1122573",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -1174,7 +1281,7 @@
     "movie_title": "Song Sung Blue",
     "fel_confirmed": true,
     "release_date": "2025-12-25",
-    "studio": "Unknown",
+    "studio": "All Interactive Distribution",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital 2.0"
@@ -1186,7 +1293,7 @@
     "tmdb_id": "1371185",
     "media_type": "movie",
     "imdb_id": "tt30343021",
-    "poster_path": "",
+    "poster_path": "data/posters/1371185.jpg",
     "release_url": "https://www.themoviedb.org/movie/1371185",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -6659,7 +6766,7 @@
     "movie_title": "Smugglers",
     "fel_confirmed": true,
     "release_date": "2023-07-26",
-    "studio": "Unknown",
+    "studio": "Plain",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital 2.0"
@@ -6671,10 +6778,10 @@
     "tmdb_id": "783110",
     "media_type": "movie",
     "imdb_id": "tt28106766",
-    "poster_path": "",
+    "poster_path": "data/posters/783110.jpg",
     "release_url": "https://www.themoviedb.org/movie/783110",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Smugglers-4K-Blu-ray/411788/",
+    "bluray_release_date": "2026-07-10",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10",
@@ -7907,7 +8014,7 @@
     "movie_title": "Aftersun",
     "fel_confirmed": true,
     "release_date": "2022-11-18",
-    "studio": "Unknown",
+    "studio": "Plain",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "Dolby Digital 2.0"
@@ -7919,10 +8026,10 @@
     "tmdb_id": "965150",
     "media_type": "movie",
     "imdb_id": "tt19770238",
-    "poster_path": "",
+    "poster_path": "data/posters/965150.jpg",
     "release_url": "https://www.themoviedb.org/movie/965150",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Aftersun-4K-Blu-ray/406980/",
+    "bluray_release_date": "2026-07-23",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10",
@@ -8479,7 +8586,7 @@
     "movie_title": "Barbarian",
     "fel_confirmed": true,
     "release_date": "2022-09-09",
-    "studio": "Unknown",
+    "studio": "Disney / Buena Vista",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD High-Res 5.1",
@@ -8494,7 +8601,7 @@
     "tmdb_id": "913290",
     "media_type": "movie",
     "imdb_id": "tt15791034",
-    "poster_path": "",
+    "poster_path": "data/posters/913290.jpg",
     "release_url": "https://www.themoviedb.org/movie/913290",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -16086,7 +16193,7 @@
     "movie_title": "Sing Street",
     "fel_confirmed": true,
     "release_date": "2016-03-17",
-    "studio": "Unknown",
+    "studio": "Lionsgate Films",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1"
     ],
@@ -16097,10 +16204,10 @@
     "tmdb_id": "369557",
     "media_type": "movie",
     "imdb_id": "tt3544112",
-    "poster_path": "",
+    "poster_path": "data/posters/369557.jpg",
     "release_url": "https://www.themoviedb.org/movie/369557",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Sing-Street-4K-Blu-ray/416723/",
+    "bluray_release_date": "2026-08-11",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -19019,7 +19126,7 @@
     "movie_title": "Flight",
     "fel_confirmed": true,
     "release_date": "2012-11-02",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -19032,7 +19139,7 @@
     "tmdb_id": "87502",
     "media_type": "movie",
     "imdb_id": "tt1907668",
-    "poster_path": "",
+    "poster_path": "data/posters/87502.jpg",
     "release_url": "https://www.themoviedb.org/movie/87502",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -20484,7 +20591,7 @@
     "movie_title": "Saw 3D",
     "fel_confirmed": true,
     "release_date": "2010-10-29",
-    "studio": "Unknown",
+    "studio": "Via Vision Entertainment",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS-HD MA 5.1",
@@ -20497,7 +20604,7 @@
     "tmdb_id": "41439",
     "media_type": "movie",
     "imdb_id": "tt1477076",
-    "poster_path": "",
+    "poster_path": "data/posters/41439.jpg",
     "release_url": "https://www.themoviedb.org/movie/41439",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -20782,7 +20889,7 @@
     "movie_title": "The Last Airbender",
     "fel_confirmed": true,
     "release_date": "2010-07-01",
-    "studio": "Unknown",
+    "studio": "Paramount Pictures",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "Dolby Digital 5.1"
@@ -20794,7 +20901,7 @@
     "tmdb_id": "10196",
     "media_type": "movie",
     "imdb_id": "tt0938283",
-    "poster_path": "",
+    "poster_path": "data/posters/10196.jpg",
     "release_url": "https://www.themoviedb.org/movie/10196",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -20952,7 +21059,7 @@
     "movie_title": "Repo Men",
     "fel_confirmed": true,
     "release_date": "2010-03-19",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -20965,7 +21072,7 @@
     "tmdb_id": "31867",
     "media_type": "movie",
     "imdb_id": "tt1053424",
-    "poster_path": "",
+    "poster_path": "data/posters/31867.jpg",
     "release_url": "https://www.themoviedb.org/movie/31867",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -21292,7 +21399,7 @@
     "movie_title": "Saw VI",
     "fel_confirmed": true,
     "release_date": "2009-10-23",
-    "studio": "Unknown",
+    "studio": "Lionsgate Films",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS-HD MA 5.1",
@@ -21305,7 +21412,7 @@
     "tmdb_id": "22804",
     "media_type": "movie",
     "imdb_id": "tt1233227",
-    "poster_path": "",
+    "poster_path": "data/posters/22804.jpg",
     "release_url": "https://www.themoviedb.org/movie/22804",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -21455,7 +21562,7 @@
     "movie_title": "The Descent: Part 2",
     "fel_confirmed": true,
     "release_date": "2009-10-14",
-    "studio": "Unknown",
+    "studio": "Lionsgate Films",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "Dolby Digital 2.0"
@@ -21467,7 +21574,7 @@
     "tmdb_id": "34480",
     "media_type": "movie",
     "imdb_id": "tt1073105",
-    "poster_path": "",
+    "poster_path": "data/posters/34480.jpg",
     "release_url": "https://www.themoviedb.org/movie/34480",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -21490,7 +21597,7 @@
     "movie_title": "Sorority Row",
     "fel_confirmed": true,
     "release_date": "2009-09-11",
-    "studio": "Unknown",
+    "studio": "Lionsgate Films",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital 5.1",
@@ -21503,7 +21610,7 @@
     "tmdb_id": "26688",
     "media_type": "movie",
     "imdb_id": "tt1232783",
-    "poster_path": "",
+    "poster_path": "data/posters/26688.jpg",
     "release_url": "https://www.themoviedb.org/movie/26688",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -21696,7 +21803,7 @@
     "movie_title": "OSS 117: Lost in Rio",
     "fel_confirmed": true,
     "release_date": "2009-04-15",
-    "studio": "Unknown",
+    "studio": "Gaumont",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "Dolby Digital 2.0"
@@ -21708,7 +21815,7 @@
     "tmdb_id": "15588",
     "media_type": "movie",
     "imdb_id": "tt1167660",
-    "poster_path": "",
+    "poster_path": "data/posters/15588.jpg",
     "release_url": "https://www.themoviedb.org/movie/15588",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -21731,7 +21838,7 @@
     "movie_title": "Duplicity",
     "fel_confirmed": true,
     "release_date": "2009-03-20",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -21744,7 +21851,7 @@
     "tmdb_id": "16558",
     "media_type": "movie",
     "imdb_id": "tt1135487",
-    "poster_path": "",
+    "poster_path": "data/posters/16558.jpg",
     "release_url": "https://www.themoviedb.org/movie/16558",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -21945,7 +22052,7 @@
     "movie_title": "The Lovely Bones",
     "fel_confirmed": true,
     "release_date": "2009",
-    "studio": "Unknown",
+    "studio": "Paramount Pictures",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "Dolby Digital 5.1"
@@ -21957,10 +22064,10 @@
     "tmdb_id": "7980",
     "media_type": "movie",
     "imdb_id": "tt0380510",
-    "poster_path": "",
+    "poster_path": "data/posters/7980.jpg",
     "release_url": "https://www.themoviedb.org/movie/7980",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Lovely-Bones-4K-Blu-ray/420170/",
+    "bluray_release_date": "2026-11-10",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -22197,7 +22304,7 @@
     "movie_title": "Saw V",
     "fel_confirmed": true,
     "release_date": "2008-10-24",
-    "studio": "Unknown",
+    "studio": "Lionsgate Films",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS-HD MA 5.1",
@@ -22210,7 +22317,7 @@
     "tmdb_id": "11917",
     "media_type": "movie",
     "imdb_id": "tt1132626",
-    "poster_path": "",
+    "poster_path": "data/posters/11917.jpg",
     "release_url": "https://www.themoviedb.org/movie/11917",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -22898,7 +23005,7 @@
     "movie_title": "Charlie Wilson's War",
     "fel_confirmed": true,
     "release_date": "2007-12-21",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0"
@@ -22910,7 +23017,7 @@
     "tmdb_id": "6538",
     "media_type": "movie",
     "imdb_id": "tt0472062",
-    "poster_path": "",
+    "poster_path": "data/posters/6538.jpg",
     "release_url": "https://www.themoviedb.org/movie/6538",
     "bluray_url": "https://www.blu-ray.com/movies/Charlie-Wilsons-War-4K-Blu-ray/415836/",
     "bluray_release_date": "2026-09-15",
@@ -23366,7 +23473,7 @@
     "tmdb_id": "1691",
     "media_type": "movie",
     "imdb_id": "tt0498353",
-    "poster_path": "",
+    "poster_path": "data/posters/1691.jpg",
     "release_url": "https://www.themoviedb.org/movie/1691",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -23760,6 +23867,41 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Miami Vice",
+    "fel_confirmed": true,
+    "release_date": "2006-07-28",
+    "studio": "Universal Pictures",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdmiami-vice-2006-2160p-complete-uhd-bluray-b0mbardiers-85-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "82",
+    "media_type": "movie",
+    "imdb_id": "tt0430357",
+    "poster_path": "data/posters/82.jpg",
+    "release_url": "https://www.themoviedb.org/movie/82",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdmiami-vice-2006-2160p-complete-uhd-bluray-b0mbardiers-85-3-gb/",
+      "quote": "Miami Vice (2006) | BDInfo 00002.MPLS | 2160p HEVC HDR10 73273 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 8176 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T09:05:00.282604+00:00"
+  },
+  {
     "movie_title": "The Girl Who Leapt Through Time",
     "fel_confirmed": true,
     "release_date": "2006-07-15",
@@ -23844,7 +23986,7 @@
     "movie_title": "United 93",
     "fel_confirmed": true,
     "release_date": "2006-04-28",
-    "studio": "Unknown",
+    "studio": "Universal Studios",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS 5.1",
@@ -23857,10 +23999,10 @@
     "tmdb_id": "9829",
     "media_type": "movie",
     "imdb_id": "tt0475276",
-    "poster_path": "",
+    "poster_path": "data/posters/9829.jpg",
     "release_url": "https://www.themoviedb.org/movie/9829",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/United-93-4K-Blu-ray/415544/",
+    "bluray_release_date": "2026-08-25",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -23970,7 +24112,7 @@
     "movie_title": "OSS 117: Cairo, Nest of Spies",
     "fel_confirmed": true,
     "release_date": "2006",
-    "studio": "Unknown",
+    "studio": "Gaumont",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "Dolby Digital 2.0"
@@ -23982,7 +24124,7 @@
     "tmdb_id": "15152",
     "media_type": "movie",
     "imdb_id": "tt0464913",
-    "poster_path": "",
+    "poster_path": "data/posters/15152.jpg",
     "release_url": "https://www.themoviedb.org/movie/15152",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -24822,7 +24964,7 @@
     "tmdb_id": "1690",
     "media_type": "movie",
     "imdb_id": "tt0450278",
-    "poster_path": "",
+    "poster_path": "data/posters/1690.jpg",
     "release_url": "https://www.themoviedb.org/movie/1690",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -25007,7 +25149,7 @@
     "movie_title": "National Treasure",
     "fel_confirmed": true,
     "release_date": "2004-11-19",
-    "studio": "Unknown",
+    "studio": "Disney / Buena Vista",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS 5.1",
@@ -25021,7 +25163,7 @@
     "tmdb_id": "2059",
     "media_type": "movie",
     "imdb_id": "tt0368891",
-    "poster_path": "",
+    "poster_path": "data/posters/2059.jpg",
     "release_url": "https://www.themoviedb.org/movie/2059",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -27398,7 +27540,7 @@
     "movie_title": "Made",
     "fel_confirmed": true,
     "release_date": "2001-08-31",
-    "studio": "Unknown",
+    "studio": "Lionsgate Films",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "Dolby Digital 2.0"
@@ -27410,7 +27552,7 @@
     "tmdb_id": "15745",
     "media_type": "movie",
     "imdb_id": "tt0227005",
-    "poster_path": "",
+    "poster_path": "data/posters/15745.jpg",
     "release_url": "https://www.themoviedb.org/movie/15745",
     "bluray_url": "https://www.blu-ray.com/movies/Made-4K-Blu-ray/418708/",
     "bluray_release_date": "2026-09-15",
@@ -27633,7 +27775,7 @@
     "movie_title": "Shrek",
     "fel_confirmed": true,
     "release_date": "2001-05-18",
-    "studio": "Unknown",
+    "studio": "Universal Studios",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS 5.1",
@@ -27646,7 +27788,7 @@
     "tmdb_id": "808",
     "media_type": "movie",
     "imdb_id": "tt0126029",
-    "poster_path": "",
+    "poster_path": "data/posters/808.jpg",
     "release_url": "https://www.themoviedb.org/movie/808",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -27711,7 +27853,7 @@
     "movie_title": "Enemy at the Gates",
     "fel_confirmed": true,
     "release_date": "2001-03-16",
-    "studio": "Unknown",
+    "studio": "Paramount Pictures",
     "audio_formats": [
       "Dolby TrueHD 5.1"
     ],
@@ -27722,7 +27864,7 @@
     "tmdb_id": "853",
     "media_type": "movie",
     "imdb_id": "tt0215750",
-    "poster_path": "",
+    "poster_path": "data/posters/853.jpg",
     "release_url": "https://www.themoviedb.org/movie/853",
     "bluray_url": "https://www.blu-ray.com/movies/Enemy-at-the-Gates-4K-Blu-ray/405521/",
     "bluray_release_date": "2026-08-25",
@@ -27928,7 +28070,7 @@
     "movie_title": "The Family Man",
     "fel_confirmed": true,
     "release_date": "2000-12-22",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0"
@@ -27940,7 +28082,7 @@
     "tmdb_id": "5994",
     "media_type": "movie",
     "imdb_id": "tt0218967",
-    "poster_path": "",
+    "poster_path": "data/posters/5994.jpg",
     "release_url": "https://www.themoviedb.org/movie/5994",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -28446,7 +28588,7 @@
     "movie_title": "Scary Movie",
     "fel_confirmed": true,
     "release_date": "2000-07-07",
-    "studio": "Unknown",
+    "studio": "Paramount Pictures",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "Dolby Digital 5.1",
@@ -28459,7 +28601,7 @@
     "tmdb_id": "4247",
     "media_type": "movie",
     "imdb_id": "tt0175142",
-    "poster_path": "",
+    "poster_path": "data/posters/4247.jpg",
     "release_url": "https://www.themoviedb.org/movie/4247",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -29658,7 +29800,7 @@
     "movie_title": "The Corruptor",
     "fel_confirmed": true,
     "release_date": "1999-03-12",
-    "studio": "Unknown",
+    "studio": "Toy Robot Video",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -29671,7 +29813,7 @@
     "tmdb_id": "9455",
     "media_type": "movie",
     "imdb_id": "tt0142192",
-    "poster_path": "",
+    "poster_path": "data/posters/9455.jpg",
     "release_url": "https://www.themoviedb.org/movie/9455",
     "bluray_url": "https://www.blu-ray.com/movies/The-Corruptor-4K-Blu-ray/416603/",
     "bluray_release_date": "2026-11-10",
@@ -31314,7 +31456,7 @@
     "movie_title": "Con Air",
     "fel_confirmed": true,
     "release_date": "1997-06-06",
-    "studio": "Unknown",
+    "studio": "Disney / Buena Vista",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS 5.1",
@@ -31328,7 +31470,7 @@
     "tmdb_id": "1701",
     "media_type": "movie",
     "imdb_id": "tt0118880",
-    "poster_path": "",
+    "poster_path": "data/posters/1701.jpg",
     "release_url": "https://www.themoviedb.org/movie/1701",
     "bluray_url": "https://www.blu-ray.com/movies/Con-Air-4K-Blu-ray/421557/",
     "bluray_release_date": "2026-11-10",
@@ -31853,7 +31995,7 @@
     "movie_title": "Bulletproof",
     "fel_confirmed": true,
     "release_date": "1996-09-06",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -31866,7 +32008,7 @@
     "tmdb_id": "10723",
     "media_type": "movie",
     "imdb_id": "tt0115783",
-    "poster_path": "",
+    "poster_path": "data/posters/10723.jpg",
     "release_url": "https://www.themoviedb.org/movie/10723",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -32540,7 +32682,7 @@
     "movie_title": "Four Rooms",
     "fel_confirmed": true,
     "release_date": "1995-12-25",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -32553,7 +32695,7 @@
     "tmdb_id": "5",
     "media_type": "movie",
     "imdb_id": "tt0113101",
-    "poster_path": "",
+    "poster_path": "data/posters/5.jpg",
     "release_url": "https://www.themoviedb.org/movie/5",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -34351,7 +34493,7 @@
     "movie_title": "Shallow Grave",
     "fel_confirmed": true,
     "release_date": "1994",
-    "studio": "Unknown",
+    "studio": "Spirit Entertainment",
     "audio_formats": [
       "LPCM 2.0"
     ],
@@ -34362,10 +34504,10 @@
     "tmdb_id": "9905",
     "media_type": "movie",
     "imdb_id": "tt0111149",
-    "poster_path": "",
+    "poster_path": "data/posters/9905.jpg",
     "release_url": "https://www.themoviedb.org/movie/9905",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Shallow-Grave-4K-Blu-ray/420023/",
+    "bluray_release_date": "2026-11-16",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -34559,7 +34701,7 @@
     "movie_title": "Mrs. Doubtfire",
     "fel_confirmed": true,
     "release_date": "1993-11-24",
-    "studio": "Unknown",
+    "studio": "Disney / Buena Vista",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS 5.1",
@@ -34573,7 +34715,7 @@
     "tmdb_id": "788",
     "media_type": "movie",
     "imdb_id": "tt0107614",
-    "poster_path": "",
+    "poster_path": "data/posters/788.jpg",
     "release_url": "https://www.themoviedb.org/movie/788",
     "bluray_url": "https://www.blu-ray.com/movies/Mrs-Doubtfire-4K-Blu-ray/419350/",
     "bluray_release_date": "2026-09-29",
@@ -35480,7 +35622,7 @@
     "movie_title": "Passenger 57",
     "fel_confirmed": true,
     "release_date": "1992-11-06",
-    "studio": "Unknown",
+    "studio": "Toy Robot Video",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0"
@@ -35492,7 +35634,7 @@
     "tmdb_id": "10538",
     "media_type": "movie",
     "imdb_id": "tt0105104",
-    "poster_path": "",
+    "poster_path": "data/posters/10538.jpg",
     "release_url": "https://www.themoviedb.org/movie/10538",
     "bluray_url": "https://www.blu-ray.com/movies/Passenger-57-4K-Blu-ray/419322/",
     "bluray_release_date": "2026-12-08",
@@ -36567,7 +36709,7 @@
     "tmdb_id": "9048",
     "media_type": "movie",
     "imdb_id": "tt0102932",
-    "poster_path": "",
+    "poster_path": "data/posters/9048.jpg",
     "release_url": "https://www.themoviedb.org/movie/9048",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -36994,7 +37136,7 @@
     "movie_title": "Happy Hell Night",
     "fel_confirmed": true,
     "release_date": "1991",
-    "studio": "Unknown",
+    "studio": "Terror Vision",
     "audio_formats": [
       "Dolby Digital 2.0"
     ],
@@ -37005,10 +37147,10 @@
     "tmdb_id": "30519",
     "media_type": "movie",
     "imdb_id": "tt0236283",
-    "poster_path": "",
+    "poster_path": "data/posters/30519.jpg",
     "release_url": "https://www.themoviedb.org/movie/30519",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Happy-Hell-Night-4K-Blu-ray/397324/",
+    "bluray_release_date": "2026-08-25",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -37401,7 +37543,7 @@
     "movie_title": "State of Grace",
     "fel_confirmed": true,
     "release_date": "1990-09-14",
-    "studio": "Unknown",
+    "studio": "Imprint",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "LPCM 2.0",
@@ -37414,10 +37556,10 @@
     "tmdb_id": "1662",
     "media_type": "movie",
     "imdb_id": "tt0100685",
-    "poster_path": "",
+    "poster_path": "data/posters/1662.jpg",
     "release_url": "https://www.themoviedb.org/movie/1662",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/State-of-Grace-4K-Blu-ray/405982/",
+    "bluray_release_date": "2026-05-13",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -37741,7 +37883,7 @@
     "tmdb_id": "9050",
     "media_type": "movie",
     "imdb_id": "tt0100625",
-    "poster_path": "",
+    "poster_path": "data/posters/9050.jpg",
     "release_url": "https://www.themoviedb.org/movie/9050",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -39028,7 +39170,7 @@
     "movie_title": "Dead Poets Society",
     "fel_confirmed": true,
     "release_date": "1989-06-09",
-    "studio": "Unknown",
+    "studio": "Disney / Buena Vista",
     "audio_formats": [
       "Dolby TrueHD/Atmos 7.1",
       "DTS-HD MA 5.1",
@@ -39044,7 +39186,7 @@
     "tmdb_id": "207",
     "media_type": "movie",
     "imdb_id": "tt0097165",
-    "poster_path": "",
+    "poster_path": "data/posters/207.jpg",
     "release_url": "https://www.themoviedb.org/movie/207",
     "bluray_url": "https://www.blu-ray.com/movies/Dead-Poets-Society-4K-Blu-ray/419349/",
     "bluray_release_date": "2026-09-29",
@@ -39458,7 +39600,7 @@
     "movie_title": "Mad Mission V: The Terracotta Hit",
     "fel_confirmed": true,
     "release_date": "1989-01-28",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -39469,7 +39611,7 @@
     "tmdb_id": "2648",
     "media_type": "movie",
     "imdb_id": "tt0098681",
-    "poster_path": "",
+    "poster_path": "data/posters/2648.jpg",
     "release_url": "https://www.themoviedb.org/movie/2648",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -39533,7 +39675,7 @@
     "movie_title": "City War",
     "fel_confirmed": true,
     "release_date": "1988-12-21",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -39544,7 +39686,7 @@
     "tmdb_id": "46155",
     "media_type": "movie",
     "imdb_id": "tt0094854",
-    "poster_path": "",
+    "poster_path": "data/posters/46155.jpg",
     "release_url": "https://www.themoviedb.org/movie/46155",
     "bluray_url": "https://www.blu-ray.com/movies/City-War-4K-Blu-ray/420126/",
     "bluray_release_date": "2026-11-17",
@@ -39792,7 +39934,7 @@
     "movie_title": "Hide and Go Shriek",
     "fel_confirmed": true,
     "release_date": "1988-11-01",
-    "studio": "Unknown",
+    "studio": "Terror Vision",
     "audio_formats": [
       "Dolby Digital 2.0"
     ],
@@ -39803,10 +39945,10 @@
     "tmdb_id": "68964",
     "media_type": "movie",
     "imdb_id": "tt0095299",
-    "poster_path": "",
+    "poster_path": "data/posters/68964.jpg",
     "release_url": "https://www.themoviedb.org/movie/68964",
-    "bluray_url": "",
-    "bluray_release_date": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Hide-and-Go-Shriek-4K-Blu-ray/394605/",
+    "bluray_release_date": "2026-07-14",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -39986,7 +40128,7 @@
     "movie_title": "School on Fire",
     "fel_confirmed": true,
     "release_date": "1988-08-20",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -39997,7 +40139,7 @@
     "tmdb_id": "112929",
     "media_type": "movie",
     "imdb_id": "tt0096472",
-    "poster_path": "",
+    "poster_path": "data/posters/112929.jpg",
     "release_url": "https://www.themoviedb.org/movie/112929",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -40144,7 +40286,7 @@
     "movie_title": "The Diary of a Big Man",
     "fel_confirmed": true,
     "release_date": "1988-07-21",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -40155,7 +40297,7 @@
     "tmdb_id": "157200",
     "media_type": "movie",
     "imdb_id": "tt0094935",
-    "poster_path": "",
+    "poster_path": "data/posters/157200.jpg",
     "release_url": "https://www.themoviedb.org/movie/157200",
     "bluray_url": "https://www.blu-ray.com/movies/The-Diary-of-a-Big-Man-4K-Blu-ray/420127/",
     "bluray_release_date": "2026-11-17",
@@ -40554,7 +40696,7 @@
     "movie_title": "Above the Law",
     "fel_confirmed": true,
     "release_date": "1988-04-22",
-    "studio": "Unknown",
+    "studio": "Toy Robot Video",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -40567,7 +40709,7 @@
     "tmdb_id": "9395",
     "media_type": "movie",
     "imdb_id": "tt0094602",
-    "poster_path": "",
+    "poster_path": "data/posters/9395.jpg",
     "release_url": "https://www.themoviedb.org/movie/9395",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -40665,7 +40807,7 @@
     "movie_title": "The Eighth Happiness",
     "fel_confirmed": true,
     "release_date": "1988-02-11",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -40676,7 +40818,7 @@
     "tmdb_id": "93487",
     "media_type": "movie",
     "imdb_id": "tt0094695",
-    "poster_path": "",
+    "poster_path": "data/posters/93487.jpg",
     "release_url": "https://www.themoviedb.org/movie/93487",
     "bluray_url": "https://www.blu-ray.com/movies/The-Eighth-Happiness-4K-Blu-ray/420125/",
     "bluray_release_date": "2026-11-17",
@@ -40700,7 +40842,7 @@
     "movie_title": "Fractured Follies",
     "fel_confirmed": true,
     "release_date": "1988",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -40711,7 +40853,7 @@
     "tmdb_id": "69957",
     "media_type": "movie",
     "imdb_id": "tt0094852",
-    "poster_path": "",
+    "poster_path": "data/posters/69957.jpg",
     "release_url": "https://www.themoviedb.org/movie/69957",
     "bluray_url": "https://www.blu-ray.com/movies/Fractured-Follies-4K-Blu-ray/420124/",
     "bluray_release_date": "2026-11-17",
@@ -41280,7 +41422,7 @@
     "movie_title": "Masters of the Universe",
     "fel_confirmed": true,
     "release_date": "1987-08-07",
-    "studio": "Unknown",
+    "studio": "Toy Robot Video",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -41293,7 +41435,7 @@
     "tmdb_id": "11649",
     "media_type": "movie",
     "imdb_id": "tt0093507",
-    "poster_path": "",
+    "poster_path": "data/posters/11649.jpg",
     "release_url": "https://www.themoviedb.org/movie/11649",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -41822,7 +41964,7 @@
     "tmdb_id": "68883",
     "media_type": "movie",
     "imdb_id": "tt0093258",
-    "poster_path": "",
+    "poster_path": "data/posters/68883.jpg",
     "release_url": "https://www.themoviedb.org/movie/68883",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -41974,6 +42116,43 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "Crocodile Dundee",
+    "fel_confirmed": true,
+    "release_date": "1986-09-26",
+    "studio": "Rimfire Films",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdcrocodile-dundee-1986-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-bloz-61-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "9671",
+    "media_type": "movie",
+    "imdb_id": "tt0090555",
+    "poster_path": "data/posters/9671.jpg",
+    "release_url": "https://www.themoviedb.org/movie/9671",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdcrocodile-dundee-1986-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-bloz-61-1-gb/",
+      "quote": "Crocodile Dundee (1986) | BDInfo 00100.MPLS | 2160p HEVC HDR10 72898 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 8173 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00100.MPLS"
+    },
+    "collected_at": "2026-12-27T09:05:00.533647+00:00"
   },
   {
     "movie_title": "Blue Velvet",
@@ -42734,7 +42913,7 @@
     "movie_title": "Mad Mission 4: You Never Die Twice",
     "fel_confirmed": true,
     "release_date": "1986-01-30",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -42745,7 +42924,7 @@
     "tmdb_id": "2647",
     "media_type": "movie",
     "imdb_id": "tt0092268",
-    "poster_path": "",
+    "poster_path": "data/posters/2647.jpg",
     "release_url": "https://www.themoviedb.org/movie/2647",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -42819,7 +42998,7 @@
     "tmdb_id": "142773",
     "media_type": "movie",
     "imdb_id": "tt0093427",
-    "poster_path": "",
+    "poster_path": "data/posters/142773.jpg",
     "release_url": "https://www.themoviedb.org/movie/142773",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -43566,7 +43745,7 @@
     "movie_title": "Desperately Seeking Susan",
     "fel_confirmed": true,
     "release_date": "1985-04-12",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 2.0",
       "Dolby Digital 2.0"
@@ -43578,7 +43757,7 @@
     "tmdb_id": "8130",
     "media_type": "movie",
     "imdb_id": "tt0089017",
-    "poster_path": "",
+    "poster_path": "data/posters/8130.jpg",
     "release_url": "https://www.themoviedb.org/movie/8130",
     "bluray_url": "https://www.blu-ray.com/movies/Desperately-Seeking-Susan-4K-Blu-ray/403782/",
     "bluray_release_date": "2026-11-24",
@@ -43841,7 +44020,7 @@
     "movie_title": "Why Me?",
     "fel_confirmed": true,
     "release_date": "1985",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -43852,7 +44031,7 @@
     "tmdb_id": "407805",
     "media_type": "movie",
     "imdb_id": "tt0089259",
-    "poster_path": "",
+    "poster_path": "data/posters/407805.jpg",
     "release_url": "https://www.themoviedb.org/movie/407805",
     "bluray_url": "https://www.blu-ray.com/movies/Why-Me-4K-Blu-ray/420128/",
     "bluray_release_date": "2026-11-17",
@@ -44679,7 +44858,7 @@
     "movie_title": "Mad Mission 3: Our Man from Bond Street",
     "fel_confirmed": true,
     "release_date": "1984-01-26",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -44690,7 +44869,7 @@
     "tmdb_id": "2646",
     "media_type": "movie",
     "imdb_id": "tt0088457",
-    "poster_path": "",
+    "poster_path": "data/posters/2646.jpg",
     "release_url": "https://www.themoviedb.org/movie/2646",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -44713,7 +44892,7 @@
     "movie_title": "The Occupant",
     "fel_confirmed": true,
     "release_date": "1984",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -44724,7 +44903,7 @@
     "tmdb_id": "64309",
     "media_type": "movie",
     "imdb_id": "tt0087625",
-    "poster_path": "",
+    "poster_path": "data/posters/64309.jpg",
     "release_url": "https://www.themoviedb.org/movie/64309",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -44832,7 +45011,7 @@
     "movie_title": "Gramps Is in the Resistance",
     "fel_confirmed": true,
     "release_date": "1983-10-26",
-    "studio": "Unknown",
+    "studio": "Studio Canal",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -44843,7 +45022,7 @@
     "tmdb_id": "48769",
     "media_type": "movie",
     "imdb_id": "tt0086079",
-    "poster_path": "",
+    "poster_path": "data/posters/48769.jpg",
     "release_url": "https://www.themoviedb.org/movie/48769",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -45306,7 +45485,7 @@
     "movie_title": "The Pirates of Penzance",
     "fel_confirmed": true,
     "release_date": "1983-02-18",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 2.0",
       "Dolby Digital 2.0"
@@ -45318,7 +45497,7 @@
     "tmdb_id": "15716",
     "media_type": "movie",
     "imdb_id": "tt0086112",
-    "poster_path": "",
+    "poster_path": "data/posters/15716.jpg",
     "release_url": "https://www.themoviedb.org/movie/15716",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -45341,7 +45520,7 @@
     "movie_title": "Mad Mission Part 2: Aces Go Places",
     "fel_confirmed": true,
     "release_date": "1983-02-05",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -45352,7 +45531,7 @@
     "tmdb_id": "2645",
     "media_type": "movie",
     "imdb_id": "tt0086646",
-    "poster_path": "",
+    "poster_path": "data/posters/2645.jpg",
     "release_url": "https://www.themoviedb.org/movie/2645",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -46006,7 +46185,7 @@
     "tmdb_id": "186920",
     "media_type": "movie",
     "imdb_id": "tt0084061",
-    "poster_path": "",
+    "poster_path": "data/posters/186920.jpg",
     "release_url": "https://www.themoviedb.org/movie/186920",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -46328,7 +46507,7 @@
     "movie_title": "Mad Mission",
     "fel_confirmed": true,
     "release_date": "1982-01-16",
-    "studio": "Unknown",
+    "studio": "Shout Factory",
     "audio_formats": [
       "DTS-HD MA 2.0"
     ],
@@ -46339,7 +46518,7 @@
     "tmdb_id": "2644",
     "media_type": "movie",
     "imdb_id": "tt0084955",
-    "poster_path": "",
+    "poster_path": "data/posters/2644.jpg",
     "release_url": "https://www.themoviedb.org/movie/2644",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -46363,7 +46542,7 @@
     "movie_title": "Sharky's Machine",
     "fel_confirmed": true,
     "release_date": "1981-12-18",
-    "studio": "Unknown",
+    "studio": "Toy Robot Video",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0"
@@ -46375,7 +46554,7 @@
     "tmdb_id": "14664",
     "media_type": "movie",
     "imdb_id": "tt0083064",
-    "poster_path": "",
+    "poster_path": "data/posters/14664.jpg",
     "release_url": "https://www.themoviedb.org/movie/14664",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -46738,7 +46917,7 @@
     "movie_title": "Student Bodies",
     "fel_confirmed": true,
     "release_date": "1981-08-07",
-    "studio": "Unknown",
+    "studio": "Terror Vision",
     "audio_formats": [
       "Dolby Digital 2.0"
     ],
@@ -46749,7 +46928,7 @@
     "tmdb_id": "21515",
     "media_type": "movie",
     "imdb_id": "tt0083133",
-    "poster_path": "",
+    "poster_path": "data/posters/21515.jpg",
     "release_url": "https://www.themoviedb.org/movie/21515",
     "bluray_url": "https://www.blu-ray.com/movies/Student-Bodies-4K-Blu-ray/394219/",
     "bluray_release_date": "2026-07-14",
@@ -47464,7 +47643,7 @@
     "movie_title": "Popeye",
     "fel_confirmed": true,
     "release_date": "1980-12-12",
-    "studio": "Unknown",
+    "studio": "Paramount Pictures",
     "audio_formats": [
       "Dolby TrueHD 5.1",
       "Dolby Digital 2.0"
@@ -47476,7 +47655,7 @@
     "tmdb_id": "11335",
     "media_type": "movie",
     "imdb_id": "tt0081353",
-    "poster_path": "",
+    "poster_path": "data/posters/11335.jpg",
     "release_url": "https://www.themoviedb.org/movie/11335",
     "bluray_url": "https://www.blu-ray.com/movies/Popeye-4K-Blu-ray/403790/",
     "bluray_release_date": "2026-08-18",
@@ -47836,7 +48015,7 @@
     "movie_title": "The Island",
     "fel_confirmed": true,
     "release_date": "1980-06-13",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -47849,7 +48028,7 @@
     "tmdb_id": "7988",
     "media_type": "movie",
     "imdb_id": "tt0080934",
-    "poster_path": "",
+    "poster_path": "data/posters/7988.jpg",
     "release_url": "https://www.themoviedb.org/movie/7988",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -49297,7 +49476,7 @@
     "movie_title": "MacArthur",
     "fel_confirmed": true,
     "release_date": "1977-07-15",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -49310,7 +49489,7 @@
     "tmdb_id": "31037",
     "media_type": "movie",
     "imdb_id": "tt0076342",
-    "poster_path": "",
+    "poster_path": "data/posters/31037.jpg",
     "release_url": "https://www.themoviedb.org/movie/31037",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -49373,7 +49552,7 @@
     "movie_title": "Rollercoaster",
     "fel_confirmed": true,
     "release_date": "1977-06-17",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -49386,7 +49565,7 @@
     "tmdb_id": "10670",
     "media_type": "movie",
     "imdb_id": "tt0076636",
-    "poster_path": "",
+    "poster_path": "data/posters/10670.jpg",
     "release_url": "https://www.themoviedb.org/movie/10670",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -49756,6 +49935,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Midway",
+    "fel_confirmed": true,
+    "release_date": "1976-06-18",
+    "studio": "Universal Pictures",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdmidway-1976-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-80-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "11422",
+    "media_type": "movie",
+    "imdb_id": "tt0074899",
+    "poster_path": "data/posters/11422.jpg",
+    "release_url": "https://www.themoviedb.org/movie/11422",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdmidway-1976-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-80-3-gb/",
+      "quote": "Midway (1976) | BDInfo 00003.MPLS | 2160p HEVC HDR10 66234 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11695 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T09:05:00.400042+00:00"
   },
   {
     "movie_title": "The Message",
@@ -50884,7 +51098,7 @@
     "movie_title": "Jesus Christ Superstar",
     "fel_confirmed": true,
     "release_date": "1973-08-15",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -50897,7 +51111,7 @@
     "tmdb_id": "12545",
     "media_type": "movie",
     "imdb_id": "tt0070239",
-    "poster_path": "",
+    "poster_path": "data/posters/12545.jpg",
     "release_url": "https://www.themoviedb.org/movie/12545",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -51479,7 +51693,7 @@
     "tmdb_id": "28801",
     "media_type": "movie",
     "imdb_id": "tt0069427",
-    "poster_path": "",
+    "poster_path": "data/posters/28801.jpg",
     "release_url": "https://www.themoviedb.org/movie/28801",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -52752,7 +52966,7 @@
     "tmdb_id": "5511",
     "media_type": "movie",
     "imdb_id": "tt0062229",
-    "poster_path": "",
+    "poster_path": "data/posters/5511.jpg",
     "release_url": "https://www.themoviedb.org/movie/5511",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -52775,7 +52989,7 @@
     "movie_title": "The War Wagon",
     "fel_confirmed": true,
     "release_date": "1967-05-27",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 2.0",
       "Dolby Digital 2.0"
@@ -52787,7 +53001,7 @@
     "tmdb_id": "27277",
     "media_type": "movie",
     "imdb_id": "tt0062472",
-    "poster_path": "",
+    "poster_path": "data/posters/27277.jpg",
     "release_url": "https://www.themoviedb.org/movie/27277",
     "bluray_url": "https://www.blu-ray.com/movies/The-War-Wagon-4K-Blu-ray/398328/",
     "bluray_release_date": "2026-08-25",
@@ -52849,7 +53063,7 @@
     "movie_title": "Playtime",
     "fel_confirmed": true,
     "release_date": "1967",
-    "studio": "Unknown",
+    "studio": "Criterion",
     "audio_formats": [
       "Dolby TrueHD 3.0",
       "DTS-HD MA 2.0",
@@ -52862,7 +53076,7 @@
     "tmdb_id": "10227",
     "media_type": "movie",
     "imdb_id": "tt0062136",
-    "poster_path": "",
+    "poster_path": "data/posters/10227.jpg",
     "release_url": "https://www.themoviedb.org/movie/10227",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -54069,7 +54283,7 @@
     "movie_title": "King Creole",
     "fel_confirmed": true,
     "release_date": "1958-07-02",
-    "studio": "Unknown",
+    "studio": "Kino Lorber",
     "audio_formats": [
       "DTS-HD MA 5.1",
       "DTS-HD MA 2.0",
@@ -54082,7 +54296,7 @@
     "tmdb_id": "18644",
     "media_type": "movie",
     "imdb_id": "tt0051818",
-    "poster_path": "",
+    "poster_path": "data/posters/18644.jpg",
     "release_url": "https://www.themoviedb.org/movie/18644",
     "bluray_url": "",
     "bluray_release_date": "",
@@ -54199,7 +54413,7 @@
     "tmdb_id": "975",
     "media_type": "movie",
     "imdb_id": "tt0050825",
-    "poster_path": "",
+    "poster_path": "data/posters/975.jpg",
     "release_url": "https://www.themoviedb.org/movie/975",
     "bluray_url": "",
     "bluray_release_date": "",
