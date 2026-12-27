@@ -117,6 +117,12 @@ jobs:
           --cache-dir "$RUNNER_TEMP/fel-${{ github.run_id }}-${{ github.run_attempt }}"
           --review-output "$RUNNER_TEMP/ai-reconciliation-review.json"
 
+      - name: Recover missing metadata for new releases
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: uv run --with-requirements requirements.txt python -m metadata_recovery "$RUNNER_TEMP/base-releases.json"
+
       - name: Compare CoreElecOS candidates after independent evidence checks
         run: >
           uv run --with-requirements requirements.txt
