@@ -3,6 +3,10 @@ name: Scrape and Propose Data Refresh
 on:
   workflow_dispatch:
     inputs:
+      verify_reddit:
+        description: Only validate the live rendered master list without AI or publication
+        type: boolean
+        default: false
       verify_astra:
         description: Check each idle Astra and Fable pass with two unpublished FEL and MEL examples
         type: boolean
@@ -16,7 +20,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: data-refresh-pr
+  group: ${{ inputs.verify_reddit && 'verify-reddit' || 'data-refresh-pr' }}
   cancel-in-progress: false
 
 env:
@@ -25,6 +29,7 @@ env:
 
 jobs:
   scrape:
+    if: github.ref == 'refs/heads/main' && !inputs.verify_reddit
     # Keep Reddit source collection on its designated runner.
     runs-on: [self-hosted, reddit-scraper]
     steps:
@@ -78,6 +83,7 @@ jobs:
 
       - name: Run scraper
         env:
+          FEL_CRW_SOCKET: ${{ secrets.FEL_CRW_SOCKET }}
           FEL_REQUIRE_REDDIT: "1"
           FEL_REDDIT_MINIMUM: ${{ vars.FEL_REDDIT_MINIMUM }}
           FEL_REDDIT_CANDIDATES: ${{ runner.temp }}/coreelec-${{ github.run_id }}-${{ github.run_attempt }}.json
@@ -215,3 +221,31 @@ jobs:
             steps.release_delta.outputs.pending_release_count == '0'
           )
         run: echo "No refresh PR data changes found; leaving the refresh PR unchanged."
+
+  verify-reddit:
+    if: inputs.verify_reddit
+    permissions:
+      contents: read
+    runs-on: [self-hosted, reddit-scraper]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v8.1.0
+        with:
+          enable-cache: false
+      - name: Validate the rendered master post
+        env:
+          FEL_CRW_SOCKET: ${{ secrets.FEL_CRW_SOCKET }}
+          FEL_REDDIT_MINIMUM: ${{ vars.FEL_REDDIT_MINIMUM }}
+        run: |
+          uv run --with-requirements requirements.txt python - <<'PYTHON'
+          from fetcher import Fetcher
+          from reddit_source import fetch_master_list
+          if not fetch_master_list(Fetcher(), crw_only=True):
+              raise SystemExit("No complete JavaScript render")
+          PYTHON

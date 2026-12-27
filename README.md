@@ -22,8 +22,12 @@ dashboard linked above. The machine-readable data lives in
 The daily refresh reads the numbered list in the
 [CoreElecOS master post](https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/).
 Submit suggestions in the thread. Only entries added to the numbered post
-qualify through this source. The refresh checks old Reddit, current Reddit
-and then JSON as needed. It stops before AI and publication unless every
+qualify through this source. The refresh first requests a fresh JavaScript render
+of the current post through the runner's fixed-post CRW socket
+(`FEL_CRW_SOCKET`). If unavailable or incomplete, it checks old Reddit,
+current Reddit and then JSON. The manual `verify_reddit` option tests
+only the rendered post on the selected revision and skips the refresh.
+The daily refresh stops before AI and publication unless every
 list item parses and at least 1,220 distinct title and year pairs remain.
 Numbered entries are discovery leads. The daily review artifact compares
 them with the catalog before and after independent evidence checks. A

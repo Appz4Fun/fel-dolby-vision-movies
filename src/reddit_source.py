@@ -14,6 +14,7 @@ import html
 from html.parser import HTMLParser
 import json
 import os
+import socket
 from bs4 import BeautifulSoup
 from fetcher import Fetcher
 import re
@@ -176,18 +177,60 @@ def _post_items(text: str, mode: str) -> list[str]:
     return [item.get_text(" ", strip=True) for item in soup.select(selector)]
 
 
-def fetch_master_list(client: Fetcher) -> list[FelRelease]:
+def _rendered_post(path: str, url: str) -> str:
+    """Read one fresh, fixed-post CRW response. Never forward caller input."""
+    limit = 8 * 1024 * 1024
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+        connection.settimeout(50)
+        connection.connect(path)
+        with connection.makefile("rb") as stream:
+            raw = stream.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError("Oversized render")
+    result = json.loads(raw)
+    data = result["data"]
+    meta = data["metadata"]
+    if (
+        result["success"] is not True
+        or meta["sourceURL"] != url
+        or meta["statusCode"] != 200
+        or meta["renderedWith"] != "lightpanda"
+        or not isinstance(data["rawHtml"], str)
+    ):
+        raise ValueError("Invalid render")
+    return data["rawHtml"]
+
+
+def fetch_master_list(client: Fetcher, *, crw_only: bool = False) -> list[FelRelease]:
     """Trust only numbered items in the approved post, never discussion replies."""
     modern = MASTER_URL.replace("old.", "www.")
     minimum = max(MIN_FILMS, int(os.getenv("FEL_REDDIT_MINIMUM") or "0"))
-    for mode, url in (
-        ("old", MASTER_URL),
-        ("www", modern),
-        ("json", modern + ".json?limit=1"),
-    ):
+    path = os.getenv("FEL_CRW_SOCKET")
+    formats = [("crw-js", modern)] if path else []
+    if not crw_only:
+        formats.extend(
+            (
+                ("old", MASTER_URL),
+                ("www", modern),
+                ("json", modern + ".json?limit=1"),
+            )
+        )
+    for mode, url in formats:
         try:
-            items = _post_items(client.fetch(url).text, mode)
-        except (RuntimeError, ValueError, KeyError, TypeError, IndexError) as exc:
+            text = (
+                _rendered_post(path, url)
+                if mode == "crw-js"
+                else client.fetch(url).text
+            )
+            items = _post_items(text, mode)
+        except (
+            OSError,
+            RuntimeError,
+            ValueError,
+            KeyError,
+            TypeError,
+            IndexError,
+        ) as exc:
             print(f"CoreElecOS {mode} failed ({type(exc).__name__})")
             continue
         rows = {}
