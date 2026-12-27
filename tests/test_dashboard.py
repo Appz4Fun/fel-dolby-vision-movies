@@ -85,7 +85,7 @@ def test_dashboard_renders_poster_image_and_both_links(tmp_path: Path):
 
     html = (tmp_path / "dist" / "index.html").read_text(encoding="utf-8")
     assert 'src="posters/426063.jpg"' in html
-    assert 'href="https://reddit.test/fel"' in html
+    assert '"source_url": "https://reddit.test/fel"' in html
     assert 'href="https://www.themoviedb.org/movie/426063"' in html
     assert (tmp_path / "dist" / "posters" / "426063.jpg").exists()
 
@@ -129,7 +129,7 @@ def test_dashboard_defaults_to_responsive_list_without_year_or_fel_columns(
     assert '["Year"' not in html
     assert '["FEL"' not in html
     assert '["BR Link"' in html
-    assert '["Src Link"' in html
+    assert '["Validity of sources"' in html
     assert '["TMDB"' in html
     assert "@media (max-width:" in html
 
@@ -154,11 +154,11 @@ def test_dashboard_escapes_release_text_and_split_link_labels(tmp_path: Path):
     assert "Alien &lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;" in html
     assert "\\u003cunsafe>" in html
     assert 'href="https://source.test/?q=<unsafe>"' not in html
-    assert (
-        '<a href="https://source.test/?q=&lt;unsafe&gt;" rel="noreferrer">Src</a>'
-    ) in html
+    assert "escapeHtml(url)" in html
+    assert '["Score"' in html
+    assert 'dialog id="report"' in html
     assert '["BR Link"' in html
-    assert '["Src Link"' in html
+    assert '["Validity of sources"' in html
     assert '["TMDB"' in html
     assert '<a href="https://blu-ray.test/Alien" rel="noreferrer">BR</a>' in html
     assert '<a href="https://tmdb.test/movie/1" rel="noreferrer">TMDB</a>' in html
@@ -180,3 +180,35 @@ def test_dashboard_publishes_media_type_in_public_payload(tmp_path: Path):
     by_title = {item["movie_title"]: item for item in data}
     assert by_title["Game of Thrones: The Complete First Season"]["media_type"] == "tv"
     assert by_title["Heat"]["media_type"] == "movie"
+
+
+def test_disc_reports_have_matched_video_and_sources():
+    import re
+
+    folder = Path(__file__).resolve().parents[1] / "data"
+    records = json.loads((folder / "disc_evidence.json").read_text())
+    assert all(re.fullmatch(r"movie/[1-9]\d*", key) for key in records)
+    for entry in records.values():
+        if "report" not in entry:
+            continue
+        assert entry["url"].startswith("https://hdencode.org/bd")
+        report = entry["report"]
+        assert "://" not in report and "Disc Label:" not in report
+        assert report.count("PLAYLIST REPORT:") == 1
+        video = report.split("VIDEO:")[1].split("AUDIO:")[0]
+        base = re.search(
+            r"HEVC Video\s+(\d+) kbps\s+2160p / ([\d.]+) fps.*HDR10", video
+        )
+        layers = re.findall(
+            r"HEVC Video\s+(\d+) kbps\s+1080p / ([\d.]+) fps.*Dolby Vision", video
+        )
+        assert base and layers == [(str(entry["kbps"]), base[2])]
+        assert entry["kbps"] > 2100
+        if "disc" in entry:
+            assert entry["disc"].startswith("https://www.blu-ray.com/movies/")
+            rate = float(entry["base_mbps"]) * 1000
+            # Retail listings may include the enhancement stream in the video total.
+            assert (
+                min(abs(rate - int(base[1]) - extra) for extra in (0, entry["kbps"]))
+                <= 6
+            )

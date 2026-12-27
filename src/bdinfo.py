@@ -67,6 +67,66 @@ def _words(text: str) -> str:
 # runtime together. In particular the Slumber Party double feature has
 # two films on one disc and Kill Bill's label identifies only disc one.
 _PAIRED_DISCS = {
+    ("queen budapesten", "1986"): (
+        "queen budapest",
+        "queen budapesten 1986 uhd bluray 2160p hevc atmos truehd7 1",
+        "00000.MPLS",
+        "1:31:19.083",
+    ),
+    ("aces go places 4", "1986"): (
+        "aces go places iv",
+        "aces go places 4 1986 uhd bluray 2160p hevc dts hd ma2 0",
+        "00003.MPLS",
+        "1:29:01.210",
+    ),
+    ("aces go places 3", "1984"): (
+        "aces go places iii our man from bond street",
+        "aces go places 3 1984 uhd bluray 2160p hevc dts hd ma2 0",
+        "00003.MPLS",
+        "1:35:51.245",
+    ),
+    ("aces go places 5", "1989"): (
+        "aces go places v the terracotta hit",
+        "aces go places 5 1989 uhd bluray 2160p hevc dts hd ma2 0",
+        "00003.MPLS",
+        "1:42:36.525",
+    ),
+    ("saw the final chapter", "2010"): (
+        "saw vii ultra hd blu ray",
+        "saw the final chapter 2010 complete uhd bluray",
+        "00010.MPLS",
+        "1:30:16.953",
+    ),
+    ("playtime tatis herrliche zeiten", "1967"): (
+        "",
+        "playtime tatis herrliche zeiten 1967 4k remastered dual complete uhd bluray",
+        "00010.MPLS",
+        "2:03:34.208",
+    ),
+    ("oss 117 rio ne repond plus", "2009"): (
+        "oss117 rio ne repond plus",
+        "oss 117 rio ne repond plus 2009 multi vof 2160p uhd bluray bdmv dv hdr10 dts hd ma 5 1 hevc",
+        "00003.MPLS",
+        "1:40:36.416",
+    ),
+    ("oss 117 le caire nid d espions", "2006"): (
+        "oss117 le caire nid d espions",
+        "oss 117 le caire nid d espions 2006 multi vof 2160p uhd bluray bdmv dv hdr10 dts hd ma 5 1 hevc",
+        "00003.MPLS",
+        "1:39:15.166",
+    ),
+    ("hostel part 2", "2007"): (
+        "hostel part ii unrated",
+        "hostel part 2 2007 uhd bluray 2160p hevc dts hd ma5 1",
+        "00002.MPLS",
+        "1:34:40.257",
+    ),
+    ("fall 2 deadpoint", "2026"): (
+        "fall 2",
+        "fall 2 deadpoint 2026 complete uhd bluray",
+        "00000.MPLS",
+        "1:37:07.000",
+    ),
     ("blue is the warmest color", "2013"): (
         "",
         "blue is the warmest colour 2013 2160p kor uhd blu ray dovi hdr10 hevc dts hd ma 5 1",
@@ -413,7 +473,12 @@ def _paired_disc(title: str, year: str, body: str) -> bool:
         and len(labels) == 2
         and playlist
         and len(lengths) == 1
-        and (_words(labels[0]), _words(labels[1]), playlist[1].upper(), lengths[0])
+        and (
+            _words(labels[0]),
+            _words(re.sub(_GROUP + "$", "", labels[1], flags=re.I)),
+            playlist[1].upper(),
+            lengths[0],
+        )
         == expected
     )
 
@@ -428,6 +493,9 @@ def _disc_words(text: str) -> str:
     return _words(text.replace("&", " and ").replace("™", ""))
 
 
+_GROUP = r"-(?:MTeam|B0MBARDiERS|4KDVS|SURCODE|TMT|BLoz|MONUMENT|HYPERION|PDFL|12GaugeShotgun|MAMA|BlocHEAD|SharpHD|ARiN|RCDiVX|Badboy|FULLBRUTALiTY|Tux|Wh0uR)"
+
+
 def _bound(title: str, year: str, labels: list[str]) -> bool:
     name = _disc_words(title)
     if not name:
@@ -439,15 +507,15 @@ def _bound(title: str, year: str, labels: list[str]) -> bool:
         r"|special edition|criterion(?: collection)?|complete|multi|2in1|2160p|hevc|dv|hdr10|hdr|dovi"
         r"|theatrical(?: cut| version| vers)?|unrated(?: version)?|uncut|bootleg cut|original"
         r"|reconstructed (?:cut|version)|(?:ultimate )?collectors edition|anniversary edition"
-        r"|producers cut|the naughty cut|scream factory|v2|dc|unrated cut|french|35th anniversary edition|proper|rerip|dual|multi2|50th anniversary|disc ?(?:one|1|01|02)|hdr10hevc|kl|sf|ra"
+        r"|producers cut|the naughty cut|scream factory|v2|dc|unrated cut|french|35th anniversary edition|proper|rerip|dual|multi2|50th anniversary|disc ?(?:one|1|01|02)|hdr10hevc|hdr10p|kl|sf|ra"
         r"|ger|eur|chn|kor|hkg|can|cee|nor|cz|usa|gbr|ita|aus|jpn|fra|upk1"
-        r"|(?:truehd|dts hd ?ma|dts hd|dts x|lpcm|atmos)(?: ?(?:1 0|2 0|4 0|5 1|7 1))?)"
+        r"|(?:truehd|dd|dts hd ?ma|dts hd|dts x|lpcm|atmos)(?: ?(?:1 0|2 0|4 0|5 1|7 1))?)"
     )
     exact = False
     discs: set[str] = set()
     cuts: set[str] = set()
     for raw in labels:
-        label = _disc_words(raw)
+        label = _disc_words(re.sub(_GROUP + "$", "", raw, flags=re.I))
         # A studio prefix or omitted article needs a second, full identifier.
         shortened = False
         if not label.startswith(name + " ") and label != name:
@@ -591,30 +659,48 @@ def source_record(text: str) -> str | None:
                 text = heading + "\n" + text
         # Keep surrounding disclosures, but never let them supply missing
         # report fields. Navigation and script text are not release evidence.
-        for node in page.select("head, nav, script, style"):
+        for node in page.select("head, nav, script, style, .imdb-plot"):
             node.decompose()
+        # Reader requests for other formats are not part of the post.
+        # Retain explicit corrections and technical disputes.
+        for comment in page.select(".wc-comment-text"):
+            if not re.search(
+                r"\b(?:FEL|MEL|BDInfo|correction|hybrid|disputed|EL|layer)\b",
+                comment.get_text(" "),
+                re.I,
+            ):
+                comment.decompose()
         context = " ".join(page.get_text(" ", strip=True).split())
     text = text.strip()
     # Some single-disc pages put the release name and film year in a dotted h1.
-    dotted = re.match(r"^\[BD\](.+?)\.((?:19|20)\d{2})\.[^\n]+\n", text, re.I)
+    dotted = re.match(r"^\[BD\](.+?)[. ]((?:19|20)\d{2})[. ][^\n]+\n", text, re.I)
     if dotted:
         # Only format tags can be separated from the identity safely.
         # Retain the complete heading for every downstream reviewer.
-        suffix = text[dotted.end(2) : dotted.end()].strip()
+        suffix = text[dotted.end(2) : dotted.end()].rstrip()
         if not re.fullmatch(
-            r"(?:\.(?:complete|uhd|blu-?ray|2160p|4k|hevc|hdr10|dv|bd66|bd100))+",
+            r"(?:[. ](?:theatrical[. ]cut|complete|uhd|blu-?ray|2160p|4k|hevc|hdr10[+p]?|hdr|dv|dovi|bd66|bd100"
+            r"|multi|vof|bdmv|remastered|dual|usa|fra|gbr|eur|aus|kor|chn|atmos|(?:truehd[.]atmos|truehd|dts[.-]hd[. ]ma|dd|lpcm)(?:[. ]?[1257]\.[01])?))+"
+            rf"(?:{_GROUP})?(?: [–-] [0-9]+(?:\.[0-9]+)? GB)?",
             suffix,
             re.I,
         ):
             return None
         context = (dotted[0].strip() + " " + context).strip()
-        text = (
-            dotted[1].replace(".", " ")
-            + " ("
-            + dotted[2]
-            + ")\n"
-            + text[dotted.end() :]
-        )
+        name = dotted[1].replace(".", " ").strip()
+        body = text[dotted.end() :]
+        if re.search(r"theatrical[. ]cut", suffix, re.I):
+            labels = _DISC.findall(" ".join(body.split()))
+            if len(labels) != 2 or not all(
+                "theatrical cut" in _words(label) for label in labels
+            ):
+                return None
+        if re.match(
+            r"Disc Title:\s*" + re.escape(name) + r"\?\s+Disc Label:", body, re.I
+        ):
+            name += "?"
+            context = context.replace(name, name[:-1])
+        text = f"{name} ({dotted[2]})\n{body}"
     header = _HEADER.match(text)
     if not header:
         return None
