@@ -1,5 +1,630 @@
 [
   {
+    "movie_title": "De Gaulle: Résistance",
+    "fel_confirmed": true,
+    "release_date": "2026-11-06",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 2.0",
+      "DTS 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdde-gaulle-resistance-2026-2160p-fra-uhd-blu-ray-dv-hdr-hevc-truehd-atmos-7-1-hyperion-86-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1165366",
+    "media_type": "movie",
+    "imdb_id": "tt28553375",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1165366",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdde-gaulle-resistance-2026-2160p-fra-uhd-blu-ray-dv-hdr-hevc-truehd-atmos-7-1-hyperion-86-4-gb/",
+      "quote": "De Gaulle Resistance (2026) | BDInfo 00000.MPLS | 2160p HEVC HDR10 55249 kbps / 24 fps | 1080p HEVC Dolby Vision EL 9793 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:07.788813+00:00"
+  },
+  {
+    "movie_title": "Forgotten Island",
+    "fel_confirmed": true,
+    "release_date": "2026-09-25",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital Plus 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdforgotten-island-2026-2160p-complete-uhd-bluray-surcode-76-9-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1465063",
+    "media_type": "movie",
+    "imdb_id": "tt36583977",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1465063",
+    "bluray_url": "https://www.blu-ray.com/movies/Forgotten-Island-4K-Blu-ray/416244/",
+    "bluray_release_date": "2026-12-01",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdforgotten-island-2026-2160p-complete-uhd-bluray-surcode-76-9-gb/",
+      "quote": "Forgotten Island (2026) | BDInfo 00040.MPLS | 2160p HEVC HDR10 64993 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 8067 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00040.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:23.841077+00:00"
+  },
+  {
+    "movie_title": "The Uprising",
+    "fel_confirmed": true,
+    "release_date": "2026-09-11",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-uprising-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-91-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "977942",
+    "media_type": "movie",
+    "imdb_id": "tt36983905",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/977942",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-uprising-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-91-8-gb/",
+      "quote": "The Uprising (2026) | BDInfo 00800.MPLS | 2160p HEVC HDR10 75151 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 8207 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:16.554412+00:00"
+  },
+  {
+    "movie_title": "Fall 2: Deadpoint",
+    "fel_confirmed": true,
+    "release_date": "2026-09-02",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "LPCM 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdfall-2-deadpoint-2026-2160p-complete-uhd-bluray-4kdvs-68-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1101412",
+    "media_type": "movie",
+    "imdb_id": "tt31192372",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1101412",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdfall-2-deadpoint-2026-2160p-complete-uhd-bluray-4kdvs-68-8-gb/",
+      "quote": "Fall 2 Deadpoint (2026) | BDInfo 00000.MPLS | 2160p HEVC HDR10 67173 kbps / 24 fps | 1080p HEVC Dolby Vision EL 16073 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:16.048058+00:00"
+  },
+  {
+    "movie_title": "Coyote vs. Acme",
+    "fel_confirmed": true,
+    "release_date": "2026-08-28",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdcoyote-vs-acme-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-tmt-58-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1204680",
+    "media_type": "movie",
+    "imdb_id": "tt1756855",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1204680",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdcoyote-vs-acme-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-tmt-58-4-gb/",
+      "quote": "Coyote vs Acme (2026) | BDInfo 00801.MPLS | 2160p HEVC HDR10 59825 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 6977 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00801.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:04.631600+00:00"
+  },
+  {
+    "movie_title": "The Dog Stars",
+    "fel_confirmed": true,
+    "release_date": "2026-08-28",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital Plus 5.1",
+      "DTS 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-dog-stars-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-55-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1384216",
+    "media_type": "movie",
+    "imdb_id": "tt21285562",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1384216",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Dog-Stars-4K-Blu-ray/423534/",
+    "bluray_release_date": "2026-12-01",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Japanese",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-dog-stars-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-55-5-gb/",
+      "quote": "The Dog Stars (2026) | BDInfo 00004.MPLS | 2160p HEVC HDR10 43153 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 4905 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00004.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:13.403280+00:00"
+  },
+  {
+    "movie_title": "Ice Cream Man",
+    "fel_confirmed": true,
+    "release_date": "2026-08-07",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "LPCM 2.0",
+      "DTS 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdice-cream-man-2026-2160p-multi-complete-uhd-bluray-monument-68-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1477712",
+    "media_type": "movie",
+    "imdb_id": "tt36893729",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1477712",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "German"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdice-cream-man-2026-2160p-multi-complete-uhd-bluray-monument-68-1-gb/",
+      "quote": "Ice Cream Man (2026) | BDInfo 00000.MPLS | 2160p HEVC HDR10 68910 kbps / 24 fps | 1080p HEVC Dolby Vision EL 7613 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:33.372306+00:00"
+  },
+  {
+    "movie_title": "I Want Your Sex",
+    "fel_confirmed": true,
+    "release_date": "2026-07-31",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdi-want-your-sex-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-58-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1288059",
+    "media_type": "movie",
+    "imdb_id": "tt32332915",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1288059",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdi-want-your-sex-2026-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-58-7-gb/",
+      "quote": "I Want Your Sex (2026) | BDInfo 00000.MPLS | 2160p HEVC HDR10 67174 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 7520 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:37.892074+00:00"
+  },
+  {
+    "movie_title": "Avatar Aang: The Last Airbender",
+    "fel_confirmed": true,
+    "release_date": "2026-07-25",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdavatar-aang-the-last-airbender-2026-2160p-complete-uhd-bluray-4kdvs-39-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "980431",
+    "media_type": "movie",
+    "imdb_id": "tt18259538",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/980431",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdavatar-aang-the-last-airbender-2026-2160p-complete-uhd-bluray-4kdvs-39-7-gb/",
+      "quote": "Avatar Aang The Last Airbender (2026) | BDInfo 00040.MPLS | 2160p HEVC HDR10 40507 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 5997 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00040.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:47.671773+00:00"
+  },
+  {
+    "movie_title": "Moana",
+    "fel_confirmed": true,
+    "release_date": "2026-07-10",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital Plus 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdmoana-2026-2160p-complete-uhd-bluray-b0mbardiers-48-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1108427",
+    "media_type": "movie",
+    "imdb_id": "tt27419466",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1108427",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdmoana-2026-2160p-complete-uhd-bluray-b0mbardiers-48-3-gb/",
+      "quote": "Moana (2026) | BDInfo 00800.MPLS | 2160p HEVC HDR10 42426 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 4129 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:52.842844+00:00"
+  },
+  {
+    "movie_title": "De Gaulle: Liberté",
+    "fel_confirmed": true,
+    "release_date": "2026-06-26",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 2.0",
+      "DTS 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdde-gaulle-liberte-2026-2160p-fra-uhd-blu-ray-dv-hdr-hevc-truehd-atmos-7-1-hyperion-89-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1165369",
+    "media_type": "movie",
+    "imdb_id": "tt35856133",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1165369",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdde-gaulle-liberte-2026-2160p-fra-uhd-blu-ray-dv-hdr-hevc-truehd-atmos-7-1-hyperion-89-3-gb/",
+      "quote": "De Gaulle Liberte (2026) | BDInfo 00000.MPLS | 2160p HEVC HDR10 51849 kbps / 24 fps | 1080p HEVC Dolby Vision EL 9193 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:40.985100+00:00"
+  },
+  {
+    "movie_title": "Minions and Monsters",
+    "fel_confirmed": true,
+    "release_date": "2026-06-24",
+    "studio": "Universal Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "1315772",
+    "media_type": "movie",
+    "imdb_id": "tt32890033",
+    "poster_path": "data/posters/1315772.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1315772",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Minions and Monsters 2026 | BD FEL",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T04:50:10+00:00"
+  },
+  {
+    "movie_title": "Citizen Vigilante",
+    "fel_confirmed": true,
+    "release_date": "2026-06-19",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdcitizen-vigilante-2026-2160p-complete-uhd-bluray-surcode-59-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1413976",
+    "media_type": "movie",
+    "imdb_id": "tt35309713",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1413976",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "German"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdcitizen-vigilante-2026-2160p-complete-uhd-bluray-surcode-59-6-gb/",
+      "quote": "Citizen Vigilante (2026) | BDInfo 00006.MPLS | 2160p HEVC HDR10 63998 kbps / 24 fps | 1080p HEVC Dolby Vision EL 16043 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00006.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:56.983462+00:00"
+  },
+  {
+    "movie_title": "Toy Story 5",
+    "fel_confirmed": true,
+    "release_date": "2026-06-19",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital Plus 5.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdtoy-story-5-2026-2160p-usa-uhd-blu-ray-hevc-truehd-7-1-90-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1084244",
+    "media_type": "movie",
+    "imdb_id": "tt29355505",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1084244",
+    "bluray_url": "https://www.blu-ray.com/movies/Toy-Story-5-4K-Blu-ray/418715/",
+    "bluray_release_date": "2026-09-22",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdtoy-story-5-2026-2160p-usa-uhd-blu-ray-hevc-truehd-7-1-90-7-gb/",
+      "quote": "Toy Story 5 (2026) | BDInfo 00800.MPLS | 2160p HEVC HDR10 57971 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 5100 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:15.980525+00:00"
+  },
+  {
+    "movie_title": "Disclosure Day",
+    "fel_confirmed": true,
+    "release_date": "2026-06-12",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital Plus 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bddisclosure-day-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-tmt-86-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1275779",
+    "media_type": "movie",
+    "imdb_id": "tt15047880",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1275779",
+    "bluray_url": "https://www.blu-ray.com/movies/Disclosure-Day-4K-Blu-ray/414566/",
+    "bluray_release_date": "2026-10-06",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bddisclosure-day-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-tmt-86-1-gb/",
+      "quote": "Disclosure Day (2026) | BDInfo 00040.MPLS | 2160p HEVC HDR10 63662 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 4251 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00040.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:12.423035+00:00"
+  },
+  {
+    "movie_title": "Scary Movie",
+    "fel_confirmed": true,
+    "release_date": "2026-06-05",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdscary-movie-2026-2160p-complete-uhd-bluray-surcode-59-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1273221",
+    "media_type": "movie",
+    "imdb_id": "tt32093575",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1273221",
+    "bluray_url": "https://www.blu-ray.com/movies/Scary-Movie-4K-Blu-ray/416335/",
+    "bluray_release_date": "2026-09-22",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Czech",
+      "French",
+      "German",
+      "Hungarian",
+      "Italian",
+      "Japanese",
+      "Polish",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdscary-movie-2026-2160p-complete-uhd-bluray-surcode-59-1-gb/",
+      "quote": "Scary Movie (2026) | BDInfo 00040.MPLS | 2160p HEVC HDR10 55576 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 5931 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00040.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:10.355072+00:00"
+  },
+  {
+    "movie_title": "Backrooms",
+    "fel_confirmed": true,
+    "release_date": "2026-05-29",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdbackrooms-2026-2160p-fra-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-hyperion-84-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1083381",
+    "media_type": "movie",
+    "imdb_id": "tt26657236",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1083381",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdbackrooms-2026-2160p-fra-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-hyperion-84-4-gb/",
+      "quote": "Backrooms (2026) | BDInfo 00002.MPLS | 2160p HEVC HDR10 63746 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11293 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:49.017232+00:00"
+  },
+  {
     "movie_title": "Pressure",
     "fel_confirmed": true,
     "release_date": "2026-05-25",
@@ -33,6 +658,118 @@
       "location": "Unknown"
     },
     "collected_at": "2026-07-25T04:30:00+00:00"
+  },
+  {
+    "movie_title": "I Love Boosters",
+    "fel_confirmed": true,
+    "release_date": "2026-05-22",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdi-love-boosters-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tmt-91-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1227877",
+    "media_type": "movie",
+    "imdb_id": "tt30827810",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1227877",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdi-love-boosters-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tmt-91-0-gb/",
+      "quote": "I Love Boosters (2026) | BDInfo 00003.MPLS | 2160p HEVC HDR10 63990 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 16039 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:34.049843+00:00"
+  },
+  {
+    "movie_title": "Star Wars: The Mandalorian and Grogu",
+    "fel_confirmed": true,
+    "release_date": "2026-05-22",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital Plus 5.1",
+      "DTS 5.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-mandalorian-and-grogu-2026-2160p-eur-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-hyperion-85-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1228710",
+    "media_type": "movie",
+    "imdb_id": "tt30825738",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1228710",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish",
+      "Czech",
+      "Polish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-mandalorian-and-grogu-2026-2160p-eur-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-hyperion-85-1-gb/",
+      "quote": "The Mandalorian and Grogu (2026) | BDInfo 00802.MPLS | 2160p HEVC HDR10 67996 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 6042 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00802.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:50.244272+00:00"
+  },
+  {
+    "movie_title": "In the Grey",
+    "fel_confirmed": true,
+    "release_date": "2026-05-15",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdin-the-grey-2026-2160p-multi-complete-uhd-bluray-sharphd-59-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1122573",
+    "media_type": "movie",
+    "imdb_id": "tt27681354",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1122573",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "German"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdin-the-grey-2026-2160p-multi-complete-uhd-bluray-sharphd-59-6-gb/",
+      "quote": "In the Grey (2026) | BDInfo 00002.MPLS | 2160p HEVC HDR10 59963 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 15030 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:35.956806+00:00"
   },
   {
     "movie_title": "Obsession",
@@ -434,6 +1171,41 @@
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
   },
   {
+    "movie_title": "Song Sung Blue",
+    "fel_confirmed": true,
+    "release_date": "2025-12-25",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdsong-sung-blue-2025-2160p-complete-uhd-bluray-4kdvs-88-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1371185",
+    "media_type": "movie",
+    "imdb_id": "tt30343021",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1371185",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdsong-sung-blue-2025-2160p-complete-uhd-bluray-4kdvs-88-4-gb/",
+      "quote": "Song Sung Blue (2025) | BDInfo 00040.MPLS | 2160p HEVC HDR10 71329 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 6691 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00040.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:15.391832+00:00"
+  },
+  {
     "movie_title": "Is This Thing On?",
     "fel_confirmed": true,
     "release_date": "2025-12-19",
@@ -602,8 +1374,8 @@
     ],
     "english_audio": "Yes",
     "additional_characteristics": {},
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "reddit",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "1228246",
     "media_type": "movie",
     "imdb_id": "tt30274401",
@@ -621,9 +1393,9 @@
       "French (Canada)"
     ],
     "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Five Nights at Freddy's 2 [2025]",
-      "evidence_type": "reddit-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Five Nights at Freddys 2 2025 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
@@ -4175,8 +4947,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "codex-ai",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "519182",
     "media_type": "movie",
     "imdb_id": "tt7510222",
@@ -4194,9 +4966,9 @@
       "French"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Listed on 'List of Dolby Vision P7-FEL Films' as 'Despicable Me 4 [2024]'.",
-      "evidence_type": "ai-extracted",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Despicable Me 4 2024 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -5884,6 +6656,42 @@
     "collected_at": "2026-05-22T23:06:02+00:00"
   },
   {
+    "movie_title": "Smugglers",
+    "fel_confirmed": true,
+    "release_date": "2023-07-26",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdsmugglers-2023-2160p-kor-uhd-blu-ray-hevc-dv-hdr10-truehd-7-1-arin-58-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "783110",
+    "media_type": "movie",
+    "imdb_id": "tt28106766",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/783110",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10",
+      "HDR10+"
+    ],
+    "audio_languages": [
+      "Korean"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdsmugglers-2023-2160p-kor-uhd-blu-ray-hevc-dv-hdr10-truehd-7-1-arin-58-4-gb/",
+      "quote": "Smugglers (2023) | BDInfo 00002.MPLS | 2160p HEVC HDR10 50886 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 4169 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:51.886641+00:00"
+  },
+  {
     "movie_title": "The Boy and the Heron",
     "fel_confirmed": true,
     "release_date": "2023-07-14",
@@ -7096,6 +7904,42 @@
     "collected_at": "2026-07-21T01:25:15.764184+00:00"
   },
   {
+    "movie_title": "Aftersun",
+    "fel_confirmed": true,
+    "release_date": "2022-11-18",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdaftersun-2022-2160p-kor-uhd-blu-ray-dv-hdr10p-hevc-dts-hd-ma-5-1-12gaugeshotgun-59-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "965150",
+    "media_type": "movie",
+    "imdb_id": "tt19770238",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/965150",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10",
+      "HDR10+"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdaftersun-2022-2160p-kor-uhd-blu-ray-dv-hdr10p-hevc-dts-hd-ma-5-1-12gaugeshotgun-59-4-gb/",
+      "quote": "Aftersun (2022) | BDInfo 00002.MPLS | 2160p HEVC HDR10 69388 kbps / 24 fps | 1080p HEVC Dolby Vision EL 5669 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:47.369279+00:00"
+  },
+  {
     "movie_title": "The Fabelmans",
     "fel_confirmed": true,
     "release_date": "2022-11-11",
@@ -7630,6 +8474,49 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Barbarian",
+    "fel_confirmed": true,
+    "release_date": "2022-09-09",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD High-Res 5.1",
+      "DTS 5.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdbarbarian-2022-2160p-complete-uhd-bluray-b0mbardiers-60-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "913290",
+    "media_type": "movie",
+    "imdb_id": "tt15791034",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/913290",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Japanese",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdbarbarian-2022-2160p-complete-uhd-bluray-b0mbardiers-60-4-gb/",
+      "quote": "Barbarian (2022) | BDInfo 00800.MPLS | 2160p HEVC HDR10 59022 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 4906 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:49.899835+00:00"
   },
   {
     "movie_title": "Weird: The Al Yankovic Story",
@@ -8544,8 +9431,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "codex-ai",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "763285",
     "media_type": "movie",
     "imdb_id": "tt4998632",
@@ -8563,9 +9450,9 @@
       "Spanish"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Listed on 'List of Dolby Vision P7-FEL Films' as 'Ambulance [2022]'.",
-      "evidence_type": "ai-extracted",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Ambulance 2022 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -8833,8 +9720,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=164",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "438695",
     "media_type": "movie",
     "imdb_id": "tt6467266",
@@ -8852,9 +9739,9 @@
       "French (Canada)"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=164",
-      "quote": "Sing 2 (2021) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Sing 2 2021 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -9125,8 +10012,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=160",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "610253",
     "media_type": "movie",
     "imdb_id": "tt10665338",
@@ -9144,9 +10031,9 @@
       "Spanish"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=160",
-      "quote": "Halloween Kills (2021) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Halloween Kills 2021 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -9811,8 +10698,8 @@
         "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
       ]
     },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "codex-ai",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "385128",
     "media_type": "movie",
     "imdb_id": "tt5433138",
@@ -9830,9 +10717,9 @@
       "French"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Listed on 'List of Dolby Vision P7-FEL Films' as 'F9: The Fast Saga [2021]'.",
-      "evidence_type": "ai-extracted",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Fast And Furious 9 2021 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -15196,6 +16083,40 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Sing Street",
+    "fel_confirmed": true,
+    "release_date": "2016-03-17",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdsing-street-2016-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-bloz-81-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "369557",
+    "media_type": "movie",
+    "imdb_id": "tt3544112",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/369557",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdsing-street-2016-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-bloz-81-0-gb/",
+      "quote": "Sing Street (2016) | BDInfo 00800.MPLS | 2160p HEVC HDR10 62989 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 17581 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:14.913372+00:00"
+  },
+  {
     "movie_title": "10 Cloverfield Lane",
     "fel_confirmed": true,
     "release_date": "2016-03-10",
@@ -18095,6 +19016,42 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Flight",
+    "fel_confirmed": true,
+    "release_date": "2012-11-02",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdflight-2012-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-91-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "87502",
+    "media_type": "movie",
+    "imdb_id": "tt1907668",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/87502",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdflight-2012-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-91-6-gb/",
+      "quote": "Flight (2012) | BDInfo 00002.MPLS | 2160p HEVC HDR10 66821 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 17730 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:20.866605+00:00"
+  },
+  {
     "movie_title": "Cloud Atlas",
     "fel_confirmed": true,
     "release_date": "2012-10-26",
@@ -19407,6 +20364,33 @@
     "collected_at": "2026-05-26T13:26:51.556270+00:00"
   },
   {
+    "movie_title": "Little Fockers",
+    "fel_confirmed": true,
+    "release_date": "2010-12-21",
+    "studio": "Universal Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "39451",
+    "media_type": "movie",
+    "imdb_id": "tt0970866",
+    "poster_path": "data/posters/39451.jpg",
+    "release_url": "https://www.themoviedb.org/movie/39451",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Little Fockers 2010 | BD FEL",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T04:50:10+00:00"
+  },
+  {
     "movie_title": "TRON: Legacy",
     "fel_confirmed": true,
     "release_date": "2010-12-14",
@@ -19495,6 +20479,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Saw 3D",
+    "fel_confirmed": true,
+    "release_date": "2010-10-29",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdsaw-the-final-chapter-2010-2160p-complete-uhd-bluray-b0mbardiers-60-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "41439",
+    "media_type": "movie",
+    "imdb_id": "tt1477076",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/41439",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdsaw-the-final-chapter-2010-2160p-complete-uhd-bluray-b0mbardiers-60-8-gb/",
+      "quote": "Saw The Final Chapter (2010) | BDInfo 00010.MPLS | 2160p HEVC HDR10 69501 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 7668 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00010.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:07.358316+00:00"
   },
   {
     "movie_title": "RED",
@@ -19759,6 +20779,43 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "The Last Airbender",
+    "fel_confirmed": true,
+    "release_date": "2010-07-01",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "Dolby Digital 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-last-airbender-2010-2160p-complete-uhd-bluray-4kdvs-60-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "10196",
+    "media_type": "movie",
+    "imdb_id": "tt0938283",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/10196",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-last-airbender-2010-2160p-complete-uhd-bluray-4kdvs-60-0-gb/",
+      "quote": "The Last Airbender (2010) | BDInfo 00100.MPLS | 2160p HEVC HDR10 66596 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 7479 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00100.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:42.796063+00:00"
+  },
+  {
     "movie_title": "The Twilight Saga: Eclipse",
     "fel_confirmed": true,
     "release_date": "2010-06-23",
@@ -19890,6 +20947,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:37:17+00:00"
+  },
+  {
+    "movie_title": "Repo Men",
+    "fel_confirmed": true,
+    "release_date": "2010-03-19",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdrepo-men-2010-theatrical-cut-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-78-9-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "31867",
+    "media_type": "movie",
+    "imdb_id": "tt1053424",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/31867",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdrepo-men-2010-theatrical-cut-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-78-9-gb/",
+      "quote": "Repo Men (2010) | BDInfo 00002.MPLS | 2160p HEVC HDR10 73051 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 17922 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:05.925665+00:00"
   },
   {
     "movie_title": "The Crazies",
@@ -20196,6 +21289,42 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Saw VI",
+    "fel_confirmed": true,
+    "release_date": "2009-10-23",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdsaw-vi-2009-2160p-complete-uhd-bluray-b0mbardiers-84-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "22804",
+    "media_type": "movie",
+    "imdb_id": "tt1233227",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/22804",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdsaw-vi-2009-2160p-complete-uhd-bluray-b0mbardiers-84-3-gb/",
+      "quote": "Saw VI (2009) | BDInfo 00010.MPLS | 2160p HEVC HDR10 69021 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 7734 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00010.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:08.171233+00:00"
+  },
+  {
     "movie_title": "Dogtooth",
     "fel_confirmed": true,
     "release_date": "2009-10-22",
@@ -20321,6 +21450,78 @@
       "location": "P7-FEL list"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "The Descent: Part 2",
+    "fel_confirmed": true,
+    "release_date": "2009-10-14",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-descent-part-2-2009-2160p-complete-uhd-bluray-b0mbardiers-73-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "34480",
+    "media_type": "movie",
+    "imdb_id": "tt1073105",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/34480",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-descent-part-2-2009-2160p-complete-uhd-bluray-b0mbardiers-73-7-gb/",
+      "quote": "The Descent Part 2 (2009) | BDInfo 00001.MPLS | 2160p HEVC HDR10 76500 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 7750 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00001.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:09.352868+00:00"
+  },
+  {
+    "movie_title": "Sorority Row",
+    "fel_confirmed": true,
+    "release_date": "2009-09-11",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdsorority-row-2009-2160p-complete-uhd-bluray-b0mbardiers-85-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "26688",
+    "media_type": "movie",
+    "imdb_id": "tt1232783",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/26688",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdsorority-row-2009-2160p-complete-uhd-bluray-b0mbardiers-85-1-gb/",
+      "quote": "Sorority Row (2009) | BDInfo 00800.MPLS | 2160p HEVC HDR10 69993 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 17393 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:15.625760+00:00"
   },
   {
     "movie_title": "Gamer",
@@ -20490,6 +21691,77 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "OSS 117: Lost in Rio",
+    "fel_confirmed": true,
+    "release_date": "2009-04-15",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdoss-117-rio-ne-repond-plus-2009-multi-vof-2160p-uhd-bluray-bdmv-dv-hdr10-dts-hd-ma-5-1-hevc-pdfl-59-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "15588",
+    "media_type": "movie",
+    "imdb_id": "tt1167660",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/15588",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdoss-117-rio-ne-repond-plus-2009-multi-vof-2160p-uhd-bluray-bdmv-dv-hdr10-dts-hd-ma-5-1-hevc-pdfl-59-7-gb/",
+      "quote": "OSS 117 Rio Ne Repond Plus (2009) | BDInfo 00003.MPLS | 2160p HEVC HDR10 55995 kbps / 24 fps | 1080p HEVC Dolby Vision EL 14043 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:58.545696+00:00"
+  },
+  {
+    "movie_title": "Duplicity",
+    "fel_confirmed": true,
+    "release_date": "2009-03-20",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdduplicity-2009-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-90-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "16558",
+    "media_type": "movie",
+    "imdb_id": "tt1135487",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/16558",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdduplicity-2009-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-90-7-gb/",
+      "quote": "Duplicity (2009) | BDInfo 00002.MPLS | 2160p HEVC HDR10 75077 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 17973 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:14.316532+00:00"
   },
   {
     "movie_title": "Knowing",
@@ -20668,6 +21940,43 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:37:17+00:00"
+  },
+  {
+    "movie_title": "The Lovely Bones",
+    "fel_confirmed": true,
+    "release_date": "2009",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "Dolby Digital 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-lovely-bones-2009-2160p-complete-uhd-bluray-surcode-59-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "7980",
+    "media_type": "movie",
+    "imdb_id": "tt0380510",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/7980",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-lovely-bones-2009-2160p-complete-uhd-bluray-surcode-59-6-gb/",
+      "quote": "The Lovely Bones (2009) | BDInfo 00100.MPLS | 2160p HEVC HDR10 49497 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 5579 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00100.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:43.897179+00:00"
   },
   {
     "movie_title": "Ip Man",
@@ -20883,6 +22192,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-07-25T04:30:00+00:00"
+  },
+  {
+    "movie_title": "Saw V",
+    "fel_confirmed": true,
+    "release_date": "2008-10-24",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdsaw-v-2008-2160p-complete-uhd-bluray-b0mbardiers-75-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "11917",
+    "media_type": "movie",
+    "imdb_id": "tt1132626",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/11917",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdsaw-v-2008-2160p-complete-uhd-bluray-b0mbardiers-75-8-gb/",
+      "quote": "Saw V (2008) | BDInfo 00010.MPLS | 2160p HEVC HDR10 67970 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 7572 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00010.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:08.744094+00:00"
   },
   {
     "movie_title": "The Hurt Locker",
@@ -21550,6 +22895,41 @@
     "collected_at": "2026-05-22T12:37:17+00:00"
   },
   {
+    "movie_title": "Charlie Wilson's War",
+    "fel_confirmed": true,
+    "release_date": "2007-12-21",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdcharlie-wilsons-war-2007-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-64-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "6538",
+    "media_type": "movie",
+    "imdb_id": "tt0472062",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/6538",
+    "bluray_url": "https://www.blu-ray.com/movies/Charlie-Wilsons-War-4K-Blu-ray/415836/",
+    "bluray_release_date": "2026-09-15",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdcharlie-wilsons-war-2007-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-64-3-gb/",
+      "quote": "Charlie Wilson’s War (2007) | BDInfo 00003.MPLS | 2160p HEVC HDR10 70912 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11243 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:55.461361+00:00"
+  },
+  {
     "movie_title": "The Mist",
     "fel_confirmed": true,
     "release_date": "2007-11-21",
@@ -21968,6 +23348,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:36:04+00:00"
+  },
+  {
+    "movie_title": "Hostel: Part II",
+    "fel_confirmed": true,
+    "release_date": "2007-06-08",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdhostel-part-ii-2007-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-69-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1691",
+    "media_type": "movie",
+    "imdb_id": "tt0498353",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1691",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdhostel-part-ii-2007-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-69-6-gb/",
+      "quote": "Hostel Part II (2007) | BDInfo 00002.MPLS | 2160p HEVC HDR10 81983 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 9094 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:28.218047+00:00"
   },
   {
     "movie_title": "Shooter",
@@ -22425,6 +23841,45 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "United 93",
+    "fel_confirmed": true,
+    "release_date": "2006-04-28",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdunited-93-2006-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-tmt-89-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "9829",
+    "media_type": "movie",
+    "imdb_id": "tt0475276",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/9829",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdunited-93-2006-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-tmt-89-4-gb/",
+      "quote": "United 93 (2006) | BDInfo 00040.MPLS | 2160p HEVC HDR10 67126 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 6610 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00040.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:16.408979+00:00"
+  },
+  {
     "movie_title": "Mission: Impossible III",
     "fel_confirmed": true,
     "release_date": "2006-04-25",
@@ -22510,6 +23965,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "OSS 117: Cairo, Nest of Spies",
+    "fel_confirmed": true,
+    "release_date": "2006",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdoss-117-le-caire-nid-d-espions-2006-multi-vof-2160p-uhd-bluray-bdmv-dv-hdr10-dts-hd-ma-5-1-hevc-pdfl-60-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "15152",
+    "media_type": "movie",
+    "imdb_id": "tt0464913",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/15152",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdoss-117-le-caire-nid-d-espions-2006-multi-vof-2160p-uhd-bluray-bdmv-dv-hdr10-dts-hd-ma-5-1-hevc-pdfl-60-0-gb/",
+      "quote": "OSS 117 Le Caire Nid D Espions (2006) | BDInfo 00003.MPLS | 2160p HEVC HDR10 57597 kbps / 24 fps | 1080p HEVC Dolby Vision EL 14442 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:58.036526+00:00"
   },
   {
     "movie_title": "Aeon Flux",
@@ -22905,8 +24395,8 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "10476",
     "media_type": "movie",
     "imdb_id": "tt0410097",
@@ -22923,9 +24413,9 @@
       "French"
     ],
     "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Hustle & Flow (2005) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Hustle And Flow 2005 | BD-FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -23316,6 +24806,42 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Hostel",
+    "fel_confirmed": true,
+    "release_date": "2005",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdhostel-2005-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-68-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1690",
+    "media_type": "movie",
+    "imdb_id": "tt0450278",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1690",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdhostel-2005-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-68-5-gb/",
+      "quote": "Hostel (2005) | BDInfo 00002.MPLS | 2160p HEVC HDR10 81954 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 8611 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:29.565880+00:00"
+  },
+  {
     "movie_title": "Meet the Fockers",
     "fel_confirmed": true,
     "release_date": "2004-12-22",
@@ -23330,8 +24856,8 @@
         "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
       ]
     },
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "FEL.txt",
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
     "tmdb_id": "693",
     "media_type": "movie",
     "imdb_id": "tt0290002",
@@ -23347,9 +24873,9 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Meet the Fockers (2004) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "Meet the Fockers 2004 | BD FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
@@ -23476,6 +25002,50 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "National Treasure",
+    "fel_confirmed": true,
+    "release_date": "2004-11-19",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS 5.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdnational-treasure-2004-2160p-eur-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-fullbrutality-83-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "2059",
+    "media_type": "movie",
+    "imdb_id": "tt0368891",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/2059",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Japanese",
+      "Spanish",
+      "Czech",
+      "Polish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdnational-treasure-2004-2160p-eur-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-fullbrutality-83-1-gb/",
+      "quote": "National Treasure (2004) | BDInfo 00800.MPLS | 2160p HEVC HDR10 64605 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 7003 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:57.317817+00:00"
   },
   {
     "movie_title": "Seed of Chucky",
@@ -25634,7 +27204,7 @@
       ]
     },
     "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
-    "source_label": "codex-ai",
+    "source_label": "google-sheet",
     "tmdb_id": "453",
     "media_type": "movie",
     "imdb_id": "tt0268978",
@@ -25652,8 +27222,8 @@
     ],
     "fel_evidence": {
       "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
-      "quote": "Note states it can only be played on a FEL device and cannot be converted to P8 without baking FEL into BL; comparison listed as HDR COMP/sample.",
-      "evidence_type": "ai-extracted",
+      "quote": "A Beautiful Mind 2001 | BD FEL",
+      "evidence_type": "google-sheet-row",
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
@@ -25825,6 +27395,41 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Made",
+    "fel_confirmed": true,
+    "release_date": "2001-08-31",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdmade-2001-2160p-complete-uhd-bluray-b0mbardiers-78-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "15745",
+    "media_type": "movie",
+    "imdb_id": "tt0227005",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/15745",
+    "bluray_url": "https://www.blu-ray.com/movies/Made-4K-Blu-ray/418708/",
+    "bluray_release_date": "2026-09-15",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdmade-2001-2160p-complete-uhd-bluray-b0mbardiers-78-0-gb/",
+      "quote": "Made (2001) | BDInfo 00001.MPLS | 2160p HEVC HDR10 76496 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 6390 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00001.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:48.834895+00:00"
+  },
+  {
     "movie_title": "Jurassic Park III",
     "fel_confirmed": true,
     "release_date": "2001-07-18",
@@ -25907,6 +27512,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "The Fast and the Furious",
+    "fel_confirmed": true,
+    "release_date": "2001-06-22",
+    "studio": "Ardustry Entertainment",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "9799",
+    "media_type": "movie",
+    "imdb_id": "tt0232500",
+    "poster_path": "data/posters/9799.jpg",
+    "release_url": "https://www.themoviedb.org/movie/9799",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "The Fast and the Furious 2001 | BD FEL",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T04:50:10+00:00"
   },
   {
     "movie_title": "Lara Croft: Tomb Raider",
@@ -25998,6 +27630,44 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Shrek",
+    "fel_confirmed": true,
+    "release_date": "2001-05-18",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS 5.1",
+      "DTS 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdshrek-2001-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-tmt-80-9-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "808",
+    "media_type": "movie",
+    "imdb_id": "tt0126029",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/808",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdshrek-2001-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-tmt-80-9-gb/",
+      "quote": "Shrek (2001) | BDInfo 00800.MPLS | 2160p HEVC HDR10 76600 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 8714 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:11.707317+00:00"
+  },
+  {
     "movie_title": "Bridget Jones's Diary",
     "fel_confirmed": true,
     "release_date": "2001-04-13",
@@ -26036,6 +27706,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "Enemy at the Gates",
+    "fel_confirmed": true,
+    "release_date": "2001-03-16",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdenemy-at-the-gates-2001-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-5-1-atmos-blochead-58-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "853",
+    "media_type": "movie",
+    "imdb_id": "tt0215750",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/853",
+    "bluray_url": "https://www.blu-ray.com/movies/Enemy-at-the-Gates-4K-Blu-ray/405521/",
+    "bluray_release_date": "2026-08-25",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdenemy-at-the-gates-2001-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-5-1-atmos-blochead-58-6-gb/",
+      "quote": "Enemy At The Gates (2001) | BDInfo 00100.MPLS | 2160p HEVC HDR10 52198 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 5879 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00100.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:15.230765+00:00"
   },
   {
     "movie_title": "Sweet November",
@@ -26219,6 +27923,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-07-21T01:25:15.764184+00:00"
+  },
+  {
+    "movie_title": "The Family Man",
+    "fel_confirmed": true,
+    "release_date": "2000-12-22",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-family-man-2000-2160p-complete-uhd-bluray-b0mbardiers-83-2-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "5994",
+    "media_type": "movie",
+    "imdb_id": "tt0218967",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/5994",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Creek"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-family-man-2000-2160p-complete-uhd-bluray-b0mbardiers-83-2-gb/",
+      "quote": "The Family Man (2000) | BDInfo 00003.MPLS | 2160p HEVC HDR10 71877 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11568 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:18.857081+00:00"
   },
   {
     "movie_title": "Battle Royale",
@@ -26701,6 +28441,44 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-23T00:01:49+00:00"
+  },
+  {
+    "movie_title": "Scary Movie",
+    "fel_confirmed": true,
+    "release_date": "2000-07-07",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdscary-movie-2000-2160p-complete-uhd-bluray-b0mbardiers-56-2-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "4247",
+    "media_type": "movie",
+    "imdb_id": "tt0175142",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/4247",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdscary-movie-2000-2160p-complete-uhd-bluray-b0mbardiers-56-2-gb/",
+      "quote": "Scary Movie (2000) | BDInfo 00800.MPLS | 2160p HEVC HDR10 72948 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 8155 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:09.547035+00:00"
   },
   {
     "movie_title": "Amores Perros",
@@ -27875,6 +29653,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "The Corruptor",
+    "fel_confirmed": true,
+    "release_date": "1999-03-12",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-corruptor-1999-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-90-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "9455",
+    "media_type": "movie",
+    "imdb_id": "tt0142192",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/9455",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Corruptor-4K-Blu-ray/416603/",
+    "bluray_release_date": "2026-11-10",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-corruptor-1999-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-90-8-gb/",
+      "quote": "The Corruptor (1999) | BDInfo 00002.MPLS | 2160p HEVC HDR10 76469 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 8540 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:59.712047+00:00"
   },
   {
     "movie_title": "Gamera 3: Revenge of Iris",
@@ -29497,6 +31311,48 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "Con Air",
+    "fel_confirmed": true,
+    "release_date": "1997-06-06",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS 5.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdcon-air-1997-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-56-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1701",
+    "media_type": "movie",
+    "imdb_id": "tt0118880",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1701",
+    "bluray_url": "https://www.blu-ray.com/movies/Con-Air-4K-Blu-ray/421557/",
+    "bluray_release_date": "2026-11-10",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Japanese",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdcon-air-1997-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-56-5-gb/",
+      "quote": "Con Air (1997) | BDInfo 00004.MPLS | 2160p HEVC HDR10 44912 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 4254 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00004.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:57.878087+00:00"
+  },
+  {
     "movie_title": "The Lost World: Jurassic Park",
     "fel_confirmed": true,
     "release_date": "1997-05-23",
@@ -29585,6 +31441,33 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "The Saint",
+    "fel_confirmed": true,
+    "release_date": "1997-04-03",
+    "studio": "Paramount Pictures",
+    "audio_formats": [],
+    "english_audio": "Unknown",
+    "additional_characteristics": {},
+    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    "source_label": "google-sheet",
+    "tmdb_id": "10003",
+    "media_type": "movie",
+    "imdb_id": "tt0120053",
+    "poster_path": "data/posters/10003.jpg",
+    "release_url": "https://www.themoviedb.org/movie/10003",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [],
+    "audio_languages": [],
+    "fel_evidence": {
+      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+      "quote": "The Saint 1997 | BD FEL",
+      "evidence_type": "google-sheet-row",
+      "location": "Unknown"
+    },
+    "collected_at": "2026-12-26T04:50:10+00:00"
   },
   {
     "movie_title": "Dante's Peak",
@@ -29965,6 +31848,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Bulletproof",
+    "fel_confirmed": true,
+    "release_date": "1996-09-06",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdbulletproof-1996-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-62-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "10723",
+    "media_type": "movie",
+    "imdb_id": "tt0115783",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/10723",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdbulletproof-1996-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-62-5-gb/",
+      "quote": "Bulletproof (1996) | BDInfo 00002.MPLS | 2160p HEVC HDR10 76368 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 17998 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:52.346019+00:00"
   },
   {
     "movie_title": "Basquiat",
@@ -30616,6 +32535,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T04:52:57+00:00"
+  },
+  {
+    "movie_title": "Four Rooms",
+    "fel_confirmed": true,
+    "release_date": "1995-12-25",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdfour-rooms-1995-2160p-complete-uhd-bluray-b0mbardiers-73-2-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "5",
+    "media_type": "movie",
+    "imdb_id": "tt0113101",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/5",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdfour-rooms-1995-2160p-complete-uhd-bluray-b0mbardiers-73-2-gb/",
+      "quote": "Four Rooms (1995) | BDInfo 00002.MPLS | 2160p HEVC HDR10 77161 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 19347 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:24.930326+00:00"
   },
   {
     "movie_title": "Cutthroat Island",
@@ -32393,6 +34348,40 @@
     "collected_at": "2026-05-23T00:01:49+00:00"
   },
   {
+    "movie_title": "Shallow Grave",
+    "fel_confirmed": true,
+    "release_date": "1994",
+    "studio": "Unknown",
+    "audio_formats": [
+      "LPCM 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdshallow-grave-1994-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-lpcm-2-0-blochead-71-9-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "9905",
+    "media_type": "movie",
+    "imdb_id": "tt0111149",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/9905",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdshallow-grave-1994-2160p-gbr-uhd-blu-ray-dv-hdr-hevc-lpcm-2-0-blochead-71-9-gb/",
+      "quote": "Shallow Grave (1994) | BDInfo 00006.MPLS | 2160p HEVC HDR10 75983 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 14539 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00006.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:10.659580+00:00"
+  },
+  {
     "movie_title": "Tombstone",
     "fel_confirmed": true,
     "release_date": "1993-12-25",
@@ -32565,6 +34554,48 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Mrs. Doubtfire",
+    "fel_confirmed": true,
+    "release_date": "1993-11-24",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS 5.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdmrs-doubtfire-1993-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-55-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "788",
+    "media_type": "movie",
+    "imdb_id": "tt0107614",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/788",
+    "bluray_url": "https://www.blu-ray.com/movies/Mrs-Doubtfire-4K-Blu-ray/419350/",
+    "bluray_release_date": "2026-09-29",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Japanese",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdmrs-doubtfire-1993-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-55-7-gb/",
+      "quote": "Mrs  Doubtfire (1993) | BDInfo 00004.MPLS | 2160p HEVC HDR10 40467 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 4083 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00004.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:56.078933+00:00"
   },
   {
     "movie_title": "Addams Family Values",
@@ -33444,6 +35475,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Passenger 57",
+    "fel_confirmed": true,
+    "release_date": "1992-11-06",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdpassenger-57-1992-2160p-complete-uhd-bluray-surcode-60-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "10538",
+    "media_type": "movie",
+    "imdb_id": "tt0105104",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/10538",
+    "bluray_url": "https://www.blu-ray.com/movies/Passenger-57-4K-Blu-ray/419322/",
+    "bluray_release_date": "2026-12-08",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdpassenger-57-1992-2160p-complete-uhd-bluray-surcode-60-4-gb/",
+      "quote": "Passenger 57 (1992) | BDInfo 00002.MPLS | 2160p HEVC HDR10 76479 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 8540 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:02.195417+00:00"
   },
   {
     "movie_title": "Army of Darkness",
@@ -34487,6 +36553,41 @@
     "collected_at": "2026-05-22T04:52:57+00:00"
   },
   {
+    "movie_title": "A Chinese Ghost Story III",
+    "fel_confirmed": true,
+    "release_date": "1991-07-18",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bda-chinese-ghost-story-iii-1991-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-73-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "9048",
+    "media_type": "movie",
+    "imdb_id": "tt0102932",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/9048",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bda-chinese-ghost-story-iii-1991-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-73-4-gb/",
+      "quote": "A Chinese Ghost Story III (1991) | BDInfo 00003.MPLS | 2160p HEVC HDR10 76475 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11516 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:12.446437+00:00"
+  },
+  {
     "movie_title": "Point Break",
     "fel_confirmed": true,
     "release_date": "1991-07-12",
@@ -34890,6 +36991,40 @@
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
   },
   {
+    "movie_title": "Happy Hell Night",
+    "fel_confirmed": true,
+    "release_date": "1991",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdhappy-hell-night-1991-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dd-2-0-bloz-50-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "30519",
+    "media_type": "movie",
+    "imdb_id": "tt0236283",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/30519",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdhappy-hell-night-1991-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dd-2-0-bloz-50-6-gb/",
+      "quote": "Happy Hell Night (1991) | BDInfo 00000.MPLS | 2160p HEVC HDR10 71996 kbps / 24 fps | 1080p HEVC Dolby Vision EL 6925 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:25.396206+00:00"
+  },
+  {
     "movie_title": "The Godfather: Part III",
     "fel_confirmed": true,
     "release_date": "1990-12-25",
@@ -35263,6 +37398,42 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "State of Grace",
+    "fel_confirmed": true,
+    "release_date": "1990-09-14",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "LPCM 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdstate-of-grace-1990-2160p-aus-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tux-82-9-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1662",
+    "media_type": "movie",
+    "imdb_id": "tt0100685",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/1662",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdstate-of-grace-1990-2160p-aus-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-tux-82-9-gb/",
+      "quote": "State of Grace (1990) | BDInfo 00000.MPLS | 2160p HEVC HDR10 59993 kbps / 24 fps | 1080p HEVC Dolby Vision EL 15043 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:15.798936+00:00"
+  },
+  {
     "movie_title": "Darkman",
     "fel_confirmed": true,
     "release_date": "1990-08-24",
@@ -35554,6 +37725,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "A Chinese Ghost Story II",
+    "fel_confirmed": true,
+    "release_date": "1990-07-13",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bda-chinese-ghost-story-ii-1990-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-69-9-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "9050",
+    "media_type": "movie",
+    "imdb_id": "tt0100625",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/9050",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bda-chinese-ghost-story-ii-1990-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-69-9-gb/",
+      "quote": "A Chinese Ghost Story II (1990) | BDInfo 00003.MPLS | 2160p HEVC HDR10 75541 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11444 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:14.081580+00:00"
   },
   {
     "movie_title": "Days of Thunder",
@@ -36819,6 +39025,51 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "Dead Poets Society",
+    "fel_confirmed": true,
+    "release_date": "1989-06-09",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1",
+      "DTS-HD High-Res 5.0",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0",
+      "Dolby Digital 1.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bddead-poets-society-1989-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-60-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "207",
+    "media_type": "movie",
+    "imdb_id": "tt0097165",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/207",
+    "bluray_url": "https://www.blu-ray.com/movies/Dead-Poets-Society-4K-Blu-ray/419349/",
+    "bluray_release_date": "2026-09-29",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Japanese",
+      "French",
+      "German",
+      "Italian",
+      "Spanish",
+      "Polish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bddead-poets-society-1989-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-60-5-gb/",
+      "quote": "Dead Poets Society (1989) | BDInfo 00800.MPLS | 2160p HEVC HDR10 44905 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 3260 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:07.040322+00:00"
+  },
+  {
     "movie_title": "Indiana Jones and the Last Crusade",
     "fel_confirmed": true,
     "release_date": "1989-05-24",
@@ -37204,6 +39455,41 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Mad Mission V: The Terracotta Hit",
+    "fel_confirmed": true,
+    "release_date": "1989-01-28",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdaces-go-places-5-1989-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-68-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "2648",
+    "media_type": "movie",
+    "imdb_id": "tt0098681",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/2648",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdaces-go-places-5-1989-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-68-5-gb/",
+      "quote": "Aces Go Places 5 (1989) | BDInfo 00003.MPLS | 2160p HEVC HDR10 75999 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11572 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:16.857065+00:00"
+  },
+  {
     "movie_title": "DeepStar Six",
     "fel_confirmed": true,
     "release_date": "1989-01-13",
@@ -37242,6 +39528,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "City War",
+    "fel_confirmed": true,
+    "release_date": "1988-12-21",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdcity-war-1988-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-66-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "46155",
+    "media_type": "movie",
+    "imdb_id": "tt0094854",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/46155",
+    "bluray_url": "https://www.blu-ray.com/movies/City-War-4K-Blu-ray/420126/",
+    "bluray_release_date": "2026-11-17",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdcity-war-1988-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-66-6-gb/",
+      "quote": "City War (1988) | BDInfo 00003.MPLS | 2160p HEVC HDR10 76844 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11653 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:14.693616+00:00"
   },
   {
     "movie_title": "Rain Man",
@@ -37468,6 +39789,40 @@
     "collected_at": "2026-05-22T12:37:17+00:00"
   },
   {
+    "movie_title": "Hide and Go Shriek",
+    "fel_confirmed": true,
+    "release_date": "1988-11-01",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdhide-and-go-shriek-1988-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dd-2-0-bloz-51-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "68964",
+    "media_type": "movie",
+    "imdb_id": "tt0095299",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/68964",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdhide-and-go-shriek-1988-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dd-2-0-bloz-51-8-gb/",
+      "quote": "Hide and Go Shriek (1988) | BDInfo 00000.MPLS | 2160p HEVC HDR10 71996 kbps / 24 fps | 1080p HEVC Dolby Vision EL 6047 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:26.021062+00:00"
+  },
+  {
     "movie_title": "Halloween 4: The Return of Michael Myers",
     "fel_confirmed": true,
     "release_date": "1988-10-21",
@@ -37628,6 +39983,41 @@
     "collected_at": "2026-07-24T21:30:00+00:00"
   },
   {
+    "movie_title": "School on Fire",
+    "fel_confirmed": true,
+    "release_date": "1988-08-20",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdschool-on-fire-1988-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-70-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "112929",
+    "media_type": "movie",
+    "imdb_id": "tt0096472",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/112929",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdschool-on-fire-1988-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-70-8-gb/",
+      "quote": "School on Fire (1988) | BDInfo 00003.MPLS | 2160p HEVC HDR10 76762 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11625 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:27.355305+00:00"
+  },
+  {
     "movie_title": "Crossing Delancey",
     "fel_confirmed": true,
     "release_date": "1988-08-17",
@@ -37749,6 +40139,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "The Diary of a Big Man",
+    "fel_confirmed": true,
+    "release_date": "1988-07-21",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-diary-of-a-big-man-1988-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-58-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "157200",
+    "media_type": "movie",
+    "imdb_id": "tt0094935",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/157200",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Diary-of-a-Big-Man-4K-Blu-ray/420127/",
+    "bluray_release_date": "2026-11-17",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-diary-of-a-big-man-1988-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-58-6-gb/",
+      "quote": "The Diary of a Big Man (1988) | BDInfo 00003.MPLS | 2160p HEVC HDR10 73589 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11590 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:05.564104+00:00"
   },
   {
     "movie_title": "Midnight Run",
@@ -38126,6 +40551,42 @@
     "collected_at": "2026-05-23T00:01:49+00:00"
   },
   {
+    "movie_title": "Above the Law",
+    "fel_confirmed": true,
+    "release_date": "1988-04-22",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdabove-the-law-1988-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-72-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "9395",
+    "media_type": "movie",
+    "imdb_id": "tt0094602",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/9395",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdabove-the-law-1988-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-72-4-gb/",
+      "quote": "Above the Law (1988) | BDInfo 00002.MPLS | 2160p HEVC HDR10 76442 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 4178 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:46.867444+00:00"
+  },
+  {
     "movie_title": "Tiger on the Beat",
     "fel_confirmed": true,
     "release_date": "1988-03-19",
@@ -38199,6 +40660,75 @@
       "location": "Unknown"
     },
     "collected_at": "2026-07-21T01:25:15.764184+00:00"
+  },
+  {
+    "movie_title": "The Eighth Happiness",
+    "fel_confirmed": true,
+    "release_date": "1988-02-11",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-eighth-happiness-1988-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-59-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "93487",
+    "media_type": "movie",
+    "imdb_id": "tt0094695",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/93487",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Eighth-Happiness-4K-Blu-ray/420125/",
+    "bluray_release_date": "2026-11-17",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-eighth-happiness-1988-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-59-3-gb/",
+      "quote": "The Eighth Happiness (1988) | BDInfo 00003.MPLS | 2160p HEVC HDR10 73523 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11651 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:51.306645+00:00"
+  },
+  {
+    "movie_title": "Fractured Follies",
+    "fel_confirmed": true,
+    "release_date": "1988",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdfractured-follies-1988-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-52-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "69957",
+    "media_type": "movie",
+    "imdb_id": "tt0094852",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/69957",
+    "bluray_url": "https://www.blu-ray.com/movies/Fractured-Follies-4K-Blu-ray/420124/",
+    "bluray_release_date": "2026-11-17",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdfractured-follies-1988-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-52-8-gb/",
+      "quote": "Fractured Follies (1988) | BDInfo 00003.MPLS | 2160p HEVC HDR10 67475 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 4232 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:31:54.691809+00:00"
   },
   {
     "movie_title": "A Better Tomorrow II",
@@ -38747,6 +41277,42 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Masters of the Universe",
+    "fel_confirmed": true,
+    "release_date": "1987-08-07",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdmasters-of-the-universe-1987-theatrical-cut-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-75-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "11649",
+    "media_type": "movie",
+    "imdb_id": "tt0093507",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/11649",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdmasters-of-the-universe-1987-theatrical-cut-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-75-3-gb/",
+      "quote": "Masters of the Universe (1987) | BDInfo 00002.MPLS | 2160p HEVC HDR10 76488 kbps / 24 fps | 1080p HEVC Dolby Vision EL 6173 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:51.513106+00:00"
+  },
+  {
     "movie_title": "Ghoulies II",
     "fel_confirmed": true,
     "release_date": "1987-07-31",
@@ -39239,6 +41805,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Rouge",
+    "fel_confirmed": true,
+    "release_date": "1987",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "LPCM 1.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdrouge-1987-2160p-chn-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-wh0ur-81-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "68883",
+    "media_type": "movie",
+    "imdb_id": "tt0093258",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/68883",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdrouge-1987-2160p-chn-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-wh0ur-81-3-gb/",
+      "quote": "Rouge (1987) | BDInfo 00001.MPLS | 2160p HEVC HDR10 85557 kbps / 24 fps | 1080p HEVC Dolby Vision EL 2147 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00001.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:17.073948+00:00"
   },
   {
     "movie_title": "Platoon",
@@ -40130,6 +42731,41 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "Mad Mission 4: You Never Die Twice",
+    "fel_confirmed": true,
+    "release_date": "1986-01-30",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdaces-go-places-4-1986-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-59-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "2647",
+    "media_type": "movie",
+    "imdb_id": "tt0092268",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/2647",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdaces-go-places-4-1986-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-59-6-gb/",
+      "quote": "Aces Go Places 4 (1986) | BDInfo 00003.MPLS | 2160p HEVC HDR10 76002 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11654 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:17.866257+00:00"
+  },
+  {
     "movie_title": "Hibiscus Town",
     "fel_confirmed": true,
     "release_date": "1986",
@@ -40165,6 +42801,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
+  },
+  {
+    "movie_title": "Queen Live in Budapest",
+    "fel_confirmed": true,
+    "release_date": "1986",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1",
+      "LPCM 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdqueen-budapesten-1986-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-70-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "142773",
+    "media_type": "movie",
+    "imdb_id": "tt0093427",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/142773",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdqueen-budapesten-1986-uhd-bluray-2160p-hevc-atmos-truehd7-1-mteam-70-6-gb/",
+      "quote": "Queen Budapesten (1986) | BDInfo 00000.MPLS | 2160p HEVC HDR10 66340 kbps / 24 fps | 1080p HEVC Dolby Vision EL 16605 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:31.025012+00:00"
   },
   {
     "movie_title": "Out of Africa",
@@ -40891,6 +43563,41 @@
     "collected_at": "2026-07-21T01:25:15.764184+00:00"
   },
   {
+    "movie_title": "Desperately Seeking Susan",
+    "fel_confirmed": true,
+    "release_date": "1985-04-12",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bddesperately-seeking-susan-1985-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-76-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "8130",
+    "media_type": "movie",
+    "imdb_id": "tt0089017",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/8130",
+    "bluray_url": "https://www.blu-ray.com/movies/Desperately-Seeking-Susan-4K-Blu-ray/403782/",
+    "bluray_release_date": "2026-11-24",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bddesperately-seeking-susan-1985-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-76-5-gb/",
+      "quote": "Desperately Seeking Susan (1985) | BDInfo 00002.MPLS | 2160p HEVC HDR10 77248 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 18041 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:10.196024+00:00"
+  },
+  {
     "movie_title": "Subway",
     "fel_confirmed": true,
     "release_date": "1985-04-10",
@@ -41129,6 +43836,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "Why Me?",
+    "fel_confirmed": true,
+    "release_date": "1985",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdwhy-me-1985-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-60-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "407805",
+    "media_type": "movie",
+    "imdb_id": "tt0089259",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/407805",
+    "bluray_url": "https://www.blu-ray.com/movies/Why-Me-4K-Blu-ray/420128/",
+    "bluray_release_date": "2026-11-17",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdwhy-me-1985-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-60-4-gb/",
+      "quote": "Why Me? (1985) | BDInfo 00003.MPLS | 2160p HEVC HDR10 73937 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11682 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:26.440718+00:00"
   },
   {
     "movie_title": "Beverly Hills Cop",
@@ -41934,6 +44676,74 @@
     "collected_at": "2026-05-22T12:37:17+00:00"
   },
   {
+    "movie_title": "Mad Mission 3: Our Man from Bond Street",
+    "fel_confirmed": true,
+    "release_date": "1984-01-26",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdaces-go-places-3-1984-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-64-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "2646",
+    "media_type": "movie",
+    "imdb_id": "tt0088457",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/2646",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdaces-go-places-3-1984-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-64-4-gb/",
+      "quote": "Aces Go Places 3 (1984) | BDInfo 00003.MPLS | 2160p HEVC HDR10 76332 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11656 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:17.776022+00:00"
+  },
+  {
+    "movie_title": "The Occupant",
+    "fel_confirmed": true,
+    "release_date": "1984",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-occupant-1984-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-61-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "64309",
+    "media_type": "movie",
+    "imdb_id": "tt0087625",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/64309",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-occupant-1984-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-61-4-gb/",
+      "quote": "The Occupant (1984) | BDInfo 00003.MPLS | 2160p HEVC HDR10 73903 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11680 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:46.592998+00:00"
+  },
+  {
     "movie_title": "Uncommon Valor",
     "fel_confirmed": true,
     "release_date": "1983-12-16",
@@ -42017,6 +44827,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Gramps Is in the Resistance",
+    "fel_confirmed": true,
+    "release_date": "1983-10-26",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdpapy-fait-de-la-resistance-1983-2160p-uhd-blu-ray-dovi-hdr10-hevc-dts-hd-ma-2-0-53-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "48769",
+    "media_type": "movie",
+    "imdb_id": "tt0086079",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/48769",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdpapy-fait-de-la-resistance-1983-2160p-uhd-blu-ray-dovi-hdr10-hevc-dts-hd-ma-2-0-53-1-gb/",
+      "quote": "Papy fait de la resistance (1983) | BDInfo 00010.MPLS | 2160p HEVC HDR10 57597 kbps / 24 fps | 1080p HEVC Dolby Vision EL 3251 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00010.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:59.934639+00:00"
   },
   {
     "movie_title": "The Dead Zone",
@@ -42457,6 +45301,75 @@
       "location": "Unknown"
     },
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
+  },
+  {
+    "movie_title": "The Pirates of Penzance",
+    "fel_confirmed": true,
+    "release_date": "1983-02-18",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-pirates-of-penzance-1983-2160p-complete-uhd-bluray-b0mbardiers-78-9-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "15716",
+    "media_type": "movie",
+    "imdb_id": "tt0086112",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/15716",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-pirates-of-penzance-1983-2160p-complete-uhd-bluray-b0mbardiers-78-9-gb/",
+      "quote": "The Pirates of Penzance (1983) | BDInfo 00002.MPLS | 2160p HEVC HDR10 75952 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 18051 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:02.512472+00:00"
+  },
+  {
+    "movie_title": "Mad Mission Part 2: Aces Go Places",
+    "fel_confirmed": true,
+    "release_date": "1983-02-05",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdaces-go-places-2-1983-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-68-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "2645",
+    "media_type": "movie",
+    "imdb_id": "tt0086646",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/2645",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdaces-go-places-2-1983-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-68-5-gb/",
+      "quote": "Aces Go Places 2 (1983) | BDInfo 00003.MPLS | 2160p HEVC HDR10 76446 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11624 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:17.696730+00:00"
   },
   {
     "movie_title": "Videodrome",
@@ -43078,6 +45991,42 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "Hell Has No Boundary",
+    "fel_confirmed": true,
+    "release_date": "1982-06-04",
+    "studio": "Unknown",
+    "audio_formats": [
+      "LPCM 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdhell-has-no-boundary-1982-2160p-aus-uhd-blu-ray-dovi-hdr-hevc-lpcm-2-0-badboy-67-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "186920",
+    "media_type": "movie",
+    "imdb_id": "tt0084061",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/186920",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Chinese",
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdhell-has-no-boundary-1982-2160p-aus-uhd-blu-ray-dovi-hdr-hevc-lpcm-2-0-badboy-67-8-gb/",
+      "quote": "Hell Has No Boundary (1982) | BDInfo 00002.MPLS | 2160p HEVC HDR10 81396 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 11657 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:53.960086+00:00"
+  },
+  {
     "movie_title": "Forbidden World",
     "fel_confirmed": true,
     "release_date": "1982-05-07",
@@ -43374,6 +46323,76 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-23T00:01:49+00:00"
+  },
+  {
+    "movie_title": "Mad Mission",
+    "fel_confirmed": true,
+    "release_date": "1982-01-16",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdaces-go-places-1982-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-54-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "2644",
+    "media_type": "movie",
+    "imdb_id": "tt0084955",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/2644",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Chinese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdaces-go-places-1982-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-54-1-gb/",
+      "quote": "Aces Go Places (1982) | BDInfo 00003.MPLS | 2160p HEVC HDR10 67480 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 7541 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:17.172503+00:00"
+  },
+  {
+    "movie_title": "Sharky's Machine",
+    "fel_confirmed": true,
+    "release_date": "1981-12-18",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdsharkys-machine-1981-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-89-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "14664",
+    "media_type": "movie",
+    "imdb_id": "tt0083064",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/14664",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdsharkys-machine-1981-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-89-4-gb/",
+      "quote": "Sharky’s Machine (1981) | BDInfo 00002.MPLS | 2160p HEVC HDR10 76491 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 8071 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:11.124332+00:00"
   },
   {
     "movie_title": "Venom",
@@ -43714,6 +46733,40 @@
       "location": "Unknown"
     },
     "collected_at": "2026-07-24T21:00:00+00:00"
+  },
+  {
+    "movie_title": "Student Bodies",
+    "fel_confirmed": true,
+    "release_date": "1981-08-07",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdstudent-bodies-1981-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dd-2-0-bloz-45-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "21515",
+    "media_type": "movie",
+    "imdb_id": "tt0083133",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/21515",
+    "bluray_url": "https://www.blu-ray.com/movies/Student-Bodies-4K-Blu-ray/394219/",
+    "bluray_release_date": "2026-07-14",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdstudent-bodies-1981-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dd-2-0-bloz-45-8-gb/",
+      "quote": "Student Bodies (1981) | BDInfo 00000.MPLS | 2160p HEVC HDR10 67499 kbps / 24 fps | 1080p HEVC Dolby Vision EL 5403 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:15.891232+00:00"
   },
   {
     "movie_title": "Blow Out",
@@ -44408,6 +47461,41 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Popeye",
+    "fel_confirmed": true,
+    "release_date": "1980-12-12",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdpopeye-1980-uhd-bluray-2160p-hevc-truehd5-1-mteam-58-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "11335",
+    "media_type": "movie",
+    "imdb_id": "tt0081353",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/11335",
+    "bluray_url": "https://www.blu-ray.com/movies/Popeye-4K-Blu-ray/403790/",
+    "bluray_release_date": "2026-08-18",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdpopeye-1980-uhd-bluray-2160p-hevc-truehd5-1-mteam-58-0-gb/",
+      "quote": "Popeye (1980) | BDInfo 00100.MPLS | 2160p HEVC HDR10 58497 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 6543 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00100.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:03.875851+00:00"
+  },
+  {
     "movie_title": "Maniac",
     "fel_confirmed": true,
     "release_date": "1980-11-14",
@@ -44743,6 +47831,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "The Island",
+    "fel_confirmed": true,
+    "release_date": "1980-06-13",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-island-1980-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-85-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "7988",
+    "media_type": "movie",
+    "imdb_id": "tt0080934",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/7988",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-island-1980-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-85-8-gb/",
+      "quote": "The Island (1980) | BDInfo 00002.MPLS | 2160p HEVC HDR10 78102 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 18048 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:36.706944+00:00"
   },
   {
     "movie_title": "Night of the Juggler",
@@ -46170,6 +49294,42 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "MacArthur",
+    "fel_confirmed": true,
+    "release_date": "1977-07-15",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdmacarthur-1977-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-88-8-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "31037",
+    "media_type": "movie",
+    "imdb_id": "tt0076342",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/31037",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdmacarthur-1977-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-88-8-gb/",
+      "quote": "MacArthur (1977) | BDInfo 00002.MPLS | 2160p HEVC HDR10 69989 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 18047 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:47.720559+00:00"
+  },
+  {
     "movie_title": "Sorcerer",
     "fel_confirmed": true,
     "release_date": "1977-06-24",
@@ -46208,6 +49368,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Rollercoaster",
+    "fel_confirmed": true,
+    "release_date": "1977-06-17",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdrollercoaster-1977-2160p-complete-uhd-bluray-b0mbardiers-89-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "10670",
+    "media_type": "movie",
+    "imdb_id": "tt0076636",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/10670",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdrollercoaster-1977-2160p-complete-uhd-bluray-b0mbardiers-89-1-gb/",
+      "quote": "Rollercoaster (1977) | BDInfo 00002.MPLS | 2160p HEVC HDR10 75487 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 18013 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:06.749687+00:00"
   },
   {
     "movie_title": "Rabid",
@@ -47685,6 +50881,42 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Jesus Christ Superstar",
+    "fel_confirmed": true,
+    "release_date": "1973-08-15",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdjesus-christ-superstar-1973-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-78-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "12545",
+    "media_type": "movie",
+    "imdb_id": "tt0070239",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/12545",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdjesus-christ-superstar-1973-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-78-0-gb/",
+      "quote": "Jesus Christ Superstar (1973) | BDInfo 00002.MPLS | 2160p HEVC HDR10 72838 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 18047 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:38.792899+00:00"
+  },
+  {
     "movie_title": "High Crime",
     "fel_confirmed": true,
     "release_date": "1973-08-12",
@@ -48230,6 +51462,41 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Twins of Evil",
+    "fel_confirmed": true,
+    "release_date": "1971-10-03",
+    "studio": "Unknown",
+    "audio_formats": [
+      "LPCM 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdtwins-of-evil-1971-2160p-aus-uhd-blu-ray-dv-hdr-hevc-lpcm-2-0-tux-54-9-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "28801",
+    "media_type": "movie",
+    "imdb_id": "tt0069427",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/28801",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdtwins-of-evil-1971-2160p-aus-uhd-blu-ray-dv-hdr-hevc-lpcm-2-0-tux-54-9-gb/",
+      "quote": "Twins of Evil (1971) | BDInfo 00000.MPLS | 2160p HEVC HDR10 59977 kbps / 24 fps | 1080p HEVC Dolby Vision EL 15036 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:16.078861+00:00"
   },
   {
     "movie_title": "Play Misty for Me",
@@ -49505,6 +52772,41 @@
     "collected_at": "2026-07-21T01:25:15.764184+00:00"
   },
   {
+    "movie_title": "The War Wagon",
+    "fel_confirmed": true,
+    "release_date": "1967-05-27",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-war-wagon-1967-2160p-complete-uhd-bluray-b0mbardiers-73-4-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "27277",
+    "media_type": "movie",
+    "imdb_id": "tt0062472",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/27277",
+    "bluray_url": "https://www.blu-ray.com/movies/The-War-Wagon-4K-Blu-ray/398328/",
+    "bluray_release_date": "2026-08-25",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-war-wagon-1967-2160p-complete-uhd-bluray-b0mbardiers-73-4-gb/",
+      "quote": "The War Wagon (1967) | BDInfo 00002.MPLS | 2160p HEVC HDR10 78496 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 18046 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:16.687574+00:00"
+  },
+  {
     "movie_title": "The Million Eyes of Sumuru",
     "fel_confirmed": true,
     "release_date": "1967-05-05",
@@ -49542,6 +52844,43 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Playtime",
+    "fel_confirmed": true,
+    "release_date": "1967",
+    "studio": "Unknown",
+    "audio_formats": [
+      "Dolby TrueHD 3.0",
+      "DTS-HD MA 2.0",
+      "DTS 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdplaytime-tatis-herrliche-zeiten-1967-4k-remastered-dual-complete-uhd-bluray-mama-78-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "10227",
+    "media_type": "movie",
+    "imdb_id": "tt0062136",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/10227",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "French",
+      "German"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdplaytime-tatis-herrliche-zeiten-1967-4k-remastered-dual-complete-uhd-bluray-mama-78-5-gb/",
+      "quote": "Playtime-Tatis herrliche Zeiten (1967) | BDInfo 00010.MPLS | 2160p HEVC HDR10 62998 kbps / 24 fps | 1080p HEVC Dolby Vision EL 7044 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00010.MPLS"
+    },
+    "collected_at": "2026-12-27T08:33:03.313491+00:00"
   },
   {
     "movie_title": "2+5: Missione Hydra",
@@ -50725,6 +54064,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
+  },
+  {
+    "movie_title": "King Creole",
+    "fel_confirmed": true,
+    "release_date": "1958-07-02",
+    "studio": "Unknown",
+    "audio_formats": [
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdking-creole-1958-2160p-complete-uhd-bluray-b0mbardiers-85-0-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "18644",
+    "media_type": "movie",
+    "imdb_id": "tt0051818",
+    "poster_path": "",
+    "release_url": "https://www.themoviedb.org/movie/18644",
+    "bluray_url": "",
+    "bluray_release_date": "",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdking-creole-1958-2160p-complete-uhd-bluray-b0mbardiers-85-0-gb/",
+      "quote": "King Creole (1958) | BDInfo 00002.MPLS | 2160p HEVC HDR10 77094 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 18010 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-27T08:32:39.905582+00:00"
   },
   {
     "movie_title": "Touch of Evil",
