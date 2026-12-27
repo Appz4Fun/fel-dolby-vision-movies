@@ -221,6 +221,8 @@ def _catalog_inputs(
         key
         for entry in policy["quarantined"].values()
         for field in ("source_url", "bluray_url")
+        # A forum thread or list page can also support unrelated releases.
+        if field != "source_url" or not entry.get("shared_source")
         if (key := canonical_url_key(entry["release"].get(field, "")))
     }
     years = {canonical_key(release_from_dict(row)) for row in withheld.values()}
