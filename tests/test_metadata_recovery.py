@@ -118,7 +118,8 @@ def test_reject(tmp_path, monkeypatch):
         transport=httpx.MockTransport(lambda r: httpx.Response(200, text=PAGE))
     ) as client:
         assert not m.verify(client, URL, dict(ROW, movie_title="Other"))
-        assert not m.verify(client, URL, dict(ROW, source_url="film-usa-uhd"))
+        for marker in ("usa", "aus", "jpn"):
+            assert not m.verify(client, URL, dict(ROW, source_url=f"film-{marker}-uhd"))
     with httpx.Client(
         transport=httpx.MockTransport(
             lambda r: httpx.Response(200, text=PAGE.replace("Dolby Vision", "HDR10"))

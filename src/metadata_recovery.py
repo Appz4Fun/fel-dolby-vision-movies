@@ -73,6 +73,8 @@ def verify(client, url, row):
     flag = soup.select_one("h1")
     country = flag.parent.parent.select_one('img[src*="/flags/"]') if flag else None
     for marker, code in (
+        ("aus", "AU"),
+        ("jpn", "JP"),
         ("fra", "FR"),
         ("usa", "US"),
         ("ger", "DE"),
