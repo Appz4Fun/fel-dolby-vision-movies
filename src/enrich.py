@@ -459,6 +459,18 @@ def enrich_releases(
                     f"enrich: blu-ray lookup failed for {release.movie_title!r}: {exc}"
                 )
                 details = None
+            if details and details.generic_link:
+                # The fallback verifies the link and date only. Never replace
+                # an existing pressing or discard its audio and HDR metadata.
+                if (
+                    details.matches_country(release.source_url)
+                    and release.bluray_url in ("", details.url)
+                    and release.bluray_release_date in ("", details.bluray_release_date)
+                ):
+                    release.bluray_url = details.url
+                    release.bluray_release_date = details.bluray_release_date
+                    bluray_matched += 1
+                continue
             if details is not None:
                 bluray_matched += 1
                 release.bluray_url = details.url

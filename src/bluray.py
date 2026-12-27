@@ -11,6 +11,7 @@ from typing import Protocol
 import urllib.parse
 
 import httpx
+from bs4 import BeautifulSoup
 
 from enrich import _get_with_retry
 from merge import canonical_title_key
@@ -109,8 +110,9 @@ _SEARCH_URL = (
     "https://www.blu-ray.com/search/?quicksearch=1&section=bluraymovies"
     "&quicksearch_keyword={keyword}"
 )
+DISC = re.compile(r"https://www\.blu-ray\.com/movies/[A-Za-z0-9%-]+-Blu-ray/\d+/")
 _RESULT_ANCHOR_RE = re.compile(
-    r'href="(https://www\.blu-ray\.com/movies/[A-Za-z0-9][^"]*?-4K-Blu-ray/\d+/)"'
+    rf'href="({DISC.pattern})"'
     r'[^>]*?title="([^"]*)"',
     re.S,
 )
@@ -143,6 +145,27 @@ class BlurayDetails:
     audio_formats: list[str] = field(default_factory=list)
     audio_languages: list[str] = field(default_factory=list)
     hdr_formats: list[str] = field(default_factory=list)
+    country: str = ""
+
+    @property
+    def generic_link(self) -> bool:
+        return bool(DISC.fullmatch(self.url)) and "-4K-Blu-ray/" not in self.url
+
+    def matches_country(self, source_url: str) -> bool:
+        return all(
+            f"-{marker}-" not in source_url.lower() or code == self.country
+            for marker, code in (
+                ("aus", "AU"),
+                ("aut", "AT"),
+                ("jpn", "JP"),
+                ("fra", "FR"),
+                ("usa", "US"),
+                ("ger", "DE"),
+                ("gbr", "UK"),
+                ("ita", "IT"),
+                ("can", "CA"),
+            )
+        )
 
 
 def _parse_release_date(text: str) -> str:
@@ -206,14 +229,65 @@ def fetch_bluray_details(client: httpx.Client, url: str) -> BlurayDetails:
     )
 
 
+def verified_disc(
+    content: bytes, url: str, title: str, year: str
+) -> BlurayDetails | None:
+    """Check the product itself. A normal Blu-ray URL can also describe a UHD."""
+    soup = BeautifulSoup(content, "html.parser")
+    info = soup.select_one("#movie_info")
+    date = soup.select_one('a[alt*="Release Date "]')
+    video = soup.find(class_="subheading", string="Video")
+    expected = tuple(f"{title}{marker} ({year})".casefold() for marker in ("", " 4K"))
+    if not (
+        year.isdigit()
+        and len(year) == 4
+        and info
+        and date
+        and video
+        and info.get_text(" ", strip=True).casefold().startswith(expected)
+    ):
+        return None
+    specs = video.parent.get_text(" ", strip=True).split("Audio", 1)[0]
+    if "Dolby Vision" not in specs or "2160p" not in specs:
+        return None
+    flag = soup.select_one("h1")
+    country = flag.parent.parent.select_one('img[src*="/flags/"]') if flag else None
+    country_code = (
+        country["src"].rsplit("/", 1)[-1].removesuffix(".png") if country else ""
+    )
+    released = _parse_release_date(date["alt"].split("Release Date ")[-1])
+    return (
+        BlurayDetails(url=url, bluray_release_date=released, country=country_code)
+        if released
+        else None
+    )
+
+
 def search_bluray(client: httpx.Client, title: str, year: str) -> str | None:
     """Return the blu-ray.com 4K Blu-ray URL for a confident match."""
+    disc = _search_disc(client, title, year)
+    return disc.url if disc else None
+
+
+def _search_disc(client: httpx.Client, title: str, year: str) -> BlurayDetails | None:
+    generic: dict[str, bytes | None] = {}
     for keyword, match_titles in _search_keywords(title):
         url = _SEARCH_URL.format(keyword=urllib.parse.quote(keyword))
-        match = _search_bluray_keyword(client, url, match_titles, year)
+        match = _search_bluray_keyword(client, url, match_titles, year, generic)
         if match is not None:
-            return match
-    return None
+            return BlurayDetails(url=match)
+    # Defer ordinary-looking links until the explicit 4K searches are exhausted.
+    if not year[:4].isdigit() or len(generic) > 10:
+        return None
+    matches = []
+    for href, content in generic.items():
+        if content is None:
+            page = _get_with_retry(client, href)
+            _raise_if_blocked(page.text)
+            content = page.content
+        if disc := verified_disc(content, href, title, year[:4]):
+            matches.append(disc)
+    return matches[0] if len(matches) == 1 else None
 
 
 def _search_keywords(title: str) -> list[tuple[str, tuple[str, ...]]]:
@@ -226,7 +300,11 @@ def _search_keywords(title: str) -> list[tuple[str, tuple[str, ...]]]:
 
 
 def _search_bluray_keyword(
-    client: httpx.Client, url: str, match_titles: tuple[str, ...], year: str
+    client: httpx.Client,
+    url: str,
+    match_titles: tuple[str, ...],
+    year: str,
+    generic: dict[str, bytes | None],
 ) -> str | None:
     response = _get_with_retry(client, url, follow_redirects=True)
     direct_url = _direct_4k_url_if_confident(str(response.url), match_titles)
@@ -237,17 +315,27 @@ def _search_bluray_keyword(
     want_titles = {canonical_title_key(title) for title in match_titles}
     want_year = int(year[:4]) if year[:4].isdigit() else None
 
-    for href, anchor_title in _RESULT_ANCHOR_RE.findall(
-        html_text
-    ):  # pragma: no cover - search-result fallback
-        slug = href.rsplit("/movies/", 1)[1].rsplit("-4K-Blu-ray/", 1)[0]
+    if DISC.fullmatch(str(response.url)):
+        # Product pages include recommendations, not search results.
+        href = str(response.url)
+        slug = href.split("/")[-3].removesuffix("-Blu-ray")
+        if (
+            "-4K-Blu-ray/" not in href
+            and canonical_title_key(slug.replace("-", " ")) in want_titles
+        ):
+            generic[href] = response.content
+        return None
+    for href, anchor_title in _RESULT_ANCHOR_RE.findall(html_text):
+        slug = href.split("/")[-3].removesuffix("-Blu-ray").removesuffix("-4K")
         if canonical_title_key(slug.replace("-", " ")) not in want_titles:
             continue
         year_match = _YEAR_IN_TITLE_RE.search(anchor_title)
         if want_year and year_match:
             if abs(int(year_match.group(1)) - want_year) > 1:
                 continue
-        return href
+        if "-4K-Blu-ray/" in href:
+            return href
+        generic.setdefault(href, None)
     return None
 
 
@@ -282,6 +370,7 @@ def _details_to_record(details: BlurayDetails | None) -> dict[str, object] | Non
         return {_MISS_CACHED_AT_KEY: datetime.now(timezone.utc).isoformat()}
     return {
         "url": details.url,
+        "country": details.country,
         "bluray_release_date": details.bluray_release_date,
         "audio_formats": details.audio_formats,
         "audio_languages": details.audio_languages,
@@ -299,6 +388,7 @@ def _details_from_record(record: dict[str, object] | None) -> BlurayDetails | No
         return None
     return BlurayDetails(
         url=str(record.get("url") or ""),
+        country=str(record.get("country") or ""),
         bluray_release_date=str(record.get("bluray_release_date") or ""),
         audio_formats=list(record.get("audio_formats") or []),
         audio_languages=list(record.get("audio_languages") or []),
@@ -347,10 +437,9 @@ class BlurayResolver:
         key = f"{title}\0{year}"
         if key in self.cache and not _cache_record_expired(self.cache[key]):
             return _details_from_record(self.cache[key])
-        details: BlurayDetails | None = None
-        url = search_bluray(self.client, title, year)
-        if url is not None:
-            details = fetch_bluray_details(self.client, url)
+        details = _search_disc(self.client, title, year)
+        if details and not details.generic_link:
+            details = fetch_bluray_details(self.client, details.url)
         self.cache[key] = _details_to_record(details)
         self._write_cache()
         time.sleep(self.delay_seconds)

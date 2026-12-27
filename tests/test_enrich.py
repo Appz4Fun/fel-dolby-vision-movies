@@ -798,3 +798,50 @@ def test_enrich_releases_skips_tmdb_title_pair_without_distinct_original(
     assert summary.resolved == 1
     assert "tmdb_title" not in releases[0].additional_characteristics
     assert "tmdb_original_title" not in releases[0].additional_characteristics
+
+
+def test_cached_generic_link_respects_pressing_and_preserves_metadata(tmp_path):
+    from bluray import BlurayResolver
+
+    url = "https://www.blu-ray.com/movies/Test-Blu-ray/42/"
+    calls = []
+
+    def handle(req):
+        if req.url.path == "/search/":
+            return httpx.Response(200, text=f'<a href="{url}" title="Test">')
+        assert str(req.url) == url
+        calls.append(url)
+        return httpx.Response(
+            200,
+            text="""
+        <div><img src="/flags/AT.png"><div><h1>Test</h1></div></div>
+        <div id="movie_info">Test (2026)</div><a alt="Release Date October 15, 2026"></a>
+        <div><span class="subheading">Video</span>2160p Dolby Vision</div>""",
+        )
+
+    rows = [make("Test", "2026") for _ in range(5)]
+    rows[0].audio_formats = ["DTS-HD MA 5.1"]
+    rows[0].hdr_formats = ["Dolby Vision"]
+    rows[1].fel_evidence = FelEvidence("film-aut-uhd", "FEL", "fel-list")
+    rows[2].fel_evidence = FelEvidence("film-fra-uhd", "FEL", "fel-list")
+    rows[3].bluray_release_date = "2026-10-14"
+    rows[4].bluray_url = "https://www.blu-ray.com/movies/Test-4K-Blu-ray/123/"
+    before = [r.to_dict() for r in rows]
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        resolver = BlurayResolver(
+            client=client, cache_path=tmp_path / "cache", delay_seconds=0
+        )
+        summary = enrich_releases(
+            rows,
+            StaticTmdbResolver({}),
+            client=client,
+            api_key="x",
+            poster_dir=tmp_path,
+            bluray_resolver=resolver,
+        )
+    assert summary.bluray_matched == 2
+    assert calls == [url]
+    for index, row in enumerate(rows):
+        if index < 2:
+            before[index].update(bluray_url=url, bluray_release_date="2026-10-15")
+        assert row.to_dict() == before[index]
