@@ -185,7 +185,7 @@ def test_silent_removal_failure_is_detected(tmp_path, waits):
     a.reject = "remove"
     with pytest.raises(sync.TraktError, match="after removals"):
         a.run(tmp_path, "12")
-    assert waits == [3, 12, 45]
+    assert waits == [3, 12, 45, 90, 150]
     assert len(a.writes) == 1
     assert a.movies["fel"] == {"tt1", "tt2", "tt3"}
 
@@ -346,3 +346,23 @@ def test_default_primary_targets_existing_part_two(tmp_path, monkeypatch):
     a.run(tmp_path, "124")
     assert a.movies["dolby-vision-fel-2"] == {"tt4"}
     assert a.movies["fel"] == {"tt1", "tt2", "tt3"}
+
+
+def test_delayed_second_list_visibility_does_not_repeat_write(tmp_path, waits):
+    account = Account()
+    account.movies["other"].clear()
+    account.lists[1]["privacy"] = "private"
+    original = account.handle
+
+    def delayed(request):
+        if request.method == "GET" and request.url.path.endswith("/other/items/movies"):
+            assert request.headers["Cache-Control"] == "no-cache"
+            if account.writes and sum(waits) <= 60:
+                return httpx.Response(200, json=[])
+        return original(request)
+
+    account.handle = delayed
+    account.run(tmp_path, "12345", second="other")
+    assert waits == [3, 12, 45, 90]
+    assert account.writes == ["/users/u/lists/other/items"]
+    assert account.movies["fel"] == {"tt1", "tt2", "tt3"}
