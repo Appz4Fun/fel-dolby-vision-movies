@@ -10,6 +10,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from bluray import _parse_release_date, _raise_if_blocked
+from fetcher import DomainRateLimiter
 from enrich import download_poster, fetch_tmdb_details
 
 DISC = re.compile(r"https://www\.blu-ray\.com/movies/[A-Za-z0-9%-]+-4K-Blu-ray/\d+/")
@@ -153,7 +154,11 @@ def recover(client, rows, base, poster_dir, tmdb, opus):
 def main(base):
     path = Path("data/releases.json")
     rows = json.loads(path.read_text())
-    with httpx.Client(timeout=12) as client:
+    limiter = DomainRateLimiter()
+    with httpx.Client(
+        timeout=12,
+        event_hooks={"request": [lambda request: limiter.wait(str(request.url))]},
+    ) as client:
         recover(
             client,
             rows,

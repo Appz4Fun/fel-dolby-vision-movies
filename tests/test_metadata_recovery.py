@@ -50,13 +50,29 @@ def test_fill(tmp_path, monkeypatch):
 
     monkeypatch.setattr(m, "download_poster", poster)
 
-    def handle(req):
-        assert req.url.host == "www.blu-ray.com"
-        return httpx.Response(200, text=URL if req.method == "POST" else PAGE)
+    waits = []
+    other = URL.replace("42", "43")
+    monkeypatch.setattr(
+        m.DomainRateLimiter, "wait", lambda self, url: waits.append(url)
+    )
 
-    client = httpx.Client(transport=httpx.MockTransport(handle))
-    monkeypatch.setattr(m.httpx, "Client", lambda **kw: client)
+    def handle(req):
+        assert waits[-1] == str(req.url)
+        if str(req.url) == other:
+            return httpx.Response(200, text=PAGE.replace("2026", "2006"))
+        assert req.url.host == "www.blu-ray.com"
+        return httpx.Response(
+            200, text=URL + " " + other if req.method == "POST" else PAGE
+        )
+
+    factory = httpx.Client
+    monkeypatch.setattr(
+        m.httpx,
+        "Client",
+        lambda **kw: factory(transport=httpx.MockTransport(handle), **kw),
+    )
     m.main("base")
+    assert waits == [m.SEARCH, URL, other]
     new, old, tv, complete, held = json.loads(path.read_text())
     assert new == dict(
         ROW,
