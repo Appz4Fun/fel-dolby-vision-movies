@@ -21,10 +21,12 @@ dashboard linked above. The machine-readable data lives in
 
 Before opening the refresh PR, the job retries missing studios and posters
 by TMDB movie ID for new movies. It searches Blu-ray.com across countries
-for missing UHD links and dates. Only a single matching dated 2160p Dolby
-Vision listing qualifies. When both title searches return no UHD links,
-Opus may suggest one alternate search term per run. The disc page must
-still match the original title and year. Ambiguous results stay blank.
+for missing UHD links and dates. Some UHD editions use ordinary Blu-ray
+links. If a 4K search returns an empty response, the job retries the plain
+title. It checks the product’s video specifications and accepts only a
+single matching dated 2160p Dolby Vision listing. When neither search
+returns a disc link, Opus may suggest one alternate search term per run.
+The page must match the original title and year. Ambiguous results stay blank.
 This step cannot add movies or change FEL evidence.
 
 The daily refresh reads the numbered list in the

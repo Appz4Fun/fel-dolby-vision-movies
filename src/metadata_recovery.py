@@ -2,18 +2,15 @@
 
 import json
 import os
-import re
 import sys
 from pathlib import Path
 
 import httpx
-from bs4 import BeautifulSoup
 
-from bluray import _parse_release_date, _raise_if_blocked
+from bluray import DISC, _raise_if_blocked, verified_disc
 from fetcher import DomainRateLimiter
 from enrich import download_poster, fetch_tmdb_details
 
-DISC = re.compile(r"https://www\.blu-ray\.com/movies/[A-Za-z0-9%-]+-4K-Blu-ray/\d+/")
 SEARCH = "https://www.blu-ray.com/search/quicksearch.php"
 
 
@@ -47,6 +44,10 @@ def lookup(client, term):
         },
     ).raise_for_status()
     _raise_if_blocked(response.text)
+    # A quicksearch with a 4K suffix may return an empty 200. Retry the
+    # plain title, but never treat an empty plain search as a valid result.
+    if not response.text.strip() and term.endswith(" 4K"):
+        return []
     if "var urls" not in response.text and not DISC.search(response.text):
         raise ValueError("No search response")
     return list(dict.fromkeys(DISC.findall(response.text)))
@@ -55,38 +56,12 @@ def lookup(client, term):
 def verify(client, url, row):
     page = client.get(url).raise_for_status()
     _raise_if_blocked(page.text)
-    soup = BeautifulSoup(page.content, "html.parser")
-    info = soup.select_one("#movie_info")
-    date = soup.select_one('a[alt*="Release Date "]')
-    video = soup.find(class_="subheading", string="Video")
-    expected = f"{row['movie_title']} 4K ({row['release_date'][:4]})"
-    if not (
-        info
-        and date
-        and video
-        and info.get_text(" ", strip=True).casefold().startswith(expected.casefold())
-    ):
-        return ""
-    specs = video.parent.get_text(" ", strip=True).split("Audio", 1)[0]
-    if "Dolby Vision" not in specs or "2160p" not in specs:
-        return ""
-    flag = soup.select_one("h1")
-    country = flag.parent.parent.select_one('img[src*="/flags/"]') if flag else None
-    for marker, code in (
-        ("aus", "AU"),
-        ("jpn", "JP"),
-        ("fra", "FR"),
-        ("usa", "US"),
-        ("ger", "DE"),
-        ("gbr", "UK"),
-        ("ita", "IT"),
-        ("can", "CA"),
-    ):
-        if f"-{marker}-" in row["source_url"].lower() and (
-            not country or not country["src"].endswith(f"/{code}.png")
-        ):
-            return ""
-    return _parse_release_date(date["alt"].split("Release Date ")[-1])
+    disc = verified_disc(page.content, url, row["movie_title"], row["release_date"][:4])
+    return (
+        disc.bluray_release_date
+        if disc and disc.matches_country(row["source_url"])
+        else ""
+    )
 
 
 def recover(client, rows, base, poster_dir, tmdb, opus):
@@ -122,8 +97,8 @@ def recover(client, rows, base, poster_dir, tmdb, opus):
         try:
             title = row["movie_title"]
             urls = [url] if url else lookup(client, title + " 4K")
-            if not urls:
-                urls = lookup(client, title)
+            if not url and not any("-4K-Blu-ray/" in u for u in urls):
+                urls = list(dict.fromkeys(urls + lookup(client, title)))
             if not urls and opus:
                 key, opus = opus, ""
                 hint = alternate(client, key, title, row["release_date"][:4])
@@ -133,7 +108,9 @@ def recover(client, rows, base, poster_dir, tmdb, opus):
                     and hint.casefold() != title.casefold()
                 ):
                     urls = lookup(client, hint[:100] + " 4K")
-            if len(urls) > 6:
+            # The all-country response can mix a single UHD into a full
+            # page of ordinary discs. Never sample a subset for uniqueness.
+            if len(urls) > 10 or sum("-4K-Blu-ray/" in u for u in urls) > 6:
                 continue
             matches = [
                 (u, d)

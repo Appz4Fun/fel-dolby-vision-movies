@@ -139,3 +139,75 @@ def test_reject(tmp_path, monkeypatch):
         ) as client:
             m.recover(client, [row], [], tmp_path, "test", None)
         assert row == ROW
+
+
+def test_generic_uhd_among_nine_editions(tmp_path):
+    urls = [
+        f"https://www.blu-ray.com/movies/Citizen-Vigilante-Blu-ray/{i}/"
+        for i in (
+            418622,
+            415372,
+            416519,
+            424888,
+            424181,
+            416317,
+            416298,
+            416348,
+            422693,
+        )
+    ]
+    row = dict(
+        ROW,
+        movie_title="Citizen Vigilante",
+        source_url="film-aut-uhd",
+        bluray_release_date="2026-10-15",
+    )
+    disc = (
+        PAGE.replace("FR.png", "AT.png")
+        .replace("Test 4K", "<h3>Citizen Vigilante</h3>&nbsp;")
+        .replace("December 17", "October 15")
+    )
+
+    def handle(req):
+        if req.method == "POST":
+            assert str(req.url) == m.SEARCH
+            return httpx.Response(
+                200,
+                text=""
+                if b"4K" in req.content
+                else f"var urls = new Array({','.join(map(repr, urls))});",
+            )
+        if str(req.url) == urls[5]:
+            return httpx.Response(200, text=disc)
+        return httpx.Response(
+            200,
+            text=disc.replace("2160p Dolby Vision", "1080p Audio 2160p Dolby Vision"),
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        m.recover(client, [row], [], tmp_path, None, "unused")
+    assert row["bluray_url"] == urls[5]
+    assert row["bluray_release_date"] == "2026-10-15"
+
+
+def test_generic_edition_conflicts(tmp_path):
+    url = URL.replace("-4K", "")
+    page = PAGE.replace("Test 4K", "Test")
+    for results, updates, html in (
+        (url, {}, page.replace("2160p", "1080p")),
+        (url, {}, page.replace("Dolby Vision", "HDR10")),
+        (url, {}, page.replace("Test (2026)", "Test (2025)")),
+        (url, {"source_url": "film-aut-uhd"}, page),
+        (url, {"bluray_release_date": "2026-10-15"}, page),
+        (url + " " + url.replace("42", "43"), {}, page),
+    ):
+        row = dict(ROW, **updates)
+        with httpx.Client(
+            transport=httpx.MockTransport(
+                lambda req: httpx.Response(
+                    200, text=results if req.method == "POST" else html
+                )
+            )
+        ) as client:
+            m.recover(client, [row], [], tmp_path, None, None)
+        assert row == dict(ROW, **updates)

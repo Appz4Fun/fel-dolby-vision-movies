@@ -558,7 +558,7 @@
     "imdb_id": "tt35309713",
     "poster_path": "data/posters/1413976.jpg",
     "release_url": "https://www.themoviedb.org/movie/1413976",
-    "bluray_url": "",
+    "bluray_url": "https://www.blu-ray.com/movies/Citizen-Vigilante-Blu-ray/416317/",
     "bluray_release_date": "2026-10-15",
     "hdr_formats": [
       "Dolby Vision",
@@ -41866,7 +41866,12 @@
       "LPCM 1.0"
     ],
     "english_audio": "No",
-    "additional_characteristics": {},
+    "additional_characteristics": {
+      "bitstream_verification": {
+        "disc": "https://www.blu-ray.com/movies/Rouge-4K-Blu-ray/392895/",
+        "summary": "Chinese UHD · 00003.m2ts · first 51:58.25 only. dovi_tool 2.3.5 identified all 74,838 inspected RPUs as Profile 7 FEL with residuals enabled (disable_residual_flag = false). The 1080p enhancement layer showed varying luma and chroma in all 11 sampled keyframes."
+      }
+    },
     "source_url": "https://hdencode.org/bdrouge-1987-2160p-chn-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-wh0ur-81-3-gb/",
     "source_label": "hdencode",
     "tmdb_id": "68883",

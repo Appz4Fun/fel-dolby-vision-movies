@@ -433,6 +433,9 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     function renderEvidenceBox(row) {{
       const urls = evidenceUrls(row);
       const quote = row.fel_evidence && row.fel_evidence.quote;
+      const check = row.additional_characteristics?.bitstream_verification;
+      const verification = check && check.disc === row.bluray_url
+        ? `<p><strong>Bitstream verification</strong> ${{escapeHtml(check.summary)}}</p>` : "";
       let body;
       if (urls.length) {{
         const items = urls.map((url, index) =>
@@ -456,7 +459,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       return `<div class="evidence-box">` +
         `<h3>Source evidence${{urls.length ? " (" + urls.length + ")" : ""}}</h3>` +
         (quote ? `<div class="evidence-quote">${{escapeHtml(quote)}}</div>` : "") +
-        body +
+        verification + body +
         `</div>`;
     }}
     const records = {records};

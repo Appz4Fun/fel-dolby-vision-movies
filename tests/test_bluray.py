@@ -374,3 +374,43 @@ def test_bluray_resolver_refreshes_stale_spec_incomplete_hits(tmp_path: Path):
         # The legacy timestamp-less TBA hit is re-queried right away.
         resolver.resolve("Legacy TBA", "2020")
         assert len(calls) > calls_before
+
+
+@pytest.mark.parametrize("redirect", [False, True])
+def test_generic_edition_requires_matching_uhd_page(redirect):
+    url = "https://www.blu-ray.com/movies/Citizen-Vigilante-Blu-ray/416317/"
+    page = """<div id="movie_info"><h3>Citizen Vigilante</h3>&nbsp;(2026)</div>
+    <a alt="Release Date October 15, 2026"></a>
+    <div><span class="subheading">Video</span>Native 4K (2160p) HDR: Dolby Vision</div>"""
+
+    def handle(req):
+        if str(req.url) == url:
+            return httpx.Response(200, text=page)
+        if redirect:
+            return httpx.Response(302, headers={"Location": url})
+        return httpx.Response(
+            200,
+            text=f'<a href="{url}" title="Citizen Vigilante (Limited Edition)">SteelBook</a>',
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        assert search_bluray(client, "Citizen Vigilante", "2026") == url
+        assert search_bluray(client, "Citizen Vigilante", "1999") is None
+        page = page.replace("2160p", "1080p")
+        assert search_bluray(client, "Citizen Vigilante", "2026") is None
+
+
+def test_generic_results_do_not_sample_or_guess_year():
+    def handle(req):
+        assert req.url.path == "/search/"
+        return httpx.Response(
+            200,
+            text="".join(
+                f'<a href="https://www.blu-ray.com/movies/Test-Blu-ray/{i}/" title="Test">'
+                for i in range(11)
+            ),
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        assert search_bluray(client, "Test", "2026") is None
+        assert search_bluray(client, "Test", "") is None

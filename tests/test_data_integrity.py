@@ -207,3 +207,23 @@ def test_quarantine_preserves_other_films_on_shared_lists():
     )
     other = replace(alias, movie_title="Another film", bluray_url="")
     assert _catalog_inputs([other, alias], [other, alias]) == ([other], [other])
+
+
+def test_citizen_vigilante_and_rouge_pressings():
+    catalog = {
+        r["tmdb_id"]: r
+        for r in json.loads(Path("data/releases.json").read_text())
+        if r["media_type"] == "movie"
+    }
+    citizen = catalog["1413976"]
+    assert (
+        citizen["bluray_url"]
+        == "https://www.blu-ray.com/movies/Citizen-Vigilante-Blu-ray/416317/"
+    )
+    assert citizen["bluray_release_date"] == "2026-10-15"
+    rouge = catalog["68883"]
+    assert "2147 kbps" in rouge["fel_evidence"]["quote"]
+    check = rouge["additional_characteristics"]["bitstream_verification"]
+    assert check["disc"] == rouge["bluray_url"]
+    assert "74,838" in check["summary"] and "Profile 7 FEL" in check["summary"]
+    assert "51:58.25" in check["summary"]
