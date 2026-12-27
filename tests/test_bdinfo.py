@@ -440,3 +440,45 @@ def test_almost_famous_extended_alias():
     labels = ["Almost Famous Extended Version", "Almost Famous Bootleg Cut"]
     assert bdinfo._bound("Almost Famous", "2000", labels)
     assert not bdinfo._bound("Almost Famous", "2001", labels)
+
+
+@pytest.mark.parametrize("separator", [".", " "])
+def test_retail_heading_with_audio_and_size(separator):
+    import bdinfo
+
+    label = "Example 1998 UHD BluRay 2160p HEVC Atmos TrueHD7.1-MTeam"
+    heading = label.replace(" ", separator)
+    report = REPORT.replace("EXAMPLE_1998_UHD", label)
+    html = f"<h1>[BD]{heading} – 56.5 GB</h1><pre>{report}</pre>"
+    assert bdinfo.parse(bdinfo.source_record(html)).enhancement == 18041
+    for bad in ("Other", "REMUX", "Hybrid", "1999", "Directors.Cut"):
+        assert not bdinfo.source_record(html.replace("Atmos", bad, 1))
+        assert not bdinfo.source_record(html.replace(label, label + " " + bad, 1))
+
+
+def test_reader_requests_and_plot_are_separate_from_disc_corrections():
+    import bdinfo
+
+    page = f'<h1>{HEADER}</h1><pre>{REPORT}</pre><div class="imdb-plot">Why?</div><div class="wc-comment-text">Remux please?</div>'
+    assert bdinfo.parse(bdinfo.source_record(page))
+    assert not bdinfo.parse(
+        bdinfo.source_record(page.replace("Remux please?", "Correction: MEL"))
+    )
+
+
+def test_dotted_cut_and_question_require_disc_evidence():
+    import bdinfo
+
+    heading = "[BD]Example.1998.Theatrical.Cut.UHD.BluRay"
+    report = REPORT.replace(
+        "Title: Example", "Title: Example (Theatrical Cut)"
+    ).replace("1998_UHD", "1998_THEATRICAL_CUT_UHD")
+    assert bdinfo.source_record(heading + "\n" + report)
+    assert not bdinfo.source_record(heading + "\n" + REPORT)
+    question = REPORT.replace("Title: Example", "Title: Example?")
+    assert (
+        bdinfo.parse(
+            bdinfo.source_record("[BD]Example.1998.UHD.BluRay\n" + question)
+        ).title
+        == "Example?"
+    )

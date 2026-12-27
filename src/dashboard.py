@@ -60,29 +60,6 @@ def _to_public_dict(release: FelRelease) -> dict[str, object]:
     return data
 
 
-def _evidence_urls(release: FelRelease) -> list[str]:
-    """Distinct http(s) source URLs for a release, primary (source_url) first.
-
-    Non-URL provenance strings (e.g. "FEL.txt (curated Profile 7 FEL list)")
-    are excluded so they never render as broken links.
-    """
-    urls: list[str] = []
-    seen: set[str] = set()
-    additional = release.additional_characteristics or {}
-    extra = additional.get("source_urls") or []
-    if not isinstance(extra, list):
-        extra = []  # pragma: no cover - malformed source_urls guard
-    for url in [release.source_url, *extra]:
-        if (
-            isinstance(url, str)
-            and url.startswith(("http://", "https://"))
-            and url not in seen
-        ):
-            seen.add(url)
-            urls.append(url)
-    return urls
-
-
 def _render_card(release: FelRelease, index: int) -> str:
     audio_formats = release.audio_formats or [UNKNOWN]
     audio_badges = "".join(
@@ -119,24 +96,7 @@ def _render_card(release: FelRelease, index: int) -> str:
             f'<a href="{escape(release.bluray_url, quote=True)}" '
             f'rel="noreferrer">BR</a>'
         )
-    evidence_urls = _evidence_urls(release)
-    if len(evidence_urls) > 1:
-        src_control = (  # pragma: no cover - multi-evidence card branch
-            '<button type="button" class="src-toggle" data-evidence>Src '
-            f'<span class="src-count">({len(evidence_urls)})</span></button>'
-        )
-    elif evidence_urls:
-        src_control = (
-            f'<a href="{escape(evidence_urls[0], quote=True)}" rel="noreferrer">Src</a>'
-        )
-    else:
-        label = release.source_label
-        if not label or label == UNKNOWN:
-            label = "list only"  # pragma: no cover - missing source_label fallback
-        src_control = (
-            '<button type="button" class="src-toggle" data-evidence>'
-            f"{escape(label)}</button>"
-        )
+    src_control = '<span class="signals"></span>'
     return f"""<article data-card data-idx="{index}" \
 data-search="{escape(search_text, quote=True)}">
   {poster}
@@ -158,6 +118,11 @@ data-search="{escape(search_text, quote=True)}">
 
 def _render_html(cards: str, payload: str, total: int) -> str:
     script_payload = payload.replace("<", "\\u003c")
+    root = Path(__file__).resolve().parent
+    records = (
+        (root.parent / "data/disc_evidence.json").read_text().replace("<", "\\u003c")
+    )
+    signals = (root / "signals.js").read_text()
     return f"""<!doctype html>
 <html lang="en" data-product="fel-dv">
 <head>
@@ -367,6 +332,14 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       .priority-2 {{ display: none; }}
       th, td {{ padding: 7px 6px; }}
     }}
+    .guide {{ font-size: 0.875rem; line-height: 1.65; color: var(--muted); }}
+    .guide svg, .signals svg, .src-toggle svg {{ vertical-align: middle; margin-right: 3px; }}
+    .bdinfo, #report button {{ font: 600 13px ui-monospace, monospace; cursor:pointer; color:var(--accent); background:var(--accent-soft); padding:5px; border:1px solid var(--line); border-radius:6px; }}
+    #report {{ width:min(94vw, 1080px); color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; }}
+    #report::backdrop {{ background:rgb(0 0 0 / 60%); }}
+    #report form {{ float:right; }}
+    #report pre {{ font:14px/1.55 ui-monospace,monospace; max-height:65vh; overflow:auto; background:var(--paper); padding:12px; }}
+    #report mark {{ background:var(--accent-soft); color:var(--patina, var(--ink)); font-weight:bold; border-left:4px solid currentColor; }}
   </style>
 </head>
 <body>
@@ -375,7 +348,16 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       <h1><img src="https://appz4fun.xbmc4lyfe.com/assets/glyphs/fel-dv.svg" width="32" height="32" alt=""> FEL Dolby Vision Movies</h1>
       <div class="count">{total} confirmed Profile 7 FEL releases</div>
       <label>Filter <input id="filter" type="search" placeholder="Title, studio, audio"></label>
+      <div class="guide"><div id="guide"></div>
+        Select icons for sources or BDInfo for the highlighted layer. Reddit identifies films, not specific editions.<br>
+        Evidence score · 1–3 listing only, 4–5 qualifying report, 6 with a matched Blu-ray.com disc,
+        9 with Reddit, 10 with a Sheet or another source. Scores measure corroboration, not probability.
+      </div>
     </header>
+    <dialog id="report" aria-labelledby="report-title">
+      <form method="dialog"><button>Close</button></form>
+      <h2 id="report-title"></h2><a rel="noreferrer" target="_blank">HDEncode report</a><pre tabindex="0"></pre>
+    </dialog>
     <div class="views">
       <button id="view-list" class="active">List</button>
       <button id="view-cards">Cards</button>
@@ -410,7 +392,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       const seen = new Set();
       const extra = (row.additional_characteristics
         && row.additional_characteristics.source_urls) || [];
-      for (const url of [row.source_url, ...extra]) {{
+      for (const url of [row.source_url, ...(Array.isArray(extra) ? extra : [])]) {{
         const isUrl = typeof url === "string"
           && (url.startsWith("http://") || url.startsWith("https://"));
         if (isUrl && !seen.has(url)) {{
@@ -418,6 +400,8 @@ def _render_html(cards: str, payload: str, total: int) -> str:
           out.push(url);
         }}
       }}
+      const record = records[row.media_type+'/'+row.tmdb_id];
+      if (record?.reddit && !out.some(url => url.includes('/comments/1j3lgw2/'))) out.push(redditPost);
       return out;
     }}
     function sourceLabel(url) {{
@@ -475,18 +459,8 @@ def _render_html(cards: str, payload: str, total: int) -> str:
         body +
         `</div>`;
     }}
-    function srcControl(row) {{
-      const urls = evidenceUrls(row);
-      if (urls.length > 1) {{
-        return `<button type="button" class="src-toggle" data-evidence>Src ` +
-          `<span class="src-count">(${{urls.length}})</span></button>`;
-      }}
-      if (urls.length === 1) return link(urls[0], "Src");
-      const label = row.source_label && row.source_label !== "Unknown"
-        ? row.source_label : "list only";
-      return `<button type="button" class="src-toggle" data-evidence>` +
-        `${{escapeHtml(label)}}</button>`;
-    }}
+    const records = {records};
+    {signals}
     function posterThumb(row) {{
       if (!row.poster_path) {{
         return `<div class="poster-thumb-placeholder">${{escapeHtml(row.movie_title || "No poster")}}</div>`;
@@ -508,7 +482,8 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       ["Language", r => escapeHtml((r.audio_languages || []).join(", ")), "priority-5"],
       ["HDR", r => escapeHtml((r.hdr_formats || []).join(", ")), "priority-4"],
       ["BR Link", r => link(r.bluray_url, "BR"), "priority-1"],
-      ["Src Link", r => srcControl(r), "priority-2"],
+      ["Validity of sources", r => srcControl(r), "priority-1", r => signals(r).kinds.size],
+      ["Score", r => scoreControl(r), "priority-1", r => String(signals(r).score).padStart(2,"0")],
       ["TMDB", r => link(r.release_url, "TMDB"), "priority-2"],
     ];
     let sortCol = 2;
