@@ -95,8 +95,17 @@ jobs:
           --cache-dir "$RUNNER_TEMP/fel-${{ github.run_id }}-${{ github.run_attempt }}"
           --review-output "$RUNNER_TEMP/python-reconciliation-review.json"
 
+      - name: Find independent BDInfo for CoreElecOS leads
+        run: >
+          uv run --with-requirements requirements.txt
+          python -c 'import sys, reddit_search; reddit_search.prioritize(*sys.argv[1:])'
+          "$RUNNER_TEMP/coreelec-${{ github.run_id }}-${{ github.run_attempt }}.json"
+          data/releases.json "$RUNNER_TEMP/coreelec-search-${{ github.run_id }}-${{ github.run_attempt }}.json"
+          "$RUNNER_TEMP/coreelec-priority-${{ github.run_id }}-${{ github.run_attempt }}.json" "$RUNNER_TEMP/fel-${{ github.run_id }}-${{ github.run_attempt }}"
+
       - name: Run AI discovery and scraping
         env:
+          FEL_PRIORITY_REPORTS: ${{ runner.temp }}/coreelec-priority-${{ github.run_id }}-${{ github.run_attempt }}.json
           FEL_AI_PROVIDER: anthropic
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -105,6 +114,7 @@ jobs:
         run: >
           uv run --with-requirements requirements.txt
           python -m main ai-scrape --sources data/sources_needs_evidence.txt
+          --cache-dir "$RUNNER_TEMP/fel-${{ github.run_id }}-${{ github.run_attempt }}"
           --review-output "$RUNNER_TEMP/ai-reconciliation-review.json"
 
       - name: Compare CoreElecOS candidates after independent evidence checks
@@ -121,6 +131,7 @@ jobs:
         with:
           name: fel-reconciliation-review
           path: |
+            ${{ runner.temp }}/coreelec-search-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/python-reconciliation-review.json
             ${{ runner.temp }}/ai-reconciliation-review.json
             ${{ runner.temp }}/coreelec-review-${{ github.run_id }}-${{ github.run_attempt }}.json
@@ -246,6 +257,6 @@ jobs:
           uv run --with-requirements requirements.txt python - <<'PYTHON'
           from fetcher import Fetcher
           from reddit_source import fetch_master_list
-          if not fetch_master_list(Fetcher(), crw_only=True):
+          if not fetch_master_list(Fetcher(), crw_only=True, replies=[]):
               raise SystemExit("No complete JavaScript render")
           PYTHON

@@ -21,8 +21,14 @@ dashboard linked above. The machine-readable data lives in
 
 The daily refresh reads the numbered list in the
 [CoreElecOS master post](https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/).
-Submit suggestions in the thread. Only entries added to the numbered post
-qualify through this source. The refresh first requests a fresh JavaScript render
+This is the only Reddit source. The numbered post and loaded replies are
+the first leads checked for missing films. Use `Title (YYYY), Title (YYYY)`
+in a reply. Only the numbered post counts toward completeness. Collapsed
+or unloaded comments may be absent. The daily job rotates through up to
+ten missing reply titles and ten missing post titles, looking for matching
+HDEncode UHD reports. The reconciliation artifact includes search outcomes.
+Matching FEL reports go first through the normal extraction and review
+pipeline. A Reddit mention alone never establishes a disc pressing. The refresh first requests a fresh JavaScript render
 of the current post through the runner's fixed-post CRW socket
 (`FEL_CRW_SOCKET`). If unavailable or incomplete, it checks old Reddit,
 current Reddit and then JSON. The manual `verify_reddit` option tests

@@ -49,7 +49,7 @@ _QUESTION_PROSE_RE = re.compile(
     r"^(?:"
     r"are\s+you\s+sure\b|"
     r"(?:is|are)\s+(?:this|that|these|those|it|there)\b|"
-    r"do\s+you\b|does\s+anyone\b|did\s+anyone\b|"
+    r"(?:where\s+)?do\s+you\b|does\s+anyone\b|did\s+anyone\b|"
     r"anyone\s+(?:know|knows|got|have|has|confirm|confirmed)\b|"
     r"(?:can|could|would|should)\s+(?:anyone|someone)\b|"
     r"what\s+about\b|how\s+about\b|"
@@ -201,7 +201,9 @@ def _rendered_post(path: str, url: str) -> str:
     return data["rawHtml"]
 
 
-def fetch_master_list(client: Fetcher, *, crw_only: bool = False) -> list[FelRelease]:
+def fetch_master_list(
+    client: Fetcher, *, crw_only: bool = False, replies: list[FelRelease] | None = None
+) -> list[FelRelease]:
     """Trust only numbered items in the approved post, never discussion replies."""
     modern = MASTER_URL.replace("old.", "www.")
     minimum = max(MIN_FILMS, int(os.getenv("FEL_REDDIT_MINIMUM") or "0"))
@@ -212,7 +214,7 @@ def fetch_master_list(client: Fetcher, *, crw_only: bool = False) -> list[FelRel
             (
                 ("old", MASTER_URL),
                 ("www", modern),
-                ("json", modern + ".json?limit=1"),
+                ("json", modern + ".json?limit=100"),
             )
         )
     for mode, url in formats:
@@ -259,5 +261,60 @@ def fetch_master_list(client: Fetcher, *, crw_only: bool = False) -> list[FelRel
             f"invalid={len(items) - valid} duplicates={valid - len(rows)} complete={complete}"
         )
         if complete:
+            if replies is not None:
+                bodies = _comments(text, mode)
+                leads = parse_reddit_releases(
+                    '<div class="usertext-body">'
+                    + "".join("<p>" + html.escape(line) + "</p>" for line in bodies)
+                    + "</div>",
+                    MASTER_URL,
+                )
+                replies.extend(
+                    r
+                    for r in leads
+                    if (r.movie_title.casefold(), r.release_date) not in rows
+                )
+                print(
+                    f"CoreElecOS loaded_comment_lines={len(bodies)} additional_leads={len(replies)}"
+                )
             return list(rows.values())
     return []
+
+
+def _comments(text, mode):
+    """Only visible replies on the validated post. Never follow links or more stubs."""
+    if mode == "json":
+        stack = json.loads(text)[1:]
+        lines = []
+        while stack:
+            item = stack.pop()
+            if not isinstance(item, dict) or not isinstance(
+                data := item.get("data"), dict
+            ):
+                continue
+            if item.get("kind") == "t1" and data.get("link_id") == "t3_1j3lgw2":
+                lines.extend(
+                    line
+                    for line in str(data.get("body", "")).splitlines()
+                    if not line.lstrip().startswith(">")
+                )
+                stack.append(data.get("replies"))
+            elif isinstance(data.get("children"), list):
+                stack.extend(reversed(data["children"]))
+        return lines
+    soup = BeautifulSoup(text, "html.parser")
+    for br in soup.select("br"):
+        br.replace_with("\n")
+    for quote in soup.select("blockquote"):
+        quote.decompose()
+    selector = (
+        ".comment .usertext-body p"
+        if mode == "old"
+        else 'shreddit-comment [slot="comment"] p'
+    )
+    return [
+        line.strip()
+        for p in soup.select(selector)
+        for line in p.get_text(" ").splitlines()
+        if line.strip()
+    ]

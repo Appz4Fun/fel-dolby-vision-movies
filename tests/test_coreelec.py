@@ -236,3 +236,91 @@ def test_render_diagnostic_isolated():
     ):
         assert required in diagnostic
     assert "ai-scrape" not in diagnostic and "API_KEY" not in diagnostic
+
+
+def test_reply_leads(monkeypatch):
+    monkeypatch.setattr(reddit, "MIN_FILMS", 2)
+    pair = "Fjord (2026), Miami Vice (2006)"
+    block = f"<p>{pair}<br>1917 (2019)</p><p>Where do you see Ferrari [2023]</p><blockquote><p>Quoted (2020)</p></blockquote>"
+    for page in [
+        OLD + f'<div class="comment"><div class="usertext-body">{block}</div></div>',
+        MODERN
+        + f'<shreddit-comment><div slot="comment">{block}</div></shreddit-comment>',
+    ]:
+        f = Mock()
+        f.fetch.return_value.text = page
+        result = main._scrape_source(main._SourceJob(URL, "always-fel"), f)
+        assert len(result.releases) == 2
+        assert [(r.movie_title, r.release_date) for r in result.replies] == [
+            ("Fjord", "2026"),
+            ("Miami Vice", "2006"),
+        ]
+    child = {"kind": "t1", "data": {"link_id": "t3_1j3lgw2", "body": pair}}
+    assert reddit._comments(
+        json.dumps([{}, {"data": {"children": [child, {"kind": "more", "data": {}}]}}]),
+        "json",
+    ) == [pair]
+    monkeypatch.setattr(reddit, "MIN_FILMS", 3)
+    replies = []
+    assert not reddit.fetch_master_list(f, replies=replies)
+    assert not replies
+
+
+def test_priority(tmp_path, monkeypatch):
+    import reddit_search as search
+    from test_bdinfo import SOURCE
+
+    link = "https://hdencode.org/bdexample-1998-uhd/"
+
+    def page(text):
+        return Mock(text=text, error=None)
+
+    hit = page(f'<a href="{link}">disc</a>')
+    client = MagicMock()
+    client.__enter__.return_value = client
+    monkeypatch.setattr(search, "Fetcher", lambda **kw: client)
+    client.fetch.side_effect = [hit, page(SOURCE), page("empty")]
+    leads, catalog, out, priority = [
+        tmp_path / n for n in ("leads", "catalog", "out", "priority")
+    ]
+    leads.write_text(
+        json.dumps(
+            [
+                dict(movie_title=t, release_date=y, origin=o)
+                for t, y, o in [
+                    ("Interstellar", "2014", "reply"),
+                    ("Other", "2000", "post"),
+                    ("Example", "1998", "reply"),
+                ]
+            ]
+        )
+    )
+    catalog.write_text("[]")
+    search.prioritize(leads, catalog, out, priority, tmp_path)
+    assert json.loads(priority.read_text()) == [link]
+    assert [r.get("lookup") for r in json.loads(out.read_text())] == [
+        None,
+        "no_disc",
+        "review",
+    ]
+    client.fetch.side_effect = [
+        Mock(error="failed"),
+        hit,
+        Mock(error="failed"),
+        hit,
+        page("not a report"),
+    ]
+    for why in ("search_failed", "fetch_failed", "unverified"):
+        assert search.lookup(client, "Example", "1998") == (why, [])
+
+
+def test_inverted_disc_title_requires_full_second_label():
+    import bdinfo
+
+    assert bdinfo._bound(
+        "The Invite",
+        "2026",
+        ["Invite, The", "The.Invite.2026.COMPLETE.UHD.BLURAY-B0MBARDiERS"],
+    )
+    for other in ("Invite, The", "Invite", "The Invite 2", "The Invite 1998"):
+        assert not bdinfo._bound("The Invite", "2026", ["Invite, The", other])

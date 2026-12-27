@@ -1411,10 +1411,24 @@ def test_run_ai_scrape_merges_into_existing_database(tmp_path, monkeypatch):
         ],
     )
 
+    priority = tmp_path / "priority.json"
+    priority.write_text(json.dumps(["https://hdencode.org/bdexample-2025-uhd/"]))
+    monkeypatch.setenv("FEL_PRIORITY_REPORTS", str(priority))
+    (tmp_path / "sources_always_fel.txt").write_text(
+        "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list/\nhttps://www.reddit.com/r/other/comments/abc/post/"
+    )
+    from unittest.mock import Mock
+
+    extract = Mock(wraps=ai_scrape_mod.ai_scrape_releases)
+    monkeypatch.setattr(ai_scrape_mod, "ai_scrape_releases", extract)
     rc = ai_scrape_mod.run_ai_scrape(
         tmp_path / "forums.txt", tmp_path, tmp_path / ".cache"
     )
 
+    assert extract.call_args.args[0] == [
+        "https://hdencode.org/bdexample-2025-uhd/",
+        "https://forum.test/1",
+    ]
     assert rc == 0
     result = json.loads((data_dir / "releases.json").read_text(encoding="utf-8"))
     titles = {row["movie_title"] for row in result}
