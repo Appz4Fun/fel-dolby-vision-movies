@@ -688,7 +688,18 @@ def merge_releases(base: FelRelease, other: FelRelease) -> FelRelease:
         movie_title=_prefer_title(base.movie_title, other.movie_title),
         fel_evidence=winner.fel_evidence,
         release_date=_prefer_date(base.release_date, other.release_date),
-        studio=_prefer_known(base.studio, other.studio),
+        # Keep the distributor attached to the selected pressing.
+        studio=(
+            _prefer_known(base.studio, other.studio)
+            if base.bluray_url == other.bluray_url
+            else base.studio
+            if base.bluray_url
+            else other.studio
+        ),
+        film_studio=_prefer_known(base.film_studio, other.film_studio),
+        production_company=_prefer_known(
+            base.production_company, other.production_company
+        ),
         audio_formats=list(dict.fromkeys([*base.audio_formats, *other.audio_formats])),
         english_audio=_prefer_known(base.english_audio, other.english_audio),
         additional_characteristics=additional,

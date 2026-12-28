@@ -220,3 +220,79 @@ def test_disc_reports_have_matched_video_and_sources():
                 min(abs(rate - int(base[1]) - extra) for extra in (0, entry["kbps"]))
                 <= 6
             )
+
+
+def test_disc_leads_are_searchable_but_separate_from_confirmed_releases(tmp_path):
+    from urllib.parse import parse_qs, urlsplit
+
+    from bs4 import BeautifulSoup
+
+    build_dashboard([release("Verified film", "2025")], output_dir=tmp_path)
+    page = BeautifulSoup((tmp_path / "index.html").read_text(), "html.parser")
+    exported = json.loads((tmp_path / "releases.json").read_text())
+    assert json.loads(page.select_one("#release-data").string) == exported
+    assert [r["movie_title"] for r in exported] == ["Verified film"]
+    assert len(page.select("[data-card]")) == 1
+    assert "1 confirmed" in page.select_one(".count").text
+    expected = {
+        "Caligula (1979) · The Ultimate Cut": ("355738", "9344256030413"),
+        "Cold Storage (2026)": ("407005", "4020628653910"),
+        "Divergent (2014)": ("291777", "8031179986552"),
+        "Lone Survivor (2013)": ("318169", "3475001063403"),
+        "Now You See Me (2013)": ("318177", "3475001063410"),
+    }
+    leads = page.select("#unverified .disc-lead")
+    assert [lead.h2.text for lead in leads] == list(expected)
+    for lead in leads:
+        title = lead.h2.text
+        disc_id, barcode = expected[title]
+        assert lead.strong.text == "Unverified"
+        assert title.lower() in lead["data-search"]
+        assert barcode in lead["data-search"]
+        listing = lead.a["href"]
+        assert listing.startswith("https://www.blu-ray.com/movies/")
+        assert listing.endswith(f"/{disc_id}/")
+        assert lead.select_one(".lead-report a")["href"].startswith("https://")
+        link = urlsplit(lead.select_one(".submit-disc")["href"])
+        assert (link.scheme, link.netloc, link.path) == (
+            "https",
+            "github.com",
+            "/Appz4Fun/fel-dolby-vision-movies/issues/new",
+        )
+        form = parse_qs(link.query)
+        assert title in form["title"][0]
+        for field in [
+            barcode,
+            listing,
+            lead.p.text,
+            "untouched",
+            "BDInfo",
+            "1080p",
+            "playlist",
+        ]:
+            assert field in form["body"][0]
+
+
+def test_no_unverified_panel_without_curated_leads():
+    from dashboard import _render_disc_leads
+
+    assert _render_disc_leads({"quarantined": {}}) == ""
+
+
+def test_dashboard_shows_and_indexes_distinct_credits(tmp_path: Path):
+    film = release("After Hours", "1985")
+    film.film_studio = "Warner Bros."
+    film.studio = "The Criterion Collection"
+    film.production_company = "Double Play & Co."
+    build_dashboard([film], output_dir=tmp_path)
+    html = (tmp_path / "index.html").read_text()
+    assert '["Studio", r => escapeHtml(r.film_studio' in html
+    assert "<span>Studio</span>Warner Bros." in html
+    assert "warner bros." in html
+    assert '["Disc distributor", r => escapeHtml(r.studio' in html
+    assert '["Production company", r => escapeHtml(r.production_company' in html
+    assert "The Criterion Collection" in html
+    assert "Double Play &amp; Co." in html
+    assert "double play &amp; co." in html
+    assert 'id="distributor"' in html
+    assert 'data-product="fel-dv"' in html

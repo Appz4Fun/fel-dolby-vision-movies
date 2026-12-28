@@ -21,6 +21,7 @@ from bluray import (
 
 
 _DISC_HTML = """
+<span class="subheading"><a href="/movies/movies.php?studioid=123">Label</a></span>
 <span class="subheading">Video</span><br> Codec: HEVC<br>
  HDR: Dolby Vision, HDR10<br>Aspect ratio: 2.39:1<br>
  <span class="subheading">Audio</span><br>
@@ -214,6 +215,7 @@ def test_bluray_resolver_caches_lookups(tmp_path: Path):
         cached = resolver.resolve("The Northman", "2022")
         assert cached is not None
         assert cached.audio_formats == first.audio_formats
+        assert cached.distributor == first.distributor == "Label"
     assert len(calls) == calls_after_first
 
 
@@ -483,3 +485,26 @@ def test_ignore_unrelated_release_date_outside_product_anchor():
             client, "https://www.blu-ray.com/movies/Movie-4K-Blu-ray/1/"
         )
     assert details.bluray_release_date == ""
+
+
+def test_pressing_distributor_uses_only_unambiguous_disc_label():
+    url = "https://www.blu-ray.com/movies/After-Hours-4K-Blu-ray/336582/"
+    label = (
+        '<a href="https://www.blu-ray.com/movies/movies.php?studioid=70">Criterion</a>'
+    )
+    page = f'<a id="menu_overview_link" href="{url}#Overview">Disc</a><span class="subheading">{label}</span>'
+    for markup, expected in (
+        (page + label.replace("Criterion", "Unrelated"), "The Criterion Collection"),
+        (page.replace("Criterion", "HK Vidéo"), "HK Vidéo"),
+        (page.replace("336582", "1"), ""),
+        (page.replace("blu-ray.com/movies/movies", "other.com/movies/movies"), ""),
+        (page + page.replace("Criterion", "Other"), ""),
+        (label, ""),
+    ):
+        with httpx.Client(
+            transport=httpx.MockTransport(
+                lambda req: httpx.Response(200, content=markup.encode("latin1"))
+            )
+        ) as client:
+            assert fetch_bluray_details(client, url).distributor == expected
+    assert _cache_record_expired({"url": url, "audio_formats": ["DTS"]})

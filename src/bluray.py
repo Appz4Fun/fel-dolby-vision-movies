@@ -146,6 +146,7 @@ class BlurayDetails:
     audio_languages: list[str] = field(default_factory=list)
     hdr_formats: list[str] = field(default_factory=list)
     country: str = ""
+    distributor: str = ""
 
     @property
     def generic_link(self) -> bool:
@@ -225,9 +226,34 @@ def _raise_if_blocked(html_text: str) -> None:
         )
 
 
+def disc_distributor(soup: BeautifulSoup, url: str) -> str:
+    """Read the label linked in the disc subheading, never a film or retailer credit."""
+    overview = soup.select_one("#menu_overview_link[href]")
+    if (
+        overview
+        and str(overview["href"]).split("#")[0].rstrip("/").split("/")[-1]
+        != url.rstrip("/").split("/")[-1]
+    ):
+        return ""
+    labels = {
+        link.get_text(" ", strip=True)
+        for link in soup.select('.subheading a[href*="movies.php?studioid="]')
+        if re.fullmatch(
+            r"(?:https?://(?:www\.)?blu-ray\.com)?(?:/movies/)?movies\.php\?studioid=\d+",
+            str(link["href"]),
+        )
+    }
+    if len(labels) != 1:
+        return ""
+    name = labels.pop()
+    return "The Criterion Collection" if name == "Criterion" else name
+
+
 def fetch_bluray_details(client: httpx.Client, url: str) -> BlurayDetails:
-    html_text = _get_with_retry(client, url).text
+    response = _get_with_retry(client, url)
+    html_text = response.text
     _raise_if_blocked(html_text)
+    soup = BeautifulSoup(response.content, "html.parser")
 
     hdr_match = _HDR_RE.search(html_text)
     hdr_formats = parse_hdr(hdr_match.group(1)) if hdr_match else []
@@ -249,7 +275,8 @@ def fetch_bluray_details(client: httpx.Client, url: str) -> BlurayDetails:
 
     return BlurayDetails(
         url=url,
-        bluray_release_date=_disc_date(BeautifulSoup(html_text, "html.parser")),
+        bluray_release_date=_disc_date(soup),
+        distributor=disc_distributor(soup, url),
         audio_formats=normalize_bluray_audio(tracks),
         audio_languages=list(dict.fromkeys(lang for lang, _ in tracks)),
         hdr_formats=hdr_formats,
@@ -282,7 +309,12 @@ def verified_disc(
     )
     released = _disc_date(soup)
     return (
-        BlurayDetails(url=url, bluray_release_date=released, country=country_code)
+        BlurayDetails(
+            url=url,
+            bluray_release_date=released,
+            country=country_code,
+            distributor=disc_distributor(soup, url),
+        )
         if released
         else None
     )
@@ -396,6 +428,7 @@ def _details_to_record(details: BlurayDetails | None) -> dict[str, object] | Non
     return {
         "url": details.url,
         "country": details.country,
+        "distributor": details.distributor,
         "bluray_release_date": details.bluray_release_date,
         "audio_formats": details.audio_formats,
         "audio_languages": details.audio_languages,
@@ -414,6 +447,7 @@ def _details_from_record(record: dict[str, object] | None) -> BlurayDetails | No
     return BlurayDetails(
         url=str(record.get("url") or ""),
         country=str(record.get("country") or ""),
+        distributor=str(record.get("distributor") or ""),
         bluray_release_date=str(record.get("bluray_release_date") or ""),
         audio_formats=list(record.get("audio_formats") or []),
         audio_languages=list(record.get("audio_languages") or []),
@@ -429,13 +463,13 @@ def _cache_record_expired(record: dict[str, object] | None) -> bool:
     released = record.get("bluray_release_date")
     if isinstance(released, str) and released and released[:4] < "2016":
         return True
-    # Other hits with published audio specs never expire. Misses and
+    # Other hits with published audio and a distributor never expire. Misses and
     # spec-incomplete hits (a disc page whose Audio section is still "TBA")
     # are retried after _MISS_TTL: the disc may appear, or its specs may be
     # published, later. Legacy caches recorded misses as bare nulls with no
     # timestamp; treating those as already expired retries them immediately,
     # which also heals caches poisoned by pre-guard block pages.
-    if "url" in record and record.get("audio_formats"):
+    if "url" in record and record.get("audio_formats") and record.get("distributor"):
         return False
     if _MISS_CACHED_AT_KEY not in record:
         return True

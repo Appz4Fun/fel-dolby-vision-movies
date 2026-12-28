@@ -308,17 +308,15 @@ def fetch_tmdb_details(
         client, detail_url.format(tmdb_id=tmdb_id), params={"api_key": api_key}
     )
     data = response.json()
+    networks = data.get("networks") if media_type == "tv" else None
     companies = data.get("production_companies") or []
-    if media_type == "tv":
-        # The broadcaster is what disc packaging (and the catalog) treats as
-        # the studio for series releases -- "HBO", not the production shop.
-        companies = data.get("networks") or companies
-    studio = ""
+    production_company = ""
     if companies and companies[0].get("name"):
-        studio = str(companies[0]["name"])
+        production_company = str(companies[0]["name"])
     return {
         "poster_path": str(data.get("poster_path") or ""),
-        "studio": studio,
+        "network": str(networks[0].get("name") or "").strip() if networks else "",
+        "production_company": production_company,
         "release_date": str(
             data.get("release_date") or data.get("first_air_date") or ""
         ),
@@ -411,8 +409,13 @@ def enrich_releases(
                 details = fetch_tmdb_details(
                     client, api_key, movie.tmdb_id, movie.media_type
                 )
-                if details["studio"] and release.studio in ("", UNKNOWN):
-                    release.studio = details["studio"]
+                if details["network"] and release.film_studio in ("", UNKNOWN):
+                    release.film_studio = details["network"]
+                if details["production_company"] and release.production_company in (
+                    "",
+                    UNKNOWN,
+                ):
+                    release.production_company = details["production_company"]
                 # Only adopt TMDB's full date when its year matches the year that
                 # resolved the movie, so enrichment never drifts a row out of the
                 # year its FEL evidence proves (e.g. a [2025] quote -> 2026 date).
@@ -459,21 +462,25 @@ def enrich_releases(
                     f"enrich: blu-ray lookup failed for {release.movie_title!r}: {exc}"
                 )
                 details = None
+            if details and release.bluray_url and release.bluray_url != details.url:
+                continue
             if details and details.generic_link:
-                # The fallback verifies the link and date only. Never replace
-                # an existing pressing or discard its audio and HDR metadata.
+                # Use the fallback’s edition details without replacing
+                # an existing pressing or discarding its audio and HDR metadata.
                 if (
                     details.matches_country(release.source_url)
                     and release.bluray_url in ("", details.url)
                     and release.bluray_release_date in ("", details.bluray_release_date)
                 ):
                     release.bluray_url = details.url
+                    release.studio = details.distributor or release.studio
                     release.bluray_release_date = details.bluray_release_date
                     bluray_matched += 1
                 continue
             if details is not None:
                 bluray_matched += 1
                 release.bluray_url = details.url
+                release.studio = details.distributor or release.studio
                 release.bluray_release_date = details.bluray_release_date
                 # FEL-confirmed releases are Dolby Vision Profile 7 discs by
                 # definition. blu-ray.com sometimes lists only the base HDR10

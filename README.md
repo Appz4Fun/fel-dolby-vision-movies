@@ -19,7 +19,19 @@ releases are found. After that PR is manually merged, the Cloudflare workflow pu
 dashboard linked above. The machine-readable data lives in
 [`data/releases.json`](data/releases.json).
 
-Before opening the refresh PR, the job retries missing studios and posters
+The dashboard separates three credits. **Studio** (`film_studio`) identifies
+the film's original distributor, or the original network or platform for TV.
+Where domestic credits are unavailable, a documented release in another
+market, a later distributor or an explicit studio credit may be used.
+These exceptions are labeled in parentheses. The **disc distributor** (`studio` in the JSON) comes from the
+linked Blu-ray.com edition. **Production company** (`production_company`)
+identifies the first company credited for making the movie or show. A network, retailer or
+film credit cannot fill a missing distributor. Two catalog entries use
+separate distribution records where a Blu-ray.com label was unavailable,
+[Citizen Vigilante](https://www.videobuster.de/shop/1812982/citizen-vigilante-steelbook-4k-uhd-blu-ray-neu)
+and [Kingsglaive](https://books.rakuten.co.jp/rb/16959294/).
+
+Before opening the refresh PR, the job retries missing production credits and posters
 by TMDB movie ID for new movies. It searches Blu-ray.com across countries
 for missing UHD links and dates. Some UHD editions use ordinary Blu-ray
 links. If a 4K search returns an empty response, the job retries the plain

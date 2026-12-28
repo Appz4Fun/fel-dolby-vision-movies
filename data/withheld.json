@@ -325,6 +325,18 @@
       }
     },
     "movie/696393": {
+      "disc_lead": {
+        "country": "Germany",
+        "label": "StudioCanal",
+        "ean": "4020628653910",
+        "date": "2026-05-21",
+        "url": "https://www.blu-ray.com/movies/Cold-Storage-4K-Blu-ray/407005/",
+        "playlist": "00011.MPLS",
+        "runtime": "1:39:00",
+        "el_kbps": 17852,
+        "report_url": "https://hdduck.com/forum.php?mod=viewthread&tid=113974",
+        "note": "The modified copy has 24 fps video and German and English Atmos tracks. Does the German UHD match? Please include disc capacity."
+      },
       "reason": "Only single-stream report found. Check UK edition separately.",
       "shared_source": true,
       "release": {
@@ -718,6 +730,18 @@
       }
     },
     "movie/157350": {
+      "disc_lead": {
+        "country": "Italy",
+        "label": "Eagle Pictures",
+        "ean": "8031179986552",
+        "date": "2021-02-10",
+        "url": "https://www.blu-ray.com/movies/Divergent-4K-Blu-ray/291777/",
+        "playlist": "00005.MPLS",
+        "runtime": "2:19:39",
+        "el_kbps": 13277,
+        "report_url": "https://hdduck.com/thread-79226-1-1.html",
+        "note": "The report comes from a copy with altered audio and subtitles. Does the original Italian disc have the same enhancement layer?"
+      },
       "reason": "Italian modified copy has a large DV layer. Cannot establish provenance of the retail video.",
       "shared_source": true,
       "release": {
@@ -762,6 +786,18 @@
       }
     },
     "movie/193756": {
+      "disc_lead": {
+        "country": "France",
+        "label": "M6 Vidéo · Du sang et des larmes",
+        "ean": "3475001063403",
+        "date": "2022-07-27",
+        "url": "https://www.blu-ray.com/movies/Lone-Survivor-4K-Blu-ray/318169/",
+        "playlist": "00002.MPLS",
+        "runtime": "2:01:08",
+        "el_kbps": 5579,
+        "report_url": "https://hdduck.com/thread-82361-1-1.html",
+        "note": "Two reports may share one modified source. Does the French UHD have a 49,573 kbps base layer and a separate Dolby Vision track?"
+      },
       "reason": "French listing matches the named French FEL source. Modified disc has a large DV layer. Need the untouched pressing.",
       "shared_source": true,
       "release": {
@@ -807,6 +843,18 @@
       }
     },
     "movie/75656": {
+      "disc_lead": {
+        "country": "France",
+        "label": "M6 Vidéo · Insaisissables",
+        "ean": "3475001063410",
+        "date": "2022-07-27",
+        "url": "https://www.blu-ray.com/movies/Now-You-See-Me-4K-Blu-ray/318177/",
+        "playlist": "00002.MPLS",
+        "runtime": "1:55:21",
+        "el_kbps": 5675,
+        "report_url": "https://hdduck.com/thread-96413-1-1.html",
+        "note": "The modified copy runs 115 minutes, but the listing says 128. Which cut is on the UHD, theatrical or extended?"
+      },
       "reason": "One single-stream report. French listing matches the named French FEL source. Modified theatrical copy has a large DV layer. Need the untouched French pressing.",
       "shared_source": true,
       "release": {
@@ -984,6 +1032,19 @@
       }
     },
     "movie/9453": {
+      "disc_lead": {
+        "country": "Australia",
+        "label": "Umbrella Entertainment · Collector’s Edition",
+        "ean": "9344256030413",
+        "date": "2024-10-18",
+        "url": "https://www.blu-ray.com/movies/Caligula-4K-Blu-ray/355738/",
+        "playlist": "00000.MPLS",
+        "runtime": "2:57:54",
+        "el_kbps": 11035,
+        "report_url": "https://hdencode.org/caligula-1979-the-ultimate-cut-2160p-aus-uhd-blu-ray-dv-hdr-hevc-dd-5-1-cultfilms/",
+        "note": "The Dolby Digital 5.1 summary conflicts with a DTS-HD MA 5.1 report showing only 70 kbps. Which audio and video tracks are on the Ultimate Cut UHD?",
+        "cut": "The Ultimate Cut"
+      },
       "reason": "Australian Ultimate Cut reports differ by edition. 11,035 kbps on D1, 70 kbps or no extra stream on other discs. Cannot transfer to original cut.",
       "shared_source": true,
       "release": {

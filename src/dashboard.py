@@ -4,6 +4,7 @@ from html import escape
 import json
 from pathlib import Path
 import shutil
+from urllib.parse import urlencode
 
 from models import UNKNOWN, FelRelease
 
@@ -69,7 +70,10 @@ def _render_card(release: FelRelease, index: int) -> str:
         [
             release.movie_title,
             release.release_date,
+            release.film_studio,
             release.studio,
+            release.production_company,
+            release.bluray_release_date,
             release.english_audio,
             " ".join(audio_formats),
             " ".join(release.audio_languages),
@@ -102,7 +106,10 @@ data-search="{escape(search_text, quote=True)}">
   {poster}
   <div class="body">
     <h2>{escape(release.movie_title)}</h2>
-    <div class="meta">{escape(release.release_date)} - {escape(release.studio)}</div>
+    <div class="meta">{escape(release.release_date)} · UHD {escape(release.bluray_release_date or UNKNOWN)}</div>
+    <div class="credit"><span>Studio</span>{escape(release.film_studio)}</div>
+    <div class="credit"><span>Disc distributor</span>{escape(release.studio)}</div>
+    <div class="credit"><span>Production company</span>{escape(release.production_company)}</div>
     <div class="badges">
       {audio_badges}
       <span class="badge">English: {escape(release.english_audio)}</span>
@@ -116,11 +123,73 @@ data-search="{escape(search_text, quote=True)}">
 </article>"""
 
 
+def _render_disc_leads(policy: dict) -> str:
+    """Only publish explicitly selected leads, outside the confirmed dataset."""
+    rows = []
+    for entry in sorted(
+        policy["quarantined"].values(), key=lambda x: x["release"]["movie_title"]
+    ):
+        if "disc_lead" not in entry:
+            continue
+        disc = entry["disc_lead"]
+        film = entry["release"]
+        title = f"{film['movie_title']} ({film['release_date'][:4]})"
+        if disc.get("cut"):
+            title += f" · {disc['cut']}"
+        pressing = f"{disc['country']} · {disc['label']}"
+        edition = f"{pressing} · {disc['date']}"
+        query = urlencode(
+            {
+                "title": f"UHD evidence for {title} · {disc['country']}",
+                "body": f"""Possible pressing (unverified) — {edition}
+Candidate EAN {disc["ean"]} · {disc["url"]}
+Unverified report [{disc["playlist"]} · {disc["runtime"]} · {disc["el_kbps"]:,} kbps enhancement layer]({disc["report_url"]})
+
+{disc["note"]}
+
+### My retail UHD
+- Country, label and barcode or catalog number:
+- Cut, disc label and disc size:
+- Main playlist and runtime:
+- 2160p base layer and 1080p Dolby Vision layer bitrates:
+- Audio tracks:
+- Result (FEL, MEL, no DV or uncertain):
+
+Please attach the full BDInfo text from the untouched main feature. Remove private paths and personal details. Please do not upload movie files.""",
+            }
+        )
+        search = escape(f"{title} {edition} {disc['ean']}".lower())
+        rows.append(f"""<div class="disc-lead" data-search="{search}">
+          <strong>Unverified</strong>
+          <h2>{escape(title)}</h2>
+          <div>{escape(pressing)} · <time>{escape(disc["date"])}</time></div>
+          <div><a href="{escape(disc["url"])}" rel="noreferrer">Blu-ray.com</a> · EAN {escape(disc["ean"])}</div>
+          <div class="lead-report"><a href="{escape(disc["report_url"])}" rel="noreferrer">Reported playlist</a>
+            <code>{escape(disc["playlist"])}</code> · {escape(disc["runtime"])}<br>
+            1080p DV layer · {disc["el_kbps"]:,} kbps</div>
+          <p>{escape(disc["note"])}</p>
+          <a class="submit-disc" href="https://github.com/Appz4Fun/fel-dolby-vision-movies/issues/new?{escape(query)}"
+            aria-label="Submit evidence on GitHub for {escape(title)}" rel="noreferrer">Submit evidence on GitHub</a>
+        </div>""")
+    if not rows:
+        return ""
+    return f"""<details id="unverified">
+        <summary>Unverified UHD discs (<span>{len(rows)}</span>) · Help verify a pressing</summary>
+        <p>These leads are excluded from the confirmed FEL list. The reports may describe different discs.
+        If you own one, share its barcode and full BDInfo from the original UHD in a GitHub issue.
+        MEL and HDR10-only results help too.</p>
+        <div class="disc-grid">{"".join(rows)}</div>
+      </details>"""
+
+
 def _render_html(cards: str, payload: str, total: int) -> str:
     script_payload = payload.replace("<", "\\u003c")
     root = Path(__file__).resolve().parent
     records = (
         (root.parent / "data/disc_evidence.json").read_text().replace("<", "\\u003c")
+    )
+    leads = _render_disc_leads(
+        json.loads((root.parent / "data/withheld.json").read_text(encoding="utf-8"))
     )
     signals = (root / "signals.js").read_text()
     return f"""<!doctype html>
@@ -131,240 +200,77 @@ def _render_html(cards: str, payload: str, total: int) -> str:
   <title>FEL Dolby Vision Movies</title>
   <link rel="icon" href="https://appz4fun.xbmc4lyfe.com/assets/glyphs/fel-dv.svg">
   <link rel="stylesheet" href="https://appz4fun.xbmc4lyfe.com/oxide/oxide.css">
-  <style>
-    :root {{
-      --bg: var(--paper);
-      --panel: var(--surface);
-      --text: var(--ink);
-    }}
-    * {{ box-sizing: border-box; }}
-    body {{
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-    }}
-    main {{
-      width: calc(100% - 32px);
-      margin: 0 auto;
-      padding: 32px 0;
-    }}
-    header {{ display: grid; gap: 16px; margin-bottom: 24px; }}
-    h1 {{ margin: 0; font-size: 34px; letter-spacing: 0; }}
-    .count {{ color: var(--muted); font-size: 15px; }}
-    label {{ color: var(--muted); display: grid; gap: 8px; max-width: 420px; }}
-    input {{
-      width: 100%;
-      border: 1px solid var(--line);
-      background: var(--sunken);
-      color: var(--text);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-      font: inherit;
-    }}
-    .views {{ display: flex; gap: 8px; margin-bottom: 16px; }}
-    .views button {{
-      border: 1px solid var(--line);
-      background: var(--panel);
-      color: var(--text);
-      border-radius: var(--radius-sm);
-      padding: 8px 14px;
-      font: inherit;
-      cursor: pointer;
-    }}
-    .views button.active {{ border-color: var(--accent); color: var(--accent); }}
-    #cards {{
-      display: none;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }}
-    #list {{ display: block; }}
-    table {{
-      width: 100%;
-      min-width: 780px;
-      border-collapse: collapse;
-      font-size: 14px;
-    }}
-    th, td {{
-      text-align: left;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-      overflow-wrap: anywhere;
-    }}
-    th {{ cursor: pointer; user-select: none; white-space: nowrap; }}
-    th:hover {{ color: var(--accent); }}
-    table img.poster-thumb {{ width: 46px; height: 69px; object-fit: cover; display: block; }}
-    .poster-thumb-placeholder {{
-      width: 46px;
-      height: 69px;
-      display: grid;
-      place-items: center;
-      background: var(--sunken);
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      text-align: center;
-      padding: 4px;
-    }}
-    td a {{ white-space: nowrap; }}
-    article {{
-      border: 1px solid var(--line);
-      background: var(--panel);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      min-height: 100%;
-    }}
-    .poster-placeholder {{
-      aspect-ratio: 2 / 3;
-      display: grid;
-      place-items: center;
-      background: var(--sunken);
-      color: var(--muted);
-      font-weight: 700;
-      text-align: center;
-      padding: 16px;
-    }}
-    img.poster {{
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      object-fit: cover;
-      display: block;
-    }}
-    .links {{ display: flex; gap: 12px; }}
-    .body {{ padding: 14px; display: grid; gap: 10px; }}
-    h2 {{ margin: 0; font-size: 18px; letter-spacing: 0; }}
-    .meta {{ color: var(--muted); font-size: 14px; }}
-    .badges {{ display: flex; flex-wrap: wrap; gap: 8px; }}
-    .badge {{
-      border: 1px solid rgba(77, 211, 201, .45);
-      background: rgba(77, 211, 201, .12);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 4px 8px;
-      font-size: 12px;
-      white-space: nowrap;
-    }}
-    .src-toggle {{
-      background: none;
-      border: 0;
-      color: var(--accent);
-      font: inherit;
-      cursor: pointer;
-      padding: 0;
-      white-space: nowrap;
-    }}
-    .src-toggle::after {{ content: " ▸"; font-size: 10px; }}
-    .src-toggle.open::after {{ content: " ▾"; }}
-    .src-count {{ color: var(--muted); }}
-    .evidence-row td.evidence-cell {{ background: var(--sunken); padding: 6px 10px; }}
-    .evidence-box {{
-      margin: 6px 0;
-      border: 1px solid var(--line);
-      background: var(--sunken);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      display: grid;
-      gap: 10px;
-      max-width: 760px;
-    }}
-    .evidence-box h3 {{
-      margin: 0;
-      font-size: 11px;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }}
-    .evidence-quote {{
-      color: var(--muted);
-      font-size: 13px;
-      font-style: italic;
-      border-left: 2px solid var(--accent);
-      padding-left: 10px;
-    }}
-    .evidence-note {{ color: var(--muted); font-size: 13px; }}
-    .evidence-note strong {{ color: var(--text); font-weight: 600; }}
-    .evidence-list {{
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 7px;
-      max-height: 260px;
-      overflow-y: auto;
-    }}
-    .evidence-item {{
-      display: flex;
-      gap: 8px;
-      align-items: baseline;
-      font-size: 13px;
-    }}
-    .evidence-item a {{ overflow-wrap: anywhere; }}
-    .evidence-tag {{
-      border: 1px solid rgba(77, 211, 201, .45);
-      background: rgba(77, 211, 201, .14);
-      color: var(--accent);
-      border-radius: 999px;
-      padding: 1px 7px;
-      font-size: 10px;
-      white-space: nowrap;
-      flex: none;
-    }}
-    a {{ color: var(--accent); }}
-    @media (max-width: 980px) {{
-      .priority-5 {{ display: none; }}
-      table {{ min-width: 680px; }}
-    }}
-    @media (max-width: 820px) {{
-      main {{ width: min(100% - 24px, 1180px); padding-top: 24px; }}
-      .priority-4 {{ display: none; }}
-      table {{ min-width: 580px; font-size: 13px; }}
-      th, td {{ padding: 7px 8px; }}
-    }}
-    @media (max-width: 660px) {{
-      h1 {{ font-size: 28px; }}
-      .views button {{ flex: 1; }}
-      .priority-3 {{ display: none; }}
-      table {{ min-width: 0; }}
-    }}
-    @media (max-width: 520px) {{
-      main {{ width: min(100% - 20px, 1180px); }}
-      .priority-2 {{ display: none; }}
-      th, td {{ padding: 7px 6px; }}
-    }}
-    .guide {{ font-size: 0.875rem; line-height: 1.65; color: var(--muted); }}
-    .guide svg, .signals svg, .src-toggle svg {{ vertical-align: middle; margin-right: 3px; }}
-    .bdinfo, #report button {{ font: 600 13px ui-monospace, monospace; cursor:pointer; color:var(--accent); background:var(--accent-soft); padding:5px; border:1px solid var(--line); border-radius:6px; }}
-    #report {{ width:min(94vw, 1080px); color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; }}
-    #report::backdrop {{ background:rgb(0 0 0 / 60%); }}
-    #report form {{ float:right; }}
-    #report pre {{ font:14px/1.55 ui-monospace,monospace; max-height:65vh; overflow:auto; background:var(--paper); padding:12px; }}
-    #report mark {{ background:var(--accent-soft); color:var(--patina, var(--ink)); font-weight:bold; border-left:4px solid currentColor; }}
-  </style>
+  <style>{(root / "dashboard.css").read_text()}</style>
 </head>
 <body>
+  <header class="mast">
+    <a class="brand" href="./"><img src="https://appz4fun.xbmc4lyfe.com/assets/glyphs/fel-dv.svg" width="34" height="34" alt="">
+      <span>FEL<span> Catalog</span></span></a>
+    <span class="product">Dolby Vision</span>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="filter" type="search" aria-label="Filter releases" placeholder="Search titles, studios, distributors, companies…"><kbd>/</kbd>
+    </label>
+    <a class="source" href="https://github.com/Appz4Fun/fel-dolby-vision-movies">Source ↗</a>
+    <button type="button" class="icon-button" id="theme" aria-label="Toggle color theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+    </button>
+  </header>
+  <div class="layout">
+  <aside>
+    <nav aria-label="Browse releases">
+      <h2>Browse</h2>
+      <button data-kind="all" aria-pressed="true">All releases <span>{total}</span></button>
+      <button data-kind="movie" aria-pressed="false">Movies <span></span></button>
+      <button data-kind="tv" aria-pressed="false">TV <span></span></button>
+    </nav>
+    <div class="filters">
+      <label for="distributor">Disc distributor</label>
+      <select id="distributor" aria-label="Disc distributor"><option value="">All distributors</option></select>
+      <label class="only"><input type="checkbox" id="with-report"> With BDInfo</label>
+    </div>
+    <div class="resources">
+      <h2>Resources</h2>
+      <a href="https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/">CoreElec list ↗</a>
+      <a href="releases.json" download>Download JSON ↓</a>
+    </div>
+  </aside>
   <main>
-    <header>
-      <h1><img src="https://appz4fun.xbmc4lyfe.com/assets/glyphs/fel-dv.svg" width="32" height="32" alt=""> FEL Dolby Vision Movies</h1>
-      <div class="count">{total} confirmed Profile 7 FEL releases</div>
-      <label>Filter <input id="filter" type="search" placeholder="Title, studio, audio"></label>
-      <div class="guide"><div id="guide"></div>
-        Select icons for sources or BDInfo for the highlighted layer. Reddit identifies films, not specific editions.<br>
-        Evidence score · 1–3 listing only, 4–5 qualifying report, 6 with a matched Blu-ray.com disc,
-        9 with Reddit, 10 with a Sheet or another source. Scores measure corroboration, not probability.
+    <div class="headline">
+      <div><h1>Releases</h1>
+      <div class="count" aria-live="polite">{total} confirmed Profile 7 FEL releases</div></div>
+      <div class="views">
+        <button id="view-list" class="active" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12"/></svg>List</button>
+        <button id="view-cards" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h4v4h-4z"/></svg>Cards</button>
       </div>
-    </header>
+    </div>
+    <div class="guide"><div id="guide"></div>
+      <details><summary>How to read the catalog</summary>
+        <p>Studio identifies the film’s original distributor or the show’s network or platform.
+        Parentheses flag alternate markets, later distribution or a studio-only credit.
+        Disc distributor identifies the UHD label. Production company is the first listed film or TV credit.
+        Release Date refers to the film or show. Blu-ray Date refers to the linked pressing.</p>
+        <p>Select a source icon for evidence or BDInfo for the highlighted layer. Reddit identifies films, not specific editions.
+        Scores measure corroboration. A listing scores 1–3, a qualifying report 4–5, a matching disc 6,
+        a disc with Reddit 9 and an additional independent source 10.</p>
+      </details>
+    </div>
+    {leads}
     <dialog id="report" aria-labelledby="report-title">
       <form method="dialog"><button>Close</button></form>
       <h2 id="report-title"></h2><a rel="noreferrer" target="_blank">BDInfo source</a><pre tabindex="0"></pre>
     </dialog>
-    <div class="views">
-      <button id="view-list" class="active">List</button>
-      <button id="view-cards">Cards</button>
+    <div id="compact-sort">
+      <label for="order">Sort by</label>
+      <select id="order"></select>
+      <button type="button" id="direction"></button>
     </div>
-    <div id="list"></div>
+    <div id="empty" hidden>No confirmed releases match these filters.</div>
+    <div id="list" tabindex="0" role="region" aria-label="Releases"></div>
     <section id="cards">{cards}</section>
   </main>
+  </div>
   <script type="application/json" id="release-data">{script_payload}</script>
   <script>
     const data = JSON.parse(document.getElementById("release-data").textContent);
@@ -480,7 +386,9 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       ["Movie", r => escapeHtml(r.movie_title || ""), "priority-1"],
       ["Release Date", r => escapeHtml(r.release_date || ""), "priority-1", r => dateSort(r.release_date)],
       ["Blu-ray Date", r => escapeHtml(r.bluray_release_date || ""), "priority-2", r => dateSort(r.bluray_release_date)],
-      ["Studio", r => escapeHtml(r.studio || ""), "priority-4"],
+      ["Studio", r => escapeHtml(r.film_studio || ""), "priority-4"],
+      ["Disc distributor", r => escapeHtml(r.studio || ""), "priority-4"],
+      ["Production company", r => escapeHtml(r.production_company || ""), "priority-4"],
       ["Audio", r => escapeHtml((r.audio_formats || []).join(", ")), "priority-3"],
       ["Language", r => escapeHtml((r.audio_languages || []).join(", ")), "priority-5"],
       ["HDR", r => escapeHtml((r.hdr_formats || []).join(", ")), "priority-4"],
@@ -493,15 +401,12 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     let sortAsc = false;
     let currentRows = [];
 
-    function filteredRows() {{
-      const query = filter.value.trim().toLowerCase();
-      return data.filter(r => !query ||
-        `${{r.movie_title}} ${{r.studio || ""}} ${{(r.audio_formats || []).join(" ")}} ${{(r.hdr_formats || []).join(" ")}}`
-          .toLowerCase()
-          .includes(query));
-    }}
+    {(root / "catalog.js").read_text()}
 
     function renderTable() {{
+      order.value = String(sortCol);
+      direction.textContent = sortAsc ? "↑ Asc" : "↓ Desc";
+      direction.setAttribute("aria-label", sortAsc ? "Sort descending" : "Sort ascending");
       const rows = filteredRows().slice().sort((a, b) => {{
         const sortValue = columns[sortCol][3] || columns[sortCol][1];
         const va = sortValue(a)
@@ -515,8 +420,9 @@ def _render_html(cards: str, payload: str, total: int) -> str:
         return (va < vb ? -1 : va > vb ? 1 : 0) * (sortAsc ? 1 : -1);
       }});
       const head = "<tr>" + columns.map((column, i) =>
-        `<th class="${{column[2]}}" data-col="${{i}}">${{column[0]}}${{i === sortCol
-          ? (sortAsc ? " ▲" : " ▼") : ""}}</th>`).join("") + "</tr>";
+        `<th class="${{column[2]}}" data-col="${{i}}" aria-sort="${{i !== sortCol ? "none" :
+          sortAsc ? "ascending" : "descending"}}"><button type="button">${{column[0]}}${{i === sortCol
+          ? (sortAsc ? " ▲" : " ▼") : ""}}</button></th>`).join("") + "</tr>";
       currentRows = rows;
       const body = rows.map((row, index) => `<tr data-idx="${{index}}">` +
         columns.map(column => `<td class="${{column[2]}}">${{column[1](row)}}</td>`)
@@ -532,6 +438,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
           sortAsc = true;
         }}
         renderTable();
+        listView.querySelector('th[data-col="' + col + '"] button').focus({{preventScroll:true}});
       }}));
       listView.querySelectorAll(".src-toggle[data-evidence]").forEach(button =>
         button.addEventListener("click", () => {{
@@ -549,28 +456,45 @@ def _render_html(cards: str, payload: str, total: int) -> str:
           button.classList.add("open");
         }}));
     }}
-    function sortTable() {{ renderTable(); }}
 
-    filter.addEventListener("input", () => {{
+    function applyFilters() {{
       const query = filter.value.trim().toLowerCase();
+      const leads = document.getElementById("unverified");
+      if (leads) {{
+        let count = 0;
+        leads.querySelectorAll(".disc-lead").forEach(lead => {{
+          lead.hidden = !lead.dataset.search.includes(query);
+          if (!lead.hidden) count++;
+        }});
+        leads.querySelector("summary span").textContent = count;
+        leads.hidden = count === 0 || kind === "tv" || Boolean(distributor.value) || withReport.checked;
+        leads.open = Boolean(query && count);
+      }}
       document.querySelectorAll("[data-card]").forEach(card => {{
-        card.hidden = query && !card.dataset.search.includes(query);
+        card.hidden = !matches(data[Number(card.dataset.idx)]);
       }});
+      updateCount();
       if (listView.style.display !== "none") {{
         renderTable();
       }}
-    }});
+    }}
     btnCards.addEventListener("click", () => {{
+      compactSort.hidden = true;
       cardsView.style.display = "grid";
       listView.style.display = "none";
       btnCards.classList.add("active");
+      btnCards.setAttribute("aria-pressed","true");
       btnList.classList.remove("active");
+      btnList.setAttribute("aria-pressed","false");
     }});
     btnList.addEventListener("click", () => {{
+      compactSort.hidden = false;
       cardsView.style.display = "none";
       listView.style.display = "block";
       btnList.classList.add("active");
+      btnList.setAttribute("aria-pressed","true");
       btnCards.classList.remove("active");
+      btnCards.setAttribute("aria-pressed","false");
       renderTable();
     }});
     cardsView.addEventListener("click", event => {{
@@ -588,7 +512,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
         .insertAdjacentHTML("beforeend", renderEvidenceBox(row));
       button.classList.add("open");
     }});
-    renderTable();
+    applyFilters();
   </script>
 </body>
 </html>
