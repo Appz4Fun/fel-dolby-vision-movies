@@ -15,6 +15,7 @@ ROW = dict(
     fel_evidence=dict(evidence_type="hdencode-post", quote="EL"),
 )
 PAGE = """<div><img src="/flags/FR.png"><div><h1>Test</h1></div></div>
+<span class="subheading"><a href="/movies/movies.php?studioid=123">Label</a></span>
 <div id="movie_info">Test 4K (2026)</div><a alt="Release Date December 17, 2026"></a>
 <div><span class="subheading">Video</span>2160p Dolby Vision</div>"""
 
@@ -41,7 +42,7 @@ def test_fill(tmp_path, monkeypatch):
     monkeypatch.setattr(
         m,
         "fetch_tmdb_details",
-        lambda *a: dict(studio="Studio", poster_path="/poster.jpg"),
+        lambda *a: dict(production_company="Studio", poster_path="/poster.jpg"),
     )
 
     def poster(c, p, d):
@@ -72,11 +73,12 @@ def test_fill(tmp_path, monkeypatch):
         lambda **kw: factory(transport=httpx.MockTransport(handle), **kw),
     )
     m.main("base")
-    assert waits == [m.SEARCH, URL, other]
+    assert waits == [m.SEARCH, URL, other, URL]
     new, old, tv, complete, held = json.loads(path.read_text())
     assert new == dict(
         ROW,
-        studio="Studio",
+        studio="Label",
+        production_company="Studio",
         poster_path="data/posters/1.jpg",
         bluray_url=URL,
         bluray_release_date="2026-12-17",
@@ -211,3 +213,10 @@ def test_generic_edition_conflicts(tmp_path):
         ) as client:
             m.recover(client, [row], [], tmp_path, None, None)
         assert row == dict(ROW, **updates)
+
+
+def test_recover_does_not_replace_known_pressing_distributor(tmp_path):
+    row = dict(ROW, bluray_url=URL, bluray_release_date="2026-12-17", studio="Label")
+    before = row.copy()
+    m.recover(None, [row], [], tmp_path, "", "")
+    assert row == before

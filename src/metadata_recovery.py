@@ -57,11 +57,7 @@ def verify(client, url, row):
     page = client.get(url).raise_for_status()
     _raise_if_blocked(page.text)
     disc = verified_disc(page.content, url, row["movie_title"], row["release_date"][:4])
-    return (
-        disc.bluray_release_date
-        if disc and disc.matches_country(row["source_url"])
-        else ""
-    )
+    return disc if disc and disc.matches_country(row["source_url"]) else None
 
 
 def recover(client, rows, base, poster_dir, tmdb, opus):
@@ -78,12 +74,12 @@ def recover(client, rows, base, poster_dir, tmdb, opus):
             or "hybrid" in row["fel_evidence"]["quote"].lower()
         ):
             continue
-        unknown = row["studio"] in ("", "Unknown")
+        unknown = row.get("production_company", "") in ("", "Unknown")
         if tmdb and (unknown or not row["poster_path"]):
             try:
                 details = fetch_tmdb_details(client, tmdb, mid)
-                if unknown and details["studio"]:
-                    row["studio"] = details["studio"]
+                if unknown and details["production_company"]:
+                    row["production_company"] = details["production_company"]
                 dest = poster_dir / f"{mid}.jpg"
                 if not row["poster_path"] and details["poster_path"]:
                     download_poster(client, details["poster_path"], dest)
@@ -92,7 +88,9 @@ def recover(client, rows, base, poster_dir, tmdb, opus):
             except httpx.HTTPError:
                 print("TMDB metadata unavailable")
         url, date = row["bluray_url"], row["bluray_release_date"]
-        if (url and date) or (url and not DISC.fullmatch(url)):
+        if (url and date and row["studio"] not in ("", "Unknown")) or (
+            url and not DISC.fullmatch(url)
+        ):
             continue
         try:
             title = row["movie_title"]
@@ -113,12 +111,16 @@ def recover(client, rows, base, poster_dir, tmdb, opus):
             if len(urls) > 10 or sum("-4K-Blu-ray/" in u for u in urls) > 6:
                 continue
             matches = [
-                (u, d)
+                d
                 for u in urls
-                if (d := verify(client, u, row)) and (not date or d == date)
+                if (d := verify(client, u, row))
+                and (not date or d.bluray_release_date == date)
             ]
             if len(matches) == 1:
-                row["bluray_url"], row["bluray_release_date"] = matches[0]
+                disc = matches[0]
+                row["bluray_url"] = disc.url
+                row["bluray_release_date"] = disc.bluray_release_date
+                row["studio"] = disc.distributor or row["studio"]
         except (
             httpx.HTTPError,
             ValueError,

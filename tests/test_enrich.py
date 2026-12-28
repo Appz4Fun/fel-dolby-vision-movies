@@ -80,7 +80,8 @@ def test_enrich_releases_sets_ids_poster_and_release_url(tmp_path: Path):
     assert fight_club.tmdb_id == "550"
     assert fight_club.imdb_id == "tt0137523"
     assert fight_club.release_url == "https://www.themoviedb.org/movie/550"
-    assert fight_club.studio == "Fox 2000 Pictures"
+    assert fight_club.production_company == "Fox 2000 Pictures"
+    assert fight_club.studio == "Unknown"
     assert fight_club.release_date == "1999-10-15"
     assert fight_club.poster_path == str(tmp_path / "550.jpg")
     assert (tmp_path / "550.jpg").read_bytes() == b"\xff\xd8\xff-jpeg-bytes"
@@ -95,7 +96,7 @@ def test_enrich_releases_uses_tv_endpoints_for_tv_matches(tmp_path: Path):
     """A TV-season row must be enriched entirely through TV endpoints: a
     /tv/ release URL, details from /3/tv/{id} (never /3/movie/{id} -- TMDB
     movie and TV ids are separate namespaces, so the movie endpoint could
-    return a real but unrelated film), a network as the studio, and a
+    return a real but unrelated film), a separate production credit, and a
     poster filename that cannot collide with a same-id movie poster."""
     resolver = StaticTmdbResolver(
         {
@@ -145,7 +146,8 @@ def test_enrich_releases_uses_tv_endpoints_for_tv_matches(tmp_path: Path):
     assert row.media_type == "tv"
     assert row.imdb_id == "tt13622776"
     assert row.release_url == "https://www.themoviedb.org/tv/114461"
-    assert row.studio == "Disney+"
+    assert row.production_company == "Lucasfilm Ltd."
+    assert row.studio == "Unknown"
     assert row.release_date == "2023-08-22"
     assert row.poster_path == str(tmp_path / "tv-114461.jpg")
     assert (tmp_path / "tv-114461.jpg").read_bytes() == b"\xff\xd8\xff-tv-poster"
@@ -190,7 +192,7 @@ def test_enrich_releases_tolerates_poster_download_failure(tmp_path, monkeypatch
     assert summary.failed == 1
     assert summary.posters_downloaded == 0
     assert releases[0].tmdb_id == "550"
-    assert releases[0].studio == "Fox"
+    assert releases[0].production_company == "Fox"
     assert releases[0].release_date == "1999-10-15"
     assert releases[0].poster_path == ""
 
@@ -815,6 +817,7 @@ def test_cached_generic_link_respects_pressing_and_preserves_metadata(tmp_path):
             200,
             text="""
         <div><img src="/flags/AT.png"><div><h1>Test</h1></div></div>
+        <span class="subheading"><a href="/movies/movies.php?studioid=123">Label</a></span>
         <div id="movie_info">Test (2026)</div><a alt="Release Date October 15, 2026"></a>
         <div><span class="subheading">Video</span>2160p Dolby Vision</div>""",
         )
@@ -843,5 +846,7 @@ def test_cached_generic_link_respects_pressing_and_preserves_metadata(tmp_path):
     assert calls == [url]
     for index, row in enumerate(rows):
         if index < 2:
-            before[index].update(bluray_url=url, bluray_release_date="2026-10-15")
+            before[index].update(
+                bluray_url=url, studio="Label", bluray_release_date="2026-10-15"
+            )
         assert row.to_dict() == before[index]

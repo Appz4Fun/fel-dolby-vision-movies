@@ -8,7 +8,7 @@ from merge import (
     merge_releases,
     tmdb_key,
 )
-from models import FelEvidence, FelRelease
+from models import FelEvidence, FelRelease, release_from_dict
 import merge
 
 
@@ -23,6 +23,23 @@ def make(title, date, **kwargs):
         ),
         **kwargs,
     )
+
+
+def test_studio_and_disc_distributor_round_trip_independently():
+    release = make(
+        "After Hours",
+        "1985",
+        film_studio="Warner Bros.",
+        studio="The Criterion Collection",
+        production_company="Double Play",
+    )
+    data = release.to_dict()
+    assert release_from_dict(data).film_studio == "Warner Bros."
+    del data["film_studio"]
+    legacy = release_from_dict(data)
+    assert legacy.film_studio == "Unknown"
+    assert legacy.studio == "The Criterion Collection"
+    assert legacy.production_company == "Double Play"
 
 
 def test_merge_internal_tmdb_and_unresolved_paths():
@@ -514,3 +531,19 @@ def test_merge_releases_media_type_follows_winning_tmdb_id():
     assert merge_releases(unresolved, tv).media_type == "tv"
     assert merge_releases(tv, unresolved).media_type == "tv"
     assert merge_releases(unresolved, make("Plain", "2023")).media_type == "movie"
+
+
+def test_distributor_follows_disc_and_company_follows_film():
+    a = make(
+        "After Hours", "1985", bluray_url="disc-a", studio="The Criterion Collection"
+    )
+    b = make(
+        "After Hours", "1985", bluray_url="disc-b", production_company="Double Play"
+    )
+    b.film_studio = "Warner Bros."
+    assert merge_releases(a, b).film_studio == "Warner Bros."
+    assert merge_releases(b, a).film_studio == "Warner Bros."
+    assert merge_releases(a, b).production_company == "Double Play"
+    assert merge_releases(b, a).studio == "Unknown"
+    b.bluray_url = ""
+    assert merge_releases(b, a).studio == "The Criterion Collection"

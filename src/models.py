@@ -20,7 +20,7 @@ class FelRelease:
     movie_title: str
     fel_evidence: FelEvidence
     release_date: str = UNKNOWN
-    studio: str = UNKNOWN
+    studio: str = UNKNOWN  # Legacy JSON field for the physical disc distributor.
     audio_formats: list[str] = field(default_factory=list)
     english_audio: str = UNKNOWN
     additional_characteristics: dict[str, Any] = field(default_factory=dict)
@@ -39,6 +39,8 @@ class FelRelease:
     bluray_release_date: str = ""
     hdr_formats: list[str] = field(default_factory=list)
     audio_languages: list[str] = field(default_factory=list)
+    production_company: str = UNKNOWN
+    film_studio: str = UNKNOWN
 
     @property
     def source_url(self) -> str:
@@ -56,7 +58,9 @@ class FelRelease:
             "movie_title": self.movie_title,
             "fel_confirmed": self.fel_confirmed,
             "release_date": self.release_date,
+            "film_studio": self.film_studio,
             "studio": self.studio,
+            "production_company": self.production_company,
             "audio_formats": self.audio_formats,
             "english_audio": self.english_audio,
             "additional_characteristics": self.additional_characteristics,
@@ -92,7 +96,9 @@ def release_from_dict(data: dict[str, Any]) -> FelRelease:
             location=evidence.get("location", UNKNOWN),
         ),
         release_date=data.get("release_date", UNKNOWN),
+        film_studio=data.get("film_studio", UNKNOWN),
         studio=data.get("studio", UNKNOWN),
+        production_company=data.get("production_company", UNKNOWN),
         audio_formats=list(data.get("audio_formats", [])),
         english_audio=data.get("english_audio", UNKNOWN),
         additional_characteristics=dict(data.get("additional_characteristics", {})),
