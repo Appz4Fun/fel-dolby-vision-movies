@@ -110,7 +110,7 @@ _SEARCH_URL = (
     "https://www.blu-ray.com/search/?quicksearch=1&section=bluraymovies"
     "&quicksearch_keyword={keyword}"
 )
-DISC = re.compile(r"https://www\.blu-ray\.com/movies/[A-Za-z0-9%-]+-Blu-ray/\d+/")
+DISC = re.compile(r"https://www\.blu-ray\.com/movies/[A-Za-z0-9%.:-]+-Blu-ray/\d+/")
 _RESULT_ANCHOR_RE = re.compile(
     rf'href="({DISC.pattern})"'
     r'[^>]*?title="([^"]*)"',
@@ -169,10 +169,40 @@ class BlurayDetails:
 
 
 def _parse_release_date(text: str) -> str:
-    try:
-        return datetime.strptime(text, "%B %d, %Y").strftime("%Y-%m-%d")
-    except ValueError:  # pragma: no cover - malformed release-date string
+    for fmt in ("%B %d, %Y", "%b %d, %Y"):
+        try:
+            date = datetime.strptime(text, fmt).date()
+        except ValueError:
+            continue
+        # UHD discs first shipped in 2016. Some tooltips contain epoch dates.
+        return date.isoformat() if date.year >= 2016 else ""
+    return ""
+
+
+def _disc_date(soup: BeautifulSoup) -> str:
+    anchor = soup.select_one('a[alt*="Release Date "], a[title*="Release Date "]')
+    if not anchor:
         return ""
+    tooltip = _RELEASE_DATE_RE.search(
+        f"{anchor.get('alt', '')} {anchor.get('title', '')}"
+    )
+    stated = _parse_release_date(tooltip[1]) if tooltip else ""
+    visible = _parse_release_date(anchor.get_text(" ", strip=True))
+    if not visible or visible == stated:
+        return stated
+
+    # Plausible dates can refer to separate pressings. Leave disagreements
+    # unresolved, even if the visible date also appears in the calendar URL.
+    if stated:
+        return ""
+
+    # Recover missing or impossible tooltips only from the same calendar link.
+    date = datetime.fromisoformat(visible)
+    calendar = (
+        f"/movies/releasedates.php?year={date.year}&month={date.month}#{date:%B%d}"
+    )
+    href = anchor.get("href")
+    return visible if href in (calendar, "https://www.blu-ray.com" + calendar) else ""
 
 
 # Raised when blu-ray.com answers with an anti-bot block body instead of a
@@ -217,12 +247,9 @@ def fetch_bluray_details(client: httpx.Client, url: str) -> BlurayDetails:
                 continue  # pragma: no cover - unrecognized audio codec skip
             tracks.append((language, fmt))
 
-    date_match = _RELEASE_DATE_RE.search(html_text)
     return BlurayDetails(
         url=url,
-        bluray_release_date=(
-            _parse_release_date(date_match.group(1)) if date_match else ""
-        ),
+        bluray_release_date=_disc_date(BeautifulSoup(html_text, "html.parser")),
         audio_formats=normalize_bluray_audio(tracks),
         audio_languages=list(dict.fromkeys(lang for lang, _ in tracks)),
         hdr_formats=hdr_formats,
@@ -235,14 +262,12 @@ def verified_disc(
     """Check the product itself. A normal Blu-ray URL can also describe a UHD."""
     soup = BeautifulSoup(content, "html.parser")
     info = soup.select_one("#movie_info")
-    date = soup.select_one('a[alt*="Release Date "]')
     video = soup.find(class_="subheading", string="Video")
     expected = tuple(f"{title}{marker} ({year})".casefold() for marker in ("", " 4K"))
     if not (
         year.isdigit()
         and len(year) == 4
         and info
-        and date
         and video
         and info.get_text(" ", strip=True).casefold().startswith(expected)
     ):
@@ -255,7 +280,7 @@ def verified_disc(
     country_code = (
         country["src"].rsplit("/", 1)[-1].removesuffix(".png") if country else ""
     )
-    released = _parse_release_date(date["alt"].split("Release Date ")[-1])
+    released = _disc_date(soup)
     return (
         BlurayDetails(url=url, bluray_release_date=released, country=country_code)
         if released
@@ -398,14 +423,18 @@ def _details_from_record(record: dict[str, object] | None) -> BlurayDetails | No
 
 def _cache_record_expired(record: dict[str, object] | None) -> bool:
     """True when a cached record is stale (or legacy) and must be retried."""
-    # Hits with published audio specs never expire. Misses and
+    if record is None:
+        return True
+    # Recheck impossible legacy dates even if audio was already complete.
+    released = record.get("bluray_release_date")
+    if isinstance(released, str) and released and released[:4] < "2016":
+        return True
+    # Other hits with published audio specs never expire. Misses and
     # spec-incomplete hits (a disc page whose Audio section is still "TBA")
     # are retried after _MISS_TTL: the disc may appear, or its specs may be
     # published, later. Legacy caches recorded misses as bare nulls with no
     # timestamp; treating those as already expired retries them immediately,
     # which also heals caches poisoned by pre-guard block pages.
-    if record is None:
-        return True
     if "url" in record and record.get("audio_formats"):
         return False
     if _MISS_CACHED_AT_KEY not in record:

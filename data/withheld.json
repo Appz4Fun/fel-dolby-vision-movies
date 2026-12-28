@@ -278,6 +278,848 @@
         },
         "collected_at": "2026-05-26T13:27:01.544070+00:00"
       }
+    },
+    "movie/154207": {
+      "reason": "The double feature lists Iron Shoes as a 1080p bonus (3:42 including the introduction). The 12.33 Mb/s quote names only Hellboy Animated and does not establish FEL for the short. Blood and Iron has its own catalog entry.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Hellboy Animated: Iron Shoes",
+        "fel_confirmed": false,
+        "release_date": "2007-06-12",
+        "studio": "Starz",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "enhancement_bitrate_mbps": "12.33",
+          "source_urls": [
+            "https://forum.blu-ray.com/showthread.php?t=276448",
+            "https://forum.blu-ray.com/showthread.php?t=276448&page=1",
+            "https://forum.blu-ray.com/showthread.php?t=276448&page=135"
+          ]
+        },
+        "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
+        "source_label": "raw_fel.txt",
+        "tmdb_id": "154207",
+        "media_type": "movie",
+        "imdb_id": "tt1047474",
+        "poster_path": "data/posters/154207.jpg",
+        "release_url": "https://www.themoviedb.org/movie/154207",
+        "bluray_url": "https://www.blu-ray.com/movies/Hellboy-Animated-4K-Blu-ray/231701/",
+        "bluray_release_date": "2019-04-02",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English"
+        ],
+        "fel_evidence": {
+          "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
+          "quote": "Hellboy Animated (2007) FEL - 12.33 Mb/s",
+          "evidence_type": "list-item",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T12:36:04+00:00"
+      }
+    },
+    "movie/696393": {
+      "reason": "Only single-stream report found. Check UK edition separately.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Cold Storage",
+        "fel_confirmed": false,
+        "release_date": "2026-01-22",
+        "studio": "Pariah",
+        "audio_formats": [
+          "DTS-HD MA 5.1",
+          "DTS-HD MA 2.0"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {},
+        "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
+        "source_label": "reddit",
+        "tmdb_id": "696393",
+        "media_type": "movie",
+        "imdb_id": "tt8879928",
+        "poster_path": "data/posters/696393.jpg",
+        "release_url": "https://www.themoviedb.org/movie/696393",
+        "bluray_url": "https://www.blu-ray.com/movies/Cold-Storage-4K-Blu-ray/409639/",
+        "bluray_release_date": "2026-04-28",
+        "hdr_formats": [
+          "Dolby Vision"
+        ],
+        "audio_languages": [
+          "English",
+          "French",
+          "Spanish"
+        ],
+        "fel_evidence": {
+          "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
+          "quote": "Cold Storage [2026]",
+          "evidence_type": "reddit-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-07-16T04:16:39.890838+00:00"
+      }
+    },
+    "movie/616747": {
+      "reason": "Two reports show the same 00800.MPLS HDR10 transfer. Streaming Dolby Vision does not prove physical DV.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Haunted Mansion",
+        "fel_confirmed": false,
+        "release_date": "2023-07-26",
+        "studio": "Walt Disney Pictures",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1",
+          "DD 5.1",
+          "DD+ 7.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://github.com/iammarxg/FEL"
+          ]
+        },
+        "source_url": "https://github.com/iammarxg/FEL",
+        "source_label": "github",
+        "tmdb_id": "616747",
+        "media_type": "movie",
+        "imdb_id": "tt1695843",
+        "poster_path": "data/posters/616747.jpg",
+        "release_url": "https://www.themoviedb.org/movie/616747",
+        "bluray_url": "https://www.blu-ray.com/movies/Haunted-Mansion-4K-Blu-ray/345719/",
+        "bluray_release_date": "2023-10-17",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "French",
+          "Spanish"
+        ],
+        "fel_evidence": {
+          "source_url": "https://github.com/iammarxg/FEL",
+          "quote": "GitHub page describes itself as a Dolby Vision Profile 7 FEL movie list and includes \"Haunted Mansion [2023]\".",
+          "evidence_type": "github-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T23:06:02+00:00"
+      }
+    },
+    "movie/804150": {
+      "reason": "Single-stream report. German DV candidate still needs German disc evidence.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Cocaine Bear",
+        "fel_confirmed": false,
+        "release_date": "2023-02-22",
+        "studio": "Universal Pictures",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
+          ]
+        },
+        "source_url": "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/",
+        "source_label": "reddit",
+        "tmdb_id": "804150",
+        "media_type": "movie",
+        "imdb_id": "tt14209916",
+        "poster_path": "data/posters/804150.jpg",
+        "release_url": "https://www.themoviedb.org/movie/804150",
+        "bluray_url": "https://www.blu-ray.com/movies/Cocaine-Bear-4K-Blu-ray/343643/",
+        "bluray_release_date": "2023-09-19",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English"
+        ],
+        "fel_evidence": {
+          "source_url": "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/",
+          "quote": "Reddit thread is a \"List of Dolby Vision P7-FEL Films\" and includes \"Cocaine Bear [2023]\".",
+          "evidence_type": "reddit-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T23:06:02+00:00"
+      }
+    },
+    "movie/76600": {
+      "reason": "Single-stream report. Check the later collector editions independently.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Avatar: The Way of Water",
+        "fel_confirmed": false,
+        "release_date": "2022-12-14",
+        "studio": "20th Century Studios",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1",
+          "DTS-HD MA 2.0",
+          "DD 5.1",
+          "DD+ 7.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
+          ]
+        },
+        "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
+        "source_label": "codex-ai",
+        "tmdb_id": "76600",
+        "media_type": "movie",
+        "imdb_id": "tt1630029",
+        "poster_path": "data/posters/76600.jpg",
+        "release_url": "https://www.themoviedb.org/movie/76600",
+        "bluray_url": "https://www.blu-ray.com/movies/Avatar-The-Way-of-Water-4K-Blu-ray/316453/",
+        "bluray_release_date": "2023-06-20",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "Spanish",
+          "Japanese",
+          "French"
+        ],
+        "fel_evidence": {
+          "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
+          "quote": "Source page titled \"List of Dolby Vision P7-FEL Films\" includes list item \"Avatar: The Way of Water [2022]\".",
+          "evidence_type": "ai-extracted",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T23:06:02+00:00"
+      }
+    },
+    "movie/324552": {
+      "reason": "US and German reports are single-stream. Italian DV candidate needs its own report.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "John Wick: Chapter 2",
+        "fel_confirmed": false,
+        "release_date": "2017-02-08",
+        "studio": "Thunder Road",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1",
+          "DD 2.0",
+          "DD 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
+          ]
+        },
+        "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+        "source_label": "google-sheet",
+        "tmdb_id": "324552",
+        "media_type": "movie",
+        "imdb_id": "tt4425200",
+        "poster_path": "data/posters/324552.jpg",
+        "release_url": "https://www.themoviedb.org/movie/324552",
+        "bluray_url": "https://www.blu-ray.com/movies/John-Wick-Chapter-2-4K-Blu-ray/170797/",
+        "bluray_release_date": "2017-06-13",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "Spanish",
+          "French"
+        ],
+        "fel_evidence": {
+          "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+          "quote": "Spreadsheet row lists \"John.Wick.Chapter.2\" with \"BD-FEL\" and the note that it cannot convert to P8 without baking FEL into BL.",
+          "evidence_type": "google-sheet-row",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T23:06:02+00:00"
+      }
+    },
+    "movie/296524": {
+      "reason": "Only modified report checked. Single-stream. Need original French M6 report.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Deepwater Horizon",
+        "fel_confirmed": false,
+        "release_date": "2016-09-28",
+        "studio": "Summit Entertainment",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1",
+          "DD 2.0",
+          "DD 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
+          ]
+        },
+        "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+        "source_label": "google-sheet",
+        "tmdb_id": "296524",
+        "media_type": "movie",
+        "imdb_id": "tt1860357",
+        "poster_path": "data/posters/296524.jpg",
+        "release_url": "https://www.themoviedb.org/movie/296524",
+        "bluray_url": "https://www.blu-ray.com/movies/Deepwater-Horizon-4K-Blu-ray/165360/",
+        "bluray_release_date": "2017-01-10",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "Spanish"
+        ],
+        "fel_evidence": {
+          "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+          "quote": "Spreadsheet row lists \"Deepwater.Horizon.2016\" with \"BD-FEL\" and FEL-device playback notes.",
+          "evidence_type": "google-sheet-row",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T23:06:02+00:00"
+      }
+    },
+    "movie/278924": {
+      "reason": "Only part of the video section visible. HDR10 base at 73,867 kbps. No independent FEL evidence found. Excluded hybrid remuxes.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Mechanic: Resurrection",
+        "fel_confirmed": false,
+        "release_date": "2016-08-25",
+        "studio": "Davis Films",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1",
+          "DD 2.0"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {},
+        "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
+        "source_label": "discourse",
+        "tmdb_id": "278924",
+        "media_type": "movie",
+        "imdb_id": "tt3522806",
+        "poster_path": "data/posters/278924.jpg",
+        "release_url": "https://www.themoviedb.org/movie/278924",
+        "bluray_url": "https://www.blu-ray.com/movies/Mechanic-Resurrection-4K-Blu-ray/163026/",
+        "bluray_release_date": "2016-11-22",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English"
+        ],
+        "fel_evidence": {
+          "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
+          "quote": "253\tMechanic: Resurrection (2016)",
+          "evidence_type": "discourse-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-26T13:26:54.325569+00:00"
+      }
+    },
+    "movie/257088": {
+      "reason": "No matching 2015 playlist. Excluded 1991 film. French 2015 DV listing is a search lead only.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Point Break",
+        "fel_confirmed": false,
+        "release_date": "2015-12-03",
+        "studio": "Studio Babelsberg",
+        "audio_formats": [
+          "DTS-HD MA 7.1",
+          "DD 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {},
+        "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+        "source_label": "google-sheet",
+        "tmdb_id": "257088",
+        "media_type": "movie",
+        "imdb_id": "tt2058673",
+        "poster_path": "data/posters/257088.jpg",
+        "release_url": "https://www.themoviedb.org/movie/257088",
+        "bluray_url": "https://www.blu-ray.com/movies/Point-Break-4K-Blu-ray/150849/",
+        "bluray_release_date": "2016-06-07",
+        "hdr_formats": [
+          "HDR10",
+          "Dolby Vision"
+        ],
+        "audio_languages": [
+          "English",
+          "French (Canada)",
+          "Spanish",
+          "Portuguese"
+        ],
+        "fel_evidence": {
+          "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+          "quote": "Point Break 2015 | BD-FEL | HDR COMP | L1 | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Justice League Warworld 2023 | (+16 T0/B0) | iTunes | HDR COMP | L1",
+          "evidence_type": "google-sheet-row",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T12:37:17+00:00"
+      }
+    },
+    "movie/166424": {
+      "reason": "No matching 2015 playlist. Existing forum citation points to Thunderbolts (2025). German DV retail listing needs a report for the 2015 film.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Fantastic Four",
+        "fel_confirmed": false,
+        "release_date": "2015-08-05",
+        "studio": "20th Century Fox",
+        "audio_formats": [
+          "DTS-HD MA 7.1",
+          "DD 5.1",
+          "DTS 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
+            "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
+          ]
+        },
+        "source_url": "https://forum.blu-ray.com/showthread.php?t=387630&page=13",
+        "source_label": "FEL.txt",
+        "tmdb_id": "166424",
+        "media_type": "movie",
+        "imdb_id": "tt1502712",
+        "poster_path": "data/posters/166424.jpg",
+        "release_url": "https://www.themoviedb.org/movie/166424",
+        "bluray_url": "https://www.blu-ray.com/movies/Fantastic-4-4K-Blu-ray/145681/",
+        "bluray_release_date": "2016-02-14",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "Spanish",
+          "French",
+          "Italian",
+          "Japanese"
+        ],
+        "fel_evidence": {
+          "source_url": "https://forum.blu-ray.com/showthread.php?t=387630&page=13",
+          "quote": "Fantastic Four (2015) listed as Profile 7 FEL",
+          "evidence_type": "fel-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-21T22:38:03.153713+00:00"
+      }
+    },
+    "movie/262500": {
+      "reason": "Indexed video section through AUDIO shows one stream. Still need Italian or French DV disc reports.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Insurgent",
+        "fel_confirmed": false,
+        "release_date": "2015-03-18",
+        "studio": "Summit Entertainment",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1",
+          "DD 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
+          ]
+        },
+        "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+        "source_label": "google-sheet",
+        "tmdb_id": "262500",
+        "media_type": "movie",
+        "imdb_id": "tt2908446",
+        "poster_path": "data/posters/262500.jpg",
+        "release_url": "https://www.themoviedb.org/movie/262500",
+        "bluray_url": "https://www.blu-ray.com/movies/Insurgent-4K-Blu-ray/155901/",
+        "bluray_release_date": "2016-07-12",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "Spanish"
+        ],
+        "fel_evidence": {
+          "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+          "quote": "Spreadsheet row lists \"Insurgent 2015\" with \"BD-FEL\" and the note that it cannot convert to P8 without baking FEL into BL.",
+          "evidence_type": "google-sheet-row",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T23:06:02+00:00"
+      }
+    },
+    "movie/157350": {
+      "reason": "Italian modified copy has a large DV layer. Cannot establish provenance of the retail video.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Divergent",
+        "fel_confirmed": false,
+        "release_date": "2014-03-14",
+        "studio": "Summit Entertainment",
+        "audio_formats": [
+          "DTS:X 7.1",
+          "DTS-HD MA 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
+          ]
+        },
+        "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+        "source_label": "google-sheet",
+        "tmdb_id": "157350",
+        "media_type": "movie",
+        "imdb_id": "tt1840309",
+        "poster_path": "data/posters/157350.jpg",
+        "release_url": "https://www.themoviedb.org/movie/157350",
+        "bluray_url": "https://www.blu-ray.com/movies/Divergent-4K-Blu-ray/155902/",
+        "bluray_release_date": "2016-07-12",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "Spanish"
+        ],
+        "fel_evidence": {
+          "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+          "quote": "Spreadsheet row lists \"Divergente 2014\" with source \"BD FEL VS BL\".",
+          "evidence_type": "google-sheet-row",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T23:06:02+00:00"
+      }
+    },
+    "movie/193756": {
+      "reason": "French listing matches the named French FEL source. Modified disc has a large DV layer. Need the untouched pressing.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Lone Survivor",
+        "fel_confirmed": false,
+        "release_date": "2013-12-24",
+        "studio": "EFO Films",
+        "audio_formats": [
+          "DTS:X 7.1",
+          "DTS Headphone:X",
+          "DTS 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
+          ]
+        },
+        "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+        "source_label": "google-sheet",
+        "tmdb_id": "193756",
+        "media_type": "movie",
+        "imdb_id": "tt1091191",
+        "poster_path": "data/posters/193756.jpg",
+        "release_url": "https://www.themoviedb.org/movie/193756",
+        "bluray_url": "https://www.blu-ray.com/movies/Lone-Survivor-4K-Blu-ray/318169/",
+        "bluray_release_date": "2022-07-27",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "Spanish"
+        ],
+        "fel_evidence": {
+          "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+          "quote": "Spreadsheet row lists \"Lone.Survivor.2013 FRA BD\" with \"BD FEL\" and FEL-device playback notes.",
+          "evidence_type": "google-sheet-row",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T23:06:02+00:00"
+      }
+    },
+    "movie/75656": {
+      "reason": "One single-stream report. French listing matches the named French FEL source. Modified theatrical copy has a large DV layer. Need the untouched French pressing.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Now You See Me",
+        "fel_confirmed": false,
+        "release_date": "2013-05-29",
+        "studio": "Summit Entertainment",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1",
+          "DD 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
+          ]
+        },
+        "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+        "source_label": "google-sheet",
+        "tmdb_id": "75656",
+        "media_type": "movie",
+        "imdb_id": "tt1670345",
+        "poster_path": "data/posters/75656.jpg",
+        "release_url": "https://www.themoviedb.org/movie/75656",
+        "bluray_url": "https://www.blu-ray.com/movies/Now-You-See-Me-4K-Blu-ray/318177/",
+        "bluray_release_date": "2022-07-27",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "Spanish"
+        ],
+        "fel_evidence": {
+          "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
+          "quote": "Spreadsheet row lists \"Now.You.See.Me.2013 FRA\" with \"BD-FEL\" and the FEL-to-P8 conversion warning.",
+          "evidence_type": "google-sheet-row",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T23:06:02+00:00"
+      }
+    },
+    "movie/18501": {
+      "reason": "UK report at 94 kbps is MEL range. Other report shows a single stream. Existing forum citation is for WALL·E.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Gamer",
+        "fel_confirmed": false,
+        "release_date": "2009-09-03",
+        "studio": "Lakeshore Entertainment",
+        "audio_formats": [
+          "DTS-HD MA 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {},
+        "source_url": "https://forum.blu-ray.com/showthread.php?p=20658059",
+        "source_label": "FEL.txt",
+        "tmdb_id": "18501",
+        "media_type": "movie",
+        "imdb_id": "tt1034032",
+        "poster_path": "data/posters/18501.jpg",
+        "release_url": "https://www.themoviedb.org/movie/18501",
+        "bluray_url": "https://www.blu-ray.com/movies/Gamer-4K-Blu-ray/317489/",
+        "bluray_release_date": "2022-07-19",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English"
+        ],
+        "fel_evidence": {
+          "source_url": "https://forum.blu-ray.com/showthread.php?p=20658059",
+          "quote": "Gamer (2009) listed as Profile 7 FEL",
+          "evidence_type": "fel-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-21T22:38:03.153713+00:00"
+      }
+    },
+    "movie/14069": {
+      "reason": "Single-stream report. Chinese DV retail listing remains a lead.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "The Girl Who Leapt Through Time",
+        "fel_confirmed": false,
+        "release_date": "2006-07-15",
+        "studio": "Madhouse",
+        "audio_formats": [
+          "DTS-HD MA 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/"
+          ],
+          "tmdb_title": "The Girl Who Leapt Through Time",
+          "tmdb_original_title": "時をかける少女"
+        },
+        "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
+        "source_label": "reddit",
+        "tmdb_id": "14069",
+        "media_type": "movie",
+        "imdb_id": "tt0808506",
+        "poster_path": "data/posters/14069.jpg",
+        "release_url": "https://www.themoviedb.org/movie/14069",
+        "bluray_url": "https://www.blu-ray.com/movies/The-Girl-Who-Leapt-Through-Time-4K-Blu-ray/384926/",
+        "bluray_release_date": "2025-10-07",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "Japanese"
+        ],
+        "fel_evidence": {
+          "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
+          "quote": "Page titled as a Dolby Vision P7/FEL films list includes \"Toki o kakeru shojo AKA The Girl Who Leapt Through Time [2006]\".",
+          "evidence_type": "reddit-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T23:06:02+00:00"
+      }
+    },
+    "movie/9665": {
+      "reason": "Anniversary edition has a 2,091 kbps layer. Too small to establish FEL. Other reports show a single stream.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Glory",
+        "fel_confirmed": false,
+        "release_date": "1989-12-15",
+        "studio": "Freddie Fields Productions",
+        "audio_formats": [
+          "Dolby TrueHD/Atmos 7.1",
+          "DTS-HD MA 5.1",
+          "DTS-HD MA 2.0",
+          "DD 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
+          ]
+        },
+        "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
+        "source_label": "discourse",
+        "tmdb_id": "9665",
+        "media_type": "movie",
+        "imdb_id": "tt0097441",
+        "poster_path": "data/posters/9665.jpg",
+        "release_url": "https://www.themoviedb.org/movie/9665",
+        "bluray_url": "https://www.blu-ray.com/movies/Glory-4K-Blu-ray/240867/",
+        "bluray_release_date": "2019-07-30",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English",
+          "Czech",
+          "French",
+          "German",
+          "Hungarian",
+          "Italian",
+          "Japanese",
+          "Polish",
+          "Portuguese",
+          "Spanish",
+          "Thai"
+        ],
+        "fel_evidence": {
+          "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
+          "quote": "Archived CoreELEC page is titled \"List of Dolby Vision P7-FEL Films\" and includes \"Glory [1989]\".",
+          "evidence_type": "discourse-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-22T23:06:02+00:00"
+      }
+    },
+    "movie/292674": {
+      "reason": "Searched Detective Story, Tantei Monogatari and 探偵物語. Kadokawa DAXA-5919 specifies HDR. No matching playlist found.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Detective Story",
+        "fel_confirmed": false,
+        "release_date": "1983-07-16",
+        "studio": "Toei Company",
+        "audio_formats": [],
+        "english_audio": "Unknown",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/page/3/"
+          ],
+          "tmdb_title": "Detective Story",
+          "tmdb_original_title": "探偵物語"
+        },
+        "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/page/3/",
+        "source_label": "letterboxd",
+        "tmdb_id": "292674",
+        "media_type": "movie",
+        "imdb_id": "tt0217080",
+        "poster_path": "data/posters/292674.jpg",
+        "release_url": "https://www.themoviedb.org/movie/292674",
+        "bluray_url": "https://www.blu-ray.com/movies/Detective-Story-4K-Blu-ray/358638/",
+        "bluray_release_date": "2024-03-22",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [],
+        "fel_evidence": {
+          "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/page/3/",
+          "quote": "Listed on Letterboxd mikimajk 'List of Dolby Vision P7-FEL Films' (page 3, D section).",
+          "evidence_type": "letterboxd-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-23T00:01:49+00:00"
+      }
+    },
+    "movie/9453": {
+      "reason": "Australian Ultimate Cut reports differ by edition. 11,035 kbps on D1, 70 kbps or no extra stream on other discs. Cannot transfer to original cut.",
+      "shared_source": true,
+      "release": {
+        "movie_title": "Caligula",
+        "fel_confirmed": false,
+        "release_date": "1979-08-14",
+        "studio": "Penthouse Films International",
+        "audio_formats": [
+          "DTS-HD MA 5.1"
+        ],
+        "english_audio": "Yes",
+        "additional_characteristics": {
+          "source_urls": [
+            "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
+            "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
+          ],
+          "tmdb_title": "Caligula",
+          "tmdb_original_title": "Caligola"
+        },
+        "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
+        "source_label": "FEL.txt",
+        "tmdb_id": "9453",
+        "media_type": "movie",
+        "imdb_id": "tt0080491",
+        "poster_path": "data/posters/9453.jpg",
+        "release_url": "https://www.themoviedb.org/movie/9453",
+        "bluray_url": "https://www.blu-ray.com/movies/Caligula-4K-Blu-ray/355739/",
+        "bluray_release_date": "2024-10-29",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "English"
+        ],
+        "fel_evidence": {
+          "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
+          "quote": "Caligula (1979) listed as Profile 7 FEL",
+          "evidence_type": "fel-list",
+          "location": "Unknown"
+        },
+        "collected_at": "2026-05-21T22:38:03.153713+00:00"
+      }
     }
   }
 }
