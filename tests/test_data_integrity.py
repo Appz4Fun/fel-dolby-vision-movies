@@ -323,3 +323,27 @@ def test_verified_alternate_pressings_replace_only_the_reviewed_discs():
         assert rejected[key].endswith(f"/{old_id}/")
         old = replace(release, bluray_url=rejected[key] + "?ref=old")
         assert _catalog_inputs([old, release], [old, release]) == ([release], [release])
+
+
+def test_narnia_french_bd100_does_not_claim_the_bd66_listing():
+    from dataclasses import replace
+
+    from artifacts import _catalog_inputs
+
+    rows = json.loads(Path("data/releases.json").read_text())
+    (disc,) = [
+        release_from_dict(row)
+        for row in rows
+        if row["tmdb_id"] == "411" and row["media_type"] == "movie"
+    ]
+    key = disc.tmdb_identity
+    evidence = json.loads(Path("data/disc_evidence.json").read_text())[key]
+    assert disc.fel_confirmed and not disc.bluray_url and not evidence.get("disc")
+    assert "BD-100" in evidence["edition"] and "DV-FEL" in disc.fel_evidence.quote
+    assert evidence["url"] == disc.source_url and evidence["kbps"] == 6513
+    assert "94,610,623,788 bytes" in evidence["report"]
+    assert "5034 kbps" in evidence["report"]
+    rejected = json.loads(Path("data/withheld.json").read_text())["rejected_discs"]
+    assert rejected[key].endswith("/424254/")
+    wrong = replace(disc, bluray_url=rejected[key] + "?ref=old")
+    assert _catalog_inputs([wrong, disc], [disc, wrong]) == ([disc], [disc])

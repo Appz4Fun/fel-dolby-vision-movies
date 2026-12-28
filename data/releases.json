@@ -24642,7 +24642,7 @@
     "imdb_id": "tt0363771",
     "poster_path": "data/posters/411.jpg",
     "release_url": "https://www.themoviedb.org/movie/411",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Chronicles-of-Narnia-The-Lion-the-Witch-and-the-Wardrobe-4K-Blu-ray/424254/",
+    "bluray_url": "",
     "bluray_release_date": "2026-12-16",
     "hdr_formats": [
       "Dolby Vision",
@@ -24660,7 +24660,7 @@
     ],
     "fel_evidence": {
       "source_url": "https://hdencode.org/bdthe-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe-2005-2160p-complete-uhd-bluray-surcode-88-1-gb/",
-      "quote": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe (2005) | BDInfo 00004.MPLS | 2160p HEVC HDR10 58242 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 6513 kbps / 23.976 fps The French UHD review confirms FEL on BD-100. The retail listing says BD-66 and differs on French audio. Exact packaging unconfirmed.",
+      "quote": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe (2005) | BDInfo 00004.MPLS | 2160p HEVC HDR10 58242 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 6513 kbps / 23.976 fps Disney France BD-100 (94,610,623,788 bytes). HD Numérique identifies DV-FEL, 64.7 Mbps HEVC and 5034 kbps English Atmos. The scan has 64.755 Mbps combined video and 5034 kbps English Atmos.",
       "evidence_type": "hdencode-post",
       "location": "00004.MPLS"
     },
