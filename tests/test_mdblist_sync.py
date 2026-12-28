@@ -245,3 +245,36 @@ def test_each_removal_limit_prevents_even_additions(api, run, count, removed):
     with pytest.raises(sync.SyncError):
         run([movie(i) for i in range(removed + 1, count + 2)])
     assert not api.writes
+
+
+def test_reviewed_withdrawals_keep_both_alternate_pressings(api, run):
+    wanted = [76600, 14069, *range(1, 1309)]
+    api.movies = [*wanted, *sync.REVIEWED_REMOVALS]
+    rows = [movie(i) for i in wanted]
+    run(rows, dry=True)
+    assert not api.writes
+    run(rows)
+    assert api.movies == wanted
+    assert api.writes == ["remove"]
+    run(rows)
+    assert api.writes == ["remove"]
+
+
+@pytest.mark.parametrize("change", ["swap", "addition", "missing", "restored", "small"])
+def test_reviewed_batch_rejects_drift_before_writes(api, run, change):
+    wanted = [76600, 14069, *range(1, 1309)]
+    removed = sorted(sync.REVIEWED_REMOVALS)
+    if change == "swap":
+        removed[0] = 999999
+    elif change == "missing":
+        removed.pop()
+    elif change == "restored":
+        wanted[0] = 999999
+    elif change == "small":
+        wanted = wanted[:30]
+    api.movies = wanted + removed
+    if change == "addition":
+        wanted.append(999999)
+    with pytest.raises(sync.SyncError, match="Refusing"):
+        run([movie(i) for i in wanted])
+    assert not api.writes

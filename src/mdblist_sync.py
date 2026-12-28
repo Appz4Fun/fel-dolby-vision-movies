@@ -17,6 +17,31 @@ LIST_ID = 261876
 ITEMS = f"/lists/{LIST_ID}/items"
 
 
+# PR #113 withdrew 19 movies. Two have verified replacement discs, so
+# leave both in place. Only this exact migration can exceed ten removals.
+REVIEWED_REMOVALS = frozenset(
+    {
+        9453,
+        9665,
+        18501,
+        75656,
+        154207,
+        157350,
+        166424,
+        193756,
+        257088,
+        262500,
+        278924,
+        292674,
+        296524,
+        324552,
+        616747,
+        696393,
+        804150,
+    }
+)
+
+
 class SyncError(Exception):
     """Safe diagnostic without authenticated request URLs or response bodies."""
 
@@ -129,7 +154,13 @@ def run_sync(http: httpx.Client, releases_path: Path, *, dry_run: bool) -> None:
     print(
         f"MDBList movies={len(current)} target={len(desired)} add={len(add)} remove={len(remove)}"
     )
-    if len(remove) > 10 or len(remove) * 20 > len(current):
+    reviewed = (
+        len(existing) == 1327
+        and not add
+        and {76600, 14069} <= wanted
+        and set(remove) == REVIEWED_REMOVALS
+    )
+    if len(remove) * 20 > len(current) or (len(remove) > 10 and not reviewed):
         raise SyncError("Refusing to remove more than 10 movies or 5% of the list")
     if dry_run:
         print(f"Order and membership match={current == desired}")

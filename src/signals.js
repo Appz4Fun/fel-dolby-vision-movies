@@ -15,12 +15,14 @@ function signals(row) {
   const report = entry.url === row.source_url && entry.report;
   const disc = !!(report && entry.disc && entry.disc === row.bluray_url && entry.date === row.bluray_release_date);
   const kinds = new Map();
-  if (report) kinds.set('check','Found on HDEncode with a large 1080p Dolby Vision track · '+entry.kbps+' kbps');
+  const source = report && new URL(entry.url).hostname.replace(/^www\./,'');
+  const provider = source === 'hdencode.org' ? 'HDEncode' : source;
+  if (report) kinds.set('check','Found on '+provider+' with a large 1080p Dolby Vision track · '+entry.kbps+' kbps');
   if (entry.reddit) kinds.set('reddit','Found on Reddit CoreElec · '+entry.reddit);
   for (const url of urls) {
     let host;
     try { host = new URL(url).hostname.replace(/^www\./,''); } catch { continue; }
-    if (report && (host === 'hdencode.org' || host === 'blu-ray.com')) continue;
+    if (report && (host === source || host === 'blu-ray.com')) continue;
     if (/^(old\.)?reddit\.com$/.test(host) && url.includes('/comments/1j3lgw2/')) kinds.set('reddit','Found on Reddit CoreElec');
     else if (host === 'docs.google.com' && url.includes('/spreadsheets/')) kinds.set('sheet','Found on a Google Sheet');
     else if (!report || !/(^|\.)reddit\.com$/.test(host)) kinds.set('web','Source · '+host);
@@ -29,7 +31,7 @@ function signals(row) {
   const reddit = kinds.has('reddit');
   const score = disc ? (other ? 10 : reddit ? 9 : 6) :
     (report ? 4 : 1) + Number(reddit) + Number(other && !report);
-  return {kinds, report, score, entry, disc};
+  return {kinds, report, score, entry, disc, provider};
 }
 function srcControl(row) {
   const {kinds,report} = signals(row);
@@ -46,7 +48,7 @@ document.querySelectorAll('[data-card]').forEach(card => {
   card.querySelector('.signals').innerHTML = srcControl(row)+' '+scoreControl(row);
 });
 document.getElementById('guide').innerHTML =
-  icon('check','HDEncode')+' HDEncode · 1080p Dolby Vision above 2,100 kbps alongside 2160p HDR10 &nbsp; '+
+  icon('check','BDInfo')+' BDInfo · 1080p Dolby Vision above 2,100 kbps alongside 2160p HDR10 &nbsp; '+
   icon('reddit','CoreElec')+' CoreElec film listing &nbsp; '+icon('sheet','Google Sheets')+' Google Sheets &nbsp; '+
   icon('web','Web')+' Other web source';
 document.addEventListener('click', event => {
@@ -54,9 +56,11 @@ document.addEventListener('click', event => {
   if (!button) return;
   const parent = button.closest('[data-idx]');
   const row = (parent.matches('tr') ? currentRows : data)[Number(parent.dataset.idx)];
-  const {report,entry} = signals(row);
+  const {report,entry,provider} = signals(row);
   const dialog = document.querySelector('#report');
   dialog.querySelector('h2').textContent = row.movie_title+' · '+entry.kbps+' kbps';
+  if (entry.edition) dialog.querySelector('h2').textContent += ' · '+entry.edition;
+  dialog.querySelector('a').textContent = provider+' report';
   dialog.querySelector('a').href = entry.url;
   const pre = dialog.querySelector('pre');
   pre.replaceChildren();

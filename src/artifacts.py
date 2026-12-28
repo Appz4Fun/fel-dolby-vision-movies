@@ -225,6 +225,10 @@ def _catalog_inputs(
         if field != "source_url" or not entry.get("shared_source")
         if (key := canonical_url_key(entry["release"].get(field, "")))
     }
+    # A verified alternate pressing clears the movie hold, not the old disc.
+    held_urls.update(
+        canonical_url_key(url) for url in policy["rejected_discs"].values()
+    )
     years = {canonical_key(release_from_dict(row)) for row in withheld.values()}
 
     def allowed(release: FelRelease) -> bool:
