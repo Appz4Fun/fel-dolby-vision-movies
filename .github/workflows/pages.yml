@@ -7,6 +7,10 @@ on:
         description: Only validate the live rendered master list without AI or publication
         type: boolean
         default: false
+      verify_credits:
+        description: Only verify live credit recovery on a temporary release without AI or publication
+        type: boolean
+        default: false
       verify_astra:
         description: Check each idle Astra and Fable pass with two unpublished FEL and MEL examples
         type: boolean
@@ -20,7 +24,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: ${{ inputs.verify_reddit && 'verify-reddit' || 'data-refresh-pr' }}
+  group: ${{ inputs.verify_credits && 'verify-credits' || inputs.verify_reddit && 'verify-reddit' || 'data-refresh-pr' }}
   cancel-in-progress: false
 
 env:
@@ -29,7 +33,7 @@ env:
 
 jobs:
   scrape:
-    if: github.ref == 'refs/heads/main' && !inputs.verify_reddit
+    if: github.ref == 'refs/heads/main' && !inputs.verify_reddit && !inputs.verify_credits
     # Keep Reddit source collection on its designated runner.
     runs-on: [self-hosted, reddit-scraper]
     steps:
@@ -117,11 +121,33 @@ jobs:
           --cache-dir "$RUNNER_TEMP/fel-${{ github.run_id }}-${{ github.run_attempt }}"
           --review-output "$RUNNER_TEMP/ai-reconciliation-review.json"
 
+      - name: Restore public release credits
+        id: credit_cache
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .cache/fel-credits-v1
+          key: fel-credits-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: fel-credits-v1-
+
       - name: Recover missing metadata for new releases
+        id: recover_credits
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: uv run --with-requirements requirements.txt python -m metadata_recovery "$RUNNER_TEMP/base-releases.json"
+          CRW_LOCAL: "1"
+          FEL_CREDIT_CACHE: .cache/fel-credits-v1
+        run: >
+          uv run --with-requirements requirements.txt
+          python -m metadata_recovery "$RUNNER_TEMP/base-releases.json" --require-credits
+
+      # Retain verified credits even if another lookup blocked this refresh.
+      - name: Save public release credits
+        if: >-
+          !cancelled() && steps.recover_credits.outcome != 'skipped' &&
+          hashFiles('.cache/fel-credits-v1/*.json') != ''
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .cache/fel-credits-v1
+          key: ${{ steps.credit_cache.outputs.cache-primary-key }}
 
       - name: Compare CoreElecOS candidates after independent evidence checks
         run: >
@@ -239,8 +265,30 @@ jobs:
           )
         run: echo "No refresh PR data changes found; leaving the refresh PR unchanged."
 
+  verify-credits:
+    if: github.ref == 'refs/heads/main' && inputs.verify_credits
+    permissions:
+      contents: read
+    runs-on: [self-hosted, reddit-scraper]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v8.1.0
+        with:
+          enable-cache: false
+      - name: Recover three credits on an isolated copy of After Hours
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          CRW_LOCAL: "1"
+        run: uv run --with-requirements requirements.txt python scripts/verify_credits.py
+
   verify-reddit:
-    if: inputs.verify_reddit
+    if: inputs.verify_reddit && !inputs.verify_credits
     permissions:
       contents: read
     runs-on: [self-hosted, reddit-scraper]

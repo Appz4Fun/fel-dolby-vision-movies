@@ -31,15 +31,24 @@ separate distribution records where a Blu-ray.com label was unavailable,
 [Citizen Vigilante](https://www.videobuster.de/shop/1812982/citizen-vigilante-steelbook-4k-uhd-blu-ray-neu)
 and [Kingsglaive](https://books.rakuten.co.jp/rb/16959294/).
 
-Before opening the refresh PR, the job retries missing production credits and posters
-by TMDB movie ID for new movies. It searches Blu-ray.com across countries
-for missing UHD links and dates. Some UHD editions use ordinary Blu-ray
-links. If a 4K search returns an empty response, the job retries the plain
-title. It checks the product’s video specifications and accepts only a
-single matching dated 2160p Dolby Vision listing. When neither search
-returns a disc link, Opus may suggest one alternate search term per run.
-The page must match the original title and year. Ambiguous results stay blank.
-This step cannot add movies or change FEL evidence.
+Before updating the refresh PR, the daily job checks all three credits
+independently on new movies and TV seasons. It uses the IMDb ID or TMDB
+movie ID to locate the film through Wikidata. Local CRW reads the
+**Distributed by** credit from the linked English Wikipedia infobox.
+TMDB supplies TV networks, production companies and posters. The job
+keeps known credits and caches successful public lookups for seven days.
+
+For the disc distributor, the job checks the linked Blu-ray.com edition.
+If the link is missing, it searches across countries and retries the plain
+title when needed. It requires one matching dated 2160p Dolby Vision
+edition and checks the title, year, known date and country clues.
+Metadata recovery uses no AI and cannot change FEL evidence.
+If a credit is missing or ambiguous, the job lists the affected titles
+and fields and stops before updating the PR. The next run retries them.
+To test live lookups on the daily runner, dispatch the refresh workflow
+on `main` with `verify_credits` enabled. It clears all three credits on a
+temporary copy of *After Hours* and checks the recovered values without
+running discovery, calling AI or proposing catalog changes.
 
 The daily refresh reads the numbered list in the
 [CoreElecOS master post](https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/).
