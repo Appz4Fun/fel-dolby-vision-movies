@@ -689,6 +689,45 @@
     "collected_at": "2026-12-27T08:32:12.423035+00:00"
   },
   {
+    "movie_title": "The Furious",
+    "fel_confirmed": true,
+    "release_date": "2026-06-10",
+    "film_studio": "Edko Films",
+    "studio": "Lionsgate Films",
+    "production_company": "Edko Films",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-furious-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-bloz-83-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1280738",
+    "media_type": "movie",
+    "imdb_id": "tt33311069",
+    "poster_path": "data/posters/1280738.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1280738",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Furious-4K-Blu-ray/416738/",
+    "bluray_release_date": "2026-08-11",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-furious-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-bloz-83-1-gb/",
+      "quote": "The Furious (2026) | BDInfo 00800.MPLS | 2160p HEVC HDR10 62997 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 17027 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-28T13:01:48.027545+00:00"
+  },
+  {
     "movie_title": "Scary Movie",
     "fel_confirmed": true,
     "release_date": "2026-06-05",
@@ -10918,46 +10957,6 @@
     "collected_at": "2026-05-23T00:01:49+00:00"
   },
   {
-    "movie_title": "Belle",
-    "fel_confirmed": true,
-    "release_date": "2021-07-16",
-    "film_studio": "Toho",
-    "studio": "Shout Factory",
-    "production_company": "Studio Chizu",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "tmdb_title": "Belle",
-      "tmdb_original_title": "竜とそばかすの姫"
-    },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=162",
-    "source_label": "FEL.txt",
-    "tmdb_id": "776305",
-    "media_type": "movie",
-    "imdb_id": "tt13651628",
-    "poster_path": "data/posters/776305.jpg",
-    "release_url": "https://www.themoviedb.org/movie/776305",
-    "bluray_url": "https://www.blu-ray.com/movies/Belle-4K-Blu-ray/315781/",
-    "bluray_release_date": "2022-08-30",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "Japanese",
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448&page=162",
-      "quote": "Belle (2021) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-21T22:38:03.153713+00:00"
-  },
-  {
     "movie_title": "Gunpowder Milkshake",
     "fel_confirmed": true,
     "release_date": "2021-07-14",
@@ -11771,50 +11770,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:36:04+00:00"
-  },
-  {
-    "movie_title": "Peninsula",
-    "fel_confirmed": true,
-    "release_date": "2020-07-15",
-    "film_studio": "Next Entertainment World",
-    "studio": "Well Go USA",
-    "production_company": "Next Entertainment World",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DTS-HD MA 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://raw.githubusercontent.com/iammarxg/FEL/master/README.md"
-      ],
-      "tmdb_title": "Peninsula",
-      "tmdb_original_title": "반도"
-    },
-    "source_url": "https://raw.githubusercontent.com/iammarxg/FEL/master/README.md",
-    "source_label": "github",
-    "tmdb_id": "581392",
-    "media_type": "movie",
-    "imdb_id": "tt8850222",
-    "poster_path": "data/posters/581392.jpg",
-    "release_url": "https://www.themoviedb.org/movie/581392",
-    "bluray_url": "https://www.blu-ray.com/movies/Train-to-Busan-Presents-Peninsula-4K-Blu-ray/275203/",
-    "bluray_release_date": "2020-11-24",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "Korean",
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://raw.githubusercontent.com/iammarxg/FEL/master/README.md",
-      "quote": "Listed as entry #559 in iammarxg/FEL README: 'Train to Busan 2 AKA Train to Busan Presents: Peninsula [2020]'.",
-      "evidence_type": "github-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-23T00:01:49+00:00"
   },
   {
     "movie_title": "Trolls World Tour",
@@ -16665,49 +16620,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-23T00:08:02+00:00"
-  },
-  {
-    "movie_title": "Green Room",
-    "fel_confirmed": true,
-    "release_date": "2016-04-15",
-    "film_studio": "A24",
-    "studio": "Second Sight",
-    "production_company": "filmscience",
-    "audio_formats": [
-      "DTS-HD MA 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://github.com/iammarxg/FEL",
-        "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-        "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/",
-        "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
-      ]
-    },
-    "source_url": "https://github.com/iammarxg/FEL",
-    "source_label": "FEL.txt",
-    "tmdb_id": "313922",
-    "media_type": "movie",
-    "imdb_id": "tt4062536",
-    "poster_path": "data/posters/313922.jpg",
-    "release_url": "https://www.themoviedb.org/movie/313922",
-    "bluray_url": "https://www.blu-ray.com/movies/Green-Room-4K-Blu-ray/352695/",
-    "bluray_release_date": "2024-03-18",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://github.com/iammarxg/FEL",
-      "quote": "Green Room (2016) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
     "movie_title": "Sing Street",
@@ -24703,6 +24615,56 @@
       "location": "00003.MPLS"
     },
     "collected_at": "2026-12-27T08:32:58.036526+00:00"
+  },
+  {
+    "movie_title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+    "fel_confirmed": true,
+    "release_date": "2005-12-07",
+    "film_studio": "Buena Vista Pictures Distribution",
+    "studio": "Disney / Buena Vista",
+    "production_company": "Walt Disney Pictures",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS 5.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {
+      "source_urls": [
+        "https://www.hdnumerique.com/dossiers/1444-test-4k-ultra-hd-blu-ray-narnia.html"
+      ]
+    },
+    "source_url": "https://hdencode.org/bdthe-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe-2005-2160p-complete-uhd-bluray-surcode-88-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "411",
+    "media_type": "movie",
+    "imdb_id": "tt0363771",
+    "poster_path": "data/posters/411.jpg",
+    "release_url": "https://www.themoviedb.org/movie/411",
+    "bluray_url": "",
+    "bluray_release_date": "2026-12-16",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Japanese",
+      "Spanish",
+      "Czech",
+      "Polish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe-2005-2160p-complete-uhd-bluray-surcode-88-1-gb/",
+      "quote": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe (2005) | BDInfo 00004.MPLS | 2160p HEVC HDR10 58242 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 6513 kbps / 23.976 fps Disney France BD-100 (94,610,623,788 bytes). HD Numérique identifies DV-FEL, 64.7 Mbps HEVC and 5034 kbps English Atmos. The scan has 64.755 Mbps combined video and 5034 kbps English Atmos.",
+      "evidence_type": "hdencode-post",
+      "location": "00004.MPLS"
+    },
+    "collected_at": "2026-12-28T16:28:15.724398+00:00"
   },
   {
     "movie_title": "Aeon Flux",
@@ -40159,6 +40121,44 @@
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
   },
   {
+    "movie_title": "Kiki's Delivery Service",
+    "fel_confirmed": true,
+    "release_date": "1989-07-29",
+    "film_studio": "Toei Company",
+    "studio": "Studio Ghibli",
+    "production_company": "Studio Ghibli",
+    "audio_formats": [
+      "Dolby TrueHD 5.0",
+      "Dolby TrueHD 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdkikis-delivery-service-1989-2160p-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-ioroid-78-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "16859",
+    "media_type": "movie",
+    "imdb_id": "tt0097814",
+    "poster_path": "data/posters/16859.jpg",
+    "release_url": "https://www.themoviedb.org/movie/16859",
+    "bluray_url": "https://www.blu-ray.com/movies/Kikis-Delivery-Service-4K-Blu-ray/407597/",
+    "bluray_release_date": "2026-11-25",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Japanese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdkikis-delivery-service-1989-2160p-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-ioroid-78-7-gb/",
+      "quote": "Kiki's Delivery Service (1989) | BDInfo 00001.MPLS | 2160p HEVC HDR10 77438 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 18174 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00001.MPLS"
+    },
+    "collected_at": "2026-12-28T13:01:48.027545+00:00"
+  },
+  {
     "movie_title": "UHF",
     "fel_confirmed": true,
     "release_date": "1989-07-21",
@@ -44268,45 +44268,6 @@
     "collected_at": "2026-12-27T08:33:17.866257+00:00"
   },
   {
-    "movie_title": "Hibiscus Town",
-    "fel_confirmed": true,
-    "release_date": "1986",
-    "film_studio": "ICA Projects (UK)",
-    "studio": "Disk Kino",
-    "production_company": "Shanghai Film Studio",
-    "audio_formats": [
-      "LPCM Mono"
-    ],
-    "english_audio": "Unknown",
-    "additional_characteristics": {
-      "tmdb_title": "Hibiscus Town",
-      "tmdb_original_title": "芙蓉镇"
-    },
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "reddit",
-    "tmdb_id": "122973",
-    "media_type": "movie",
-    "imdb_id": "tt0087301",
-    "poster_path": "data/posters/122973.jpg",
-    "release_url": "https://www.themoviedb.org/movie/122973",
-    "bluray_url": "https://www.blu-ray.com/movies/Hibiscus-Town-4K-Blu-ray/297845/",
-    "bluray_release_date": "2022-11-25",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "Mandarin"
-    ],
-    "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Fu Rong Zhen AKA Hibiscus Town [1986]",
-      "evidence_type": "reddit-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-07-16T04:16:39.890838+00:00"
-  },
-  {
     "movie_title": "Queen Live in Budapest",
     "fel_confirmed": true,
     "release_date": "1986",
@@ -46856,6 +46817,50 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "Fire and Ice",
+    "fel_confirmed": true,
+    "release_date": "1983-03-25",
+    "film_studio": "20th Century Fox",
+    "studio": "Blue Underground",
+    "production_company": "Ralph Bakshi/Frank Frazetta Productions",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {
+      "source_urls": [
+        "https://forum.blu-ray.com/showpost.php?p=24466257",
+        "https://mvdshop.com/products/fire-and-ice-steelbook-4k-uhd-exclusive"
+      ]
+    },
+    "source_url": "https://hdencode.org/bdfire-and-ice-1984-2160p-uhd-blu-ray-hevc-truehd-7-1-dafrog-74-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "15035",
+    "media_type": "movie",
+    "imdb_id": "tt0085542",
+    "poster_path": "data/posters/15035.jpg",
+    "release_url": "https://www.themoviedb.org/movie/15035",
+    "bluray_url": "https://www.blu-ray.com/movies/Fire-and-Ice-4K-Blu-ray/277668/",
+    "bluray_release_date": "2026-06-30",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdfire-and-ice-1984-2160p-uhd-blu-ray-hevc-truehd-7-1-dafrog-74-6-gb/",
+      "quote": "Fire and Ice (1983) | BDInfo 00000.MPLS | 2160p HEVC HDR10 79784 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 6694 kbps / 23.976 fps The scan labels the 1983 film as 1984. The independent report matches disc size, playlist and both video rates.",
+      "evidence_type": "hdencode-post",
+      "location": "00000.MPLS"
+    },
+    "collected_at": "2026-12-28T16:28:15.724398+00:00"
+  },
+  {
     "movie_title": "10 to Midnight",
     "fel_confirmed": true,
     "release_date": "1983-03-11",
@@ -47044,46 +47049,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:36:04+00:00"
-  },
-  {
-    "movie_title": "Secrets of the Heavenly Book",
-    "fel_confirmed": true,
-    "release_date": "1983-01-01",
-    "film_studio": "China Film Distribution and Exhibition Corporation",
-    "studio": "Disk Kino",
-    "production_company": "Shanghai Animation Film Studio",
-    "audio_formats": [
-      "DTS-HD MA 5.1",
-      "LPCM Mono"
-    ],
-    "english_audio": "Unknown",
-    "additional_characteristics": {
-      "tmdb_title": "Secrets of the Heavenly Book",
-      "tmdb_original_title": "天书奇谭"
-    },
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "reddit",
-    "tmdb_id": "134575",
-    "media_type": "movie",
-    "imdb_id": "tt6035092",
-    "poster_path": "data/posters/134575.jpg",
-    "release_url": "https://www.themoviedb.org/movie/134575",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Legend-of-Sealed-Book-4K-Blu-ray/362876/",
-    "bluray_release_date": "2025-04-18",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "Mandarin"
-    ],
-    "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Tian shu qi tan AKA The Legend of Sealed Book [1983]",
-      "evidence_type": "reddit-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-07-16T04:16:39.890838+00:00"
   },
   {
     "movie_title": "Ninja Wars",
@@ -54837,6 +54802,42 @@
       "location": "00010.MPLS"
     },
     "collected_at": "2026-12-27T08:33:03.313491+00:00"
+  },
+  {
+    "movie_title": "La Grande Vadrouille",
+    "fel_confirmed": true,
+    "release_date": "1966-12-08",
+    "film_studio": "Valoria Films",
+    "studio": "Studio Canal",
+    "production_company": "Les Films Corona",
+    "audio_formats": [
+      "DTS-HD MA 2.0 Mono"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdla-grande-vadrouille-1966-restored-vff-2160p-complete-uhd-bluray-dv-hdr10-dts-hd-ma-2-0-hevc-dvday-56-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "8290",
+    "media_type": "movie",
+    "imdb_id": "tt0060474",
+    "poster_path": "data/posters/8290.jpg",
+    "release_url": "https://www.themoviedb.org/movie/8290",
+    "bluray_url": "https://www.blu-ray.com/movies/La-Grande-Vadrouille-4K-Blu-ray/419633/",
+    "bluray_release_date": "2026-11-25",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdla-grande-vadrouille-1966-restored-vff-2160p-complete-uhd-bluray-dv-hdr10-dts-hd-ma-2-0-hevc-dvday-56-6-gb/",
+      "quote": "La Grande Vadrouille (1966) | BDInfo 00010.MPLS | 2160p HEVC HDR10 52198 kbps / 24 fps | 1080p HEVC Dolby Vision EL 2459 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00010.MPLS"
+    },
+    "collected_at": "2026-12-28T13:01:48.027545+00:00"
   },
   {
     "movie_title": "2+5: Missione Hydra",
