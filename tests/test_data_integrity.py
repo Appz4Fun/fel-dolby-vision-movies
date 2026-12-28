@@ -23,9 +23,29 @@ def test_releases_json_is_sorted_newest_first():
 # Only the maintainer can approve edits to the attestation fixture. Keep it
 # independent of the scraper so a refresh cannot grant itself an exception.
 HYBRIDS = {"movie/157336", "movie/278"}  # Interstellar, The Shawshank Redemption
-LIST_ONLY = {"movie/580404", "movie/557", "movie/1921"}
+LIST_ONLY = {"movie/580404", "movie/557", "movie/1921", "movie/154207"}
 ATTESTED_QUARANTINE = {"movie/120", "movie/2024", "movie/849", "movie/29343"}
-QUARANTINED = ATTESTED_QUARANTINE | LIST_ONLY
+PRESSING_REVIEW = {
+    "movie/696393": ("Cold Storage", "reddit-list"),
+    "movie/616747": ("Haunted Mansion", "github-list"),
+    "movie/804150": ("Cocaine Bear", "reddit-list"),
+    "movie/76600": ("Avatar: The Way of Water", "ai-extracted"),
+    "movie/324552": ("John Wick: Chapter 2", "google-sheet-row"),
+    "movie/296524": ("Deepwater Horizon", "google-sheet-row"),
+    "movie/278924": ("Mechanic: Resurrection", "discourse-list"),
+    "movie/257088": ("Point Break", "google-sheet-row"),
+    "movie/166424": ("Fantastic Four", "fel-list"),
+    "movie/262500": ("Insurgent", "google-sheet-row"),
+    "movie/157350": ("Divergent", "google-sheet-row"),
+    "movie/193756": ("Lone Survivor", "google-sheet-row"),
+    "movie/75656": ("Now You See Me", "google-sheet-row"),
+    "movie/18501": ("Gamer", "fel-list"),
+    "movie/14069": ("The Girl Who Leapt Through Time", "reddit-list"),
+    "movie/9665": ("Glory", "discourse-list"),
+    "movie/292674": ("Detective Story", "letterboxd-list"),
+    "movie/9453": ("Caligula", "fel-list"),
+}
+QUARANTINED = ATTESTED_QUARANTINE | LIST_ONLY | PRESSING_REVIEW.keys()
 HYBRID_MARKER = re.compile(
     r"(?<![a-z0-9])hybrid(?![a-z0-9])|hdr10[\W_]*only|injected (?:dolby vision|dv|rpu)",
     re.I,
@@ -53,7 +73,7 @@ def test_catalog_evidence():
     )
     withdrawn = HYBRIDS | QUARANTINED
     assert HYBRIDS | ATTESTED_QUARANTINE <= approved.keys()
-    assert LIST_ONLY.isdisjoint(approved)
+    assert (LIST_ONLY | PRESSING_REVIEW.keys()).isdisjoint(approved)
     seen = set()
     for row in rows:
         title = row["movie_title"]
@@ -103,10 +123,23 @@ def test_withheld_releases_keep_original_evidence_out_of_catalog():
         release = release_from_dict(item["release"])
         assert release.tmdb_identity == identity
         assert release.fel_confirmed is False
-        if identity in LIST_ONLY:
+        if identity in LIST_ONLY or identity in PRESSING_REVIEW:
             assert item["shared_source"] is True
             _check_evidence_fields(item["release"])
-            assert release.fel_evidence.evidence_type in {"letterboxd-list", "fel-list"}
+            if identity in PRESSING_REVIEW:
+                assert (
+                    release.movie_title,
+                    release.fel_evidence.evidence_type,
+                ) == PRESSING_REVIEW[identity]
+            elif identity == "movie/154207":
+                assert release.movie_title == "Hellboy Animated: Iron Shoes"
+                assert release.fel_evidence.evidence_type == "list-item"
+                assert release.bluray_url.endswith("/231701/")
+            else:
+                assert release.fel_evidence.evidence_type in {
+                    "letterboxd-list",
+                    "fel-list",
+                }
             continue
         assert release.fel_evidence.quote == original[identity]["quote"]
         assert release.source_url == original[identity]["source_url"]
@@ -135,7 +168,7 @@ def test_refresh_cannot_restore_withheld_movies(tmp_path):
         replace(
             release_from_dict(policy["quarantined"][key]["release"]), fel_confirmed=True
         )
-        for key in LIST_ONLY
+        for key in LIST_ONLY | PRESSING_REVIEW.keys()
     )
     directory = tmp_path / "data"
     directory.mkdir()
@@ -200,13 +233,16 @@ def test_quarantine_preserves_other_films_on_shared_lists():
     from artifacts import _catalog_inputs
 
     policy = json.loads(Path("data/withheld.json").read_text())
-    spider = release_from_dict(policy["quarantined"]["movie/557"]["release"])
     # The shared forum thread identifies many films. The disc URL is specific.
-    alias = replace(
-        spider, movie_title="Alias", tmdb_id="", imdb_id="", fel_confirmed=True
-    )
-    other = replace(alias, movie_title="Another film", bluray_url="")
-    assert _catalog_inputs([other, alias], [other, alias]) == ([other], [other])
+    for key in LIST_ONLY | PRESSING_REVIEW.keys():
+        held = release_from_dict(policy["quarantined"][key]["release"])
+        alias = replace(
+            held, movie_title="Alias", tmdb_id="", imdb_id="", fel_confirmed=True
+        )
+        other = replace(alias, movie_title="Another film", bluray_url="")
+        assert _catalog_inputs([other], [other]) == ([other], [other])
+        if held.bluray_url:
+            assert _catalog_inputs([alias], [alias]) == ([], [])
 
 
 def test_citizen_vigilante_and_rouge_pressings():

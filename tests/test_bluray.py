@@ -6,6 +6,9 @@ import httpx
 import pytest
 
 from bluray import (
+    DISC,
+    _cache_record_expired,
+    verified_disc,
     BlurayBlockedError,
     BlurayDetails,
     BlurayResolver,
@@ -414,3 +417,69 @@ def test_generic_results_do_not_sample_or_guess_year():
     with httpx.Client(transport=httpx.MockTransport(handle)) as client:
         assert search_bluray(client, "Test", "2026") is None
         assert search_bluray(client, "Test", "") is None
+
+
+@pytest.mark.parametrize(
+    "title,year,slug",
+    [
+        ("M3GAN 2.0", "2025", "M3GAN-2.0-4K-Blu-ray/391272"),
+        ("3:10 to Yuma", "1957", "3:10-to-Yuma-4K-Blu-ray/401196"),
+    ],
+)
+def test_punctuated_product_search(title, year, slug):
+    url = f"https://www.blu-ray.com/movies/{slug}/"
+    page = f'<a href="{url}" title="{title} ({year})">disc</a>'
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, text=page))
+    ) as client:
+        assert search_bluray(client, title, year) == url
+
+
+@pytest.mark.parametrize("slug", ["../X", "X?other", "X#other", "X/Y"])
+def test_disc_slug_stays_in_one_path_segment(slug):
+    assert not DISC.fullmatch(f"https://www.blu-ray.com/movies/{slug}-4K-Blu-ray/1/")
+
+
+@pytest.mark.parametrize(
+    "tooltip,display,calendar,expected",
+    [
+        ("December 31, 1969", "Mar 04, 2025", "2025&amp;month=3#March04", "2025-03-04"),
+        ("March 3, 2025", "March 4, 2025", "2025&month=3#March04", ""),
+        ("December 31, 1969", "Mar 04, 2025", "2025&month=3#March03", ""),
+        ("March 3, 2025", "Mar 04, 2025", "2025&month=3#March03", ""),
+        ("December 31, 1969", "", "", ""),
+        ("February 30, 2025", "TBA", "", ""),
+    ],
+)
+def test_product_date_for_details_and_recovery(tooltip, display, calendar, expected):
+    url = "https://www.blu-ray.com/movies/Den-of-Thieves-4K-Blu-ray/380660/"
+    page = f"""
+    <div id="movie_info">Den of Thieves 4K (2018)</div>
+    <div><span class="subheading">Video</span>2160p Dolby Vision</div>
+    <a alt="Den of Thieves 4K Blu-ray Release Date {tooltip}"
+       href="https://www.blu-ray.com/movies/releasedates.php?year={calendar}">{display}</a>
+    <a alt="Other Release Date October 1, 2026">Oct 1, 2026</a>
+    """
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, text=page))
+    ) as client:
+        assert fetch_bluray_details(client, url).bluray_release_date == expected
+    disc = verified_disc(page.encode(), url, "Den of Thieves", "2018")
+    assert (disc.bluray_release_date if disc else "") == expected
+
+
+def test_bad_legacy_disc_date_expires_even_with_audio():
+    assert _cache_record_expired(
+        {"url": "disc", "audio_formats": ["DTS"], "bluray_release_date": "1969-12-31"}
+    )
+
+
+def test_ignore_unrelated_release_date_outside_product_anchor():
+    page = "<p>Related movie Release Date January 1, 2027</p>"
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, text=page))
+    ) as client:
+        details = fetch_bluray_details(
+            client, "https://www.blu-ray.com/movies/Movie-4K-Blu-ray/1/"
+        )
+    assert details.bluray_release_date == ""

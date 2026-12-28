@@ -1242,42 +1242,6 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
-    "movie_title": "Cold Storage",
-    "fel_confirmed": true,
-    "release_date": "2026-01-22",
-    "studio": "Pariah",
-    "audio_formats": [
-      "DTS-HD MA 5.1",
-      "DTS-HD MA 2.0"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "reddit",
-    "tmdb_id": "696393",
-    "media_type": "movie",
-    "imdb_id": "tt8879928",
-    "poster_path": "data/posters/696393.jpg",
-    "release_url": "https://www.themoviedb.org/movie/696393",
-    "bluray_url": "https://www.blu-ray.com/movies/Cold-Storage-4K-Blu-ray/409639/",
-    "bluray_release_date": "2026-04-28",
-    "hdr_formats": [
-      "Dolby Vision"
-    ],
-    "audio_languages": [
-      "English",
-      "French",
-      "Spanish"
-    ],
-    "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Cold Storage [2026]",
-      "evidence_type": "reddit-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-07-16T04:16:39.890838+00:00"
-  },
-  {
     "movie_title": "Song Sung Blue",
     "fel_confirmed": true,
     "release_date": "2025-12-25",
@@ -4132,7 +4096,7 @@
     "imdb_id": "tt5822536",
     "poster_path": "data/posters/516729.jpg",
     "release_url": "https://www.themoviedb.org/movie/516729",
-    "bluray_url": "https://www.blu-ray.com/movies/Paddington-in-Peru-4K-Blu-ray/375397/",
+    "bluray_url": "https://www.blu-ray.com/movies/Paddington-in-Peru-4K-Blu-ray/375444/",
     "bluray_release_date": "2025-02-17",
     "hdr_formats": [
       "Dolby Vision",
@@ -4214,7 +4178,7 @@
     "poster_path": "data/posters/1138194.jpg",
     "release_url": "https://www.themoviedb.org/movie/1138194",
     "bluray_url": "https://www.blu-ray.com/movies/Heretic-4K-Blu-ray/377587/",
-    "bluray_release_date": "2025-01-21",
+    "bluray_release_date": "2025-01-07",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -4254,7 +4218,7 @@
     "imdb_id": "tt27490099",
     "poster_path": "data/posters/959604.jpg",
     "release_url": "https://www.themoviedb.org/movie/959604",
-    "bluray_url": "https://www.blu-ray.com/movies/Beating-Hearts-4K-Blu-ray/375041/",
+    "bluray_url": "https://www.blu-ray.com/movies/Beating-Hearts-4K-Blu-ray/378335/",
     "bluray_release_date": "2025-02-19",
     "hdr_formats": [
       "Dolby Vision",
@@ -4382,8 +4346,8 @@
     "imdb_id": "tt27911000",
     "poster_path": "data/posters/1034541.jpg",
     "release_url": "https://www.themoviedb.org/movie/1034541",
-    "bluray_url": "https://www.blu-ray.com/movies/Terrifier-3-4K-Blu-ray/373283/",
-    "bluray_release_date": "2024-12-17",
+    "bluray_url": "https://www.blu-ray.com/movies/Terrifier-3-4K-Blu-ray/374109/",
+    "bluray_release_date": "2024-12-18",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -4968,8 +4932,8 @@
     "imdb_id": "tt26446278",
     "poster_path": "data/posters/1084736.jpg",
     "release_url": "https://www.themoviedb.org/movie/1084736",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Count-of-Monte-Cristo-4K-Blu-ray/399451/",
-    "bluray_release_date": "2025-11-11",
+    "bluray_url": "https://www.blu-ray.com/movies/Le-Comte-de-Monte-Cristo-4K-Blu-ray/356803/",
+    "bluray_release_date": "2024-11-06",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -5564,7 +5528,7 @@
     "imdb_id": "tt8521778",
     "poster_path": "data/posters/802219.jpg",
     "release_url": "https://www.themoviedb.org/movie/802219",
-    "bluray_url": "https://www.blu-ray.com/movies/Bob-Marley-One-Love-4K-Blu-ray/355433/",
+    "bluray_url": "https://www.blu-ray.com/movies/Bob-Marley-One-Love-4K-Blu-ray/355434/",
     "bluray_release_date": "2024-05-28",
     "hdr_formats": [
       "Dolby Vision",
@@ -5646,8 +5610,8 @@
     "imdb_id": "tt15314262",
     "poster_path": "data/posters/866398.jpg",
     "release_url": "https://www.themoviedb.org/movie/866398",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Beekeeper-4K-Blu-ray/354572/",
-    "bluray_release_date": "2024-04-23",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Beekeeper-4K-Blu-ray/356005/",
+    "bluray_release_date": "2024-04-10",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -6039,8 +6003,8 @@
     "imdb_id": "tt27503384",
     "poster_path": "data/posters/976893.jpg",
     "release_url": "https://www.themoviedb.org/movie/976893",
-    "bluray_url": "https://www.blu-ray.com/movies/Perfect-Days-4K-Blu-ray/359328/",
-    "bluray_release_date": "2024-07-16",
+    "bluray_url": "https://www.blu-ray.com/movies/Perfect-Days-4K-Blu-ray/356114/",
+    "bluray_release_date": "2024-04-30",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -6721,48 +6685,6 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
-    "movie_title": "Haunted Mansion",
-    "fel_confirmed": true,
-    "release_date": "2023-07-26",
-    "studio": "Walt Disney Pictures",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DD 5.1",
-      "DD+ 7.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://github.com/iammarxg/FEL"
-      ]
-    },
-    "source_url": "https://github.com/iammarxg/FEL",
-    "source_label": "github",
-    "tmdb_id": "616747",
-    "media_type": "movie",
-    "imdb_id": "tt1695843",
-    "poster_path": "data/posters/616747.jpg",
-    "release_url": "https://www.themoviedb.org/movie/616747",
-    "bluray_url": "https://www.blu-ray.com/movies/Haunted-Mansion-4K-Blu-ray/345719/",
-    "bluray_release_date": "2023-10-17",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "French",
-      "Spanish"
-    ],
-    "fel_evidence": {
-      "source_url": "https://github.com/iammarxg/FEL",
-      "quote": "GitHub page describes itself as a Dolby Vision Profile 7 FEL movie list and includes \"Haunted Mansion [2023]\".",
-      "evidence_type": "github-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T23:06:02+00:00"
-  },
-  {
     "movie_title": "Smugglers",
     "fel_confirmed": true,
     "release_date": "2023-07-26",
@@ -7441,44 +7363,6 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
-    "movie_title": "Cocaine Bear",
-    "fel_confirmed": true,
-    "release_date": "2023-02-22",
-    "studio": "Universal Pictures",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
-      ]
-    },
-    "source_url": "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/",
-    "source_label": "reddit",
-    "tmdb_id": "804150",
-    "media_type": "movie",
-    "imdb_id": "tt14209916",
-    "poster_path": "data/posters/804150.jpg",
-    "release_url": "https://www.themoviedb.org/movie/804150",
-    "bluray_url": "https://www.blu-ray.com/movies/Cocaine-Bear-4K-Blu-ray/343643/",
-    "bluray_release_date": "2023-09-19",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/",
-      "quote": "Reddit thread is a \"List of Dolby Vision P7-FEL Films\" and includes \"Cocaine Bear [2023]\".",
-      "evidence_type": "reddit-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T23:06:02+00:00"
-  },
-  {
     "movie_title": "Asterix & Obelix: The Middle Kingdom",
     "fel_confirmed": true,
     "release_date": "2023-02-01",
@@ -7810,50 +7694,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
-  },
-  {
-    "movie_title": "Avatar: The Way of Water",
-    "fel_confirmed": true,
-    "release_date": "2022-12-14",
-    "studio": "20th Century Studios",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DTS-HD MA 2.0",
-      "DD 5.1",
-      "DD+ 7.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
-      ]
-    },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "codex-ai",
-    "tmdb_id": "76600",
-    "media_type": "movie",
-    "imdb_id": "tt1630029",
-    "poster_path": "data/posters/76600.jpg",
-    "release_url": "https://www.themoviedb.org/movie/76600",
-    "bluray_url": "https://www.blu-ray.com/movies/Avatar-The-Way-of-Water-4K-Blu-ray/316453/",
-    "bluray_release_date": "2023-06-20",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "Spanish",
-      "Japanese",
-      "French"
-    ],
-    "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Source page titled \"List of Dolby Vision P7-FEL Films\" includes list item \"Avatar: The Way of Water [2022]\".",
-      "evidence_type": "ai-extracted",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T23:06:02+00:00"
   },
   {
     "movie_title": "The Whale",
@@ -9115,8 +8955,8 @@
     "imdb_id": "tt10737918",
     "poster_path": "data/posters/634429.jpg",
     "release_url": "https://www.themoviedb.org/movie/634429",
-    "bluray_url": "https://www.blu-ray.com/movies/Shin-Ultraman-4K-Blu-ray/403552/",
-    "bluray_release_date": "2026-05-27",
+    "bluray_url": "https://www.blu-ray.com/movies/Shin-Ultraman-4K-Blu-ray/329732/",
+    "bluray_release_date": "2023-04-12",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -9712,8 +9552,8 @@
     "imdb_id": "tt8356942",
     "poster_path": "data/posters/522016.jpg",
     "release_url": "https://www.themoviedb.org/movie/522016",
-    "bluray_url": "https://www.blu-ray.com/movies/The-355-4K-Blu-ray/352652/",
-    "bluray_release_date": "2024-03-05",
+    "bluray_url": "https://www.blu-ray.com/movies/The-355-4K-Blu-ray/307165/",
+    "bluray_release_date": "2022-04-08",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -12582,8 +12422,8 @@
     "imdb_id": "tt6751668",
     "poster_path": "data/posters/496243.jpg",
     "release_url": "https://www.themoviedb.org/movie/496243",
-    "bluray_url": "https://www.blu-ray.com/movies/Parasite-4K-Blu-ray/265925/",
-    "bluray_release_date": "2020-06-02",
+    "bluray_url": "https://www.blu-ray.com/movies/Parasite-4K-Blu-ray/282409/",
+    "bluray_release_date": "2021-01-31",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10+"
@@ -13298,7 +13138,7 @@
     "poster_path": "data/posters/438799.jpg",
     "release_url": "https://www.themoviedb.org/movie/438799",
     "bluray_url": "https://www.blu-ray.com/movies/Overlord-4K-Blu-ray/413094/",
-    "bluray_release_date": "2026-07-27",
+    "bluray_release_date": "2026-07-28",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -13827,8 +13667,8 @@
     "imdb_id": "tt5052474",
     "poster_path": "data/posters/400535.jpg",
     "release_url": "https://www.themoviedb.org/movie/400535",
-    "bluray_url": "https://www.blu-ray.com/movies/Sicario-Day-of-the-Soldado-4K-Blu-ray/208845/",
-    "bluray_release_date": "2018-10-02",
+    "bluray_url": "https://www.blu-ray.com/movies/Sicario-2-4K-Blu-ray/210379/",
+    "bluray_release_date": "2018-11-29",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -14459,7 +14299,7 @@
     "poster_path": "data/posters/449443.jpg",
     "release_url": "https://www.themoviedb.org/movie/449443",
     "bluray_url": "https://www.blu-ray.com/movies/Den-of-Thieves-4K-Blu-ray/380660/",
-    "bluray_release_date": "1969-12-31",
+    "bluray_release_date": "2025-03-04",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -15183,7 +15023,7 @@
     "imdb_id": "tt0944947",
     "poster_path": "data/posters/got-1399.jpg",
     "release_url": "https://www.themoviedb.org/tv/1399",
-    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Seventh-Season-4K-Blu-ray/272494/",
+    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Seventh-Season-4K-Blu-ray/272651/",
     "bluray_release_date": "2021-04-12",
     "hdr_formats": [
       "Dolby Vision",
@@ -15592,48 +15432,6 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
-    "movie_title": "John Wick: Chapter 2",
-    "fel_confirmed": true,
-    "release_date": "2017-02-08",
-    "studio": "Thunder Road",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DD 2.0",
-      "DD 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
-      ]
-    },
-    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-    "source_label": "google-sheet",
-    "tmdb_id": "324552",
-    "media_type": "movie",
-    "imdb_id": "tt4425200",
-    "poster_path": "data/posters/324552.jpg",
-    "release_url": "https://www.themoviedb.org/movie/324552",
-    "bluray_url": "https://www.blu-ray.com/movies/John-Wick-Chapter-2-4K-Blu-ray/170797/",
-    "bluray_release_date": "2017-06-13",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "Spanish",
-      "French"
-    ],
-    "fel_evidence": {
-      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-      "quote": "Spreadsheet row lists \"John.Wick.Chapter.2\" with \"BD-FEL\" and the note that it cannot convert to P8 without baking FEL into BL.",
-      "evidence_type": "google-sheet-row",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T23:06:02+00:00"
-  },
-  {
     "movie_title": "Rings",
     "fel_confirmed": true,
     "release_date": "2017-02-01",
@@ -15697,8 +15495,8 @@
     "imdb_id": "tt3783958",
     "poster_path": "data/posters/313369.jpg",
     "release_url": "https://www.themoviedb.org/movie/313369",
-    "bluray_url": "https://www.blu-ray.com/movies/La-La-Land-4K-Blu-ray/170219/",
-    "bluray_release_date": "2017-04-25",
+    "bluray_url": "https://www.blu-ray.com/movies/La-La-Land-4K-Blu-ray/423056/",
+    "bluray_release_date": "2026-11-24",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -15760,47 +15558,6 @@
     "collected_at": "2026-05-22T12:37:17+00:00"
   },
   {
-    "movie_title": "Deepwater Horizon",
-    "fel_confirmed": true,
-    "release_date": "2016-09-28",
-    "studio": "Summit Entertainment",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DD 2.0",
-      "DD 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
-      ]
-    },
-    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-    "source_label": "google-sheet",
-    "tmdb_id": "296524",
-    "media_type": "movie",
-    "imdb_id": "tt1860357",
-    "poster_path": "data/posters/296524.jpg",
-    "release_url": "https://www.themoviedb.org/movie/296524",
-    "bluray_url": "https://www.blu-ray.com/movies/Deepwater-Horizon-4K-Blu-ray/165360/",
-    "bluray_release_date": "2017-01-10",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "Spanish"
-    ],
-    "fel_evidence": {
-      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-      "quote": "Spreadsheet row lists \"Deepwater.Horizon.2016\" with \"BD-FEL\" and FEL-device playback notes.",
-      "evidence_type": "google-sheet-row",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T23:06:02+00:00"
-  },
-  {
     "movie_title": "Snowden",
     "fel_confirmed": true,
     "release_date": "2016-09-15",
@@ -15839,41 +15596,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
-  },
-  {
-    "movie_title": "Mechanic: Resurrection",
-    "fel_confirmed": true,
-    "release_date": "2016-08-25",
-    "studio": "Davis Films",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DD 2.0"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "discourse",
-    "tmdb_id": "278924",
-    "media_type": "movie",
-    "imdb_id": "tt3522806",
-    "poster_path": "data/posters/278924.jpg",
-    "release_url": "https://www.themoviedb.org/movie/278924",
-    "bluray_url": "https://www.blu-ray.com/movies/Mechanic-Resurrection-4K-Blu-ray/163026/",
-    "bluray_release_date": "2016-11-22",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "253\tMechanic: Resurrection (2016)",
-      "evidence_type": "discourse-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-26T13:26:54.325569+00:00"
   },
   {
     "movie_title": "Kubo and the Two Strings",
@@ -16033,8 +15755,8 @@
     "imdb_id": "tt5595168",
     "poster_path": "data/posters/390734.jpg",
     "release_url": "https://www.themoviedb.org/movie/390734",
-    "bluray_url": "https://www.blu-ray.com/movies/Kingsglaive-Final-Fantasy-XV-4K-Blu-ray/283115/",
-    "bluray_release_date": "2021-03-30",
+    "bluray_url": "https://www.jp.square-enix.com/music/lineup/item/SQEX-20087-8.html",
+    "bluray_release_date": "2022-02-09",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -16122,7 +15844,7 @@
     "imdb_id": "tt0944947",
     "poster_path": "data/posters/got-1399.jpg",
     "release_url": "https://www.themoviedb.org/tv/1399",
-    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Sixth-Season-4K-Blu-ray/272493/",
+    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Sixth-Season-4K-Blu-ray/272650/",
     "bluray_release_date": "2021-04-12",
     "hdr_formats": [
       "Dolby Vision",
@@ -16298,8 +16020,8 @@
     "imdb_id": "tt3410834",
     "poster_path": "data/posters/262504.jpg",
     "release_url": "https://www.themoviedb.org/movie/262504",
-    "bluray_url": "https://www.blu-ray.com/movies/Allegiant-4K-Blu-ray/152715/",
-    "bluray_release_date": "2016-07-12",
+    "bluray_url": "https://www.blu-ray.com/movies/Allegiant-4K-Blu-ray/291795/",
+    "bluray_release_date": "2021-02-10",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -16346,7 +16068,7 @@
     "poster_path": "data/posters/267860.jpg",
     "release_url": "https://www.themoviedb.org/movie/267860",
     "bluray_url": "https://www.blu-ray.com/movies/London-Has-Fallen-4K-Blu-ray/272351/",
-    "bluray_release_date": "2026-06-02",
+    "bluray_release_date": "2020-09-25",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -16719,44 +16441,6 @@
     "collected_at": "2026-05-23T00:01:49+00:00"
   },
   {
-    "movie_title": "Point Break",
-    "fel_confirmed": true,
-    "release_date": "2015-12-03",
-    "studio": "Studio Babelsberg",
-    "audio_formats": [
-      "DTS-HD MA 7.1",
-      "DD 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
-    "source_label": "google-sheet",
-    "tmdb_id": "257088",
-    "media_type": "movie",
-    "imdb_id": "tt2058673",
-    "poster_path": "data/posters/257088.jpg",
-    "release_url": "https://www.themoviedb.org/movie/257088",
-    "bluray_url": "https://www.blu-ray.com/movies/Point-Break-4K-Blu-ray/150849/",
-    "bluray_release_date": "2016-06-07",
-    "hdr_formats": [
-      "HDR10",
-      "Dolby Vision"
-    ],
-    "audio_languages": [
-      "English",
-      "French (Canada)",
-      "Spanish",
-      "Portuguese"
-    ],
-    "fel_evidence": {
-      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
-      "quote": "Point Break 2015 | BD-FEL | HDR COMP | L1 | Can only be played on a FEL device and can't be converted to P8 without baking FEL into BL | Justice League Warworld 2023 | (+16 T0/B0) | iTunes | HDR COMP | L1",
-      "evidence_type": "google-sheet-row",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T12:37:17+00:00"
-  },
-  {
     "movie_title": "Krampus",
     "fel_confirmed": true,
     "release_date": "2015-11-26",
@@ -16821,8 +16505,8 @@
     "imdb_id": "tt1951266",
     "poster_path": "data/posters/131634.jpg",
     "release_url": "https://www.themoviedb.org/movie/131634",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Hunger-Games-Mockingjay-Part-2-4K-Blu-ray/163460/",
-    "bluray_release_date": "2016-11-08",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Hunger-Games-Mockingjay-Part-2-4K-Blu-ray/338192/",
+    "bluray_release_date": "2023-05-25",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -16902,8 +16586,8 @@
     "imdb_id": "tt1618442",
     "poster_path": "data/posters/274854.jpg",
     "release_url": "https://www.themoviedb.org/movie/274854",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Last-Witch-Hunter-4K-Blu-ray/377306/",
-    "bluray_release_date": "2025-01-28",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Last-Witch-Hunter-4K-Blu-ray/318173/",
+    "bluray_release_date": "2022-07-27",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -17022,51 +16706,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-23T00:01:49+00:00"
-  },
-  {
-    "movie_title": "Fantastic Four",
-    "fel_confirmed": true,
-    "release_date": "2015-08-05",
-    "studio": "20th Century Fox",
-    "audio_formats": [
-      "DTS-HD MA 7.1",
-      "DD 5.1",
-      "DTS 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-        "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
-      ]
-    },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=387630&page=13",
-    "source_label": "FEL.txt",
-    "tmdb_id": "166424",
-    "media_type": "movie",
-    "imdb_id": "tt1502712",
-    "poster_path": "data/posters/166424.jpg",
-    "release_url": "https://www.themoviedb.org/movie/166424",
-    "bluray_url": "https://www.blu-ray.com/movies/Fantastic-4-4K-Blu-ray/145681/",
-    "bluray_release_date": "2016-02-14",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "Spanish",
-      "French",
-      "Italian",
-      "Japanese"
-    ],
-    "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=387630&page=13",
-      "quote": "Fantastic Four (2015) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
     "movie_title": "Mission: Impossible - Rogue Nation",
@@ -17357,7 +16996,7 @@
     "imdb_id": "tt0944947",
     "poster_path": "data/posters/got-1399.jpg",
     "release_url": "https://www.themoviedb.org/tv/1399",
-    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Fifth-Season-4K-Blu-ray/272492/",
+    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Fifth-Season-4K-Blu-ray/272649/",
     "bluray_release_date": "2021-04-12",
     "hdr_formats": [
       "Dolby Vision",
@@ -17382,46 +17021,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-23T00:08:02+00:00"
-  },
-  {
-    "movie_title": "Insurgent",
-    "fel_confirmed": true,
-    "release_date": "2015-03-18",
-    "studio": "Summit Entertainment",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DD 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
-      ]
-    },
-    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-    "source_label": "google-sheet",
-    "tmdb_id": "262500",
-    "media_type": "movie",
-    "imdb_id": "tt2908446",
-    "poster_path": "data/posters/262500.jpg",
-    "release_url": "https://www.themoviedb.org/movie/262500",
-    "bluray_url": "https://www.blu-ray.com/movies/Insurgent-4K-Blu-ray/155901/",
-    "bluray_release_date": "2016-07-12",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "Spanish"
-    ],
-    "fel_evidence": {
-      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-      "quote": "Spreadsheet row lists \"Insurgent 2015\" with \"BD-FEL\" and the note that it cannot convert to P8 without baking FEL into BL.",
-      "evidence_type": "google-sheet-row",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T23:06:02+00:00"
   },
   {
     "movie_title": "Paddington",
@@ -17488,8 +17087,8 @@
     "imdb_id": "tt1951265",
     "poster_path": "data/posters/131631.jpg",
     "release_url": "https://www.themoviedb.org/movie/131631",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Hunger-Games-Mockingjay-Part-1-4K-Blu-ray/163461/",
-    "bluray_release_date": "2016-11-08",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Hunger-Games-Mockingjay-Part-1-4K-Blu-ray/338194/",
+    "bluray_release_date": "2023-05-25",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -17752,8 +17351,8 @@
     "imdb_id": "tt2333784",
     "poster_path": "data/posters/138103.jpg",
     "release_url": "https://www.themoviedb.org/movie/138103",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Expendables-3-4K-Blu-ray/147733/",
-    "bluray_release_date": "2016-03-01",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Expendables-4K-Trilogie-Blu-ray/342550/",
+    "bluray_release_date": "2023-09-01",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -17845,7 +17444,7 @@
     "imdb_id": "tt0944947",
     "poster_path": "data/posters/got-1399.jpg",
     "release_url": "https://www.themoviedb.org/tv/1399",
-    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Fourth-Season-4K-Blu-ray/272491/",
+    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Fourth-Season-4K-Blu-ray/272648/",
     "bluray_release_date": "2021-04-12",
     "hdr_formats": [
       "Dolby Vision",
@@ -17870,46 +17469,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-23T00:08:02+00:00"
-  },
-  {
-    "movie_title": "Divergent",
-    "fel_confirmed": true,
-    "release_date": "2014-03-14",
-    "studio": "Summit Entertainment",
-    "audio_formats": [
-      "DTS:X 7.1",
-      "DTS-HD MA 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
-      ]
-    },
-    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-    "source_label": "google-sheet",
-    "tmdb_id": "157350",
-    "media_type": "movie",
-    "imdb_id": "tt1840309",
-    "poster_path": "data/posters/157350.jpg",
-    "release_url": "https://www.themoviedb.org/movie/157350",
-    "bluray_url": "https://www.blu-ray.com/movies/Divergent-4K-Blu-ray/155902/",
-    "bluray_release_date": "2016-07-12",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "Spanish"
-    ],
-    "fel_evidence": {
-      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-      "quote": "Spreadsheet row lists \"Divergente 2014\" with source \"BD FEL VS BL\".",
-      "evidence_type": "google-sheet-row",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T23:06:02+00:00"
   },
   {
     "movie_title": "The Grand Budapest Hotel",
@@ -18079,47 +17638,6 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
-    "movie_title": "Lone Survivor",
-    "fel_confirmed": true,
-    "release_date": "2013-12-24",
-    "studio": "EFO Films",
-    "audio_formats": [
-      "DTS:X 7.1",
-      "DTS Headphone:X",
-      "DTS 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
-      ]
-    },
-    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-    "source_label": "google-sheet",
-    "tmdb_id": "193756",
-    "media_type": "movie",
-    "imdb_id": "tt1091191",
-    "poster_path": "data/posters/193756.jpg",
-    "release_url": "https://www.themoviedb.org/movie/193756",
-    "bluray_url": "https://www.blu-ray.com/movies/Lone-Survivor-4K-Blu-ray/154625/",
-    "bluray_release_date": "2016-08-09",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "Spanish"
-    ],
-    "fel_evidence": {
-      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-      "quote": "Spreadsheet row lists \"Lone.Survivor.2013 FRA BD\" with \"BD FEL\" and FEL-device playback notes.",
-      "evidence_type": "google-sheet-row",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T23:06:02+00:00"
-  },
-  {
     "movie_title": "The Hunger Games: Catching Fire",
     "fel_confirmed": true,
     "release_date": "2013-11-15",
@@ -18141,8 +17659,8 @@
     "imdb_id": "tt1951264",
     "poster_path": "data/posters/101299.jpg",
     "release_url": "https://www.themoviedb.org/movie/101299",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Hunger-Games-Catching-Fire-4K-Blu-ray/163478/",
-    "bluray_release_date": "2016-11-08",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Hunger-Games-Catching-Fire-4K-Blu-ray/338195/",
+    "bluray_release_date": "2023-05-25",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -18625,46 +18143,6 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
-    "movie_title": "Now You See Me",
-    "fel_confirmed": true,
-    "release_date": "2013-05-29",
-    "studio": "Summit Entertainment",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DD 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
-      ]
-    },
-    "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-    "source_label": "google-sheet",
-    "tmdb_id": "75656",
-    "media_type": "movie",
-    "imdb_id": "tt1670345",
-    "poster_path": "data/posters/75656.jpg",
-    "release_url": "https://www.themoviedb.org/movie/75656",
-    "bluray_url": "https://www.blu-ray.com/movies/Now-You-See-Me-4K-Blu-ray/153266/",
-    "bluray_release_date": "2016-05-31",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "Spanish"
-    ],
-    "fel_evidence": {
-      "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-      "quote": "Spreadsheet row lists \"Now.You.See.Me.2013 FRA\" with \"BD-FEL\" and the FEL-to-P8 conversion warning.",
-      "evidence_type": "google-sheet-row",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T23:06:02+00:00"
-  },
-  {
     "movie_title": "Evil Dead",
     "fel_confirmed": true,
     "release_date": "2013-04-05",
@@ -18723,7 +18201,7 @@
     "imdb_id": "tt0944947",
     "poster_path": "data/posters/got-1399.jpg",
     "release_url": "https://www.themoviedb.org/tv/1399",
-    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Third-Season-4K-Blu-ray/272490/",
+    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Third-Season-4K-Blu-ray/272647/",
     "bluray_release_date": "2021-04-12",
     "hdr_formats": [
       "Dolby Vision",
@@ -18823,7 +18301,7 @@
     "poster_path": "data/posters/117263.jpg",
     "release_url": "https://www.themoviedb.org/movie/117263",
     "bluray_url": "https://www.blu-ray.com/movies/Olympus-Has-Fallen-4K-Blu-ray/272352/",
-    "bluray_release_date": "2026-06-02",
+    "bluray_release_date": "2020-09-25",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -19348,8 +18826,8 @@
     "imdb_id": "tt1764651",
     "poster_path": "data/posters/76163.jpg",
     "release_url": "https://www.themoviedb.org/movie/76163",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Expendables-2-4K-Blu-ray/174339/",
-    "bluray_release_date": "2017-05-02",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Expendables-4K-Trilogie-Blu-ray/342550/",
+    "bluray_release_date": "2023-09-01",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -19632,7 +19110,7 @@
     "imdb_id": "tt0944947",
     "poster_path": "data/posters/got-1399.jpg",
     "release_url": "https://www.themoviedb.org/tv/1399",
-    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Second-Season-4K-Blu-ray/272489/",
+    "bluray_url": "https://www.blu-ray.com/movies/Game-of-Thrones-The-Complete-Second-Season-4K-Blu-ray/272646/",
     "bluray_release_date": "2021-04-12",
     "hdr_formats": [
       "Dolby Vision",
@@ -19680,8 +19158,8 @@
     "imdb_id": "tt1392170",
     "poster_path": "data/posters/70160.jpg",
     "release_url": "https://www.themoviedb.org/movie/70160",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Hunger-Games-4K-Blu-ray/163462/",
-    "bluray_release_date": "2016-11-08",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Hunger-Games-4K-Blu-ray/338196/",
+    "bluray_release_date": "2023-05-25",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -20773,8 +20251,8 @@
     "imdb_id": "tt1320253",
     "poster_path": "data/posters/27578.jpg",
     "release_url": "https://www.themoviedb.org/movie/27578",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Expendables-4K-Blu-ray/174338/",
-    "bluray_release_date": "2017-05-02",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Expendables-4K-Trilogie-Blu-ray/342550/",
+    "bluray_release_date": "2023-09-01",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -21631,40 +21109,6 @@
     "collected_at": "2026-12-27T08:33:15.625760+00:00"
   },
   {
-    "movie_title": "Gamer",
-    "fel_confirmed": true,
-    "release_date": "2009-09-03",
-    "studio": "Lakeshore Entertainment",
-    "audio_formats": [
-      "DTS-HD MA 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {},
-    "source_url": "https://forum.blu-ray.com/showthread.php?p=20658059",
-    "source_label": "FEL.txt",
-    "tmdb_id": "18501",
-    "media_type": "movie",
-    "imdb_id": "tt1034032",
-    "poster_path": "data/posters/18501.jpg",
-    "release_url": "https://www.themoviedb.org/movie/18501",
-    "bluray_url": "https://www.blu-ray.com/movies/Gamer-4K-Blu-ray/317489/",
-    "bluray_release_date": "2022-07-19",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?p=20658059",
-      "quote": "Gamer (2009) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-21T22:38:03.153713+00:00"
-  },
-  {
     "movie_title": "G I Joe: The Rise of Cobra",
     "fel_confirmed": true,
     "release_date": "2009-08-03",
@@ -21783,7 +21227,7 @@
     "poster_path": "data/posters/16871.jpg",
     "release_url": "https://www.themoviedb.org/movie/16871",
     "bluray_url": "https://www.blu-ray.com/movies/Drag-Me-to-Hell-4K-Blu-ray/376128/",
-    "bluray_release_date": "2025-08-19",
+    "bluray_release_date": "2025-01-07",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -21940,8 +21384,8 @@
     "imdb_id": "tt0409459",
     "poster_path": "data/posters/13183.jpg",
     "release_url": "https://www.themoviedb.org/movie/13183",
-    "bluray_url": "https://www.blu-ray.com/movies/Watchmen-4K-Blu-ray/157841/",
-    "bluray_release_date": "2016-07-19",
+    "bluray_url": "https://www.blu-ray.com/movies/Watchmen-4K-Blu-ray/255039/",
+    "bluray_release_date": "2019-12-02",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -22508,8 +21952,8 @@
     "imdb_id": "tt0910970",
     "poster_path": "data/posters/10681.jpg",
     "release_url": "https://www.themoviedb.org/movie/10681",
-    "bluray_url": "https://www.blu-ray.com/movies/WALL-E-4K-Blu-ray/259130/",
-    "bluray_release_date": "2020-03-03",
+    "bluray_url": "https://www.blu-ray.com/movies/WALL-E-4K-Blu-ray/323659/",
+    "bluray_release_date": "2022-11-22",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -22553,7 +21997,7 @@
     "poster_path": "data/posters/8909.jpg",
     "release_url": "https://www.themoviedb.org/movie/8909",
     "bluray_url": "https://www.blu-ray.com/movies/Wanted-4K-Blu-ray/383989/",
-    "bluray_release_date": "2025-12-02",
+    "bluray_release_date": "2025-05-13",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -22592,8 +22036,8 @@
     "imdb_id": "tt0800080",
     "poster_path": "data/posters/1724.jpg",
     "release_url": "https://www.themoviedb.org/movie/1724",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Incredible-Hulk-4K-Blu-ray/198383/",
-    "bluray_release_date": "2018-04-10",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Incredible-Hulk-4K-Blu-ray/275648/",
+    "bluray_release_date": "2020-12-02",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -22723,8 +22167,8 @@
     "imdb_id": "tt0371746",
     "poster_path": "data/posters/1726.jpg",
     "release_url": "https://www.themoviedb.org/movie/1726",
-    "bluray_url": "https://www.blu-ray.com/movies/Iron-Man-4K-Blu-ray/242624/",
-    "bluray_release_date": "2019-08-13",
+    "bluray_url": "https://www.blu-ray.com/movies/Iron-Man-4K-Blu-ray/318176/",
+    "bluray_release_date": "2022-07-27",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -23178,8 +22622,8 @@
     "imdb_id": "tt0432021",
     "poster_path": "data/posters/7737.jpg",
     "release_url": "https://www.themoviedb.org/movie/7737",
-    "bluray_url": "https://www.blu-ray.com/movies/Resident-Evil-Extinction-4K-Blu-ray/274258/",
-    "bluray_release_date": "2020-11-17",
+    "bluray_url": "https://www.blu-ray.com/movies/Resident-Evil-Extinction-4K-Blu-ray/306763/",
+    "bluray_release_date": "2021-11-24",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -23414,47 +22858,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T04:52:57+00:00"
-  },
-  {
-    "movie_title": "Hellboy Animated: Iron Shoes",
-    "fel_confirmed": true,
-    "release_date": "2007-06-12",
-    "studio": "Starz",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "enhancement_bitrate_mbps": "12.33",
-      "source_urls": [
-        "https://forum.blu-ray.com/showthread.php?t=276448",
-        "https://forum.blu-ray.com/showthread.php?t=276448&page=1",
-        "https://forum.blu-ray.com/showthread.php?t=276448&page=135"
-      ]
-    },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
-    "source_label": "raw_fel.txt",
-    "tmdb_id": "154207",
-    "media_type": "movie",
-    "imdb_id": "tt1047474",
-    "poster_path": "data/posters/154207.jpg",
-    "release_url": "https://www.themoviedb.org/movie/154207",
-    "bluray_url": "https://www.blu-ray.com/movies/Hellboy-Animated-4K-Blu-ray/231701/",
-    "bluray_release_date": "2019-04-02",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
-      "quote": "Hellboy Animated (2007) FEL - 12.33 Mb/s",
-      "evidence_type": "list-item",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T12:36:04+00:00"
   },
   {
     "movie_title": "Hostel: Part II",
@@ -23900,47 +23303,6 @@
       "location": "00002.MPLS"
     },
     "collected_at": "2026-12-27T09:05:00.282604+00:00"
-  },
-  {
-    "movie_title": "The Girl Who Leapt Through Time",
-    "fel_confirmed": true,
-    "release_date": "2006-07-15",
-    "studio": "Madhouse",
-    "audio_formats": [
-      "DTS-HD MA 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/"
-      ],
-      "tmdb_title": "The Girl Who Leapt Through Time",
-      "tmdb_original_title": "時をかける少女"
-    },
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "reddit",
-    "tmdb_id": "14069",
-    "media_type": "movie",
-    "imdb_id": "tt0808506",
-    "poster_path": "data/posters/14069.jpg",
-    "release_url": "https://www.themoviedb.org/movie/14069",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Girl-Who-Leapt-Through-Time-4K-Blu-ray/384926/",
-    "bluray_release_date": "2025-10-07",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "Japanese"
-    ],
-    "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Page titled as a Dolby Vision P7/FEL films list includes \"Toki o kakeru shojo AKA The Girl Who Leapt Through Time [2006]\".",
-      "evidence_type": "reddit-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T23:06:02+00:00"
   },
   {
     "movie_title": "Nacho Libre",
@@ -25452,8 +24814,8 @@
     "imdb_id": "tt0318627",
     "poster_path": "data/posters/1577.jpg",
     "release_url": "https://www.themoviedb.org/movie/1577",
-    "bluray_url": "https://www.blu-ray.com/movies/Resident-Evil-Apocalypse-4K-Blu-ray/274256/",
-    "bluray_release_date": "2020-11-17",
+    "bluray_url": "https://www.blu-ray.com/movies/Resident-Evil-Apocalypse-4K-Blu-ray/306764/",
+    "bluray_release_date": "2021-11-24",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -25755,8 +25117,8 @@
     "imdb_id": "tt0378194",
     "poster_path": "data/posters/393.jpg",
     "release_url": "https://www.themoviedb.org/movie/393",
-    "bluray_url": "https://www.blu-ray.com/movies/Kill-Bill-Vol-2-4K-Blu-ray/396926/",
-    "bluray_release_date": "2025-12-24",
+    "bluray_url": "https://www.blu-ray.com/movies/Kill-Bill-Volume-2-4K-Blu-ray/374132/",
+    "bluray_release_date": "2025-01-21",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -26050,8 +25412,8 @@
     "imdb_id": "tt0266697",
     "poster_path": "data/posters/24.jpg",
     "release_url": "https://www.themoviedb.org/movie/24",
-    "bluray_url": "https://www.blu-ray.com/movies/Kill-Bill-Vol-1-4K-Blu-ray/396927/",
-    "bluray_release_date": "2025-12-24",
+    "bluray_url": "https://www.blu-ray.com/movies/Kill-Bill-Volume-1-4K-Blu-ray/378165/",
+    "bluray_release_date": "2025-01-21",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -26127,8 +25489,8 @@
     "imdb_id": "tt0314331",
     "poster_path": "data/posters/508.jpg",
     "release_url": "https://www.themoviedb.org/movie/508",
-    "bluray_url": "https://www.blu-ray.com/movies/Love-Actually-4K-Blu-ray/348642/",
-    "bluray_release_date": "2023-11-28",
+    "bluray_url": "https://www.blu-ray.com/movies/Love-Actually-4K-Blu-ray/412948/",
+    "bluray_release_date": "2026-04-01",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -26607,7 +25969,7 @@
     "poster_path": "data/posters/10133.jpg",
     "release_url": "https://www.themoviedb.org/movie/10133",
     "bluray_url": "https://www.blu-ray.com/movies/Cypher-4K-Blu-ray/388747/",
-    "bluray_release_date": "2025-09-12",
+    "bluray_release_date": "2025-09-03",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -27157,8 +26519,8 @@
     "imdb_id": "tt0120804",
     "poster_path": "data/posters/1576.jpg",
     "release_url": "https://www.themoviedb.org/movie/1576",
-    "bluray_url": "https://www.blu-ray.com/movies/Resident-Evil-4K-Blu-ray/274255/",
-    "bluray_release_date": "2020-11-17",
+    "bluray_url": "https://www.blu-ray.com/movies/Resident-Evil-4K-Blu-ray/306766/",
+    "bluray_release_date": "2021-11-24",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -28143,8 +27505,8 @@
     "imdb_id": "tt0170016",
     "poster_path": "data/posters/8871.jpg",
     "release_url": "https://www.themoviedb.org/movie/8871",
-    "bluray_url": "https://www.blu-ray.com/movies/Dr-Seuss-How-the-Grinch-Stole-Christmas-4K-Blu-ray/186508/",
-    "bluray_release_date": "2017-10-17",
+    "bluray_url": "https://www.blu-ray.com/movies/Dr-Seuss-How-the-Grinch-Stole-Christmas-4K-Blu-ray/397198/",
+    "bluray_release_date": "2025-11-11",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -30284,8 +29646,8 @@
     "imdb_id": "tt0120611",
     "poster_path": "data/posters/36647.jpg",
     "release_url": "https://www.themoviedb.org/movie/36647",
-    "bluray_url": "https://www.blu-ray.com/movies/Blade-4K-Blu-ray/276893/",
-    "bluray_release_date": "2020-12-01",
+    "bluray_url": "https://www.blu-ray.com/movies/Blade-4K-Blu-ray/370691/",
+    "bluray_release_date": "2024-10-02",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -32889,7 +32251,7 @@
     "imdb_id": "tt0113253",
     "poster_path": "data/posters/10987.jpg",
     "release_url": "https://www.themoviedb.org/movie/10987",
-    "bluray_url": "https://www.blu-ray.com/movies/Halloween-The-Curse-of-Michael-Myers-4K-Blu-ray/321315/",
+    "bluray_url": "https://www.blu-ray.com/movies/Halloween-The-Curse-of-Michael-Myers-4K-Blu-ray/318439/",
     "bluray_release_date": "2022-10-04",
     "hdr_formats": [
       "Dolby Vision",
@@ -35053,8 +34415,8 @@
     "imdb_id": "tt0106582",
     "poster_path": "data/posters/9350.jpg",
     "release_url": "https://www.themoviedb.org/movie/9350",
-    "bluray_url": "https://www.blu-ray.com/movies/Cliffhanger-4K-Blu-ray/217843/",
-    "bluray_release_date": "2019-01-15",
+    "bluray_url": "https://www.blu-ray.com/movies/Cliffhanger-4K-Blu-ray/216268/",
+    "bluray_release_date": "2018-11-12",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -35342,7 +34704,7 @@
     "poster_path": "data/posters/11811.jpg",
     "release_url": "https://www.themoviedb.org/movie/11811",
     "bluray_url": "https://www.blu-ray.com/movies/Leprechaun-4K-Blu-ray/406801/",
-    "bluray_release_date": "2026-03-17",
+    "bluray_release_date": "2026-05-19",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -38547,57 +37909,6 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
-    "movie_title": "Glory",
-    "fel_confirmed": true,
-    "release_date": "1989-12-15",
-    "studio": "Freddie Fields Productions",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DTS-HD MA 5.1",
-      "DTS-HD MA 2.0",
-      "DD 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
-      ]
-    },
-    "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-    "source_label": "discourse",
-    "tmdb_id": "9665",
-    "media_type": "movie",
-    "imdb_id": "tt0097441",
-    "poster_path": "data/posters/9665.jpg",
-    "release_url": "https://www.themoviedb.org/movie/9665",
-    "bluray_url": "https://www.blu-ray.com/movies/Glory-4K-Blu-ray/240867/",
-    "bluray_release_date": "2019-07-30",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "Czech",
-      "French",
-      "German",
-      "Hungarian",
-      "Italian",
-      "Japanese",
-      "Polish",
-      "Portuguese",
-      "Spanish",
-      "Thai"
-    ],
-    "fel_evidence": {
-      "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-      "quote": "Archived CoreELEC page is titled \"List of Dolby Vision P7-FEL Films\" and includes \"Glory [1989]\".",
-      "evidence_type": "discourse-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-22T23:06:02+00:00"
-  },
-  {
     "movie_title": "Back to the Future Part II",
     "fel_confirmed": true,
     "release_date": "1989-11-22",
@@ -40491,8 +39802,8 @@
     "imdb_id": "tt0095956",
     "poster_path": "data/posters/1370.jpg",
     "release_url": "https://www.themoviedb.org/movie/1370",
-    "bluray_url": "https://www.blu-ray.com/movies/Rambo-III-4K-Blu-ray/214053/",
-    "bluray_release_date": "2018-11-13",
+    "bluray_url": "https://www.blu-ray.com/movies/Rambo-III-4K-Blu-ray/413940/",
+    "bluray_release_date": "2026-05-26",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -42289,7 +41600,7 @@
     "poster_path": "data/posters/13597.jpg",
     "release_url": "https://www.themoviedb.org/movie/13597",
     "bluray_url": "https://www.blu-ray.com/movies/Labyrinth-4K-Blu-ray/369884/",
-    "bluray_release_date": "2025-10-07",
+    "bluray_release_date": "2024-11-19",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -43601,8 +42912,8 @@
     "imdb_id": "tt0089880",
     "poster_path": "data/posters/1369.jpg",
     "release_url": "https://www.themoviedb.org/movie/1369",
-    "bluray_url": "https://www.blu-ray.com/movies/Rambo-First-Blood-Part-II-4K-Blu-ray/214054/",
-    "bluray_release_date": "2018-11-13",
+    "bluray_url": "https://www.blu-ray.com/movies/Rambo-First-Blood-Part-II-4K-Blu-ray/413939/",
+    "bluray_release_date": "2026-05-26",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -45156,42 +44467,6 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
-    "movie_title": "Detective Story",
-    "fel_confirmed": true,
-    "release_date": "1983-07-16",
-    "studio": "Toei Company",
-    "audio_formats": [],
-    "english_audio": "Unknown",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/page/3/"
-      ],
-      "tmdb_title": "Detective Story",
-      "tmdb_original_title": "探偵物語"
-    },
-    "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/page/3/",
-    "source_label": "letterboxd",
-    "tmdb_id": "292674",
-    "media_type": "movie",
-    "imdb_id": "tt0217080",
-    "poster_path": "data/posters/292674.jpg",
-    "release_url": "https://www.themoviedb.org/movie/292674",
-    "bluray_url": "https://www.blu-ray.com/movies/Detective-Story-4K-Blu-ray/358638/",
-    "bluray_release_date": "2024-03-22",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [],
-    "fel_evidence": {
-      "source_url": "https://letterboxd.com/mikimajk/list/list-of-dolby-vision-p7-fel-films/page/3/",
-      "quote": "Listed on Letterboxd mikimajk 'List of Dolby Vision P7-FEL Films' (page 3, D section).",
-      "evidence_type": "letterboxd-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-23T00:01:49+00:00"
-  },
-  {
     "movie_title": "Staying Alive",
     "fel_confirmed": true,
     "release_date": "1983-07-11",
@@ -45680,7 +44955,7 @@
     "poster_path": "data/posters/11639.jpg",
     "release_url": "https://www.themoviedb.org/movie/11639",
     "bluray_url": "https://www.blu-ray.com/movies/The-Dark-Crystal-4K-Blu-ray/369885/",
-    "bluray_release_date": "2025-10-07",
+    "bluray_release_date": "2024-11-19",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -45857,7 +45132,7 @@
     "poster_path": "data/posters/16281.jpg",
     "release_url": "https://www.themoviedb.org/movie/16281",
     "bluray_url": "https://www.blu-ray.com/movies/Creepshow-4K-Blu-ray/351294/",
-    "bluray_release_date": "2024-09-03",
+    "bluray_release_date": "2024-02-27",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -45933,8 +45208,8 @@
     "imdb_id": "tt0083944",
     "poster_path": "data/posters/1368.jpg",
     "release_url": "https://www.themoviedb.org/movie/1368",
-    "bluray_url": "https://www.blu-ray.com/movies/First-Blood-4K-Blu-ray/214055/",
-    "bluray_release_date": "2018-11-13",
+    "bluray_url": "https://www.blu-ray.com/movies/First-Blood-4K-Blu-ray/413938/",
+    "bluray_release_date": "2026-05-26",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -48391,47 +47666,6 @@
     "collected_at": "2026-05-22T12:36:04+00:00"
   },
   {
-    "movie_title": "Caligula",
-    "fel_confirmed": true,
-    "release_date": "1979-08-14",
-    "studio": "Penthouse Films International",
-    "audio_formats": [
-      "DTS-HD MA 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "source_urls": [
-        "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-        "https://old.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/"
-      ],
-      "tmdb_title": "Caligula",
-      "tmdb_original_title": "Caligola"
-    },
-    "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-    "source_label": "FEL.txt",
-    "tmdb_id": "9453",
-    "media_type": "movie",
-    "imdb_id": "tt0080491",
-    "poster_path": "data/posters/9453.jpg",
-    "release_url": "https://www.themoviedb.org/movie/9453",
-    "bluray_url": "https://www.blu-ray.com/movies/Caligula-4K-Blu-ray/355739/",
-    "bluray_release_date": "2024-10-29",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-      "quote": "Caligula (1979) listed as Profile 7 FEL",
-      "evidence_type": "fel-list",
-      "location": "Unknown"
-    },
-    "collected_at": "2026-05-21T22:38:03.153713+00:00"
-  },
-  {
     "movie_title": "The Resurrection of the Golden Wolf",
     "fel_confirmed": true,
     "release_date": "1979-08-04",
@@ -49557,8 +48791,8 @@
     "imdb_id": "tt0078437",
     "poster_path": "data/posters/30876.jpg",
     "release_url": "https://www.themoviedb.org/movie/30876",
-    "bluray_url": "https://www.blu-ray.com/movies/Last-Cannibal-World-4K-Blu-ray/385926/",
-    "bluray_release_date": "2025-06-24",
+    "bluray_url": "https://www.blu-ray.com/movies/Ultimo-Mondo-Cannibale-4K-Blu-ray/356115/",
+    "bluray_release_date": "2024-04-04",
     "hdr_formats": [
       "Dolby Vision"
     ],
@@ -51432,7 +50666,7 @@
     "poster_path": "data/posters/29960.jpg",
     "release_url": "https://www.themoviedb.org/movie/29960",
     "bluray_url": "https://www.blu-ray.com/movies/Vampire-Circus-4K-Blu-ray/401293/",
-    "bluray_release_date": "2026-03-11",
+    "bluray_release_date": "2026-02-25",
     "hdr_formats": [
       "Dolby Vision"
     ],
@@ -53634,8 +52868,8 @@
     "imdb_id": "tt0057427",
     "poster_path": "data/posters/3009.jpg",
     "release_url": "https://www.themoviedb.org/movie/3009",
-    "bluray_url": "https://www.blu-ray.com/movies/The-Trial-4K-Blu-ray/340039/",
-    "bluray_release_date": "2023-09-19",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Trial-4K-Blu-ray/316717/",
+    "bluray_release_date": "2022-11-21",
     "hdr_formats": [
       "Dolby Vision"
     ],
