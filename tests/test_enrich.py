@@ -81,6 +81,7 @@ def test_enrich_releases_sets_ids_poster_and_release_url(tmp_path: Path):
     assert fight_club.imdb_id == "tt0137523"
     assert fight_club.release_url == "https://www.themoviedb.org/movie/550"
     assert fight_club.production_company == "Fox 2000 Pictures"
+    assert fight_club.film_studio == "Unknown"
     assert fight_club.studio == "Unknown"
     assert fight_club.release_date == "1999-10-15"
     assert fight_club.poster_path == str(tmp_path / "550.jpg")
@@ -92,7 +93,13 @@ def test_enrich_releases_sets_ids_poster_and_release_url(tmp_path: Path):
     assert summary.posters_downloaded == 1
 
 
-def test_enrich_releases_uses_tv_endpoints_for_tv_matches(tmp_path: Path):
+@pytest.mark.parametrize(
+    "initial,expected",
+    [("Unknown", "Disney+"), ("", "Disney+"), ("Original", "Original")],
+)
+def test_enrich_releases_uses_tv_endpoints_for_tv_matches(
+    tmp_path: Path, initial, expected
+):
     """A TV-season row must be enriched entirely through TV endpoints: a
     /tv/ release URL, details from /3/tv/{id} (never /3/movie/{id} -- TMDB
     movie and TV ids are separate namespaces, so the movie endpoint could
@@ -128,6 +135,7 @@ def test_enrich_releases_uses_tv_endpoints_for_tv_matches(tmp_path: Path):
         return httpx.Response(404)
 
     releases = [make("Ahsoka: The Complete First Season", "2023")]
+    releases[0].film_studio = initial
     client = httpx.Client(transport=httpx.MockTransport(handler))
 
     summary = enrich_releases(
@@ -146,6 +154,7 @@ def test_enrich_releases_uses_tv_endpoints_for_tv_matches(tmp_path: Path):
     assert row.media_type == "tv"
     assert row.imdb_id == "tt13622776"
     assert row.release_url == "https://www.themoviedb.org/tv/114461"
+    assert row.film_studio == expected
     assert row.production_company == "Lucasfilm Ltd."
     assert row.studio == "Unknown"
     assert row.release_date == "2023-08-22"

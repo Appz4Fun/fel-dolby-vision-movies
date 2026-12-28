@@ -308,12 +308,14 @@ def fetch_tmdb_details(
         client, detail_url.format(tmdb_id=tmdb_id), params={"api_key": api_key}
     )
     data = response.json()
+    networks = data.get("networks") if media_type == "tv" else None
     companies = data.get("production_companies") or []
     production_company = ""
     if companies and companies[0].get("name"):
         production_company = str(companies[0]["name"])
     return {
         "poster_path": str(data.get("poster_path") or ""),
+        "network": str(networks[0].get("name") or "").strip() if networks else "",
         "production_company": production_company,
         "release_date": str(
             data.get("release_date") or data.get("first_air_date") or ""
@@ -407,6 +409,8 @@ def enrich_releases(
                 details = fetch_tmdb_details(
                     client, api_key, movie.tmdb_id, movie.media_type
                 )
+                if details["network"] and release.film_studio in ("", UNKNOWN):
+                    release.film_studio = details["network"]
                 if details["production_company"] and release.production_company in (
                     "",
                     UNKNOWN,
