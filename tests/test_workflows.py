@@ -173,6 +173,12 @@ def test_trakt_sync_workflow_has_required_shape():
     workflow = Path(".github/workflows/trakt-sync.yml").read_text(encoding="utf-8")
     for marker in (
         "name: Sync Trakt FEL List",
+        "      - data/withheld.json",
+        "if: github.ref == 'refs/heads/main'",
+        "ref: main",
+        "persist-credentials: false",
+        "TRAKT_LIST_SLUG: dolby-vision-fel-1",
+        "TRAKT_SECOND_LIST_SLUG: dolby-vision-fel-2",
         "paths:\n      - data/releases.json",
         'cron: "53 10,22 * * *"',
         "workflow_dispatch:",

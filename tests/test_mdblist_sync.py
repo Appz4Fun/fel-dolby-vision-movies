@@ -216,7 +216,7 @@ def test_workflow_runs_on_main_with_only_mdblist_secret():
     def triggers(text):
         return text.split("\non:\n")[1].split("\npermissions:")[0]
 
-    assert triggers(mdb) == triggers(trakt)
+    assert triggers(mdb) == triggers(trakt).replace("      - data/withheld.json\n", "")
     assert "permissions:\n  contents: read" in mdb
     assert "group: mdblist-sync" in mdb
     assert "cancel-in-progress: false" in mdb
