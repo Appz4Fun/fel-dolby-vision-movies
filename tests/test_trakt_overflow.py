@@ -197,11 +197,11 @@ def test_pinned_second_list_is_reused_without_changing_metadata(tmp_path):
     a.run(tmp_path, "12345", second="other")
     assert a.writes == ["/users/u/lists/other/items"]
     assert a.movies["other"] == {"tt4", "tt5"}
-    a.run(tmp_path, second="other")
-    assert a.lists[-1]["description"].endswith("part 3")
-    assert a.movies["part-2"] == {"tt6"}
     a.writes.clear()
-    assert a.run(tmp_path, second="other").unchanged == 6
+    with pytest.raises(sync.TraktError, match="Part 2 lacks space"):
+        a.run(tmp_path, second="other")
+    assert len(a.lists) == 2
+    assert a.run(tmp_path, "12345", second="other").unchanged == 5
     assert not a.writes
 
 
@@ -221,9 +221,18 @@ def test_invalid_or_conflicting_second_list_never_creates_a_replacement(
 
 def test_pinned_second_can_also_have_the_managed_marker(tmp_path):
     a = Account()
+    a.run(tmp_path, "12345")
+    a.writes.clear()
+    assert a.run(tmp_path, "12345", second="part-2").unchanged == 5
+    assert not a.writes
+
+
+def test_pinned_pair_refuses_an_existing_third_list(tmp_path):
+    a = Account()
     a.run(tmp_path)
     a.writes.clear()
-    assert a.run(tmp_path, second="part-2").unchanged == 6
+    with pytest.raises(sync.TraktError, match="additional managed"):
+        a.run(tmp_path, second="part-2")
     assert not a.writes
 
 
@@ -298,27 +307,22 @@ def test_stale_reads_after_add_and_remove_only_retry_gets(tmp_path, waits, monke
 
 
 @pytest.mark.parametrize("capacity", [2, 5])
-def test_primary_is_read_only_even_with_stale_movies_or_free_space(tmp_path, capacity):
+def test_unexplained_primary_extra_stops_sync_even_with_free_space(tmp_path, capacity):
     a = Account()
     a.limits["item_count"] = capacity
     a.lists[1]["privacy"] = "private"
-    result = a.run(tmp_path, "124", second="other")
-    assert a.movies["fel"] == {"tt1", "tt2", "tt3"}
-    assert a.movies["other"] == {"tt4"}
-    assert (result.added, result.removed) == (1, 1)
-    assert all("/fel/" not in path for path in a.writes)
-    a.writes.clear()
-    a.run(tmp_path, "124", second="other")
+    with pytest.raises(sync.TraktError, match="unexplained"):
+        a.run(tmp_path, "124", second="other")
+    assert a.movies == {"fel": {"tt1", "tt2", "tt3"}, "other": {"tt9"}}
     assert not a.writes
 
 
 def test_grandfathered_id_is_protected_even_after_rename_without_second(tmp_path):
     a = Account()
-    a.lists[0]["ids"]["trakt"] = 34854686
-    a.run(tmp_path, "124")
-    assert a.movies["fel"] == {"tt1", "tt2", "tt3"}
-    assert a.movies["part-2"] == {"tt4"}
-    assert a.lists[-1]["description"].endswith("part 2")
+    a.lists[0]["ids"]["trakt"] = sync.PROTECTED_LIST_ID
+    with pytest.raises(sync.TraktError, match="requires a configured second"):
+        a.run(tmp_path, "124")
+    assert not a.writes
 
 
 def test_frozen_id_cannot_be_selected_as_overflow(tmp_path):
@@ -333,17 +337,18 @@ def test_incomplete_primary_aborts_before_writes(tmp_path):
     a = Account()
     a.lists[1]["privacy"] = "private"
     a.lists[0]["item_count"] = 1165
-    with pytest.raises(sync.TraktError, match="incomplete read-only"):
+    with pytest.raises(sync.TraktError, match="incomplete Trakt"):
         a.run(tmp_path, second="other")
     assert not a.writes
 
 
 def test_default_primary_targets_existing_part_two(tmp_path, monkeypatch):
     a = Account()
-    monkeypatch.setattr(sync, "FROZEN_SLUGS", {"fel"})
+    monkeypatch.setattr(sync, "PROTECTED_SLUGS", {"fel"})
+    a.lists[0]["ids"]["trakt"] = sync.PROTECTED_LIST_ID
     a.lists[1].update(privacy="private", ids={"slug": "dolby-vision-fel-2"})
     a.movies["dolby-vision-fel-2"] = a.movies.pop("other")
-    a.run(tmp_path, "124")
+    a.run(tmp_path, "1234")
     assert a.movies["dolby-vision-fel-2"] == {"tt4"}
     assert a.movies["fel"] == {"tt1", "tt2", "tt3"}
 
@@ -366,3 +371,177 @@ def test_delayed_second_list_visibility_does_not_repeat_write(tmp_path, waits):
     assert waits == [3, 12, 45, 90]
     assert account.writes == ["/users/u/lists/other/items"]
     assert account.movies["fel"] == {"tt1", "tt2", "tt3"}
+
+
+def paired(tmp_path):
+    a = Account()
+    a.lists[1]["privacy"] = "private"
+    a.lists[0]["item_count"] = 3
+    a.lists[1]["item_count"] = 1
+    a.tmdb["tt3"] = 33
+    (tmp_path / "withheld.json").write_text(
+        json.dumps(
+            {
+                "quarantined": {
+                    "movie/33": {"release": {"imdb_id": "tt3", "tmdb_id": "33"}},
+                    "tv/44": {
+                        "release": {
+                            "imdb_id": "tt4",
+                            "tmdb_id": "44",
+                            "media_type": "tv",
+                        }
+                    },
+                }
+            }
+        )
+    )
+    return a
+
+
+@pytest.mark.parametrize("capacity", [2, 5])
+def test_quarantine_only_after_verified_part_two_additions(tmp_path, capacity, capsys):
+    a = paired(tmp_path)
+    a.limits["item_count"] = capacity
+    plan = a.run(tmp_path, "124", second="other", dry=True)
+    assert (plan.added, plan.removed) == (1, 2)
+    assert not a.writes
+    a.reject = "silent"
+    with pytest.raises(sync.TraktError, match="after additions"):
+        a.run(tmp_path, "124", second="other")
+    assert a.writes == ["/users/u/lists/other/items"]
+    a.reject = None
+    a.writes.clear()
+    result = a.run(tmp_path, "124", second="other")
+    assert (result.added, result.removed, result.unchanged) == (1, 2, 2)
+    assert a.movies == {"fel": {"tt1", "tt2"}, "other": {"tt4"}}
+    assert a.writes == [
+        "/users/u/lists/other/items",
+        "/users/u/lists/other/items/remove",
+        "/users/u/lists/fel/items/remove",
+    ]
+    assert "verified" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("slug", ["fel", "other"])
+def test_noop_rechecks_each_list_and_detects_equal_size_drift(tmp_path, slug):
+    a = paired(tmp_path)
+    a.movies["fel"] = {"tt1", "tt2", "tt4"}
+    handler = a.handle
+    reads = 0
+
+    def drift(request):
+        nonlocal reads
+        if request.url.path.endswith(f"/{slug}/items/movies"):
+            reads += 1
+            if reads == 2:
+                a.movies[slug].pop()
+                a.movies[slug].add("tt8")
+        return handler(request)
+
+    a.handle = drift
+    with pytest.raises(sync.TraktError, match="1 missing, 1 unexpected"):
+        a.run(tmp_path, "1249", second="other")
+    assert not a.writes
+
+
+@pytest.mark.parametrize(
+    "failure, message",
+    [
+        ("bad_quarantine", "invalid quarantine"),
+        ("conflicting_tmdb", "ambiguous movie"),
+        ("catalog_overlap", "still present"),
+        ("invalid_imdb", "invalid movie identity"),
+        ("no_counts", "missing Trakt list counts"),
+        ("wrong_primary", "unexpected Trakt primary"),
+        ("non_quarantine", "unexplained"),
+    ],
+)
+def test_unsafe_quarantine_plan_never_writes(tmp_path, monkeypatch, failure, message):
+    a = paired(tmp_path)
+    ids = "124"
+    policy = tmp_path / "withheld.json"
+    if failure == "bad_quarantine":
+        policy.write_text(policy.read_text().replace("movie/33", "movie/34"))
+    elif failure == "conflicting_tmdb":
+        a.tmdb["tt3"] = 999
+    elif failure == "catalog_overlap":
+        ids = "1234"
+    elif failure == "invalid_imdb":
+        ids = "12x"
+    elif failure == "no_counts":
+        del a.lists[1]["item_count"]
+    elif failure == "wrong_primary":
+        monkeypatch.setattr(sync, "PROTECTED_SLUGS", {"fel"})
+    else:
+        data = json.loads(policy.read_text())
+        data["rejected_discs"] = data["quarantined"]
+        data["quarantined"] = {}
+        policy.write_text(json.dumps(data))
+    with pytest.raises(sync.TraktError, match=message):
+        a.run(tmp_path, ids, second="other")
+    assert not a.writes
+
+
+@pytest.mark.parametrize("failure", ["missing_id", "duplicate", "short_page"])
+def test_incomplete_secondary_inventory_blocks_primary_removal(tmp_path, failure):
+    a = paired(tmp_path)
+    handler = a.handle
+
+    def partial(request):
+        if request.url.path.endswith("/other/items/movies"):
+            items = [{"movie": {"ids": {"imdb": "tt9"}}}]
+            if failure == "missing_id":
+                items = [{}]
+            elif failure == "duplicate":
+                items *= 2
+            return httpx.Response(
+                200, json=items, headers={"X-Pagination-Item-Count": "2"}
+            )
+        return handler(request)
+
+    a.handle = partial
+    with pytest.raises(sync.TraktError, match="unidentified or duplicate|incomplete"):
+        a.run(tmp_path, "124", second="other")
+    assert not a.writes
+
+
+def test_quarantine_removes_trakt_alias_by_tmdb_and_restores_only_to_part_two(tmp_path):
+    a = paired(tmp_path)
+    a.movies["fel"] = {"tt1", "tt2", "tt300"}
+    a.tmdb = {"tt300": 33}
+    result = a.run(tmp_path, "129", second="other")
+    assert result.removed == 1
+    assert a.writes == ["/users/u/lists/fel/items/remove"]
+    assert a.movies["fel"] == {"tt1", "tt2"}
+    a.lists[0]["item_count"] = 2
+    (tmp_path / "withheld.json").write_text('{"quarantined":{}}')
+    rows = [{"imdb_id": i} for i in ("tt1", "tt2", "tt9")]
+    rows.append({"imdb_id": "tt3", "tmdb_id": "33"})
+    a.run(tmp_path, rows=rows, second="other")
+    assert a.movies["other"] == {"tt9", "tt300"}
+    assert a.writes[-1] == "/users/u/lists/other/items"
+
+
+@pytest.mark.parametrize("slug, ids", [("other", "12"), ("fel", "129")])
+def test_silent_removal_fails_with_no_further_writes(tmp_path, slug, ids):
+    a = paired(tmp_path)
+    a.reject = "remove"
+    with pytest.raises(sync.TraktError, match="after removals"):
+        a.run(tmp_path, ids, second="other")
+    assert a.writes == [f"/users/u/lists/{slug}/items/remove"]
+    assert "tt3" in a.movies["fel"]
+
+
+@pytest.mark.parametrize("other, message", [("tt1", "duplicate"), ("tt3", "combined")])
+def test_even_an_applied_plan_must_match_catalog(tmp_path, monkeypatch, other, message):
+    a = paired(tmp_path)
+    original = sync._plan_parts
+
+    def bad_plan(*args):
+        parts, marker, privacy = original(*args)
+        parts[1].additions = [other]
+        return parts, marker, privacy
+
+    monkeypatch.setattr(sync, "_plan_parts", bad_plan)
+    with pytest.raises(sync.TraktError, match=message):
+        a.run(tmp_path, "124", second="other")

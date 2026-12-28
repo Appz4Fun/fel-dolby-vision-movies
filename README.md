@@ -73,6 +73,19 @@ larger complete list, raise the repository variable `FEL_REDDIT_MINIMUM`
 to that count. Review upstream removals before adjusting it. The built-in
 floor of 1,220 always applies.
 
+## Trakt lists
+
+The scheduled sync also runs when the catalog or quarantine changes on main.
+Part 1 keeps its existing movies. Only an explicit movie quarantine in
+`data/withheld.json` authorizes removal from that grandfathered list.
+New and restored movies go to Part 2. The sync stops before writing if Part 2
+lacks space or a Part 1 extra has no matching quarantine.
+
+The sync verifies additions before removals, then reads both lists again
+even when nothing changed. Each catalog movie must appear exactly once
+across the pair. TV entries are excluded. Use the GitHub Actions workflow
+for live runs because it saves the rotated Trakt refresh token.
+
 ## Check releases in your own library
 
 These tools look for FEL in releases that NZBDav exposes over WebDAV. They

@@ -12,8 +12,8 @@ from typing import Iterable, TypedDict
 import httpx
 
 
-FROZEN_LIST_ID = 34854686
-FROZEN_SLUGS = {"dolby-vision-fel", "dolby-vision-fel-1"}
+PROTECTED_LIST_ID = 34854686
+PROTECTED_SLUGS = {"dolby-vision-fel", "dolby-vision-fel-1"}
 TRAKT_BASE_URL = "https://api.trakt.tv"
 TRAKT_REDIRECT_URI = "urn:ietf:wg:oauth:2.0:oob"
 TRAKT_API_VERSION = "2"
@@ -178,7 +178,11 @@ class _MovieIds:
     def resolve(self, ids: dict) -> str | None:
         imdb = ids.get("imdb")
         match = self.by_tmdb.get(ids.get("tmdb"))
-        if match and imdb in self.desired and match != imdb:
+        if (match and imdb in self.desired and match != imdb) or (
+            imdb in self.by_imdb
+            and ids.get("tmdb") is not None
+            and ids["tmdb"] != self.by_imdb[imdb]
+        ):
             raise TraktError("ambiguous movie IDs on Trakt")
         return match or imdb
 
@@ -207,6 +211,12 @@ def fetch_list_imdb_ids(
         for item in items:
             ids = item.get("movie", {}).get("ids", {})
             imdb = movie_ids.resolve(ids) if movie_ids else ids.get("imdb")
+            if movie_ids and (
+                not isinstance(imdb, str)
+                or not _IMDB_ID_RE.fullmatch(imdb)
+                or imdb in imdb_ids
+            ):
+                raise TraktError(f"unidentified or duplicate Trakt movie in {slug}")
             if imdb:
                 imdb_ids.add(imdb)
         total_pages = _parse_pagination_total_pages(response)
@@ -227,6 +237,9 @@ def fetch_list_imdb_ids(
             f"trakt list fetch exceeded {MAX_LIST_FETCH_PAGES} pages "
             f"({len(imdb_ids)} items collected) without pagination terminating"
         )
+    count = response.headers.get("X-Pagination-Item-Count")
+    if movie_ids and count is not None and count != str(len(imdb_ids)):
+        raise TraktError(f"incomplete Trakt movie inventory for {slug}")
     return imdb_ids
 
 
@@ -353,7 +366,6 @@ class SyncSummary:
 class _Part:
     number: int
     slug: str
-    occupied: int
     current: set[str]
     additions: list[str]
     removals: list[str]
@@ -395,11 +407,34 @@ def _account_lists(
     raise TraktError("incomplete Trakt list inventory")
 
 
+def _quarantined_movies(path: Path) -> list[dict]:
+    """Only whole movies under quarantine can authorize a Part 1 removal."""
+    if not path.exists():
+        return []
+    movies = []
+    for key, entry in json.loads(path.read_text())["quarantined"].items():
+        if not key.startswith("movie/"):
+            continue
+        row = entry["release"]
+        tmdb = str(row.get("tmdb_id"))
+        if (
+            row.get("media_type", "movie") != "movie"
+            or not tmdb.isdecimal()
+            or not int(tmdb)
+            or key != f"movie/{tmdb}"
+            or not _IMDB_ID_RE.fullmatch(str(row.get("imdb_id")))
+        ):
+            raise TraktError(f"invalid quarantine identity for {key}")
+        movies.append(row)
+    return movies
+
+
 def _plan_parts(
     lists: list[dict],
     slug: str,
     second_slug: str | None,
     desired: set[str],
+    quarantined: set[str],
     capacity: int,
     maximum: int,
     api: _ListAPI,
@@ -446,47 +481,48 @@ def _plan_parts(
             raise TraktError("ambiguous Trakt overflow list or visibility mismatch")
         managed[number] = row
 
-    # A pinned second list makes the first a read-only baseline. Protect the
-    # grandfathered FEL list even when invoked outside the scheduled workflow.
-    frozen = (
-        second_slug is not None
-        or slug in FROZEN_SLUGS
-        or primary[0]["ids"].get("trakt") == FROZEN_LIST_ID
-    )
+    paired = second_slug is not None
+    if paired and len(managed) != 2:
+        raise TraktError("configured Trakt pair has additional managed lists")
+    if primary[0]["ids"].get("trakt") == PROTECTED_LIST_ID and not paired:
+        raise TraktError("protected primary requires a configured second Trakt list")
+    if slug in PROTECTED_SLUGS and primary[0]["ids"].get("trakt") != PROTECTED_LIST_ID:
+        raise TraktError("unexpected Trakt primary list ID")
     missing = set(desired)
     parts = []
     for number, row in sorted(managed.items()):
         key = row["ids"]["slug"]
         if number != 1 and (
-            key in FROZEN_SLUGS or row["ids"].get("trakt") == FROZEN_LIST_ID
+            key in PROTECTED_SLUGS or row["ids"].get("trakt") == PROTECTED_LIST_ID
         ):
-            raise TraktError("read-only Trakt list configured as overflow")
+            raise TraktError("protected Trakt list configured as overflow")
         current = fetch_list_imdb_ids(slug=key, **api)
-        if number == 1 and frozen:
-            if row.get("item_count", len(current)) != len(current):
-                raise TraktError("incomplete read-only Trakt movie inventory")
-            print(
-                f"Trakt primary read-only movies={len(current)} outside_catalog={len(current - desired)}"
-            )
-            missing -= current
-            continue
-        # Prefer the first copy of any duplicate.
-        occupied = max(len(current), row.get("item_count", 0))
-        parts.append(
-            _Part(number, key, occupied, current, [], sorted(current - missing))
-        )
+        if row.get("item_count", len(current)) != len(current):
+            raise TraktError(f"incomplete Trakt movie inventory for part {number}")
+        # Keep the first copy of any duplicate. A missing catalog row alone
+        # cannot authorize deleting a movie from the grandfathered list.
+        removals = current - missing
+        if paired and number == 1:
+            unknown = removals - quarantined
+            if unknown:
+                raise TraktError(
+                    f"unexplained Trakt Part 1 movies: {sorted(unknown)[:5]}"
+                )
+            if removals and any(r.get("item_count") is None for r in managed.values()):
+                raise TraktError("missing Trakt list counts before Part 1 removal")
+        parts.append(_Part(number, key, current, [], sorted(removals)))
         missing -= current
 
     existing = len(parts)
     unassigned = sorted(missing)
-    for part in parts:
-        space = max(0, capacity - part.occupied)
+    for part in parts[1:] if paired else parts:
+        space = max(0, capacity - len(part.current))
         part.additions = unassigned[:space]
         del unassigned[:space]
+    if paired and unassigned:
+        raise TraktError(f"Trakt Part 2 lacks space for {len(unassigned)} movies")
     for batch in _batched(unassigned, capacity):
-        parts.append(
-            _Part(parts[-1].number + 1 if parts else 2, "", 0, set(), batch, [])
-        )
+        parts.append(_Part(parts[-1].number + 1 if parts else 2, "", set(), batch, []))
     extra = len(parts) - existing
     if extra and len(lists) + extra > maximum:
         raise TraktError(
@@ -495,31 +531,35 @@ def _plan_parts(
     return parts, marker, privacy
 
 
-def _verify_part(part: _Part, api: _ListAPI, *, after_removals: bool) -> None:
+def _verify_part(part: _Part, api: _ListAPI, *, after_removals: bool) -> set[str]:
     # Trakt may serve pre-write pages briefly, or accept a batch but leave
     # movies in not_found. Retry only the reads and require an exact match.
     expected = part.current | set(part.additions)
     if after_removals:
         expected.difference_update(part.removals)
-    observed = fetch_list_imdb_ids(slug=part.slug, **api)
-    # Part 2 has returned the old membership for over a minute after
-    # successful additions. Allow five minutes total without replaying POST.
-    for delay in (3, 12, 45, 90, 150):
-        if observed == expected:
-            return
-        time.sleep(delay)
+    # Part 2 can serve old membership for over a minute after successful
+    # additions. Allow five minutes total without replaying POST.
+    for delay in (0, 3, 12, 45, 90, 150):
+        if delay:
+            time.sleep(delay)
         observed = fetch_list_imdb_ids(slug=part.slug, **api)
-    if observed != expected:
-        phase = "removals" if after_removals else "additions"
-        raise TraktError(
-            f"Trakt part {part.number} verification failed after {phase} "
-            f"({len(expected - observed)} missing, {len(observed - expected)} unexpected). "
-            f"Missing additions: {sorted(set(part.additions) - observed)[:5]}"
-        )
+        if observed == expected:
+            return observed
+    phase = "removals" if after_removals else "additions"
+    raise TraktError(
+        f"Trakt part {part.number} verification failed after {phase} "
+        f"({len(expected - observed)} missing, {len(observed - expected)} unexpected). "
+        f"Missing additions: {sorted(set(part.additions) - observed)[:5]}"
+    )
 
 
 def _apply_parts(
-    parts: list[_Part], marker: str, privacy: str, slug: str, api: _ListAPI
+    parts: list[_Part],
+    marker: str,
+    privacy: str,
+    slug: str,
+    api: _ListAPI,
+    desired: set[str],
 ) -> None:
     for part in parts:
         if not part.slug:
@@ -540,13 +580,28 @@ def _apply_parts(
         if part.additions:
             add_items(slug=part.slug, imdb_ids=part.additions, **api)
             _verify_part(part, api, after_removals=False)
-    for part in parts:
+    # Finish and verify overflow changes before touching the primary.
+    for part in reversed(parts):
         if part.removals:
             remove_items(slug=part.slug, imdb_ids=part.removals, **api)
-            _verify_part(part, api, after_removals=True)
+            if part.number != 1 and parts[0].removals:
+                _verify_part(part, api, after_removals=True)
+
+    # Re-read even unchanged parts after the last write, including no-op runs.
+    seen: set[str] = set()
+    for part in parts:
+        actual = _verify_part(part, api, after_removals=True)
+        if seen & actual:
+            raise TraktError("duplicate Trakt movies across lists")
+        seen.update(actual)
         print(
-            f"Trakt list {part.slug} movies={len(part.current) + len(part.additions) - len(part.removals)}"
+            f"Trakt list {part.slug} movies={len(actual)} removed={len(part.removals)}"
         )
+    if seen != desired:
+        raise TraktError("combined Trakt membership differs from the FEL catalog")
+    print(
+        f"Trakt verified movies={len(seen)} lists={len(parts)} missing=0 extra=0 duplicates=0"
+    )
 
 
 def run_sync(
@@ -572,7 +627,24 @@ def run_sync(
         )
 
     desired = set(desired_ids)
-    movie_ids = _MovieIds(releases, desired)
+    if slug in PROTECTED_SLUGS and second_slug is None:
+        second_slug = "dolby-vision-fel-2"
+    holds = []
+    if second_slug is not None:
+        if any(
+            row.get("media_type", "movie") != "tv"
+            and (
+                row.get("media_type", "movie") != "movie"
+                or not _IMDB_ID_RE.fullmatch(str(row.get("imdb_id")))
+            )
+            for row in releases
+        ):
+            raise TraktError("invalid movie identity in paired Trakt catalog")
+        holds = _quarantined_movies(releases_path.with_name("withheld.json"))
+    quarantined = {row["imdb_id"] for row in holds}
+    if desired & quarantined:
+        raise TraktError("quarantined movie still present in FEL catalog")
+    movie_ids = _MovieIds(releases + holds, desired | quarantined)
     tokens = refresh_access_token(
         http=http,
         client_id=client_id,
@@ -593,18 +665,14 @@ def run_sync(
     capacity, maximum, lists = _account_lists(
         http, _auth_headers(tokens.access_token, client_id), user
     )
-    if slug in FROZEN_SLUGS and second_slug is None:
-        second_slug = "dolby-vision-fel-2"
     capacity = min(capacity, 1000)
     parts, marker, privacy = _plan_parts(
-        lists, slug, second_slug, desired, capacity, maximum, api
+        lists, slug, second_slug, desired, quarantined, capacity, maximum, api
     )
     added = sum(len(part.additions) for part in parts)
-    print(
-        f"Trakt plan movies={len(desired)} per_list={capacity} writable_lists={len(parts)}"
-    )
+    print(f"Trakt plan movies={len(desired)} per_list={capacity} lists={len(parts)}")
     if not dry_run:
-        _apply_parts(parts, marker, privacy, slug, api)
+        _apply_parts(parts, marker, privacy, slug, api, desired)
     return SyncSummary(
         added=added,
         removed=sum(len(part.removals) for part in parts),
