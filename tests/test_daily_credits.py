@@ -1,4 +1,5 @@
 import json
+import runpy
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -59,9 +60,7 @@ def test_new_movie_and_season_cached_separately(tmp_path, monkeypatch):
             200,
             json={
                 "networks": [{"name": "Network"}],
-                "production_companies": [
-                    {"name": "TV Co" if tv else "Double Play Productions"}
-                ],
+                "production_companies": [{"name": "TV Co" if tv else "Double Play"}],
             },
         )
 
@@ -87,7 +86,7 @@ def test_new_movie_and_season_cached_separately(tmp_path, monkeypatch):
                 MOVIE,
                 film_studio="Warner Bros.",
                 studio="The Criterion Collection",
-                production_company="Double Play Productions",
+                production_company="Double Play",
             ),
             base,
             dict(season, film_studio="Network", production_company="TV Co"),
@@ -290,3 +289,25 @@ def test_live_credits_check_is_read_only():
         assert required in diagnostic
     for forbidden in ("ANTHROPIC", "OPENAI", "ai-scrape", "git push", "gh pr"):
         assert forbidden not in diagnostic
+
+
+def test_after_hours_live_credit_expectations():
+    verify = runpy.run_path("scripts/verify_credits.py")["verify_after_hours"]
+    original = dict(
+        MOVIE,
+        film_studio="Warner Bros.",
+        studio="The Criterion Collection",
+        production_company="Double Play Productions",
+    )
+    verify(original, original)
+    short = dict(original, production_company="Double Play")
+    verify(original, short)
+    for change in (
+        {"production_company": "Unknown"},
+        {"production_company": "Warner Bros."},
+        {"film_studio": "Double Play"},
+        {"studio": "Warner Bros."},
+        {"bluray_url": ""},
+    ):
+        with pytest.raises(SystemExit):
+            verify(original, dict(short, **change))
