@@ -26,6 +26,11 @@ HYBRIDS = {"movie/157336", "movie/278"}  # Interstellar, The Shawshank Redemptio
 LIST_ONLY = {"movie/580404", "movie/557", "movie/1921", "movie/154207"}
 ATTESTED_QUARANTINE = {"movie/120", "movie/2024", "movie/849", "movie/29343"}
 PRESSING_REVIEW = {
+    "movie/581392": ("Peninsula", "github-list"),
+    "movie/134575": ("Secrets of the Heavenly Book", "reddit-list"),
+    "movie/776305": ("Belle", "fel-list"),
+    "movie/313922": ("Green Room", "fel-list"),
+    "movie/122973": ("Hibiscus Town", "reddit-list"),
     "movie/696393": ("Cold Storage", "reddit-list"),
     "movie/616747": ("Haunted Mansion", "github-list"),
     "movie/804150": ("Cocaine Bear", "reddit-list"),
