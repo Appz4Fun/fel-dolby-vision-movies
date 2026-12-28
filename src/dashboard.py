@@ -356,7 +356,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     </header>
     <dialog id="report" aria-labelledby="report-title">
       <form method="dialog"><button>Close</button></form>
-      <h2 id="report-title"></h2><a rel="noreferrer" target="_blank">HDEncode report</a><pre tabindex="0"></pre>
+      <h2 id="report-title"></h2><a rel="noreferrer" target="_blank">BDInfo source</a><pre tabindex="0"></pre>
     </dialog>
     <div class="views">
       <button id="view-list" class="active">List</button>

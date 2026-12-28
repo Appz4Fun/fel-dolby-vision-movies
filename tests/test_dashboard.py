@@ -188,10 +188,14 @@ def test_disc_reports_have_matched_video_and_sources():
     folder = Path(__file__).resolve().parents[1] / "data"
     records = json.loads((folder / "disc_evidence.json").read_text())
     assert all(re.fullmatch(r"movie/[1-9]\d*", key) for key in records)
-    for entry in records.values():
+    alternates = {
+        "movie/76600": "https://www.xrel.to/movie-nfo/3049272/",
+        "movie/14069": "https://hdduck.com/thread-110115-1-1.html",
+    }
+    for key, entry in records.items():
         if "report" not in entry:
             continue
-        assert entry["url"].startswith("https://hdencode.org/bd")
+        assert entry["url"].startswith(alternates.get(key, "https://hdencode.org/bd"))
         report = entry["report"]
         assert "://" not in report and "Disc Label:" not in report
         assert report.count("PLAYLIST REPORT:") == 1
@@ -206,6 +210,10 @@ def test_disc_reports_have_matched_video_and_sources():
         assert entry["kbps"] > 2100
         if "disc" in entry:
             assert entry["disc"].startswith("https://www.blu-ray.com/movies/")
+            if key == "movie/76600":
+                # Eagle Pictures lists the audio configuration but no video rate.
+                assert "Italian" in report and "German" in report and "French" in report
+                continue
             rate = float(entry["base_mbps"]) * 1000
             # Retail listings may include the enhancement stream in the video total.
             assert (

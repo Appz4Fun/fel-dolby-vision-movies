@@ -7696,6 +7696,50 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "Avatar: The Way of Water",
+    "fel_confirmed": true,
+    "release_date": "2022-12-14",
+    "studio": "20th Century Studios",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 2.0",
+      "DD 5.1",
+      "DD+ 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {
+      "source_urls": [
+        "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
+      ]
+    },
+    "source_url": "https://www.xrel.to/movie-nfo/3049272/Avatar-The-Way-of-Water-2022-CE-MULTi-COMPLETE-UHD-BLURAY-FULLSiZE.html",
+    "source_label": "xREL",
+    "tmdb_id": "76600",
+    "media_type": "movie",
+    "imdb_id": "tt1630029",
+    "poster_path": "data/posters/76600.jpg",
+    "release_url": "https://www.themoviedb.org/movie/76600",
+    "bluray_url": "https://www.blu-ray.com/movies/Avatar-The-Way-of-Water-4K-Blu-ray/353522/",
+    "bluray_release_date": "2024-03-06",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French",
+      "German",
+      "Italian"
+    ],
+    "fel_evidence": {
+      "source_url": "https://www.xrel.to/movie-nfo/3049272/Avatar-The-Way-of-Water-2022-CE-MULTi-COMPLETE-UHD-BLURAY-FULLSiZE.html",
+      "quote": "Avatar: The Way of Water (2022) | BDInfo 00004.MPLS | 2160p HEVC HDR10 42330 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 4738 kbps / 23.976 fps",
+      "evidence_type": "bdinfo",
+      "location": "Italy · Eagle Pictures Collector’s Edition · European multilingual UHD"
+    },
+    "collected_at": "2026-12-28T02:03:04+00:00"
+  },
+  {
     "movie_title": "The Whale",
     "fel_confirmed": true,
     "release_date": "2022-12-09",
@@ -23303,6 +23347,47 @@
       "location": "00002.MPLS"
     },
     "collected_at": "2026-12-27T09:05:00.282604+00:00"
+  },
+  {
+    "movie_title": "The Girl Who Leapt Through Time",
+    "fel_confirmed": true,
+    "release_date": "2006-07-15",
+    "studio": "Madhouse",
+    "audio_formats": [
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {
+      "source_urls": [
+        "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/"
+      ],
+      "tmdb_title": "The Girl Who Leapt Through Time",
+      "tmdb_original_title": "時をかける少女"
+    },
+    "source_url": "https://hdduck.com/thread-110115-1-1.html",
+    "source_label": "HDDuck",
+    "tmdb_id": "14069",
+    "media_type": "movie",
+    "imdb_id": "tt0808506",
+    "poster_path": "data/posters/14069.jpg",
+    "release_url": "https://www.themoviedb.org/movie/14069",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Girl-Who-Leapt-Through-Time-4K-Blu-ray/385953/",
+    "bluray_release_date": "2026-03-03",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Chinese",
+      "Japanese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdduck.com/thread-110115-1-1.html",
+      "quote": "The Girl Who Leapt Through Time (2006) | BDInfo 00001.MPLS | 2160p HEVC HDR10 54137 kbps / 24 fps | 1080p HEVC Dolby Vision EL 3654 kbps / 24 fps",
+      "evidence_type": "bdinfo",
+      "location": "China · Disk Kino UHD"
+    },
+    "collected_at": "2026-12-28T02:03:04+00:00"
   },
   {
     "movie_title": "Nacho Libre",

@@ -452,54 +452,6 @@
         "collected_at": "2026-05-22T23:06:02+00:00"
       }
     },
-    "movie/76600": {
-      "reason": "Single-stream report. Check the later collector editions independently.",
-      "shared_source": true,
-      "release": {
-        "movie_title": "Avatar: The Way of Water",
-        "fel_confirmed": false,
-        "release_date": "2022-12-14",
-        "studio": "20th Century Studios",
-        "audio_formats": [
-          "Dolby TrueHD/Atmos 7.1",
-          "DTS-HD MA 2.0",
-          "DD 5.1",
-          "DD+ 7.1"
-        ],
-        "english_audio": "Yes",
-        "additional_characteristics": {
-          "source_urls": [
-            "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
-          ]
-        },
-        "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-        "source_label": "codex-ai",
-        "tmdb_id": "76600",
-        "media_type": "movie",
-        "imdb_id": "tt1630029",
-        "poster_path": "data/posters/76600.jpg",
-        "release_url": "https://www.themoviedb.org/movie/76600",
-        "bluray_url": "https://www.blu-ray.com/movies/Avatar-The-Way-of-Water-4K-Blu-ray/316453/",
-        "bluray_release_date": "2023-06-20",
-        "hdr_formats": [
-          "Dolby Vision",
-          "HDR10"
-        ],
-        "audio_languages": [
-          "English",
-          "Spanish",
-          "Japanese",
-          "French"
-        ],
-        "fel_evidence": {
-          "source_url": "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
-          "quote": "Source page titled \"List of Dolby Vision P7-FEL Films\" includes list item \"Avatar: The Way of Water [2022]\".",
-          "evidence_type": "ai-extracted",
-          "location": "Unknown"
-        },
-        "collected_at": "2026-05-22T23:06:02+00:00"
-      }
-    },
     "movie/324552": {
       "reason": "US and German reports are single-stream. Italian DV candidate needs its own report.",
       "shared_source": true,
@@ -936,51 +888,6 @@
         "collected_at": "2026-05-21T22:38:03.153713+00:00"
       }
     },
-    "movie/14069": {
-      "reason": "Single-stream report. Chinese DV retail listing remains a lead.",
-      "shared_source": true,
-      "release": {
-        "movie_title": "The Girl Who Leapt Through Time",
-        "fel_confirmed": false,
-        "release_date": "2006-07-15",
-        "studio": "Madhouse",
-        "audio_formats": [
-          "DTS-HD MA 5.1"
-        ],
-        "english_audio": "Yes",
-        "additional_characteristics": {
-          "source_urls": [
-            "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/"
-          ],
-          "tmdb_title": "The Girl Who Leapt Through Time",
-          "tmdb_original_title": "時をかける少女"
-        },
-        "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-        "source_label": "reddit",
-        "tmdb_id": "14069",
-        "media_type": "movie",
-        "imdb_id": "tt0808506",
-        "poster_path": "data/posters/14069.jpg",
-        "release_url": "https://www.themoviedb.org/movie/14069",
-        "bluray_url": "https://www.blu-ray.com/movies/The-Girl-Who-Leapt-Through-Time-4K-Blu-ray/384926/",
-        "bluray_release_date": "2025-10-07",
-        "hdr_formats": [
-          "Dolby Vision",
-          "HDR10"
-        ],
-        "audio_languages": [
-          "English",
-          "Japanese"
-        ],
-        "fel_evidence": {
-          "source_url": "https://old.reddit.com/r/CoreELEC/comments/1jamlw6/list_of_dolby_vision_p7fel_films/",
-          "quote": "Page titled as a Dolby Vision P7/FEL films list includes \"Toki o kakeru shojo AKA The Girl Who Leapt Through Time [2006]\".",
-          "evidence_type": "reddit-list",
-          "location": "Unknown"
-        },
-        "collected_at": "2026-05-22T23:06:02+00:00"
-      }
-    },
     "movie/9665": {
       "reason": "Anniversary edition has a 2,091 kbps layer. Too small to establish FEL. Other reports show a single stream.",
       "shared_source": true,
@@ -1121,5 +1028,9 @@
         "collected_at": "2026-05-21T22:38:03.153713+00:00"
       }
     }
+  },
+  "rejected_discs": {
+    "movie/76600": "https://www.blu-ray.com/movies/Avatar-The-Way-of-Water-4K-Blu-ray/316453/",
+    "movie/14069": "https://www.blu-ray.com/movies/The-Girl-Who-Leapt-Through-Time-4K-Blu-ray/384926/"
   }
 }

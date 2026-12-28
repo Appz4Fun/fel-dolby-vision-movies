@@ -983,7 +983,14 @@
     "reddit": "Meatballs [1979]"
   },
   "movie/14069": {
-    "reddit": "Toki o kakeru shôjo AKA The Girl Who Leapt Through Time [2006]"
+    "base_mbps": "54.14",
+    "date": "2026-03-03",
+    "disc": "https://www.blu-ray.com/movies/The-Girl-Who-Leapt-Through-Time-4K-Blu-ray/385953/",
+    "edition": "China · Disk Kino UHD",
+    "kbps": 3654,
+    "reddit": "Toki o kakeru shôjo AKA The Girl Who Leapt Through Time [2006]",
+    "report": "Disc Size: 54,883,276,804 bytes\nProtection: AACS2\n\nPLAYLIST REPORT:\n\nName: 00001.MPLS\nSize: 51,137,104,320 bytes\nLength: 1:38:51.458\nTotal Bitrate: 68.97 Mbps\n\nVIDEO:\n\nMPEG-H HEVC Video 54137 kbps 2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000 cd/m2 / Maximum Content Light Level: 993 cd / m2 / Maximum Frame-Average Light Level: 300 cd/m2\n* MPEG-H HEVC Video 3654 kbps 1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / Dolby Vision / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000 cd/m2\n\nAUDIO:\n\nChinese / DTS-HD Master Audio / 5.1 / 48 kHz / 3833 kbps / 24-bit (DTS Core: 5.1 / 48 kHz / 1509 kbps / 24-bit)\nJapanese / DTS-HD Master Audio / 5.1 / 48 kHz / 3819 kbps / 24-bit (DTS Core: 5.1 / 48 kHz / 1509 kbps / 24-bit)\n\nSUBTITLES:\n\nEnglish / 28.207 kbps\nChinese / 33.660 kbps\nChinese / 34.377 kbps",
+    "url": "https://hdduck.com/thread-110115-1-1.html"
   },
   "movie/1408": {
     "kbps": 12811,
@@ -3390,7 +3397,13 @@
     "reddit": "Army of Darkness [1992]"
   },
   "movie/76600": {
-    "reddit": "Avatar: The Way of Water [2022]"
+    "date": "2024-03-06",
+    "disc": "https://www.blu-ray.com/movies/Avatar-The-Way-of-Water-4K-Blu-ray/353522/",
+    "edition": "Italy · Eagle Pictures Collector’s Edition · European multilingual UHD",
+    "kbps": 4738,
+    "reddit": "Avatar: The Way of Water [2022]",
+    "report": "Disc Size:      93,380,188,876 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.1b\n\nPLAYLIST REPORT:\n\nName:           00004.MPLS\nLength:         03:12:34.167 (h:m:s.ms)\nSize:           89,762,641,536 bytes\nTotal Bitrate:  62.15 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description\n---------------         -------------       -----------\nMPEG-H HEVC Video       42330 kbps         2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2\n* MPEG-H HEVC Video     4738 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / Dolby Vision / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description\n---------------                 -------------   -------------   -----------\n* Dolby TrueHD/Atmos Audio      English          5459 kbps      7.1 / 48 kHz /  4819 kbps / 24-bit (AC3 Embedded: 5.1 / 48 kHz /   640 kbps / DN -27dB)\n* DTS-HD Master Audio           English          1711 kbps      2.0 / 48 kHz /  1711 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 24-bit / DN -4dB)\n* Dolby Digital Audio           English           640 kbps      5.1 / 48 kHz /   640 kbps / DN -27dB\n* Dolby Digital Plus Audio      French           1024 kbps      7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Embedded: 5.1 / 48 kHz /   576 kbps / DN -27dB)\n* Dolby Digital Plus Audio      German           1024 kbps      7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Embedded: 5.1 / 48 kHz /   576 kbps / DN -27dB)\n* Dolby Digital Plus Audio      Italian          1024 kbps      7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Embedded: 5.1 / 48 kHz /   576 kbps / DN -27dB)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description\n---------------                 -------------   -------------   -----------\n* Presentation Graphics         English         38.15 kbps      1920x1080 / 3470 Captions\n* Presentation Graphics         French          21.27 kbps      1920x1080 / 2122 Captions\n* Presentation Graphics         German          22.72 kbps      1920x1080 / 2196 Captions\n* Presentation Graphics         Italian         21.92 kbps      1920x1080 / 2096 Captions\n* Presentation Graphics         Dutch           21.39 kbps      1920x1080 / 1951 Captions\n* Presentation Graphics         French           0.45 kbps      1920x1080 / 55 Captions\n* Presentation Graphics         German           0.47 kbps      1920x1080 / 54 Captions\n* Presentation Graphics         Italian          0.44 kbps      1920x1080 / 55 Captions",
+    "url": "https://www.xrel.to/movie-nfo/3049272/Avatar-The-Way-of-Water-2022-CE-MULTi-COMPLETE-UHD-BLURAY-FULLSiZE.html"
   },
   "movie/77016": {
     "reddit": "End of Watch [2012]"

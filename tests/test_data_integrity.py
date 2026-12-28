@@ -29,7 +29,6 @@ PRESSING_REVIEW = {
     "movie/696393": ("Cold Storage", "reddit-list"),
     "movie/616747": ("Haunted Mansion", "github-list"),
     "movie/804150": ("Cocaine Bear", "reddit-list"),
-    "movie/76600": ("Avatar: The Way of Water", "ai-extracted"),
     "movie/324552": ("John Wick: Chapter 2", "google-sheet-row"),
     "movie/296524": ("Deepwater Horizon", "google-sheet-row"),
     "movie/278924": ("Mechanic: Resurrection", "discourse-list"),
@@ -40,7 +39,6 @@ PRESSING_REVIEW = {
     "movie/193756": ("Lone Survivor", "google-sheet-row"),
     "movie/75656": ("Now You See Me", "google-sheet-row"),
     "movie/18501": ("Gamer", "fel-list"),
-    "movie/14069": ("The Girl Who Leapt Through Time", "reddit-list"),
     "movie/9665": ("Glory", "discourse-list"),
     "movie/292674": ("Detective Story", "letterboxd-list"),
     "movie/9453": ("Caligula", "fel-list"),
@@ -263,3 +261,60 @@ def test_citizen_vigilante_and_rouge_pressings():
     assert check["disc"] == rouge["bluray_url"]
     assert "74,838" in check["summary"] and "Profile 7 FEL" in check["summary"]
     assert "51:58.25" in check["summary"]
+
+
+def test_verified_alternate_pressings_replace_only_the_reviewed_discs():
+    from dataclasses import replace
+
+    from artifacts import _catalog_inputs
+    from bdinfo import parse
+
+    rejected = json.loads(Path("data/withheld.json").read_text())["rejected_discs"]
+    records = json.loads(Path("data/disc_evidence.json").read_text())
+    catalog = [
+        release_from_dict(row)
+        for row in json.loads(Path("data/releases.json").read_text())
+    ]
+    for key, old_id, new_id, date, playlist, rate, languages in [
+        (
+            "movie/76600",
+            "316453",
+            "353522",
+            "2024-03-06",
+            "00004.MPLS",
+            4738,
+            ["English", "French", "German", "Italian"],
+        ),
+        (
+            "movie/14069",
+            "384926",
+            "385953",
+            "2026-03-03",
+            "00001.MPLS",
+            3654,
+            ["Chinese", "Japanese"],
+        ),
+    ]:
+        (release,) = [row for row in catalog if row.tmdb_identity == key]
+        record = records[key]
+        assert release.fel_confirmed and release.audio_languages == languages
+        assert release.source_url == record["url"]
+        assert release.bluray_url == record["disc"] and release.bluray_url.endswith(
+            f"/{new_id}/"
+        )
+        assert release.bluray_release_date == record["date"] == date
+        assert release.fel_evidence.location == record["edition"]
+        title = release.movie_title
+        info = parse(
+            f"{title} ({release.release_date[:4]}) | Disc Title: {title} "
+            + " ".join(record["report"].split())
+        )
+        assert (
+            info
+            and info.playlist == playlist
+            and info.enhancement == rate == record["kbps"]
+        )
+        assert info.summary() == release.fel_evidence.quote
+        assert rejected[key].endswith(f"/{old_id}/")
+        old = replace(release, bluray_url=rejected[key] + "?ref=old")
+        assert _catalog_inputs([old, release], [old, release]) == ([release], [release])
