@@ -689,6 +689,45 @@
     "collected_at": "2026-12-27T08:32:12.423035+00:00"
   },
   {
+    "movie_title": "The Furious",
+    "fel_confirmed": true,
+    "release_date": "2026-06-10",
+    "film_studio": "Edko Films",
+    "studio": "Lionsgate Films",
+    "production_company": "Edko Films",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital 5.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdthe-furious-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-bloz-83-1-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1280738",
+    "media_type": "movie",
+    "imdb_id": "tt33311069",
+    "poster_path": "data/posters/1280738.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1280738",
+    "bluray_url": "https://www.blu-ray.com/movies/The-Furious-4K-Blu-ray/416738/",
+    "bluray_release_date": "2026-08-11",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "Spanish"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdthe-furious-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-bloz-83-1-gb/",
+      "quote": "The Furious (2026) | BDInfo 00800.MPLS | 2160p HEVC HDR10 62997 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 17027 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00800.MPLS"
+    },
+    "collected_at": "2026-12-28T13:01:48.027545+00:00"
+  },
+  {
     "movie_title": "Scary Movie",
     "fel_confirmed": true,
     "release_date": "2026-06-05",
@@ -40159,6 +40198,44 @@
     "collected_at": "2026-07-16T04:16:39.890838+00:00"
   },
   {
+    "movie_title": "Kiki's Delivery Service",
+    "fel_confirmed": true,
+    "release_date": "1989-07-29",
+    "film_studio": "Toei Company",
+    "studio": "Studio Ghibli",
+    "production_company": "Studio Ghibli",
+    "audio_formats": [
+      "Dolby TrueHD 5.0",
+      "Dolby TrueHD 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdkikis-delivery-service-1989-2160p-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-ioroid-78-7-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "16859",
+    "media_type": "movie",
+    "imdb_id": "tt0097814",
+    "poster_path": "data/posters/16859.jpg",
+    "release_url": "https://www.themoviedb.org/movie/16859",
+    "bluray_url": "https://www.blu-ray.com/movies/Kikis-Delivery-Service-4K-Blu-ray/407597/",
+    "bluray_release_date": "2026-11-25",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Japanese"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdkikis-delivery-service-1989-2160p-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-ioroid-78-7-gb/",
+      "quote": "Kiki's Delivery Service (1989) | BDInfo 00001.MPLS | 2160p HEVC HDR10 77438 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 18174 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00001.MPLS"
+    },
+    "collected_at": "2026-12-28T13:01:48.027545+00:00"
+  },
+  {
     "movie_title": "UHF",
     "fel_confirmed": true,
     "release_date": "1989-07-21",
@@ -54837,6 +54914,42 @@
       "location": "00010.MPLS"
     },
     "collected_at": "2026-12-27T08:33:03.313491+00:00"
+  },
+  {
+    "movie_title": "La Grande Vadrouille",
+    "fel_confirmed": true,
+    "release_date": "1966-12-08",
+    "film_studio": "Valoria Films",
+    "studio": "Studio Canal",
+    "production_company": "Les Films Corona",
+    "audio_formats": [
+      "DTS-HD MA 2.0 Mono"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdla-grande-vadrouille-1966-restored-vff-2160p-complete-uhd-bluray-dv-hdr10-dts-hd-ma-2-0-hevc-dvday-56-6-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "8290",
+    "media_type": "movie",
+    "imdb_id": "tt0060474",
+    "poster_path": "data/posters/8290.jpg",
+    "release_url": "https://www.themoviedb.org/movie/8290",
+    "bluray_url": "https://www.blu-ray.com/movies/La-Grande-Vadrouille-4K-Blu-ray/419633/",
+    "bluray_release_date": "2026-11-25",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdla-grande-vadrouille-1966-restored-vff-2160p-complete-uhd-bluray-dv-hdr10-dts-hd-ma-2-0-hevc-dvday-56-6-gb/",
+      "quote": "La Grande Vadrouille (1966) | BDInfo 00010.MPLS | 2160p HEVC HDR10 52198 kbps / 24 fps | 1080p HEVC Dolby Vision EL 2459 kbps / 24 fps",
+      "evidence_type": "hdencode-post",
+      "location": "00010.MPLS"
+    },
+    "collected_at": "2026-12-28T13:01:48.027545+00:00"
   },
   {
     "movie_title": "2+5: Missione Hydra",

@@ -796,6 +796,12 @@
     "report": "Disc Title:     Disclosure Day\nDisc Size:      92,498,903,800 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00040.MPLS\nLength:                 2:25:33.266 (h:m:s.ms)\nSize:                   84,423,585,792 bytes\nTotal Bitrate:          77.34 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       63662 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     4251 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         3527 kbps       7.1 / 48 kHz /  3079 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   448 kbps / DN -27dB)\nDolby Digital Plus Audio        French          448 kbps        5.1 / 48 kHz /   448 kbps / DN -27dB\nDolby Digital Plus Audio        Spanish         448 kbps        5.1 / 48 kHz /   448 kbps / DN -27dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         45.590 kbps                     \nPresentation Graphics           French          35.303 kbps                     \nPresentation Graphics           French          0.302 kbps                      \nPresentation Graphics           Spanish         35.540 kbps                     \nPresentation Graphics           Spanish         0.268 kbps",
     "url": "https://hdencode.org/bddisclosure-day-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-tmt-86-1-gb/"
   },
+  "movie/1280738": {
+    "kbps": 17027,
+    "reddit": "Huo zhe yan AKA The Furious [2025]",
+    "report": "Disc Size:      89,177,551,320 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00800.MPLS\nLength:                 1:53:12.202 (h:m:s.ms)\nSize:                   77,382,555,648 bytes\nTotal Bitrate:          91.14 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description\n-----                   -------             -----------\nMPEG-H HEVC Video       62997 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     17027 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nDolby TrueHD/Atmos Audio        English         5354 kbps       7.1 / 48 kHz /  4714 kbps / 24-bit (AC3 Embedded: 5.1 / 48 kHz /   640 kbps / DN -31dB)\nDolby Digital Audio             Spanish         448 kbps        5.1 / 48 kHz /   448 kbps / DN -31dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nPresentation Graphics           English         19.689 kbps\nPresentation Graphics           Spanish         13.146 kbps",
+    "url": "https://hdencode.org/bdthe-furious-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-bloz-83-1-gb/"
+  },
   "movie/1288059": {
     "kbps": 7520,
     "reddit": "I Want Your Sex [2026]",
@@ -1320,6 +1326,16 @@
   },
   "movie/168": {
     "reddit": "Star Trek IV: The Voyage Home [1986]"
+  },
+  "movie/16859": {
+    "base_mbps": "77.44",
+    "date": "2026-11-25",
+    "disc": "https://www.blu-ray.com/movies/Kikis-Delivery-Service-4K-Blu-ray/407597/",
+    "edition": "Japan · Studio Ghibli DigiPack",
+    "kbps": 18174,
+    "reddit": "Thread reply · Kiki's Delivery Service [1989]",
+    "report": "Disc Size:      84,532,532,584 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00001.MPLS\nLength:                 1:43:02.676 (h:m:s.ms)\nSize:                   83,332,190,592 bytes\nTotal Bitrate:          107.83 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description\n-----                   -------             -----------\nMPEG-H HEVC Video       77438 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     18174 kbps          1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nDolby TrueHD Audio              Japanese        3253 kbps       5.0 / 48 kHz /  2613 kbps / 16-bit (AC3 Embedded: 5.0 / 48 kHz /   640 kbps / DN -31dB)\nDolby TrueHD Audio              Japanese        2171 kbps       2.0 / 48 kHz /  1531 kbps / 24-bit (AC3 Embedded: 2.0 / 48 kHz /   640 kbps / DN -31dB / Dolby Surround)\nDolby Digital Audio             Japanese        192 kbps        2.0 / 48 kHz /   192 kbps / DN -31dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nPresentation Graphics           Japanese        25.905 kbps\nPresentation Graphics           Japanese        28.802 kbps",
+    "url": "https://hdencode.org/bdkikis-delivery-service-1989-2160p-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-ioroid-78-7-gb/"
   },
   "movie/16871": {
     "reddit": "Drag Me to Hell [2009]"
@@ -3591,6 +3607,16 @@
   },
   "movie/829": {
     "reddit": "Chinatown [1974]"
+  },
+  "movie/8290": {
+    "base_mbps": "52.20",
+    "date": "2026-11-25",
+    "disc": "https://www.blu-ray.com/movies/La-Grande-Vadrouille-4K-Blu-ray/419633/",
+    "edition": "France · Studio Canal",
+    "kbps": 2459,
+    "reddit": "Thread reply · La Grande Vadrouille [1966]",
+    "report": "Disc Size:      60,782,332,121 bytes\nProtection:     AACS2\nExtras:         Ultra HD, 50Hz Content\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00010.MPLS\nLength:                 2:04:07.583 (h:m:s.ms)\nSize:                   55,181,605,632 bytes\nTotal Bitrate:          59.27 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description\n-----                   -------             -----------\nMPEG-H HEVC Video       52198 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     2459 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nDTS-HD Master Audio             French          1796 kbps       2.0 / 48 kHz /  1796 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nPresentation Graphics           French          2.151 kbps\nPresentation Graphics           French          24.177 kbps",
+    "url": "https://hdencode.org/bdla-grande-vadrouille-1966-restored-vff-2160p-complete-uhd-bluray-dv-hdr10-dts-hd-ma-2-0-hevc-dvday-56-6-gb/"
   },
   "movie/829410": {
     "reddit": "Sick [2022]"
