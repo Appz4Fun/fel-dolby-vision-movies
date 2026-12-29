@@ -188,8 +188,6 @@ img.poster {
   display: block;
 }
 .links { display: flex; gap: 12px; }
-.pressing-warning { display: block; color: var(--amber); font-size: 12px; overflow-wrap: normal; }
-.links:has(.pressing-warning) { flex-wrap: wrap; }
 .body { padding: 14px; display: grid; gap: 10px; }
 h2 { margin: 0; font-size: 18px; letter-spacing: 0; }
 .meta { color: var(--muted); font-size: 14px; }
@@ -316,7 +314,6 @@ a { color: var(--accent); }
   #list table, #list tbody { display: block; }
   #list thead { display: none; }
   #list tbody tr { display: grid; grid-template-columns: 64px minmax(0,1fr) auto; padding: 12px; gap: 6px; border-top: 1px solid var(--line); }
-  #list tbody tr:has(.pressing-warning) { grid-template-columns: minmax(64px, min-content) minmax(0, 1fr) auto; }
   #list td { border: none; padding: 0; grid-column: 2 / -1; }
   #list td:first-child { grid-column: 1; grid-row: 1 / 7; }
   #list td:nth-child(2) { font-size: 16px; grid-column: 2; min-width: 0; }

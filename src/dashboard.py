@@ -11,7 +11,6 @@ from models import UNKNOWN, FelRelease
 from ratings import eligible, read_cache, scores
 
 
-PRESSING_WARNING = ' <small class="pressing-warning">Pressing unconfirmed</small>'
 RELEASE_GROUP_KEYS = frozenset({"group", "release_group", "release group"})
 
 
@@ -126,8 +125,6 @@ def _render_card(release: FelRelease, index: int) -> str:
             f'<a href="{escape(release.bluray_url, quote=True)}" '
             f'rel="noreferrer">BR</a>'
         )
-        if release.additional_characteristics.get("pressing_confirmed") is False:
-            bluray_link += PRESSING_WARNING
     src_control = '<span class="signals"></span>'
     return f"""<article data-card data-idx="{index}" \
 data-search="{escape(search_text, quote=True)}">
@@ -166,12 +163,31 @@ def _render_disc_leads(policy: dict) -> str:
             title += f" · {disc['cut']}"
         pressing = f"{disc['country']} · {disc['label']}"
         edition = f"{pressing} · {disc['date']}"
+        details = film.get("additional_characteristics", {})
+        # A verified remux has no retail playlist or barcode of its own.
+        if film["fel_evidence"]["evidence_type"] == "remux-bitstream":
+            proof = details["remux_verification"]
+            identifier = disc["catalog_number"]
+            report_url = film["source_url"]
+            report_label = "Full remux analysis"
+            report = (
+                f"{proof['fel_rpus']:,} of {proof['frames']:,} RPUs are Profile 7 FEL"
+                f" · 1080p DV layer at {proof['el_kbps']:,} kbps"
+            )
+        else:
+            identifier = f"EAN {disc['ean']}"
+            report_url = disc["report_url"]
+            report_label = "Reported playlist"
+            report = (
+                f"{disc['playlist']} · {disc['runtime']}"
+                f" · 1080p DV layer at {disc['el_kbps']:,} kbps"
+            )
         query = urlencode(
             {
                 "title": f"UHD evidence for {title} · {disc['country']}",
                 "body": f"""Possible pressing (unverified) — {edition}
-Candidate EAN {disc["ean"]} · {disc["url"]}
-Unverified report [{disc["playlist"]} · {disc["runtime"]} · {disc["el_kbps"]:,} kbps enhancement layer]({disc["report_url"]})
+Candidate {identifier} · {disc["url"]}
+[{report_label}]({report_url}) · {report}
 
 {disc["note"]}
 
@@ -186,15 +202,15 @@ Unverified report [{disc["playlist"]} · {disc["runtime"]} · {disc["el_kbps"]:,
 Please attach the full BDInfo text from the untouched main feature. Remove private paths and personal details. Please do not upload movie files.""",
             }
         )
-        search = escape(f"{title} {edition} {disc['ean']}".lower())
+        original = details.get("tmdb_original_title", "")
+        search = escape(f"{title} {edition} {identifier} {original}".lower())
         rows.append(f"""<div class="disc-lead" data-search="{search}">
           <strong>Unverified</strong>
           <h2>{escape(title)}</h2>
           <div>{escape(pressing)} · <time>{escape(disc["date"])}</time></div>
-          <div><a href="{escape(disc["url"])}" rel="noreferrer">Blu-ray.com</a> · EAN {escape(disc["ean"])}</div>
-          <div class="lead-report"><a href="{escape(disc["report_url"])}" rel="noreferrer">Reported playlist</a>
-            <code>{escape(disc["playlist"])}</code> · {escape(disc["runtime"])}<br>
-            1080p DV layer · {disc["el_kbps"]:,} kbps</div>
+          <div><a href="{escape(disc["url"])}" rel="noreferrer">Blu-ray.com</a> · {escape(identifier)}</div>
+          <div class="lead-report"><a href="{escape(report_url)}" rel="noreferrer">{report_label}</a><br>
+            {escape(report)}</div>
           <p>{escape(disc["note"])}</p>
           <a class="submit-disc" href="https://github.com/Appz4Fun/fel-dolby-vision-movies/issues/new?{escape(query)}"
             aria-label="Submit evidence on GitHub for {escape(title)}" rel="noreferrer">Submit evidence on GitHub</a>
@@ -454,9 +470,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       ["Audio", r => escapeHtml((r.audio_formats || []).join(", ")), "priority-3"],
       ["Language", r => escapeHtml((r.audio_languages || []).join(", ")), "priority-5"],
       ["HDR", r => escapeHtml((r.hdr_formats || []).join(", ")), "priority-4"],
-      ["BR Link", r => link(r.bluray_url, "BR") +
-        (r.bluray_url && r.additional_characteristics?.pressing_confirmed === false
-          ? {json.dumps(PRESSING_WARNING)} : ""), "priority-1"],
+      ["BR Link", r => link(r.bluray_url, "BR"), "priority-1"],
       ["Validity of sources", r => srcControl(r), "priority-1", r => signals(r).kinds.size],
       ["Score", r => scoreControl(r), "priority-1", r => String(signals(r).score).padStart(2,"0")],
       ["TMDB", r => link(r.release_url, "TMDB"), "priority-2"],

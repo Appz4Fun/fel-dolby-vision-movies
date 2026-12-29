@@ -369,6 +369,15 @@ def _prune_posters(args: argparse.Namespace) -> int:
         release_from_dict(item)
         for item in json.loads(args.releases.read_text(encoding="utf-8"))
     ]
+    # Keep artwork for curated disc leads without adding them to any export.
+    policy = args.releases.with_name("withheld.json")
+    if policy.is_file():
+        held = json.loads(policy.read_text(encoding="utf-8"))["quarantined"]
+        releases.extend(
+            release_from_dict(entry["release"])
+            for entry in held.values()
+            if "disc_lead" in entry
+        )
     candidate_names = _refresh_poster_candidate_names(
         args.poster_dir,
         base_ref=args.base_ref,

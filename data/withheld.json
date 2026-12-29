@@ -1319,6 +1319,81 @@
         },
         "collected_at": "2026-05-23T00:01:49+00:00"
       }
+    },
+    "movie/128": {
+      "disc_lead": {
+        "country": "Japan",
+        "label": "Studio Ghibli",
+        "catalog_number": "WDUG-1196",
+        "date": "2026-06-24",
+        "url": "https://www.blu-ray.com/movies/Princess-Mononoke-4K-Blu-ray/410504/",
+        "note": "Exact pressing unconfirmed. The full remux is FEL, but its source disc is unknown. Can you share the original Japanese UHD playlist and full BDInfo?"
+      },
+      "reason": "The complete remux is Profile 7 FEL. No source NFO or original retail disc scan ties it to the Japanese WDUG-1196 pressing.",
+      "release": {
+        "movie_title": "Princess Mononoke",
+        "fel_confirmed": false,
+        "release_date": "1997-07-12",
+        "film_studio": "Toho",
+        "studio": "Studio Ghibli",
+        "production_company": "Studio Ghibli",
+        "audio_formats": [
+          "LPCM 2.0",
+          "Dolby TrueHD 5.1"
+        ],
+        "english_audio": "No",
+        "additional_characteristics": {
+          "tmdb_title": "Princess Mononoke",
+          "tmdb_original_title": "もののけ姫",
+          "pressing_confirmed": false,
+          "candidate_pressing": {
+            "country": "Japan",
+            "catalog_number": "WDUG-1196",
+            "edition": "DigiPack"
+          },
+          "remux_verification": {
+            "classification": "P7 FEL",
+            "tool": "dovi_tool 2.3.5",
+            "frames": 191878,
+            "el_frames": 191878,
+            "fel_rpus": 191878,
+            "residuals_enabled": 191878,
+            "duration_seconds": 8002.912,
+            "frame_rate": "24000/1001",
+            "bl_kbps": 72444,
+            "el_kbps": 11938,
+            "rpu_sha256": "5350956391c728b469c293ea312d95ea9b5720004c723a60a835de35b869206b"
+          },
+          "source_urls": [
+            "https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/",
+            "https://www.waltdisneystudios.jp/studio/ghibli/0238/products",
+            "https://www.ghibli.jp/works/mononoke/"
+          ]
+        },
+        "source_url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/128.md",
+        "source_label": "bitstream",
+        "tmdb_id": "128",
+        "media_type": "movie",
+        "imdb_id": "tt0119698",
+        "poster_path": "data/posters/128.jpg",
+        "release_url": "https://www.themoviedb.org/movie/128",
+        "bluray_url": "https://www.blu-ray.com/movies/Princess-Mononoke-4K-Blu-ray/410504/",
+        "bluray_release_date": "2026-06-24",
+        "hdr_formats": [
+          "Dolby Vision",
+          "HDR10"
+        ],
+        "audio_languages": [
+          "Japanese"
+        ],
+        "fel_evidence": {
+          "source_url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/128.md",
+          "quote": "Princess Mononoke (1997) · Complete remux. 191,878 base frames and 191,878 enhancement frames. dovi_tool 2.3.5 classified all 191,878 RPUs as Dolby Vision Profile 7 FEL with residuals enabled. 2160p base layer 72,444 kbps · 1080p enhancement layer 11,938 kbps. Japanese UHD WDUG-1196 is a candidate only. Exact pressing unconfirmed.",
+          "evidence_type": "remux-bitstream",
+          "location": "Complete remux · video track 1"
+        },
+        "collected_at": "2026-12-29T21:44:07.731615+00:00"
+      }
     }
   },
   "rejected_discs": {
