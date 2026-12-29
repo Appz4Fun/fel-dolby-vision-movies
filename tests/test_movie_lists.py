@@ -76,3 +76,7 @@ def test_render_joins_only_matching_scores_and_exports_distinct_movies(tmp_path)
         assert f'data-rating="{key}"' in html
     for name in ("letterboxd.csv", "tmdb.json", "imdb.txt"):
         assert f'href="{name}" download' in html
+    assert (
+        'href="https://www.themoviedb.org/list/8744334-dolby-vision-profile-7-fel-blu-rays"'
+        in html
+    )

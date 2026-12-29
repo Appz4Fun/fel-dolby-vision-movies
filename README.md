@@ -107,9 +107,16 @@ Review the `fel-ratings` artifact and commit its `ratings.json` under
 after reset. A missing movie or an unavailable rating can leave a title
 without scores. Ratings never determine FEL eligibility.
 
-**Movie lists** downloads the full set of confirmed movies, newest first.
-Each file includes one entry per valid ID and excludes TV, regardless of
-the current filters. The site regenerates the files on every build.
+Open **Movie lists** to browse the
+[public TMDB snapshot](https://www.themoviedb.org/list/8744334-dolby-vision-profile-7-fel-blu-rays)
+or download the full set of confirmed movies, newest first. The site
+regenerates the files on every build. Each file includes one entry per
+valid ID and excludes TV, regardless of the current filters.
+
+The TMDB list is maintained manually. To check it after an import,
+compare the movie IDs against `tmdb.json` and check for TV entries.
+TMDB's importer can match an IMDb ID to a show even when a movie ID is
+present. Correct mismatches from the linked movie pages before sharing.
 
 | File | How to use it |
 | --- | --- |
