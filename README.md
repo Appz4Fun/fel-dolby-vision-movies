@@ -83,6 +83,38 @@ larger complete list, raise the repository variable `FEL_REDDIT_MINIMUM`
 to that count. Review upstream removals before adjusting it. The built-in
 floor of 1,220 always applies.
 
+## Ratings and movie lists
+
+Choose **IMDb** (out of 10), **Rotten Tomatoes** (percent), or **Metacritic**
+(out of 100) to sort by that rating. Enter one or more minimum ratings to
+filter the list and cards together. A dash means no score is available.
+Missing scores sort last in either direction and fail an active minimum,
+including zero. **Score** still measures the evidence for the disc.
+
+The dashboard joins [OMDb](https://www.omdbapi.com/) ratings by IMDb ID and
+media type. TV seasons share a series rating. Scores are extracted and
+normalized under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+The daily job checks new IDs first and refreshes entries at least 30 days
+old when proposing catalog additions. It uses the Actions secret
+`OMDB_API_KEY`. Neither the browser nor the deployment needs a key.
+
+To refresh independently, dispatch **Scrape and Propose Data Refresh** with
+only `ratings_only` selected. This skips scraping, AI, and publication.
+Review the `fel-ratings` artifact and commit its `ratings.json` under
+`data/` through a PR. If the quota runs out, resume from the saved snapshot
+after reset. A missing movie or an unavailable rating can leave a title
+without scores. Ratings never determine FEL eligibility.
+
+**Movie lists** downloads the full set of confirmed movies, newest first.
+Each file includes one entry per valid ID and excludes TV, regardless of
+the current filters. The site regenerates the files on every build.
+
+| File | How to use it |
+| --- | --- |
+| [Letterboxd CSV](https://fel-dolby-vision-movies.xbmc4lyfe.com/letterboxd.csv) | [Import into a new or existing list](https://letterboxd.com/about/importing-data/) using exact TMDB IDs. Review matches before saving. |
+| [IMDb IDs](https://fel-dolby-vision-movies.xbmc4lyfe.com/imdb.txt) | Copy individual IDs into the [IMDb list editor](https://help.imdb.com/article/imdb/track-movies-tv/lists-faq/GNQMN47VZSE7KW38). |
+| [TMDB JSON](https://fel-dolby-vision-movies.xbmc4lyfe.com/tmdb.json) | Use as the [v4 Add Items](https://developer.themoviedb.org/v4/reference/list-add-items) request body for a [user-authorized list](https://developer.themoviedb.org/v4/reference/list-create). |
+
 ## Trakt lists
 
 The scheduled sync also runs when the catalog or quarantine changes on main.
