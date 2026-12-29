@@ -85,6 +85,13 @@ larger complete list, raise the repository variable `FEL_REDDIT_MINIMUM`
 to that count. Review upstream removals before adjusting it. The built-in
 floor of 1,220 always applies.
 
+## Browsing releases
+
+On desktop, **List** keeps the table inside the window. Scroll within the table
+to browse rows or reach more columns. With the table focused, use **Home** and
+**End** to jump to the first and last rows. On phones and in **Cards** view,
+scroll the page as usual.
+
 ## Ratings and movie lists
 
 Choose **IMDb** (out of 10), **Rotten Tomatoes** (percent), or **Metacritic**

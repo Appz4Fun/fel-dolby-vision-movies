@@ -38,7 +38,7 @@ button, select, input { color: inherit; font: inherit; }
 .source { font-size: 14px; font-weight: 600; }
 .mast svg, .views svg { flex: none; width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; }
 [data-theme="dark"] .moon, [data-theme="light"] .sun { display: none; }
-.layout { display: grid; grid-template-columns: 218px minmax(0,1fr); min-height: calc(100vh - 68px); }
+.layout { display: grid; grid-template-columns: 218px minmax(0,1fr); }
 aside { padding: 30px 16px; border-right: 1px solid var(--line); font-size: 14px; }
 aside h2, .filters > label:first-child { display: block; margin: 0 8px 10px; }
 nav button, .resources a {
@@ -72,7 +72,7 @@ h1 { font-size: clamp(28px, 2.2vw, 36px); margin: 0; }
 .guide summary { color: var(--ink); font-weight: 550; }
 .guide p { margin: 4px 0; max-width: 94ch; }
 #unverified { margin-bottom: 18px; }
-#list { overflow: auto; max-height: 78vh; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+#list { overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 #list th { position: sticky; top: 0; z-index: 1; vertical-align: middle; font-size: 11px; letter-spacing: .04em; overflow-wrap: normal; }
 #list td { vertical-align: middle; line-height: 1.45; }
 #list th, #list td { padding: 10px 8px; }
@@ -287,8 +287,28 @@ a { color: var(--accent); }
 .lead-report { color:var(--muted); font-size:14px; margin-top:6px; }
 .submit-disc { font-weight:600; margin-top:auto; }
 
+/* Only the desktop list owns a scrollport. Cards and phone rows use the page. */
+@media (min-width: 801px) {
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
+  body:has(#view-list.active) { height: 100vh; height: 100dvh; grid-template-rows: auto minmax(0, 1fr); }
+  aside { overflow: auto; }
+  main:has(#view-list.active) {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 16px;
+  }
+  /* Leave room for rows even when the guide or disc leads are expanded. */
+  main:has(#view-list.active) .catalog-tools {
+    flex: none;
+    max-height: calc(100% - min(12rem, 50%));
+    overflow: auto;
+  }
+  main:has(#view-list.active) .downloads div { top: auto; bottom: calc(100% + 4px); }
+  #list { min-height: 0; }
+}
 @media (max-width: 1160px) {
-  .layout { display: block; }
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   aside { display: flex; justify-content: space-between; gap: 12px; padding: 14px 2vw; border: 0; border-bottom: 1px solid var(--line); }
   aside h2, .filters > label:first-child, .resources { display: none; }
   nav, .filters { display: flex; gap: 8px; margin: 0; padding: 0; border: 0; white-space: nowrap; }
@@ -310,7 +330,6 @@ a { color: var(--accent); }
   .views svg { display: none; }
   .count { max-width: 23ch; }
   .guide { font-size: 13px; }
-  #list { max-height: none; }
   #list table, #list tbody { display: block; }
   #list thead { display: none; }
   #list tbody tr { display: grid; grid-template-columns: 64px minmax(0,1fr) auto; padding: 12px; gap: 6px; border-top: 1px solid var(--line); }
