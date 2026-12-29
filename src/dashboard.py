@@ -281,6 +281,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     </div>
   </aside>
   <main>
+    <div class="catalog-tools">
     <div class="headline">
       <div><h1>Releases</h1>
       <div class="count" aria-live="polite">{total} confirmed Profile 7 FEL releases</div></div>
@@ -324,6 +325,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       </details>
     </div>
     {leads}
+    </div>
     <dialog id="report" aria-labelledby="report-title">
       <form method="dialog"><button>Close</button></form>
       <h2 id="report-title"></h2><a rel="noreferrer" target="_blank">BDInfo source</a><pre tabindex="0"></pre>
