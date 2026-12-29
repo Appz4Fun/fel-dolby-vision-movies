@@ -10,7 +10,7 @@ from pathlib import Path
 import httpx
 from crw import CrwError
 
-from bluray import BlurayDetails, DISC, _raise_if_blocked, verified_disc
+from bluray import disc_get, BlurayDetails, DISC, _raise_if_blocked, verified_disc
 from credits import Sources, known
 from enrich import download_poster, fetch_tmdb_details
 from fetcher import DomainRateLimiter
@@ -62,7 +62,7 @@ def verify(client, url, row, sources=None):
     if sources:
 
         def load():
-            result = verify(client, url, row)
+            result = _verify_disc(client, url, row, sources)
             return asdict(result) if result else None
 
         record = sources.cached(
@@ -77,7 +77,15 @@ def verify(client, url, row, sources=None):
             ["distributor", "bluray_release_date", "url"],
         )
         return BlurayDetails(**record) if record else None
-    page = client.get(url).raise_for_status()
+    return _verify_disc(client, url, row, sources)
+
+
+def _verify_disc(client, url, row, sources):
+    page = (
+        disc_get(client, url, sources=sources)
+        if os.getenv("FEL_DISC_CACHE")
+        else client.get(url)
+    ).raise_for_status()
     _raise_if_blocked(page.text)
     disc = verified_disc(page.content, url, row["movie_title"], row["release_date"][:4])
     return disc if disc and disc.matches_country(row["source_url"]) else None

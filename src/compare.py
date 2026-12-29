@@ -687,13 +687,40 @@ def _unique_verdicts(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return verdicts
 
 
+def audit_decision(stage, title, year, reason):
+    if path := os.getenv("FEL_REVIEW_AUDIT"):
+        with Path(path).open("a", encoding="utf-8") as f:
+            print(
+                json.dumps(dict(stage=stage, title=title, year=year, reason=reason)),
+                file=f,
+            )
+
+
 def review_ids(
-    client: AIClient, instructions: str, rows: dict[str, dict[str, str]]
+    client: AIClient, instructions: str, rows: dict[str, dict[str, str]], stage="Opus"
 ) -> dict[str, bool]:
     """Retain the original evidence locally. Models can only vote on exact input IDs."""
+    reasons = [
+        "approve",
+        "wrong-title",
+        "wrong-edition",
+        "mel",
+        "no-fel-proof",
+        "incomplete-report",
+        "conflicting-evidence",
+    ]
+    explain = bool(os.getenv("FEL_REVIEW_AUDIT"))
+    if explain:
+        instructions = (
+            instructions.replace(
+                "Return one boolean per ID. True requires", "Approval requires"
+            ).replace("Return a boolean by ID.", "")
+            + " Return one decision code per ID from the schema. Use approve only for verified FEL, otherwise give the primary rejection reason."
+        )
+    field = {"type": "string", "enum": reasons} if explain else {"type": "boolean"}
     schema = {
         "type": "object",
-        "properties": {key: {"type": "boolean"} for key in rows},
+        "properties": {key: field for key in rows},
         "required": list(rows),
         "additionalProperties": False,
     }
@@ -706,9 +733,16 @@ def review_ids(
     if (
         not isinstance(verdicts, dict)
         or verdicts.keys() != rows.keys()
-        or not all(isinstance(v, bool) for v in verdicts.values())
+        or not all(
+            (v in reasons if explain else isinstance(v, bool))
+            for v in verdicts.values()
+        )
     ):
         raise AIResponseFormatError()
+    if explain:
+        for k, v in verdicts.items():
+            audit_decision(stage, rows[k]["title"], rows[k]["year"], v)
+        return {k: v == "approve" for k, v in verdicts.items()}
     return verdicts
 
 
@@ -1019,6 +1053,9 @@ def validate_ai_candidates(
             if report
             and (c.title, c.year, c.evidence) == (report.title, report.year, record)
         ]
+        for c in candidates:
+            if c not in matches:
+                audit_decision("filter", c.title, c.year, "invalid-bdinfo")
         if diagnostics is not None:
             diagnostics.extend(["invalid-bdinfo"] * (len(candidates) - len(matches)))
         return matches
@@ -1032,6 +1069,7 @@ def validate_ai_candidates(
         evidence_casefold = evidence.casefold()
         title = _normalized_source(candidate.title)
         if title and is_device_title(title):
+            audit_decision("filter", candidate.title, candidate.year, "device-title")
             if diagnostics is not None:
                 diagnostics.append("device-title")
             continue
@@ -1049,6 +1087,7 @@ def validate_ai_candidates(
             source_records,
         )
         if reason:
+            audit_decision("filter", candidate.title, candidate.year, reason)
             if diagnostics is not None:
                 diagnostics.append(reason)
             continue
@@ -1058,15 +1097,20 @@ def validate_ai_candidates(
             _EL_RATE_RE.sub(" ", contextual_evidence), bound_year, title
         )
         if len(set(years)) > 1:
+            audit_decision("filter", candidate.title, candidate.year, "ambiguous-year")
             if diagnostics is not None:
                 diagnostics.append("ambiguous-year")
             continue
         if cross_release_evidence:
+            audit_decision(
+                "filter", candidate.title, candidate.year, "cross-release-evidence"
+            )
             if diagnostics is not None:
                 diagnostics.append("cross-release-evidence")
             continue
         year, year_reason = _resolve_candidate_year(candidate, bound_year, years)
         if year_reason:
+            audit_decision("filter", candidate.title, candidate.year, year_reason)
             if diagnostics is not None:
                 diagnostics.append(year_reason)
             continue

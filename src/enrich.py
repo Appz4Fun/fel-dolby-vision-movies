@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 import re
+import json
+import os
 import time
 from typing import TYPE_CHECKING
 
@@ -21,7 +23,7 @@ from merge import (
     canonical_title_key,
     has_edition_descriptor,
 )
-from models import UNKNOWN, FelRelease
+from models import UNKNOWN, FelRelease, release_from_dict
 from normalize import normalize_fel_title
 
 if TYPE_CHECKING:
@@ -332,6 +334,22 @@ def download_poster(client: httpx.Client, poster_path: str, dest: Path) -> bool:
     return True
 
 
+def disc_key(row):
+    return row.tmdb_identity, row.movie_title.casefold(), row.release_date[:4]
+
+
+def catalog_discs():
+    # Reconciliation retains existing metadata. Avoid rediscovering those discs.
+    if not (path := os.getenv("FEL_DISC_CATALOG")):
+        return set()
+    rows = map(release_from_dict, json.loads(Path(path).read_text()))
+    return {
+        disc_key(r)
+        for r in rows
+        if r.tmdb_identity and r.bluray_url and r.bluray_release_date
+    }
+
+
 def enrich_releases(
     releases: list[FelRelease],
     resolver: MovieResolver,
@@ -341,6 +359,7 @@ def enrich_releases(
     poster_dir: Path | str = DEFAULT_POSTER_DIR,
     bluray_resolver: BlurayMatcher | None = None,
 ) -> EnrichmentSummary:
+    complete = catalog_discs()
     poster_dir = Path(poster_dir)
     resolved = unresolved = downloaded = failed = bluray_matched = bluray_failed = 0
     for release in releases:
@@ -445,7 +464,7 @@ def enrich_releases(
                     f"enrich: TMDB detail/poster failed for "
                     f"{release.movie_title!r} (tmdb {movie.tmdb_id}): {exc}"
                 )
-        if bluray_resolver is not None:
+        if bluray_resolver is not None and disc_key(release) not in complete:
             try:
                 details = None
                 for candidate in _resolution_candidates(

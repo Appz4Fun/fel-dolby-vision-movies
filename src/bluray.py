@@ -2,6 +2,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+import os
+from contextlib import ExitStack
+from credits import Sources
+from crw import CrwError
 import html
 import json
 from pathlib import Path
@@ -213,6 +217,29 @@ class BlurayBlockedError(httpx.HTTPError):
     pass
 
 
+def disc_get(client, url, *, sources=None, **kwargs):
+    root = os.getenv("FEL_DISC_CACHE")
+    if not root:
+        return _get_with_retry(client, url, **kwargs)
+    if not (DISC.fullmatch(url) or url.startswith("https://www.blu-ray.com/search/?")):
+        raise BlurayBlockedError("Unexpected disc address")
+    try:
+        with ExitStack() as stack:
+            sources = (
+                sources
+                or getattr(client, "_fel_sources", None)
+                or stack.enter_context(Sources(Path(root)))
+            )
+            final, body = sources.public_page(
+                url, None if DISC.fullmatch(url) else DISC
+            )
+    except (CrwError, ValueError, KeyError, TypeError):
+        raise BlurayBlockedError("Local CRW unavailable") from None
+    if not body or "<html" not in body.lower() or "blu-ray.com" not in body.lower():
+        raise BlurayBlockedError("Incomplete Blu-ray.com response")
+    return httpx.Response(200, text=body, request=httpx.Request("GET", final))
+
+
 def _raise_if_blocked(html_text: str) -> None:
     """Raise BlurayBlockedError when the body is a bare block token."""
     # Under rate limiting, blu-ray.com returns HTTP 200 with a body like
@@ -250,7 +277,7 @@ def disc_distributor(soup: BeautifulSoup, url: str) -> str:
 
 
 def fetch_bluray_details(client: httpx.Client, url: str) -> BlurayDetails:
-    response = _get_with_retry(client, url)
+    response = disc_get(client, url)
     html_text = response.text
     _raise_if_blocked(html_text)
     soup = BeautifulSoup(response.content, "html.parser")
@@ -329,7 +356,13 @@ def search_bluray(client: httpx.Client, title: str, year: str) -> str | None:
 def _search_disc(client: httpx.Client, title: str, year: str) -> BlurayDetails | None:
     generic: dict[str, bytes | None] = {}
     for keyword, match_titles in _search_keywords(title):
-        url = _SEARCH_URL.format(keyword=urllib.parse.quote(keyword))
+        if os.getenv("FEL_DISC_CACHE"):
+            url = (
+                _SEARCH_URL.format(keyword=urllib.parse.quote_plus(keyword))
+                + "&country=all"
+            )
+        else:
+            url = _SEARCH_URL.format(keyword=urllib.parse.quote(keyword))
         match = _search_bluray_keyword(client, url, match_titles, year, generic)
         if match is not None:
             return BlurayDetails(url=match)
@@ -339,7 +372,7 @@ def _search_disc(client: httpx.Client, title: str, year: str) -> BlurayDetails |
     matches = []
     for href, content in generic.items():
         if content is None:
-            page = _get_with_retry(client, href)
+            page = disc_get(client, href)
             _raise_if_blocked(page.text)
             content = page.content
         if disc := verified_disc(content, href, title, year[:4]):
@@ -363,7 +396,7 @@ def _search_bluray_keyword(
     year: str,
     generic: dict[str, bytes | None],
 ) -> str | None:
-    response = _get_with_retry(client, url, follow_redirects=True)
+    response = disc_get(client, url, follow_redirects=True)
     direct_url = _direct_4k_url_if_confident(str(response.url), match_titles)
     if direct_url is not None:
         return direct_url
@@ -492,6 +525,10 @@ class BlurayResolver:
             headers={"User-Agent": BLURAY_USER_AGENT},
         )
         self._owns_client = client is None
+        self.sources = Sources(Path(os.getenv("FEL_DISC_CACHE") or ".cache"))
+        if self._owns_client:
+            self.client._fel_sources = self.sources
+        self.blocks = 0
         self.cache_path = cache_path
         self.delay_seconds = delay_seconds
         self.cache: dict[str, dict[str, object] | None] = self._read_cache()
@@ -500,9 +537,18 @@ class BlurayResolver:
         key = f"{title}\0{year}"
         if key in self.cache and not _cache_record_expired(self.cache[key]):
             return _details_from_record(self.cache[key])
-        details = _search_disc(self.client, title, year)
-        if details and not details.generic_link:
-            details = fetch_bluray_details(self.client, details.url)
+        if self.blocks >= 3:
+            raise BlurayBlockedError("Disc lookups paused after repeated blocks")
+        try:
+            details = _search_disc(self.client, title, year)
+            if details and not details.generic_link:
+                details = fetch_bluray_details(self.client, details.url)
+        except BlurayBlockedError:
+            self.blocks += 1
+            raise
+        self.blocks = 0
+        if not details and os.getenv("FEL_DISC_CACHE"):
+            return None
         self.cache[key] = _details_to_record(details)
         self._write_cache()
         time.sleep(self.delay_seconds)
@@ -532,6 +578,7 @@ class BlurayResolver:
         )
 
     def close(self) -> None:
+        self.sources.close()
         if self._owns_client:
             self.client.close()
 
