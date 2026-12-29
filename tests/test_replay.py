@@ -38,8 +38,15 @@ def test_decisions(monkeypatch, tmp_path):
 def test_disc_cache(monkeypatch, tmp_path):
     monkeypatch.setenv("FEL_DISC_CACHE", str(tmp_path))
     url = "https://www.blu-ray.com/search/?x"
-    get = Mock(side_effect=["<html>Blu-ray.com</html>", "error42", "", ValueError()])
-    monkeypatch.setattr(bluray.Sources, "public_html", get)
+    get = Mock(
+        side_effect=[
+            (url, "<html>Blu-ray.com</html>"),
+            (url, "error42"),
+            (url, ""),
+            ValueError(),
+        ]
+    )
+    monkeypatch.setattr(bluray.Sources, "public_page", get)
     with bluray.BlurayResolver(cache_path=tmp_path / "file") as resolver:
         with pytest.raises(bluray.BlurayBlockedError):
             bluray.disc_get(resolver.client, "https://invalid.example/")
@@ -47,7 +54,12 @@ def test_disc_cache(monkeypatch, tmp_path):
         monkeypatch.setattr(
             bluray, "_search_keywords", lambda title: [("one", ("one",))]
         )
-        get.side_effect = ["<html>Blu-ray.com</html>", "error42", "", ValueError()]
+        get.side_effect = [
+            (url, "<html>Blu-ray.com</html>"),
+            (url, "error42"),
+            (url, ""),
+            ValueError(),
+        ]
         assert resolver.resolve("one", "2002") is None
         for _ in range(4):
             with pytest.raises(bluray.BlurayBlockedError):
@@ -156,3 +168,17 @@ def test_comment_is_separate():
         [],
     )
     assert checks[0]["url"] == url + "#comment-270893"
+
+
+@pytest.mark.parametrize("status", [200, 403])
+def test_reject_external_or_failed_redirect(tmp_path, monkeypatch, status):
+    monkeypatch.setenv("FEL_DISC_CACHE", str(tmp_path))
+    monkeypatch.setenv("CRW_LOCAL", "1")
+    sources = bluray.Sources(tmp_path)
+    sources.crw = Mock()
+    sources.crw.scrape.return_value = {
+        "metadata": {"sourceURL": "https://other.example/", "statusCode": status},
+        "rawHtml": "<html>Blu-ray.com</html>",
+    }
+    with pytest.raises(bluray.BlurayBlockedError):
+        bluray.disc_get(Mock(_fel_sources=sources), "https://www.blu-ray.com/search/?x")

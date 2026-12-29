@@ -228,12 +228,14 @@ def disc_get(client, url, **kwargs):
             sources = getattr(client, "_fel_sources", None) or stack.enter_context(
                 Sources(Path(root))
             )
-            body = sources.public_html(url)
+            final, body = sources.public_page(
+                url, None if DISC.fullmatch(url) else DISC
+            )
     except (CrwError, ValueError, KeyError, TypeError):
         raise BlurayBlockedError("Local CRW unavailable") from None
     if not body or "<html" not in body.lower() or "blu-ray.com" not in body.lower():
         raise BlurayBlockedError("Incomplete Blu-ray.com response")
-    return httpx.Response(200, text=body, request=httpx.Request("GET", url))
+    return httpx.Response(200, text=body, request=httpx.Request("GET", final))
 
 
 def _raise_if_blocked(html_text: str) -> None:

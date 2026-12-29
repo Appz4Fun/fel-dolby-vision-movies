@@ -114,7 +114,32 @@ def test_search_bluray_returns_high_confidence_4k_match():
     assert wrong_year is None
 
 
-def test_search_bluray_accepts_direct_4k_redirect():
+@pytest.fixture(params=[False, True])
+def disc_transport(request, monkeypatch, tmp_path):
+    def enable(client):
+        if request.param:
+            from credits import Sources
+            from unittest.mock import Mock
+
+            monkeypatch.setenv("FEL_DISC_CACHE", str(tmp_path))
+            monkeypatch.setenv("CRW_LOCAL", "1")
+            sources = Sources(tmp_path)
+            sources.limiter.wait = Mock()
+
+            def scrape(url, **kwargs):
+                result = client.get(url, follow_redirects=True)
+                return {
+                    "metadata": {"sourceURL": str(result.url), "statusCode": 200},
+                    "rawHtml": "<html>Blu-ray.com" + result.text + "</html>",
+                }
+
+            sources.crw = Mock(scrape=scrape)
+            client._fel_sources = sources
+
+    return enable
+
+
+def test_search_bluray_accepts_direct_4k_redirect(disc_transport):
     direct_url = "https://www.blu-ray.com/movies/Send-Help-4K-Blu-ray/405659/"
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -124,6 +149,7 @@ def test_search_bluray_accepts_direct_4k_redirect():
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
     try:
+        disc_transport(client)
         assert search_bluray(client, "Send Help", "2025") == direct_url
     finally:
         client.close()
@@ -382,7 +408,7 @@ def test_bluray_resolver_refreshes_stale_spec_incomplete_hits(tmp_path: Path):
 
 
 @pytest.mark.parametrize("redirect", [False, True])
-def test_generic_edition_requires_matching_uhd_page(redirect):
+def test_generic_edition_requires_matching_uhd_page(redirect, disc_transport):
     url = "https://www.blu-ray.com/movies/Citizen-Vigilante-Blu-ray/416317/"
     page = """<div id="movie_info"><h3>Citizen Vigilante</h3>&nbsp;(2026)</div>
     <a alt="Release Date October 15, 2026"></a>
@@ -399,6 +425,7 @@ def test_generic_edition_requires_matching_uhd_page(redirect):
         )
 
     with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        disc_transport(client)
         assert search_bluray(client, "Citizen Vigilante", "2026") == url
         assert search_bluray(client, "Citizen Vigilante", "1999") is None
         page = page.replace("2160p", "1080p")

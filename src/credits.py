@@ -128,6 +128,9 @@ class Sources(ExitStack):
         return distributor(self.public_html(url), url)
 
     def public_html(self, url):
+        return self.public_page(url)[1]
+
+    def public_page(self, url, redirect=None):
         if os.getenv("CRW_LOCAL") != "1":
             raise ValueError("Local CRW required")
         if self.crw is None:
@@ -142,6 +145,11 @@ class Sources(ExitStack):
             maxLength=0,
         )
         meta = page["metadata"]
-        if meta["statusCode"] != 200 or unquote(meta["sourceURL"]) != unquote(url):
-            return ""
-        return page["rawHtml"]
+        if meta["statusCode"] != 200:
+            return url, ""
+        final = meta["sourceURL"]
+        if unquote(final) == unquote(url):
+            return url, page["rawHtml"]
+        if redirect and redirect.fullmatch(final):
+            return final, page["rawHtml"]
+        return url, ""
