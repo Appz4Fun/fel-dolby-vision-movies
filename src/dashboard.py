@@ -163,12 +163,31 @@ def _render_disc_leads(policy: dict) -> str:
             title += f" · {disc['cut']}"
         pressing = f"{disc['country']} · {disc['label']}"
         edition = f"{pressing} · {disc['date']}"
+        details = film.get("additional_characteristics", {})
+        # A verified remux has no retail playlist or barcode of its own.
+        if film["fel_evidence"]["evidence_type"] == "remux-bitstream":
+            proof = details["remux_verification"]
+            identifier = disc["catalog_number"]
+            report_url = film["source_url"]
+            report_label = "Full remux analysis"
+            report = (
+                f"{proof['fel_rpus']:,} of {proof['frames']:,} RPUs are Profile 7 FEL"
+                f" · 1080p DV layer at {proof['el_kbps']:,} kbps"
+            )
+        else:
+            identifier = f"EAN {disc['ean']}"
+            report_url = disc["report_url"]
+            report_label = "Reported playlist"
+            report = (
+                f"{disc['playlist']} · {disc['runtime']}"
+                f" · 1080p DV layer at {disc['el_kbps']:,} kbps"
+            )
         query = urlencode(
             {
                 "title": f"UHD evidence for {title} · {disc['country']}",
                 "body": f"""Possible pressing (unverified) — {edition}
-Candidate EAN {disc["ean"]} · {disc["url"]}
-Unverified report [{disc["playlist"]} · {disc["runtime"]} · {disc["el_kbps"]:,} kbps enhancement layer]({disc["report_url"]})
+Candidate {identifier} · {disc["url"]}
+[{report_label}]({report_url}) · {report}
 
 {disc["note"]}
 
@@ -183,15 +202,15 @@ Unverified report [{disc["playlist"]} · {disc["runtime"]} · {disc["el_kbps"]:,
 Please attach the full BDInfo text from the untouched main feature. Remove private paths and personal details. Please do not upload movie files.""",
             }
         )
-        search = escape(f"{title} {edition} {disc['ean']}".lower())
+        original = details.get("tmdb_original_title", "")
+        search = escape(f"{title} {edition} {identifier} {original}".lower())
         rows.append(f"""<div class="disc-lead" data-search="{search}">
           <strong>Unverified</strong>
           <h2>{escape(title)}</h2>
           <div>{escape(pressing)} · <time>{escape(disc["date"])}</time></div>
-          <div><a href="{escape(disc["url"])}" rel="noreferrer">Blu-ray.com</a> · EAN {escape(disc["ean"])}</div>
-          <div class="lead-report"><a href="{escape(disc["report_url"])}" rel="noreferrer">Reported playlist</a>
-            <code>{escape(disc["playlist"])}</code> · {escape(disc["runtime"])}<br>
-            1080p DV layer · {disc["el_kbps"]:,} kbps</div>
+          <div><a href="{escape(disc["url"])}" rel="noreferrer">Blu-ray.com</a> · {escape(identifier)}</div>
+          <div class="lead-report"><a href="{escape(report_url)}" rel="noreferrer">{report_label}</a><br>
+            {escape(report)}</div>
           <p>{escape(disc["note"])}</p>
           <a class="submit-disc" href="https://github.com/Appz4Fun/fel-dolby-vision-movies/issues/new?{escape(query)}"
             aria-label="Submit evidence on GitHub for {escape(title)}" rel="noreferrer">Submit evidence on GitHub</a>

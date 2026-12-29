@@ -48,7 +48,8 @@ PRESSING_REVIEW = {
     "movie/292674": ("Detective Story", "letterboxd-list"),
     "movie/9453": ("Caligula", "fel-list"),
 }
-QUARANTINED = ATTESTED_QUARANTINE | LIST_ONLY | PRESSING_REVIEW.keys()
+REMUX_ONLY = {"movie/128"}
+QUARANTINED = ATTESTED_QUARANTINE | LIST_ONLY | PRESSING_REVIEW.keys() | REMUX_ONLY
 HYBRID_MARKER = re.compile(
     r"(?<![a-z0-9])hybrid(?![a-z0-9])|hdr10[\W_]*only|injected (?:dolby vision|dv|rpu)",
     re.I,
@@ -76,7 +77,7 @@ def test_catalog_evidence():
     )
     withdrawn = HYBRIDS | QUARANTINED
     assert HYBRIDS | ATTESTED_QUARANTINE <= approved.keys()
-    assert (LIST_ONLY | PRESSING_REVIEW.keys()).isdisjoint(approved)
+    assert (LIST_ONLY | PRESSING_REVIEW.keys() | REMUX_ONLY).isdisjoint(approved)
     seen = set()
     for row in rows:
         title = row["movie_title"]
@@ -126,6 +127,11 @@ def test_withheld_releases_keep_original_evidence_out_of_catalog():
         release = release_from_dict(item["release"])
         assert release.tmdb_identity == identity
         assert release.fel_confirmed is False
+        if identity in REMUX_ONLY:
+            _check_evidence_fields(item["release"])
+            assert release.fel_evidence.evidence_type == "remux-bitstream"
+            assert not item.get("shared_source")
+            continue
         if identity in LIST_ONLY or identity in PRESSING_REVIEW:
             assert item["shared_source"] is True
             _check_evidence_fields(item["release"])
@@ -171,7 +177,7 @@ def test_refresh_cannot_restore_withheld_movies(tmp_path):
         replace(
             release_from_dict(policy["quarantined"][key]["release"]), fel_confirmed=True
         )
-        for key in LIST_ONLY | PRESSING_REVIEW.keys()
+        for key in LIST_ONLY | PRESSING_REVIEW.keys() | REMUX_ONLY
     )
     directory = tmp_path / "data"
     directory.mkdir()
@@ -374,3 +380,52 @@ def test_disc_sample_publication_requires_exact_edition_and_full_report():
         assert entry["disc"] in note and entry["report"] in note
         assert proof["rpu_sha256"] in note and proof["summary"] in note
         assert row["fel_evidence"]["location"] in entry["report"]
+
+
+def test_mononoke_full_remux_does_not_certify_a_retail_pressing():
+    from mdblist_sync import catalog_movies
+    from trakt_sync import extract_imdb_ids
+
+    rows = json.loads(Path("data/releases.json").read_text())
+    assert all(release_from_dict(r).tmdb_identity != "movie/128" for r in rows)
+    assert 128 not in catalog_movies(Path("data/releases.json"))
+    assert "tt0119698" not in extract_imdb_ids(rows)[0]
+    held = json.loads(Path("data/withheld.json").read_text())["quarantined"][
+        "movie/128"
+    ]
+    row = held["release"]
+    lead = held["disc_lead"]
+    assert lead["catalog_number"] == "WDUG-1196" and lead["country"] == "Japan"
+    assert lead["date"] == row["bluray_release_date"]
+    assert lead["url"] == row["bluray_url"]
+    assert "playlist" not in lead
+    assert row["fel_confirmed"] is False and row["imdb_id"] == "tt0119698"
+    assert row["release_date"] == "1997-07-12"
+    assert row["film_studio"] == "Toho"
+    assert row["studio"] == row["production_company"] == "Studio Ghibli"
+    assert row["audio_languages"] == ["Japanese"] and row["english_audio"] == "No"
+    assert row["bluray_url"].endswith("/410504/")
+    assert row["bluray_release_date"] == "2026-06-24"
+    assert Path(row["poster_path"]).is_file()
+    evidence = row["fel_evidence"]
+    assert evidence["evidence_type"] == "remux-bitstream"
+    assert "exact pressing unconfirmed" in evidence["quote"].lower()
+    details = row["additional_characteristics"]
+    assert details["pressing_confirmed"] is False
+    assert details["candidate_pressing"]["catalog_number"] == "WDUG-1196"
+    assert "bitstream_verification" not in details
+    proof = details["remux_verification"]
+    assert proof["classification"] == "P7 FEL"
+    assert proof["frames"] == proof["el_frames"] == proof["fel_rpus"] == 191878
+    assert proof["residuals_enabled"] == proof["frames"]
+    note = Path("docs/bitstreams/128.md").read_text()
+    assert row["bluray_url"] in note and evidence["quote"] in note
+    assert proof["bl_kbps"] > proof["el_kbps"] > 2100
+    for layer in ("bl_kbps", "el_kbps"):
+        assert f"{proof[layer]:,} kbps" in evidence["quote"]
+    assert proof["rpu_sha256"] == (
+        "5350956391c728b469c293ea312d95ea9b5720004c723a60a835de35b869206b"
+    )
+    assert proof["rpu_sha256"] in note
+    records = json.loads(Path("data/disc_evidence.json").read_text())
+    assert "bitstream" not in records.get("movie/128", {})

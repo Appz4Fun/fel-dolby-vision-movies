@@ -85,8 +85,9 @@ def test_search_for_sources_merges_only_accepted_urls(
     assert "secret-token" not in output
 
 
+@pytest.mark.parametrize("with_lead", [True, False])
 def test_prune_posters_removes_added_and_untracked_unref_candidates(
-    tmp_path: Path, monkeypatch, capsys
+    tmp_path: Path, monkeypatch, capsys, with_lead
 ):
     releases_path = tmp_path / "data/releases.json"
     poster_dir = tmp_path / "data/posters"
@@ -98,7 +99,22 @@ def test_prune_posters_removes_added_and_untracked_unref_candidates(
         json.dumps([referenced.to_dict()]) + "\n",
         encoding="utf-8",
     )
-    for name in ("111.jpg", "222.jpg", "333.jpg", "444.jpg"):
+    if with_lead:
+        lead = release("Lead awaiting a disc match")
+        lead.poster_path = "data/posters/555.jpg"
+        releases_path.with_name("withheld.json").write_text(
+            json.dumps(
+                {
+                    "quarantined": {
+                        "movie/555": {
+                            "release": lead.to_dict(),
+                            "disc_lead": {"country": "Japan"},
+                        }
+                    }
+                }
+            )
+        )
+    for name in ("111.jpg", "222.jpg", "333.jpg", "444.jpg", "555.jpg"):
         (poster_dir / name).write_bytes(name.encode("utf-8"))
     calls: list[list[str]] = []
 
@@ -108,7 +124,7 @@ def test_prune_posters_removes_added_and_untracked_unref_candidates(
         if command[1] == "diff":
             return f"{poster_dir / '111.jpg'}\n{poster_dir / '222.jpg'}\n"
         if command[1] == "ls-files":
-            return f"{poster_dir / '333.jpg'}\n"
+            return f"{poster_dir / '333.jpg'}\n{poster_dir / '555.jpg'}\n"
         raise AssertionError(command)
 
     monkeypatch.setattr(main.subprocess, "check_output", fake_check_output)
@@ -151,9 +167,10 @@ def test_prune_posters_removes_added_and_untracked_unref_candidates(
     assert not (poster_dir / "222.jpg").exists()
     assert not (poster_dir / "333.jpg").exists()
     assert (poster_dir / "444.jpg").exists()
+    assert (poster_dir / "555.jpg").exists() == with_lead
     output = capsys.readouterr().out
-    assert "candidates=3" in output
-    assert "removed=2" in output
+    assert "candidates=4" in output
+    assert f"removed={2 if with_lead else 3}" in output
 
 
 def test_scrape_for_titles_fetches_sources_and_writes_artifacts(

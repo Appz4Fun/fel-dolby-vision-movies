@@ -277,15 +277,16 @@ def test_disc_leads_are_searchable_but_separate_from_confirmed_releases(tmp_path
         "Divergent (2014)": ("291777", "8031179986552"),
         "Lone Survivor (2013)": ("318169", "3475001063403"),
         "Now You See Me (2013)": ("318177", "3475001063410"),
+        "Princess Mononoke (1997)": ("410504", "WDUG-1196"),
     }
     leads = page.select("#unverified .disc-lead")
     assert [lead.h2.text for lead in leads] == list(expected)
     for lead in leads:
         title = lead.h2.text
-        disc_id, barcode = expected[title]
+        disc_id, identifier = expected[title]
         assert lead.strong.text == "Unverified"
         assert title.lower() in lead["data-search"]
-        assert barcode in lead["data-search"]
+        assert identifier.lower() in lead["data-search"]
         listing = lead.a["href"]
         assert listing.startswith("https://www.blu-ray.com/movies/")
         assert listing.endswith(f"/{disc_id}/")
@@ -298,8 +299,19 @@ def test_disc_leads_are_searchable_but_separate_from_confirmed_releases(tmp_path
         )
         form = parse_qs(link.query)
         assert title in form["title"][0]
+        if identifier == "WDUG-1196":
+            report = lead.select_one(".lead-report")
+            assert report.a["href"].endswith("/docs/bitstreams/128.md")
+            assert "Full remux" in report.text
+            assert "191,878" in report.text and "11,938 kbps" in report.text
+            assert "FEL" in report.text and "Reported playlist" not in report.text
+            assert "Exact pressing unconfirmed" in lead.p.text
+            assert "もののけ姫" in lead["data-search"]
+            assert "EAN" not in lead.text and "EAN" not in form["body"][0]
+            assert report.a["href"] in form["body"][0]
+            assert "remux" in form["body"][0]
         for field in [
-            barcode,
+            identifier,
             listing,
             lead.p.text,
             "untouched",
