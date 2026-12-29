@@ -3,6 +3,10 @@ name: Scrape and Propose Data Refresh
 on:
   workflow_dispatch:
     inputs:
+      ratings_only:
+        description: Refresh the OMDb snapshot as a review artifact without scraping or publishing
+        type: boolean
+        default: false
       verify_reddit:
         description: Only validate the live rendered master list without AI or publication
         type: boolean
@@ -32,8 +36,34 @@ env:
   PR_BRANCH: daily-fel-refresh
 
 jobs:
+  ratings:
+    if: inputs.ratings_only
+    runs-on: [self-hosted, home-linux-small]
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v8.1.0
+      - name: Refresh ratings
+        env:
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: uv run --with-requirements requirements.txt python -m ratings
+      - name: Keep completed lookups for review and resumption
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fel-ratings
+          path: data/ratings.json
+          retention-days: 14
+
   scrape:
-    if: github.ref == 'refs/heads/main' && !inputs.verify_reddit && !inputs.verify_credits
+    if: github.ref == 'refs/heads/main' && !inputs.verify_reddit && !inputs.verify_credits && !inputs.ratings_only
     # Keep Reddit source collection on its designated runner.
     runs-on: [self-hosted, reddit-scraper]
     steps:
@@ -214,6 +244,16 @@ jobs:
           --head-releases data/releases.json
           --body-output "$RUNNER_TEMP/pr-body.md"
           --github-output "$GITHUB_OUTPUT"
+
+      - name: Refresh ratings for the proposed catalog
+        if: steps.release_delta.outputs.pending_release_count != '0'
+        env:
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: |
+          if [ -n "$OMDB_API_KEY" ]; then
+            uv run --with-requirements requirements.txt python -m ratings
+            git add data/ratings.json
+          fi
 
       - name: Check refresh branch changes
         id: refresh_changes
