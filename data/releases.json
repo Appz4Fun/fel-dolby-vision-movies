@@ -22693,6 +22693,43 @@
     "collected_at": "2026-05-22T12:36:04+00:00"
   },
   {
+    "movie_title": "Repo! The Genetic Opera",
+    "fel_confirmed": true,
+    "release_date": "2008-11-07",
+    "film_studio": "Lionsgate",
+    "studio": "Lionsgate Films",
+    "production_company": "Twisted Pictures",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {},
+    "source_url": "https://hdencode.org/bdrepo-the-genetic-opera-2008-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-bloz-92-8-gb/#comment-270893",
+    "source_label": "hdencode",
+    "tmdb_id": "14353",
+    "media_type": "movie",
+    "imdb_id": "tt0963194",
+    "poster_path": "data/posters/14353.jpg",
+    "release_url": "https://www.themoviedb.org/movie/14353",
+    "bluray_url": "https://www.blu-ray.com/movies/Repo-The-Genetic-Opera-4K-Blu-ray/418260/",
+    "bluray_release_date": "2026-10-13",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdrepo-the-genetic-opera-2008-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-bloz-92-8-gb/#comment-270893",
+      "quote": "Repo! The Genetic Opera (2008) | BDInfo 00800.MPLS | 2160p HEVC HDR10 64998 kbps / 23.976 fps | 1080p HEVC Dolby Vision EL 17409 kbps / 23.976 fps",
+      "evidence_type": "hdencode-post",
+      "location": "Reader comment 270893 · 00800.MPLS"
+    },
+    "collected_at": "2026-12-29T18:33:14.614267+00:00"
+  },
+  {
     "movie_title": "Madagascar Escape 2 Africa",
     "fel_confirmed": true,
     "release_date": "2008-10-30",
@@ -54877,6 +54914,42 @@
       "location": "Unknown"
     },
     "collected_at": "2026-07-21T01:25:15.764184+00:00"
+  },
+  {
+    "movie_title": "A Man and a Woman",
+    "fel_confirmed": true,
+    "release_date": "1966-05-27",
+    "film_studio": "Les Artistes Associés",
+    "studio": "Metropolitan",
+    "production_company": "Les Films 13",
+    "audio_formats": [
+      "DTS-HD Master Audio 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {},
+    "source_url": "https://testsbluray.com/2026/11/08/test-blu-ray-uhd-un-homme-et-une-femme/",
+    "source_label": "testsbluray",
+    "tmdb_id": "42726",
+    "media_type": "movie",
+    "imdb_id": "tt0061138",
+    "poster_path": "data/posters/42726.jpg",
+    "release_url": "https://www.themoviedb.org/movie/42726",
+    "bluray_url": "https://www.blu-ray.com/movies/Un-homme-et-une-femme-4K-Blu-ray/418463/",
+    "bluray_release_date": "2026-10-23",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://testsbluray.com/2026/11/08/test-blu-ray-uhd-un-homme-et-une-femme/",
+      "quote": "HDR ? Dolby Vision FEL\nEncodage Vidéo MPEG-H HEVC Video / 69698 kbps / 2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\nSurcouche Dolby Vision MPEG-H HEVC Video / 11333 kbps / 1080p / 24 fps / 16:9 / Main 10 @ Level 0 @ Main / 10 bits / Dolby Vision / BT.2020",
+      "evidence_type": "technical-review",
+      "location": "UHD technical table"
+    },
+    "collected_at": "2026-12-29T18:33:14.614267+00:00"
   },
   {
     "movie_title": "Alphaville",
