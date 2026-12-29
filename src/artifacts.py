@@ -185,6 +185,7 @@ def publish_outputs(
         sorted_releases,
         output_dir=root / "dist",
         poster_src=root / "data" / "posters",
+        ratings_path=root / "data" / "ratings.json",
     )
     return sorted_releases
 

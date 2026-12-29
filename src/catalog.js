@@ -30,10 +30,46 @@ let kind = "all";
 for (const label of [...new Set(data.map(row => row.studio).filter(Boolean))].sort()) {
   distributor.add(new Option(label, label));
 }
+const minimums = [...document.querySelectorAll("[data-rating]")];
+const clearRatings = document.getElementById("clear-ratings");
+function hasMinimum() {
+  return minimums.some(input => input.value !== "");
+}
+function filterRatings() {
+  clearRatings.disabled = !hasMinimum();
+  applyFilters();
+}
+for (const input of minimums) input.addEventListener("input", filterRatings);
+clearRatings.addEventListener("click", () => {
+  for (const input of minimums) input.value = "";
+  filterRatings();
+});
+
+function compareRows(a, b) {
+  const column = columns[sortCol];
+  const value = column[3] || column[1];
+  return compareValues(value(a), value(b), sortAsc);
+}
+
+const cardsByRow = new Map(data.map((row, index) => [row, cards[index]]));
+for (const [row, card] of cardsByRow) {
+  const ratings = document.createElement("div");
+  ratings.className = "card-ratings";
+  ratings.innerHTML = ratingFields.map(([label, key, unit]) =>
+    '<span>' + label + ' <b>' + formatRating(row, key, unit) + '</b></span>').join("");
+  card.querySelector(".meta").after(ratings);
+}
+function sortCards() {
+  data.slice().sort(compareRows).forEach((row, index) => {
+    cardsByRow.get(row).style.order = index;
+  });
+}
+
 function matches(row) {
   return (kind === "all" || row.media_type === kind)
     && (!distributor.value || row.studio === distributor.value)
     && (!withReport.checked || reports.has(row))
+    && meetsMinimums(row.ratings, minimums)
     && searchIndex.get(row).includes(filter.value.trim().toLowerCase());
 }
 function filteredRows() {
@@ -67,7 +103,12 @@ columns.forEach(([name], index) => {
 });
 function sortTable() {
   sortCol = Number(order.value);
-  renderTable();
+  if (listView.style.display === "none") {
+    updateSortControls();
+    sortCards();
+  } else {
+    renderTable();
+  }
 }
 order.addEventListener("change", sortTable);
 direction.addEventListener("click", () => {

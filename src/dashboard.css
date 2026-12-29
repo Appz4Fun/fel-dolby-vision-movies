@@ -78,16 +78,54 @@ h1 { font-size: clamp(28px, 2.2vw, 36px); margin: 0; }
 #list th, #list td { padding: 10px 8px; }
 #list td:nth-child(2) { min-width: 130px; font-weight: 650; }
 #list td:nth-child(3), #list td:nth-child(4) { white-space: nowrap; font: 12px var(--font-mono); }
-#list td:nth-child(n+5):nth-child(-n+7) { min-width: 112px; }
-#compact-sort { display: none; }
+#list td:nth-child(n+8):nth-child(-n+10) { min-width: 112px; }
+#compact-sort { display: flex; align-items: center; gap: 8px; margin: 14px 0; font-size: 14px; }
+#order { min-width: 0; flex: 1; }
+#order, #direction {
+  height: 36px; border: 1px solid var(--line-strong); background: var(--surface);
+  padding: 0 8px; border-radius: 6px;
+}
+@media (min-width: 801px) { #compact-sort:not(.for-cards) { display: none; } #order { max-width: 220px; } }
+.ratings-bar, .minimums, .minimums label, .card-ratings {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.ratings-bar { justify-content: space-between; font-size: 13px; margin: 16px 0; }
+.minimums { margin: 0; border: 0; padding: 0; min-width: 0; gap: 8px 16px; }
+.minimums legend { color: var(--muted); padding: 0; margin-bottom: 6px; font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+.minimums label { gap: 5px; font-weight: 550; }
+.minimums input, .minimums button, .downloads summary {
+  border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface);
+  height: 34px; padding: 6px 8px;
+}
+.minimums input { width: 70px; font: 14px var(--font-mono); }
+.minimums input::placeholder, .absent, .unit, .minimums button:disabled { color: var(--muted); }
+.minimums button:disabled { cursor: default; border-color: var(--line); background: transparent; }
+.downloads { position: relative; align-self: end; }
+.downloads div {
+  position: absolute; right: 0; z-index: 2; top: calc(100% + 4px); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 6px; min-width: 168px;
+}
+.downloads a { display: block; padding: 7px; }
+.card-ratings { font-size: 12px; line-height: 1.6; gap: 0 10px; margin: 8px 0; }
+#list td.rating { font: 600 13px var(--font-mono); white-space: nowrap; }
+.unit { font-size: 11px; font-weight: 400; }
+@media (min-width: 801px) {
+  #list .rating { text-align: center; min-width: 72px; }
+  #list .metacritic { min-width: 102px; }
+}
+@media (max-width: 1160px) {
+  .downloads div { right: auto; left: 0; }
+  .ratings-bar { align-items: flex-start; flex-direction: column; }
+  .downloads { align-self: start; }
+}
 #list th button {
   display: block; text-align: inherit; text-transform: inherit; letter-spacing: inherit;
   background: transparent; border: none; padding: 0; width: 100%;
 }
-#list td:nth-child(12) { min-width: 92px; }
-#list td:nth-child(n+8):nth-child(-n+10) { color: var(--muted); font-size: 13px; }
-#list td:nth-child(8) { min-width: 150px; }
-#list td:nth-child(9), #list td:nth-child(10) { min-width: 86px; }
+#list td:nth-child(15) { min-width: 92px; }
+#list td:nth-child(n+11):nth-child(-n+13) { color: var(--muted); font-size: 13px; }
+#list td:nth-child(11) { min-width: 150px; }
+#list td:nth-child(12), #list td:nth-child(13) { min-width: 86px; }
 #list tr:hover { background: var(--paper); }
 .poster-thumb, .poster-thumb-placeholder { border-radius: 4px; }
 .credit { font-size: 14px; }
@@ -275,24 +313,28 @@ a { color: var(--accent); }
   #list { max-height: none; }
   #list table, #list tbody { display: block; }
   #list thead { display: none; }
-  #compact-sort { display: flex; align-items: center; gap: 8px; margin: 14px 0; font-size: 14px; }
-  #order { min-width: 0; flex: 1; }
-  #order, #direction {
-    height: 36px; border: 1px solid var(--line-strong); background: var(--surface);
-    padding: 0 8px; border-radius: 6px;
-  }
   #list tbody tr { display: grid; grid-template-columns: 64px minmax(0,1fr) auto; padding: 12px; gap: 6px; border-top: 1px solid var(--line); }
   #list td { border: none; padding: 0; grid-column: 2 / -1; }
   #list td:first-child { grid-column: 1; grid-row: 1 / 7; }
   #list td:nth-child(2) { font-size: 16px; grid-column: 2; min-width: 0; }
-  #list td:nth-child(13) { grid-row: 1; grid-column: 3; }
+  #list td:nth-child(16) { grid-row: 1; grid-column: 3; }
+  .minimums { display: grid; grid-template-columns: minmax(0, 1fr) 106px; width: 100%; gap: 6px; }
+  .minimums label { display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 70px 40px; }
+  .ratings-bar { display: grid; grid-template-columns: 1fr; }
+  .minimums, .downloads { grid-area: 1 / 1; }
+  .downloads { justify-self: end; align-self: end; }
+  .downloads div { left: auto; right: 0; }
+  #list td.rating::before { font: 13px var(--font-sans, system-ui); color: var(--muted); }
+  #list td.imdb::before { content: "IMDb  "; }
+  #list td.tomatoes::before { content: "Rotten Tomatoes  "; }
+  #list td.metacritic::before { content: "Metacritic  "; }
   #list td:nth-child(3)::before { content: "Released  "; }
   #list td:nth-child(4)::before { content: "Blu-ray   "; }
-  #list td:nth-child(5)::before { content: "Studio · "; color: var(--muted); }
-  #list td:nth-child(6)::before { content: "Disc distributor · "; color: var(--muted); }
-  #list td:nth-child(7)::before { content: "Production company · "; color: var(--muted); }
-  #list td:nth-child(11) { grid-column: 1; grid-row: 7; }
-  #list td:nth-child(14) { grid-column: 1; grid-row: 8; }
+  #list td:nth-child(8)::before { content: "Studio · "; color: var(--muted); }
+  #list td:nth-child(9)::before { content: "Disc distributor · "; color: var(--muted); }
+  #list td:nth-child(10)::before { content: "Production company · "; color: var(--muted); }
+  #list td:nth-child(14) { grid-column: 1; grid-row: 7; }
+  #list td:nth-child(17) { grid-column: 1; grid-row: 8; }
   #list td.evidence-cell { grid-column: 1 / -1; grid-row: auto; }
   #list td.evidence-cell a { white-space: normal; }
   .links { flex-wrap: wrap; }

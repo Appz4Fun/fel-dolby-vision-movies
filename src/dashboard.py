@@ -2,11 +2,13 @@ from __future__ import annotations
 
 from html import escape
 import json
+import re
 from pathlib import Path
 import shutil
 from urllib.parse import urlencode
 
 from models import UNKNOWN, FelRelease
+from ratings import eligible, read_cache, scores
 
 
 RELEASE_GROUP_KEYS = frozenset({"group", "release_group", "release group"})
@@ -16,12 +18,15 @@ def build_dashboard(
     releases: list[FelRelease],
     output_dir: Path | str = "dist",
     poster_src: Path | str = "data/posters",
+    ratings_path: Path | str = "data/ratings.json",
 ) -> None:
     dist = Path(output_dir)
     dist.mkdir(parents=True, exist_ok=True)
     sorted_releases = sorted(releases, key=_sort_key)
+    _write_movie_lists(sorted_releases, dist)
+    cache = read_cache(Path(ratings_path))
     payload = json.dumps(
-        [_to_public_dict(release) for release in sorted_releases],
+        [_to_public_dict(release, cache) for release in sorted_releases],
         indent=2,
         ensure_ascii=False,
     )
@@ -39,6 +44,25 @@ def build_dashboard(
         shutil.copytree(poster_source, dist / "posters", dirs_exist_ok=True)
 
 
+def _write_movie_lists(releases: list[FelRelease], dist: Path) -> None:
+    """Preserve the first (newest) occurrence. Only export validated identifiers."""
+    movies = [r for r in releases if r.media_type == "movie" and r.fel_confirmed]
+    imdb = dict.fromkeys(r.imdb_id for r in movies if eligible(r))
+    tmdb = dict.fromkeys(
+        int(r.tmdb_id) for r in movies if re.fullmatch(r"[1-9][0-9]*", str(r.tmdb_id))
+    )
+    (dist / "imdb.txt").write_text(
+        "".join(f"{key}\n" for key in imdb), encoding="utf-8"
+    )
+    (dist / "letterboxd.csv").write_text(
+        "tmdbID\n" + "".join(f"{key}\n" for key in tmdb), encoding="utf-8"
+    )
+    items = [{"media_type": "movie", "media_id": key} for key in tmdb]
+    (dist / "tmdb.json").write_text(
+        json.dumps({"items": items}) + "\n", encoding="utf-8"
+    )
+
+
 def _sort_key(release: FelRelease) -> tuple[int, str]:
     if release.release_date == UNKNOWN:
         return (1, "")
@@ -49,8 +73,9 @@ def _invert_date_text(value: str) -> str:
     return "".join(chr(255 - ord(character)) for character in value)
 
 
-def _to_public_dict(release: FelRelease) -> dict[str, object]:
+def _to_public_dict(release: FelRelease, cache: dict) -> dict[str, object]:
     data = release.to_dict()
+    data["ratings"] = scores(release, cache)
     additional = data.get("additional_characteristics", {})
     if isinstance(additional, dict):
         data["additional_characteristics"] = {
@@ -252,8 +277,29 @@ def _render_html(cards: str, payload: str, total: int) -> str:
         Disc distributor identifies the UHD label. Production company is the first listed film or TV credit.
         Release Date refers to the film or show. Blu-ray Date refers to the linked pressing.</p>
         <p>Select a source icon for evidence or BDInfo for the highlighted layer. Reddit identifies films, not specific editions.
-        Scores measure corroboration. A listing scores 1–3, a qualifying report 4–5, a matching disc 6,
+        The Score column measures FEL corroboration. A listing scores 1–3, a qualifying report 4–5, a matching disc 6,
         a disc with Reddit 9 and an additional independent source 10.</p>
+        <p>Film and series ratings come from <a href="https://www.omdbapi.com/">OMDb</a>
+        (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>).
+        A dash means unavailable. Set a minimum to require a rating. Movie lists include
+        all confirmed movies with matching IDs, regardless of filters.</p>
+      </details>
+    </div>
+    <div class="ratings-bar">
+      <fieldset class="minimums">
+        <legend>Minimum ratings</legend>
+        <label>IMDb <input data-rating="imdb" type="number" min="0" max="10" step="0.1" placeholder="Any"> / 10</label>
+        <label>Rotten Tomatoes <input data-rating="tomatoes" type="number" min="0" max="100" placeholder="Any"> %</label>
+        <label>Metacritic <input data-rating="metacritic" type="number" min="0" max="100" placeholder="Any"> / 100</label>
+        <button id="clear-ratings" type="button" disabled>Clear ratings</button>
+      </fieldset>
+      <details class="downloads">
+        <summary>Movie lists</summary>
+        <div>
+          <a href="letterboxd.csv" download>Letterboxd CSV ↓</a>
+          <a href="imdb.txt" download>IMDb IDs ↓</a>
+          <a href="tmdb.json" download>TMDB API JSON ↓</a>
+        </div>
       </details>
     </div>
     {leads}
@@ -381,11 +427,22 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     function dateSort(value) {{
       return value && value !== "Unknown" ? value : "";
     }}
+    const ratingFields = [
+      ["IMDb", "imdb", "/10"], ["Rotten Tomatoes", "tomatoes", "%"], ["Metacritic", "metacritic", "/100"]
+    ];
+    function formatRating(row, key, unit) {{
+      const value = row.ratings[key];
+      if (value == null) return '<span class="absent" aria-label="Unavailable">—</span>';
+      return (key === "imdb" ? value.toFixed(1) : value) + '<span class="unit">' + unit + '</span>';
+    }}
     const columns = [
       ["Poster", r => posterThumb(r), "priority-1", r => r.movie_title || ""],
       ["Movie", r => escapeHtml(r.movie_title || ""), "priority-1"],
       ["Release Date", r => escapeHtml(r.release_date || ""), "priority-1", r => dateSort(r.release_date)],
       ["Blu-ray Date", r => escapeHtml(r.bluray_release_date || ""), "priority-2", r => dateSort(r.bluray_release_date)],
+      ...ratingFields.map(([label, key, unit]) => [
+        label, row => formatRating(row, key, unit), "rating " + key, row => row.ratings[key]
+      ]),
       ["Studio", r => escapeHtml(r.film_studio || ""), "priority-4"],
       ["Disc distributor", r => escapeHtml(r.studio || ""), "priority-4"],
       ["Production company", r => escapeHtml(r.production_company || ""), "priority-4"],
@@ -401,24 +458,17 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     let sortAsc = false;
     let currentRows = [];
 
+    {(root / "ratings.js").read_text()}
     {(root / "catalog.js").read_text()}
 
-    function renderTable() {{
+    function updateSortControls() {{
       order.value = String(sortCol);
       direction.textContent = sortAsc ? "↑ Asc" : "↓ Desc";
       direction.setAttribute("aria-label", sortAsc ? "Sort descending" : "Sort ascending");
-      const rows = filteredRows().slice().sort((a, b) => {{
-        const sortValue = columns[sortCol][3] || columns[sortCol][1];
-        const va = sortValue(a)
-          .toString()
-          .replace(/<[^>]*>/g, "")
-          .toLowerCase();
-        const vb = sortValue(b)
-          .toString()
-          .replace(/<[^>]*>/g, "")
-          .toLowerCase();
-        return (va < vb ? -1 : va > vb ? 1 : 0) * (sortAsc ? 1 : -1);
-      }});
+    }}
+    function renderTable() {{
+      updateSortControls();
+      const rows = filteredRows().sort(compareRows);
       const head = "<tr>" + columns.map((column, i) =>
         `<th class="${{column[2]}}" data-col="${{i}}" aria-sort="${{i !== sortCol ? "none" :
           sortAsc ? "ascending" : "descending"}}"><button type="button">${{column[0]}}${{i === sortCol
@@ -435,7 +485,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
           sortAsc = !sortAsc;
         }} else {{
           sortCol = col;
-          sortAsc = true;
+          sortAsc = !columns[col][2].startsWith("rating ");
         }}
         renderTable();
         listView.querySelector('th[data-col="' + col + '"] button').focus({{preventScroll:true}});
@@ -467,7 +517,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
           if (!lead.hidden) count++;
         }});
         leads.querySelector("summary span").textContent = count;
-        leads.hidden = count === 0 || kind === "tv" || Boolean(distributor.value) || withReport.checked;
+        leads.hidden = count === 0 || kind === "tv" || Boolean(distributor.value) || withReport.checked || hasMinimum();
         leads.open = Boolean(query && count);
       }}
       document.querySelectorAll("[data-card]").forEach(card => {{
@@ -479,7 +529,8 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       }}
     }}
     btnCards.addEventListener("click", () => {{
-      compactSort.hidden = true;
+      compactSort.classList.add("for-cards");
+      sortCards();
       cardsView.style.display = "grid";
       listView.style.display = "none";
       btnCards.classList.add("active");
@@ -488,7 +539,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       btnList.setAttribute("aria-pressed","false");
     }});
     btnList.addEventListener("click", () => {{
-      compactSort.hidden = false;
+      compactSort.classList.remove("for-cards");
       cardsView.style.display = "none";
       listView.style.display = "block";
       btnList.classList.add("active");
