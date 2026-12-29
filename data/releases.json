@@ -1084,6 +1084,49 @@
     "collected_at": "2026-07-16T04:16:38+00:00"
   },
   {
+    "movie_title": "Ghost In The Cell",
+    "fel_confirmed": true,
+    "release_date": "2026-04-16",
+    "film_studio": "Well Go USA (US)",
+    "studio": "Well Go USA",
+    "production_company": "Come and See Pictures",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD Master Audio 5.1"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {
+      "bitstream_verification": {
+        "disc": "https://www.blu-ray.com/movies/Ghost-in-the-Cell-4K-Blu-ray/421496/",
+        "summary": "Ghost In The Cell (2026) | BDInfo 00001.MPLS | 2160p HEVC HDR10 55881 kbps / 24 fps | 1080p HEVC Dolby Vision EL 630 kbps / 24 fps | 00003.m2ts · PID 0x1015. dovi_tool 2.3.5 classified all 257 sampled RPUs as Dolby Vision Profile 7 FEL with residuals enabled. Wellgo disc index. All 257 opening RPU records matched the remux. Indonesian Atmos and DTS-HD MA audio and English and French subtitles match the US edition.",
+        "url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/1393326.md"
+      }
+    },
+    "source_url": "https://hdencode.org/bdghost-in-the-cell-2026-2160p-complete-uhd-bluray-surcode-53-2-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "1393326",
+    "media_type": "movie",
+    "imdb_id": "tt9000310",
+    "poster_path": "data/posters/1393326.jpg",
+    "release_url": "https://www.themoviedb.org/movie/1393326",
+    "bluray_url": "https://www.blu-ray.com/movies/Ghost-in-the-Cell-4K-Blu-ray/421496/",
+    "bluray_release_date": "2026-11-17",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Indonesian"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdghost-in-the-cell-2026-2160p-complete-uhd-bluray-surcode-53-2-gb/",
+      "quote": "Ghost In The Cell (2026) | BDInfo 00001.MPLS | 2160p HEVC HDR10 55881 kbps / 24 fps | 1080p HEVC Dolby Vision EL 630 kbps / 24 fps | 00003.m2ts · PID 0x1015. dovi_tool 2.3.5 classified all 257 sampled RPUs as Dolby Vision Profile 7 FEL with residuals enabled.",
+      "evidence_type": "bitstream-verification",
+      "location": "00001.MPLS"
+    },
+    "collected_at": "2026-12-29T19:29:10.159545+00:00"
+  },
+  {
     "movie_title": "Beast",
     "fel_confirmed": true,
     "release_date": "2026-04-10",
@@ -11544,48 +11587,6 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
-  },
-  {
-    "movie_title": "Children of the Corn",
-    "fel_confirmed": true,
-    "release_date": "2020-10-23",
-    "film_studio": "RLJE Films (US, 2023)",
-    "studio": "Plaion Pictures",
-    "production_company": "ANVL Entertainment",
-    "audio_formats": [
-      "DTS-HD Master Audio 7.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "bitstream_verification": {
-        "disc": "https://www.blu-ray.com/movies/Children-of-the-Corn-4K-Blu-ray/351197/",
-        "summary": "German UHD · 00008.m2ts · PID 0x1015. dovi_tool 2.3.5 classified all 596 opening RPU records as Dolby Vision Profile 7 FEL with residuals enabled. Decoded 1920×1080 10-bit enhancement frames showed varying pixel values. The main feature has two DTS-HD MA 7.1 tracks. Blu-ray.com lists 5.1. The 13,632 kbps EL rate comes from a matching remux track label. Its first 595 RPU records match the disc sample."
-      }
-    },
-    "source_url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/701121.md",
-    "source_label": "bitstream",
-    "tmdb_id": "701121",
-    "media_type": "movie",
-    "imdb_id": "tt12311866",
-    "poster_path": "data/posters/701121.jpg",
-    "release_url": "https://www.themoviedb.org/movie/701121",
-    "bluray_url": "https://www.blu-ray.com/movies/Children-of-the-Corn-4K-Blu-ray/351197/",
-    "bluray_release_date": "2024-03-28",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "German",
-      "English"
-    ],
-    "fel_evidence": {
-      "source_url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/701121.md",
-      "quote": "German UHD · 00008.m2ts · PID 0x1015. dovi_tool 2.3.5 classified all 596 opening RPU records as Dolby Vision Profile 7 FEL with residuals enabled. Decoded 1920×1080 10-bit enhancement frames showed varying pixel values.",
-      "evidence_type": "bitstream-verification",
-      "location": "German UHD · 00008.m2ts · PID 0x1015"
-    },
-    "collected_at": "2026-12-29T19:16:47.855153+00:00"
   },
   {
     "movie_title": "Love and Monsters",
@@ -32267,48 +32268,6 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
-    "movie_title": "Princess Mononoke",
-    "fel_confirmed": true,
-    "release_date": "1997-07-12",
-    "film_studio": "Toho",
-    "studio": "Studio Ghibli",
-    "production_company": "Studio Ghibli",
-    "audio_formats": [
-      "LPCM 2.0",
-      "Dolby TrueHD 5.1"
-    ],
-    "english_audio": "No",
-    "additional_characteristics": {
-      "bitstream_verification": {
-        "disc": "https://www.blu-ray.com/movies/Princess-Mononoke-4K-Blu-ray/410504/",
-        "summary": "Japanese UHD · remux sample. dovi_tool 2.3.5 classified all 852 opening RPU records as Dolby Vision Profile 7 FEL with residuals enabled. Decoded 1920×1080 10-bit enhancement frames showed varying pixel values. Japanese pressing inferred from the 2:13:22.912 runtime, Japanese TrueHD 5.1 and June 25, 2026 remux date. No retail ISO inspected. The 11,937 kbps EL rate comes from a separate Japanese rebuild report, not a full-stream measurement."
-      }
-    },
-    "source_url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/128.md",
-    "source_label": "bitstream",
-    "tmdb_id": "128",
-    "media_type": "movie",
-    "imdb_id": "tt0119698",
-    "poster_path": "data/posters/128.jpg",
-    "release_url": "https://www.themoviedb.org/movie/128",
-    "bluray_url": "https://www.blu-ray.com/movies/Princess-Mononoke-4K-Blu-ray/410504/",
-    "bluray_release_date": "2026-06-24",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "Japanese"
-    ],
-    "fel_evidence": {
-      "source_url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/128.md",
-      "quote": "Japanese UHD · remux sample. dovi_tool 2.3.5 classified all 852 opening RPU records as Dolby Vision Profile 7 FEL with residuals enabled. Decoded 1920×1080 10-bit enhancement frames showed varying pixel values.",
-      "evidence_type": "bitstream-verification",
-      "location": "Japanese UHD · remux sample"
-    },
-    "collected_at": "2026-12-29T19:16:47.855153+00:00"
-  },
-  {
     "movie_title": "Face/Off",
     "fel_confirmed": true,
     "release_date": "1997-06-27",
@@ -37648,6 +37607,49 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
+  },
+  {
+    "movie_title": "Raise the Red Lantern",
+    "fel_confirmed": true,
+    "release_date": "1991-10-10",
+    "film_studio": "Orion Classics (US)",
+    "studio": "Disk Kino",
+    "production_company": "China Film Co-Production",
+    "audio_formats": [
+      "DTS-HD Master Audio 5.1",
+      "LPCM 2.0"
+    ],
+    "english_audio": "No",
+    "additional_characteristics": {
+      "bitstream_verification": {
+        "disc": "https://www.blu-ray.com/movies/Raise-the-Red-Lantern-4K-Blu-ray/378947/",
+        "summary": "Raise the Red Lantern (1991) | BDInfo 00001.MPLS | 2160p HEVC HDR10 69831 kbps / 24 fps | 1080p HEVC Dolby Vision EL 856 kbps / 24 fps | 00003.m2ts · PID 0x1015. dovi_tool 2.3.5 classified all 2,201 sampled RPUs as Dolby Vision Profile 7 FEL with residuals enabled. Diskino disc index. All 2,201 opening RPU records matched the remux. The 69.83 Mbps base layer also matches the retail listing.",
+        "url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/10404.md"
+      }
+    },
+    "source_url": "https://hdencode.org/bdraise-the-red-lantern-1991-2160p-chn-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-wh0ur-79-3-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "10404",
+    "media_type": "movie",
+    "imdb_id": "tt0101640",
+    "poster_path": "data/posters/10404.jpg",
+    "release_url": "https://www.themoviedb.org/movie/10404",
+    "bluray_url": "https://www.blu-ray.com/movies/Raise-the-Red-Lantern-4K-Blu-ray/378947/",
+    "bluray_release_date": "2026-10-27",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "Mandarin"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdraise-the-red-lantern-1991-2160p-chn-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-wh0ur-79-3-gb/",
+      "quote": "Raise the Red Lantern (1991) | BDInfo 00001.MPLS | 2160p HEVC HDR10 69831 kbps / 24 fps | 1080p HEVC Dolby Vision EL 856 kbps / 24 fps | 00003.m2ts · PID 0x1015. dovi_tool 2.3.5 classified all 2,201 sampled RPUs as Dolby Vision Profile 7 FEL with residuals enabled.",
+      "evidence_type": "bitstream-verification",
+      "location": "00001.MPLS"
+    },
+    "collected_at": "2026-12-29T19:29:10.159545+00:00"
   },
   {
     "movie_title": "The Fisher King",
@@ -49839,6 +49841,49 @@
       "location": "Unknown"
     },
     "collected_at": "2026-05-23T00:01:49+00:00"
+  },
+  {
+    "movie_title": "Cannibal Holocaust",
+    "fel_confirmed": true,
+    "release_date": "1980-02-07",
+    "film_studio": "United Artists Europa",
+    "studio": "Grindhouse Releasing",
+    "production_company": "F.D. Cinematografica",
+    "audio_formats": [
+      "DTS-HD Master Audio 2.0",
+      "Dolby Digital 2.0"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {
+      "bitstream_verification": {
+        "disc": "https://www.blu-ray.com/movies/Cannibal-Holocaust-4K-Blu-ray/354550/",
+        "summary": "Cannibal Holocaust (1980) | BDInfo 00002.MPLS | 2160p HEVC HDR10 52110 kbps / 24 fps | 1080p HEVC Dolby Vision EL 1283 kbps / 24 fps | 00022.m2ts · PID 0x1015. dovi_tool 2.3.5 classified all 322 sampled RPUs as Dolby Vision Profile 7 FEL with residuals enabled. US feature disc with multiple cuts. The sample verifies FEL on the disc. Its opening metadata differs from the remux, so no frame match to that remux or specific cut is claimed. The playlist rates below are from the disc report. The alternate 1:35:38.899 pressing at 64 kbps is excluded.",
+        "url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/8689.md"
+      }
+    },
+    "source_url": "https://hdencode.org/bdcannibal-holocaust-1980-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-2-0-bloz-88-5-gb/",
+    "source_label": "hdencode",
+    "tmdb_id": "8689",
+    "media_type": "movie",
+    "imdb_id": "tt0078935",
+    "poster_path": "data/posters/8689.jpg",
+    "release_url": "https://www.themoviedb.org/movie/8689",
+    "bluray_url": "https://www.blu-ray.com/movies/Cannibal-Holocaust-4K-Blu-ray/354550/",
+    "bluray_release_date": "2026-11-24",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://hdencode.org/bdcannibal-holocaust-1980-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-2-0-bloz-88-5-gb/",
+      "quote": "Cannibal Holocaust (1980) | BDInfo 00002.MPLS | 2160p HEVC HDR10 52110 kbps / 24 fps | 1080p HEVC Dolby Vision EL 1283 kbps / 24 fps | 00022.m2ts · PID 0x1015. dovi_tool 2.3.5 classified all 322 sampled RPUs as Dolby Vision Profile 7 FEL with residuals enabled.",
+      "evidence_type": "bitstream-verification",
+      "location": "00002.MPLS"
+    },
+    "collected_at": "2026-12-29T19:29:10.159545+00:00"
   },
   {
     "movie_title": "The Fog",

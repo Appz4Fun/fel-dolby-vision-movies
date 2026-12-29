@@ -1,6 +1,10 @@
 """Bind the complete technical report to one film, disc and playlist."""
 
 from dataclasses import dataclass
+from functools import cache
+from hashlib import sha256
+import json
+from pathlib import Path
 import re
 import unicodedata
 
@@ -556,6 +560,10 @@ def _bound(title: str, year: str, labels: list[str]) -> bool:
                 if not remaining or not token.startswith(remaining[0]):
                     return False
                 token = token[len(remaining.pop(0)) :]
+        if label == "feature" and len(labels) == 2:
+            # "Film Feature" needs an independent, complete disc label.
+            joined = True
+            label = ""
         if label and not re.fullmatch(rf"{qualifier}(?: {qualifier})*", label):
             return False
         # Compare only suffixes so numbers and cut names in a film title
@@ -726,3 +734,26 @@ def source_record(text: str) -> str | None:
             return None
         record += " | Source context: " + context
     return record
+
+
+def report_digest(record: str) -> str:
+    """Bind the title, disc label and entire normalized table, excluding page chrome."""
+    return sha256(record.partition(" | Source context: ")[0].encode()).hexdigest()
+
+
+@cache
+def verified_reports() -> dict[str, str]:
+    """Only repository-reviewed disc samples can override the bitrate heuristic."""
+    path = Path(__file__).resolve().parents[1] / "data/disc_evidence.json"
+    return {
+        item["bitstream"]["report_sha256"]: item["url"]
+        for item in json.loads(path.read_text()).values()
+        if item.get("report")
+        and item.get("disc")
+        and item.get("bitstream", {}).get("classification") == "P7 FEL"
+    }
+
+
+def verified_fel(record: str, url: str | None = None) -> bool:
+    source = verified_reports().get(report_digest(record))
+    return bool(source and (url is None or url == source))

@@ -17,7 +17,7 @@ function signals(row) {
   const kinds = new Map();
   const source = report && new URL(entry.url).hostname.replace(/^www\./,'');
   const provider = source === 'hdencode.org' ? 'HDEncode' : source;
-  if (report) kinds.set('check','Found on '+provider+' with a large 1080p Dolby Vision track · '+entry.kbps+' kbps');
+  if (report) kinds.set('check',entry.bitstream ? 'Profile 7 FEL verified from disc bitstream · '+entry.kbps+' kbps' : 'Found on '+provider+' with a large 1080p Dolby Vision track · '+entry.kbps+' kbps');
   if (entry.reddit) kinds.set('reddit','Found on Reddit CoreElec · '+entry.reddit);
   for (const url of urls) {
     let host;
@@ -48,7 +48,7 @@ document.querySelectorAll('[data-card]').forEach(card => {
   card.querySelector('.signals').innerHTML = srcControl(row)+' '+scoreControl(row);
 });
 document.getElementById('guide').innerHTML =
-  icon('check','BDInfo')+' BDInfo · 1080p Dolby Vision above 2,100 kbps alongside 2160p HDR10 &nbsp; '+
+  icon('check','BDInfo')+' BDInfo · 1080p Dolby Vision above 2,100 kbps alongside 2160p HDR10 or disc bitstream verified as FEL &nbsp; '+
   icon('reddit','CoreElec')+' CoreElec film listing &nbsp; '+icon('sheet','Google Sheets')+' Google Sheets &nbsp; '+
   icon('web','Web')+' Other web source';
 document.addEventListener('click', event => {
@@ -64,7 +64,8 @@ document.addEventListener('click', event => {
   dialog.querySelector('a').href = entry.url;
   const pre = dialog.querySelector('pre');
   pre.replaceChildren();
-  for (const line of report.split('\n')) {
+  const proof = entry.bitstream ? entry.bitstream.summary+'\n\n' : '';
+  for (const line of (proof+report).split('\n')) {
     const el = document.createElement(/HEVC Video\s+\d+ kbps\s+1080p.*Dolby Vision/.test(line) ? 'mark' : 'span');
     el.textContent = line+'\n';
     pre.append(el);

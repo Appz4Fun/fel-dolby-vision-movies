@@ -19,6 +19,8 @@ releases are found. After that PR is manually merged, the Cloudflare workflow pu
 dashboard linked above. The machine-readable data lives in
 [`data/releases.json`](data/releases.json).
 
+
+The scraper uses 2,100 kbps as a screening threshold. A reviewed Profile 7 FEL disc sample can override that threshold only for its matching BDInfo table. The catalog stores the normalized report digest, sample evidence and retail edition. A different playlist, bitrate or disc label requires fresh verification. See the [bitstream notes](docs/bitstreams/).
 The dashboard separates three credits. **Studio** (`film_studio`) identifies
 the film's original distributor, or the original network or platform for TV.
 Where domestic credits are unavailable, a documented release in another

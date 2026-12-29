@@ -182,3 +182,39 @@ def test_reject_external_or_failed_redirect(tmp_path, monkeypatch, status):
     }
     with pytest.raises(bluray.BlurayBlockedError):
         bluray.disc_get(Mock(_fel_sources=sources), "https://www.blu-ray.com/search/?x")
+
+
+def test_verified_disc_is_bound_to_source_and_table(monkeypatch):
+    import bdinfo
+
+    url = "https://hdencode.org/bd1998-uhd/"
+    text = SOURCE.replace("18,041", "630").replace(
+        "Disc Title: Example", "Disc Title: Example Feature"
+    )
+    record = bdinfo.source_record(text)
+    assert record and not compare._eligible_report(record)
+    monkeypatch.setattr(
+        bdinfo, "verified_reports", lambda: {bdinfo.report_digest(record): url}
+    )
+    assert compare._eligible_report(record).enhancement == 630
+    for link, body, expected in (
+        (url, text, True),
+        (url.replace("uhd", "uhd-alt"), text, False),
+        (url, text.replace("00002.MPLS", "00001.MPLS"), False),
+        (url, text.replace("630 kbps", "64 kbps"), False),
+        (url, text.replace("1080p", "720p"), False),
+    ):
+        client = Mock()
+        client.fetch.side_effect = [
+            Mock(text=f'<a href="{link}">Disc</a>', error=None),
+            Mock(text=body, error=None),
+        ]
+        assert bool(reddit_search.lookup(client, "Example", "1998")[1]) is expected
+
+    client = Mock()
+    client.settings.anthropic = True
+    assert compare.AIClient.extract_candidates(client, url + "bad", text) == []
+    client.structured_response.return_value = '{"0":true}'
+    rows = compare.AIClient.extract_candidates(client, url, text)
+    assert compare.validate_ai_candidates(rows, text) == rows and rows
+    assert "residuals enabled" in client.structured_response.call_args.args[0]
