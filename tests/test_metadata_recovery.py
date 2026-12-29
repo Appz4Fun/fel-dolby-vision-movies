@@ -220,3 +220,21 @@ def test_recover_does_not_replace_known_pressing_distributor(tmp_path):
     before = row.copy()
     m.recover(None, [row], [], tmp_path, "", "")
     assert row == before
+
+
+def test_shared_disc_session(tmp_path, monkeypatch):
+    from unittest.mock import Mock, call
+
+    monkeypatch.setenv("FEL_DISC_CACHE", str(tmp_path))
+    monkeypatch.setenv("CRW_LOCAL", "1")
+    with m.Sources(tmp_path) as sources, httpx.Client() as client:
+        sources.limiter.wait = Mock()
+        sources.crw = Mock()
+        other = URL.replace("/42/", "/43/")
+        for url in [URL, other, URL]:
+            sources.crw.scrape.return_value = {
+                "metadata": {"sourceURL": url, "statusCode": 200},
+                "rawHtml": "<html>Blu-ray.com" + PAGE + "</html>",
+            }
+            assert m.verify(client, url, ROW, sources).url == url
+        assert sources.limiter.wait.call_args_list == [call(URL), call(other)]

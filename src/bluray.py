@@ -217,7 +217,7 @@ class BlurayBlockedError(httpx.HTTPError):
     pass
 
 
-def disc_get(client, url, **kwargs):
+def disc_get(client, url, *, sources=None, **kwargs):
     root = os.getenv("FEL_DISC_CACHE")
     if not root:
         return _get_with_retry(client, url, **kwargs)
@@ -225,8 +225,10 @@ def disc_get(client, url, **kwargs):
         raise BlurayBlockedError("Unexpected disc address")
     try:
         with ExitStack() as stack:
-            sources = getattr(client, "_fel_sources", None) or stack.enter_context(
-                Sources(Path(root))
+            sources = (
+                sources
+                or getattr(client, "_fel_sources", None)
+                or stack.enter_context(Sources(Path(root)))
             )
             final, body = sources.public_page(
                 url, None if DISC.fullmatch(url) else DISC
