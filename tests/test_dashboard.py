@@ -134,6 +134,18 @@ def test_dashboard_defaults_to_responsive_list_without_year_or_fel_columns(
     assert "@media (max-width:" in html
 
 
+def test_focusable_release_table_is_separate_from_expandable_controls(tmp_path):
+    from bs4 import BeautifulSoup
+
+    build_dashboard([_enriched_release()], output_dir=tmp_path)
+    page = BeautifulSoup((tmp_path / "index.html").read_text(), "html.parser")
+    assert page.select_one(
+        'main > #list[role="region"][tabindex="0"][aria-label="Releases"]'
+    )
+    for control in ("#view-list.active", ".guide", ".ratings-bar", "#unverified"):
+        assert page.select_one(f"main > .catalog-tools {control}")
+
+
 def test_dashboard_escapes_release_text_and_split_link_labels(tmp_path: Path):
     item = FelRelease(
         movie_title='Alien <script>alert("x")</script>',
