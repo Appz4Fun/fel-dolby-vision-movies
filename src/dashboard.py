@@ -11,6 +11,7 @@ from models import UNKNOWN, FelRelease
 from ratings import eligible, read_cache, scores
 
 
+PRESSING_WARNING = ' <small class="pressing-warning">Pressing unconfirmed</small>'
 RELEASE_GROUP_KEYS = frozenset({"group", "release_group", "release group"})
 
 
@@ -125,6 +126,8 @@ def _render_card(release: FelRelease, index: int) -> str:
             f'<a href="{escape(release.bluray_url, quote=True)}" '
             f'rel="noreferrer">BR</a>'
         )
+        if release.additional_characteristics.get("pressing_confirmed") is False:
+            bluray_link += PRESSING_WARNING
     src_control = '<span class="signals"></span>'
     return f"""<article data-card data-idx="{index}" \
 data-search="{escape(search_text, quote=True)}">
@@ -451,7 +454,9 @@ def _render_html(cards: str, payload: str, total: int) -> str:
       ["Audio", r => escapeHtml((r.audio_formats || []).join(", ")), "priority-3"],
       ["Language", r => escapeHtml((r.audio_languages || []).join(", ")), "priority-5"],
       ["HDR", r => escapeHtml((r.hdr_formats || []).join(", ")), "priority-4"],
-      ["BR Link", r => link(r.bluray_url, "BR"), "priority-1"],
+      ["BR Link", r => link(r.bluray_url, "BR") +
+        (r.bluray_url && r.additional_characteristics?.pressing_confirmed === false
+          ? {json.dumps(PRESSING_WARNING)} : ""), "priority-1"],
       ["Validity of sources", r => srcControl(r), "priority-1", r => signals(r).kinds.size],
       ["Score", r => scoreControl(r), "priority-1", r => String(signals(r).score).padStart(2,"0")],
       ["TMDB", r => link(r.release_url, "TMDB"), "priority-2"],

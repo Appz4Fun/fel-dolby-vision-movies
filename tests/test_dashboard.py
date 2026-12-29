@@ -321,3 +321,18 @@ def test_dashboard_shows_and_indexes_distinct_credits(tmp_path: Path):
     assert "double play &amp; co." in html
     assert 'id="distributor"' in html
     assert 'data-product="fel-dv"' in html
+
+
+def test_candidate_pressing_warning_is_visible_without_opening_sources(tmp_path):
+    item = release("Candidate", "1997-07-12")
+    item.additional_characteristics["pressing_confirmed"] = False
+    item.bluray_url = "https://www.blu-ray.com/movies/Candidate/1/"
+    known = release("Known", "2001-10-09")
+    known.bluray_url = "https://www.blu-ray.com/movies/Known/2/"
+    build_dashboard([item, known], output_dir=tmp_path)
+    html = (tmp_path / "index.html").read_text()
+    warning = 'rel="noreferrer">BR</a> <small class="pressing-warning">Pressing unconfirmed</small>'
+    assert f'href="{item.bluray_url}" {warning}' in html
+    assert f'href="{known.bluray_url}" {warning}' not in html
+    assert "r.additional_characteristics?.pressing_confirmed === false" in html
+    assert html.count("Pressing unconfirmed") == 2

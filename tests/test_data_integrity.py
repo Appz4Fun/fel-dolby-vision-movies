@@ -374,3 +374,38 @@ def test_disc_sample_publication_requires_exact_edition_and_full_report():
         assert entry["disc"] in note and entry["report"] in note
         assert proof["rpu_sha256"] in note and proof["summary"] in note
         assert row["fel_evidence"]["location"] in entry["report"]
+
+
+def test_mononoke_full_remux_does_not_certify_a_retail_pressing():
+    rows = json.loads(Path("data/releases.json").read_text())
+    (row,) = [r for r in rows if release_from_dict(r).tmdb_identity == "movie/128"]
+    assert row["fel_confirmed"] and row["imdb_id"] == "tt0119698"
+    assert row["release_date"] == "1997-07-12"
+    assert row["film_studio"] == "Toho"
+    assert row["studio"] == row["production_company"] == "Studio Ghibli"
+    assert row["audio_languages"] == ["Japanese"] and row["english_audio"] == "No"
+    assert row["bluray_url"].endswith("/410504/")
+    assert row["bluray_release_date"] == "2026-06-24"
+    assert Path(row["poster_path"]).is_file()
+    evidence = row["fel_evidence"]
+    assert evidence["evidence_type"] == "remux-bitstream"
+    assert "exact pressing unconfirmed" in evidence["quote"].lower()
+    details = row["additional_characteristics"]
+    assert details["pressing_confirmed"] is False
+    assert details["candidate_pressing"]["catalog_number"] == "WDUG-1196"
+    assert "bitstream_verification" not in details
+    proof = details["remux_verification"]
+    assert proof["classification"] == "P7 FEL"
+    assert proof["frames"] == proof["el_frames"] == proof["fel_rpus"] == 191878
+    assert proof["residuals_enabled"] == proof["frames"]
+    note = Path("docs/bitstreams/128.md").read_text()
+    assert row["bluray_url"] in note and evidence["quote"] in note
+    assert proof["bl_kbps"] > proof["el_kbps"] > 2100
+    for layer in ("bl_kbps", "el_kbps"):
+        assert f"{proof[layer]:,} kbps" in evidence["quote"]
+    assert proof["rpu_sha256"] == (
+        "5350956391c728b469c293ea312d95ea9b5720004c723a60a835de35b869206b"
+    )
+    assert proof["rpu_sha256"] in note
+    records = json.loads(Path("data/disc_evidence.json").read_text())
+    assert "bitstream" not in records.get("movie/128", {})
