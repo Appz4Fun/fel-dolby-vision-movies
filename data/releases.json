@@ -11589,6 +11589,48 @@
     "collected_at": "2026-05-22T12:53:14+00:00"
   },
   {
+    "movie_title": "Children of the Corn",
+    "fel_confirmed": true,
+    "release_date": "2020-10-23",
+    "film_studio": "RLJE Films (US, 2023)",
+    "studio": "Plaion Pictures",
+    "production_company": "ANVL Entertainment",
+    "audio_formats": [
+      "DTS-HD Master Audio 7.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {
+      "bitstream_verification": {
+        "disc": "https://www.blu-ray.com/movies/Children-of-the-Corn-4K-Blu-ray/351197/",
+        "summary": "German UHD · 00003.MPLS · 00008.M2TS · PID 0x1015. BDInfo measured a 13,632 kbps Dolby Vision enhancement layer. dovi_tool 2.3.5 classified all 133,010 RPUs as Profile 7 FEL with residuals enabled."
+      }
+    },
+    "source_url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/701121.md",
+    "source_label": "bitstream",
+    "tmdb_id": "701121",
+    "media_type": "movie",
+    "imdb_id": "tt12311866",
+    "poster_path": "data/posters/701121.jpg",
+    "release_url": "https://www.themoviedb.org/movie/701121",
+    "bluray_url": "https://www.blu-ray.com/movies/Children-of-the-Corn-4K-Blu-ray/351197/",
+    "bluray_release_date": "2024-03-28",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "German",
+      "English"
+    ],
+    "fel_evidence": {
+      "source_url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/701121.md",
+      "quote": "German UHD · 00003.MPLS · 00008.M2TS · PID 0x1015. BDInfo measured a 13,632 kbps Dolby Vision enhancement layer. dovi_tool 2.3.5 classified all 133,010 RPUs as Profile 7 FEL with residuals enabled.",
+      "evidence_type": "bitstream-verification",
+      "location": "00003.MPLS"
+    },
+    "collected_at": "2026-12-29T20:25:08.027171+00:00"
+  },
+  {
     "movie_title": "Love and Monsters",
     "fel_confirmed": true,
     "release_date": "2020-10-16",

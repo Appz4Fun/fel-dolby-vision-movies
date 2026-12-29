@@ -189,6 +189,7 @@ def test_disc_reports_have_matched_video_and_sources():
     records = json.loads((folder / "disc_evidence.json").read_text())
     assert all(re.fullmatch(r"movie/[1-9]\d*", key) for key in records)
     alternates = {
+        "movie/701121": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/701121.md",
         "movie/76600": "https://www.xrel.to/movie-nfo/3049272/",
         "movie/14069": "https://hdduck.com/thread-110115-1-1.html",
     }
@@ -216,6 +217,15 @@ def test_disc_reports_have_matched_video_and_sources():
             )
         if "disc" in entry:
             assert entry["disc"].startswith("https://www.blu-ray.com/movies/")
+            if key == "movie/701121":
+                assert entry["url"] == alternates[key]
+                assert entry["disc"].endswith("/351197/")
+                assert entry["date"] == "2024-03-28"
+                assert base[1] == "54398" and entry["kbps"] == 13632
+                assert "00003.MPLS" in report and "00008.M2TS" in report
+                for lang in ("German", "English"):
+                    assert re.search(rf"DTS-HD Master Audio\s+{lang} .*7\.1 /", report)
+                continue
             if key == "movie/76600":
                 # Eagle Pictures lists the audio configuration but no video rate.
                 assert "Italian" in report and "German" in report and "French" in report
