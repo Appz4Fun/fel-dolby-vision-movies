@@ -796,6 +796,14 @@
     "report": "Disc Title:     Disclosure Day\nDisc Size:      92,498,903,800 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00040.MPLS\nLength:                 2:25:33.266 (h:m:s.ms)\nSize:                   84,423,585,792 bytes\nTotal Bitrate:          77.34 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       63662 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     4251 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDolby TrueHD/Atmos Audio        English         3527 kbps       7.1 / 48 kHz /  3079 kbps / 16-bit (AC3 Embedded: 5.1 / 48 kHz /   448 kbps / DN -27dB)\nDolby Digital Plus Audio        French          448 kbps        5.1 / 48 kHz /   448 kbps / DN -27dB\nDolby Digital Plus Audio        Spanish         448 kbps        5.1 / 48 kHz /   448 kbps / DN -27dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         45.590 kbps                     \nPresentation Graphics           French          35.303 kbps                     \nPresentation Graphics           French          0.302 kbps                      \nPresentation Graphics           Spanish         35.540 kbps                     \nPresentation Graphics           Spanish         0.268 kbps",
     "url": "https://hdencode.org/bddisclosure-day-2026-2160p-usa-uhd-blu-ray-dv-hdr-hevc-truehd-7-1-atmos-tmt-86-1-gb/"
   },
+  "movie/128": {
+    "date": "2026-06-24",
+    "disc": "https://www.blu-ray.com/movies/Princess-Mononoke-4K-Blu-ray/410504/",
+    "edition": "Japan · DigiPack",
+    "kbps": 11937,
+    "reddit": "Mononoke-hime AKA Princess Mononoke [1997]",
+    "url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/128.md"
+  },
   "movie/1280738": {
     "kbps": 17027,
     "reddit": "Huo zhe yan AKA The Furious [2025]",
@@ -3327,6 +3335,14 @@
     "reddit": "Chang duan jiao zhi lian AKA Fractured Follies [1988]",
     "report": "Disc Title:     Fractured Follies\nDisc Size:      56,653,378,029 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00003.MPLS\nLength:                 1:35:25.553 (h:m:s.ms)\nSize:                   56,355,823,296 bytes\nTotal Bitrate:          78.74 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       67475 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     4232 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         1587 kbps       2.0 / 48 kHz /  1587 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1562 kbps       2.0 / 48 kHz /  1562 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 16-bit)\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         44.147 kbps",
     "url": "https://hdencode.org/bdfractured-follies-1988-uhd-bluray-2160p-hevc-dts-hd-ma2-0-mteam-52-8-gb/"
+  },
+  "movie/701121": {
+    "date": "2024-03-28",
+    "disc": "https://www.blu-ray.com/movies/Children-of-the-Corn-4K-Blu-ray/351197/",
+    "edition": "Germany · Kinder des Zorns",
+    "kbps": 13632,
+    "reddit": "Children of the Corn [2020]",
+    "url": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/701121.md"
   },
   "movie/70160": {
     "reddit": "The Hunger Games [2012]"
