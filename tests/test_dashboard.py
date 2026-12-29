@@ -207,12 +207,27 @@ def test_disc_reports_have_matched_video_and_sources():
             r"HEVC Video\s+(\d+) kbps\s+1080p / ([\d.]+) fps.*Dolby Vision", video
         )
         assert base and layers == [(str(entry["kbps"]), base[2])]
-        assert entry["kbps"] > 2100
+        if entry["kbps"] <= 2100:
+            import bdinfo
+
+            assert (
+                bdinfo.verified_reports()[entry["bitstream"]["report_sha256"]]
+                == entry["url"]
+            )
         if "disc" in entry:
             assert entry["disc"].startswith("https://www.blu-ray.com/movies/")
             if key == "movie/76600":
                 # Eagle Pictures lists the audio configuration but no video rate.
                 assert "Italian" in report and "German" in report and "French" in report
+                continue
+            if key in {"movie/8689", "movie/1393326"}:
+                # Retail pages omit the base bitrate. Require the disc sample instead.
+                assert entry["bitstream"]["classification"] == "P7 FEL"
+                assert (
+                    "English" in report
+                    if key == "movie/8689"
+                    else "Indonesian" in report
+                )
                 continue
             rate = float(entry["base_mbps"]) * 1000
             # Retail listings may include the enhancement stream in the video total.

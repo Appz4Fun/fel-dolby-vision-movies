@@ -347,3 +347,30 @@ def test_narnia_french_bd100_does_not_claim_the_bd66_listing():
     assert rejected[key].endswith("/424254/")
     wrong = replace(disc, bluray_url=rejected[key] + "?ref=old")
     assert _catalog_inputs([wrong, disc], [disc, wrong]) == ([disc], [disc])
+
+
+def test_disc_sample_publication_requires_exact_edition_and_full_report():
+
+    root = Path(__file__).resolve().parents[1]
+    records = json.loads((root / "data/disc_evidence.json").read_text())
+    releases = json.loads((root / "data/releases.json").read_text())
+    for row in releases:
+        if row["fel_evidence"]["evidence_type"] != "bitstream-verification":
+            continue
+        key = row["media_type"] + "/" + row["tmdb_id"]
+        entry = records[key]
+        assert (
+            entry["disc"] == row["bluray_url"]
+            and entry["date"] == row["bluray_release_date"]
+        )
+        assert entry["url"] == row["source_url"] == row["fel_evidence"]["source_url"]
+        proof = entry["bitstream"]
+        assert proof["classification"] == "P7 FEL"
+        assert re.fullmatch("[a-f0-9]{64}", proof["report_sha256"])
+        doc = root / "docs/bitstreams" / (row["tmdb_id"] + ".md")
+        assert proof["proof"].endswith(doc.relative_to(root).as_posix())
+        note = doc.read_text()
+        assert "Pending verification" not in note
+        assert entry["disc"] in note and entry["report"] in note
+        assert proof["rpu_sha256"] in note and proof["summary"] in note
+        assert row["fel_evidence"]["location"] in entry["report"]

@@ -62,7 +62,8 @@ change tracked data or queue downloads. Read the recipe and its flags first.
 - Require explicit Profile 7 FEL evidence for the exact release on unvetted
   sources. Generic Dolby Vision, REMUX or `dvhe.07` alone is insufficient.
   For BDInfo quote the enhancement-layer bitrate. Treat about 2.1 Mbps
-  or less as MEL. Match the disc table, title and year. Hold conflicts for
+  or less as MEL unless verified by the disc bitstream as described below.
+  Match the disc table, title and year. Hold conflicts for
   review. Keep the evidence URL consistent with the row's source URL.
 - Require explicit maintainer approval for `evidence_type="maintainer-attestation"`
   or edits to `tests/fixtures/maintainer_attestations.json`. Quote what the
@@ -72,7 +73,16 @@ change tracked data or queue downloads. Read the recipe and its flags first.
   on every refresh. Release a hold only after checking the physical edition.
 - Give every reviewer the complete BDInfo report. Require 2160p HDR10 and
   1080p Dolby Vision streams on one playlist with matching frame rates and
-  an enhancement layer above 2100 kbps. Publish both rates and playlist.
+  an enhancement layer above 2100 kbps by default. Publish both rates
+  and playlist.
+- Direct verification of Profile 7 FEL on the exact retail disc overrides
+  only the bitrate threshold. Require a reviewed disc stream sample with
+  RPUs classified as FEL and residuals enabled. Record the stream, sample
+  hashes and counts in docs/bitstreams, and bind the complete BDInfo table
+  digest and source URL to that edition in data/disc_evidence.json.
+  A remux alone, a title match or a claim in scraped text cannot override
+  the threshold. Keep other pressings and changed reports subject to the
+  default threshold until independently verified.
 - Compare **nonempty `FelRelease.tmdb_identity`** values. Movie and TV IDs
   overlap. Legacy rows without a media type default to movies. Preserve IDs,
   media type, poster path, release and disc URLs, disc date, HDR formats and

@@ -105,6 +105,23 @@
   "movie/10398": {
     "reddit": "Double Jeopardy [1999]"
   },
+  "movie/10404": {
+    "base_mbps": "69.83",
+    "bitstream": {
+      "classification": "P7 FEL",
+      "proof": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/10404.md",
+      "report_sha256": "981a6b25f02a50012c5229b5312204a4d247bf592f1803fd174a03271efb2a27",
+      "rpu_sha256": "b8f0706bf07c2449b2b1cf716e9b57ec748ad2e14c57607dac9b8b258e9be6e9",
+      "summary": "00003.m2ts · PID 0x1015. dovi_tool 2.3.5 classified all 2,201 sampled RPUs as Dolby Vision Profile 7 FEL with residuals enabled."
+    },
+    "date": "2026-10-27",
+    "disc": "https://www.blu-ray.com/movies/Raise-the-Red-Lantern-4K-Blu-ray/378947/",
+    "edition": "China · World Cinema Library #087",
+    "kbps": 856,
+    "reddit": "Da hong deng long gao gao gua AKA Raise the Red Lantern [1991]",
+    "report": "Disc Size:      85,106,624,428 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00001.MPLS\nLength:                 2:05:07.125 (h:m:s.ms)\nSize:                   75,104,087,424 bytes\nTotal Bitrate:          80.03 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description\n-----                   -------             -----------\nMPEG-H HEVC Video       69831 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     856 kbps            1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nDTS-HD Master Audio             Chinese         3286 kbps       5.1 / 48 kHz /  3286 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nLPCM Audio                      Chinese         2304 kbps       2.0 / 48 kHz /  2304 kbps / 24-bit\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nPresentation Graphics           English         26.186 kbps\nPresentation Graphics           Chinese         20.213 kbps",
+    "url": "https://hdencode.org/bdraise-the-red-lantern-1991-2160p-chn-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-5-1-wh0ur-79-3-gb/"
+  },
   "movie/10423": {
     "kbps": 8541,
     "report": "Disc Title:     Dragon: The Bruce Lee Story\nDisc Size:      87,569,157,462 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.7.5.5\n\nPLAYLIST REPORT:\n\nName:                   00002.MPLS\nLength:                 2:00:05.833 (h:m:s.ms)\nSize:                   86,471,265,024 bytes\nTotal Bitrate:          96.00 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n-----                   -------             -----------     \nMPEG-H HEVC Video       76494 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     8541 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nDTS-HD Master Audio             English         4117 kbps       5.1 / 48 kHz /  4117 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         2039 kbps       2.0 / 48 kHz /  2039 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n-----                           --------        -------         -----------     \nPresentation Graphics           English         29.284 kbps",
@@ -960,6 +977,22 @@
   },
   "movie/1389": {
     "reddit": "Out of Sight [1998]"
+  },
+  "movie/1393326": {
+    "bitstream": {
+      "classification": "P7 FEL",
+      "proof": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/1393326.md",
+      "report_sha256": "f16109536c45ecdeda25402d9947e91ae088b356c0085c8037251f2f3d716765",
+      "rpu_sha256": "dba1dfbe84c996d5aa51980e9a13dbc9681e1449ca69aaf583ab4e1eca3df971",
+      "summary": "00003.m2ts · PID 0x1015. dovi_tool 2.3.5 classified all 257 sampled RPUs as Dolby Vision Profile 7 FEL with residuals enabled."
+    },
+    "date": "2026-11-17",
+    "disc": "https://www.blu-ray.com/movies/Ghost-in-the-Cell-4K-Blu-ray/421496/",
+    "edition": "USA · UHD + Blu-ray",
+    "kbps": 630,
+    "reddit": "Hantu Dalam Sel AKA Ghost in the Cell [2026]",
+    "report": "Disc Size:      57,137,473,500 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00001.MPLS\nLength:                 1:46:24.500 (h:m:s.ms)\nSize:                   54,327,447,360 bytes\nTotal Bitrate:          68.07 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description\n-----                   -------             -----------\nMPEG-H HEVC Video       55881 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     630 kbps            1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nDolby TrueHD/Atmos Audio        Indonesian      4789 kbps       7.1 / 48 kHz /  4149 kbps / 24-bit (AC3 Embedded: 5.1-EX / 48 kHz /   640 kbps / DN -31dB)\nDTS-HD Master Audio             Indonesian      2448 kbps       5.1 / 48 kHz /  2448 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nPresentation Graphics           English         38.743 kbps\nPresentation Graphics           French          39.493 kbps",
+    "url": "https://hdencode.org/bdghost-in-the-cell-2026-2160p-complete-uhd-bluray-surcode-53-2-gb/"
   },
   "movie/13939": {
     "reddit": "Death Wish [1974]"
@@ -3762,6 +3795,22 @@
   },
   "movie/8688": {
     "reddit": "Snake Eyes [1998]"
+  },
+  "movie/8689": {
+    "bitstream": {
+      "classification": "P7 FEL",
+      "proof": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/8689.md",
+      "report_sha256": "eb2ca38eb72b65c914762971f25afaa35bb763701a6b659261d0a27df01eabb2",
+      "rpu_sha256": "fe7f86743d331bd3befd40f2f27b3e19a165942c9424c1c08fe171ff81357aa3",
+      "summary": "00022.m2ts · PID 0x1015. dovi_tool 2.3.5 classified all 322 sampled RPUs as Dolby Vision Profile 7 FEL with residuals enabled."
+    },
+    "date": "2026-11-24",
+    "disc": "https://www.blu-ray.com/movies/Cannibal-Holocaust-4K-Blu-ray/354550/",
+    "edition": "USA · Ultimate Edition",
+    "kbps": 1283,
+    "reddit": "Cannibal Holocaust [1980]",
+    "report": "Disc Title:     Cannibal Holocaust Feature\nDisc Size:      95,019,542,252 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00002.MPLS\nLength:                 1:35:48.125 (h:m:s.ms)\nSize:                   47,347,843,968 bytes\nTotal Bitrate:          65.90 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description\n-----                   -------             -----------\nMPEG-H HEVC Video       52110 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     1283 kbps           1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nDTS-HD Master Audio             English         2041 kbps       2.0 / 48 kHz /  2041 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             English         1843 kbps       2.0 / 48 kHz /  1843 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\n* DTS-HD Master Audio           English         2036 kbps       2.0 / 48 kHz /  2036 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\n* DTS-HD Master Audio           English         1842 kbps       2.0 / 48 kHz /  1842 kbps / 24-bit (DTS Core: 2.0 / 48 kHz /  1509 kbps / 24-bit)\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\nDolby Digital Audio             English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -25dB\n* Dolby Digital Audio           English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -27dB\n* Dolby Digital Audio           English         192 kbps        2.0 / 48 kHz /   192 kbps / DN -25dB\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nPresentation Graphics           English         30.834 kbps\n* Presentation Graphics         English         30.036 kbps\nPresentation Graphics           English         0.479 kbps",
+    "url": "https://hdencode.org/bdcannibal-holocaust-1980-2160p-usa-uhd-blu-ray-dv-hdr-hevc-dts-hd-ma-2-0-bloz-88-5-gb/"
   },
   "movie/8699": {
     "reddit": "Anchorman: The Legend of Ron Burgundy [2004]"

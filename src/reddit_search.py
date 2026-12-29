@@ -62,7 +62,7 @@ def search_one(client, title, year, audit):
             report.title
         ) != canonical_title_key(title):
             reason = "title/year mismatch"
-        elif report.enhancement <= 2100:
+        elif report.enhancement <= 2100 and not bdinfo.verified_fel(record, url):
             reason = "below FEL threshold"
         else:
             reason = "review"
