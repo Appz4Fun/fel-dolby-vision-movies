@@ -42,15 +42,39 @@ def compare(candidates, base, head, output):
         *(entry["release"] for entry in policy["quarantined"].values()),
     ]
     held_keys = set().union(*(keys(release_from_dict(item)) for item in held))
+    held_ids = {release_from_dict(item).tmdb_identity for item in held} - {""}
+    available = held_ids | {
+        r.tmdb_identity for r in existing + final if r.tmdb_identity
+    }
+    aliases = json.loads(
+        (Path(__file__).resolve().parents[1] / "data/reddit_aliases.json").read_text()
+    )
+    # Reviewed film identities never authorize a new pressing or change metadata.
+    mapped = {
+        (canonical_title_key(a["title"]), a["year"]): a
+        for a in aliases
+        if a["identity"] in available
+    }
     report = []
     for entry in raw:
         row = release_from_dict(entry)
         ids = set().union(*(index[k] for k in keys(row)))
-        if keys(row) & held_keys:
+        alias = mapped.get((canonical_title_key(row.movie_title), row.release_date[:4]))
+        if alias:
+            ids.add(alias["identity"])
+        if row.tmdb_identity:
+            ids.add(row.tmdb_identity)
+        if row.media_type != "movie":
+            result = "ambiguous"
+        elif keys(row) & held_keys or ids & held_ids:
             result = "withheld"
         elif not ids:
             result = "needs_evidence"
-        elif len(ids) != 1 or "" in ids:
+        elif (
+            len(ids) != 1
+            or not ids <= available
+            or (alias and alias.get("edition_review"))
+        ):
             result = "ambiguous"
         elif ids & known:
             result = "existing"

@@ -125,6 +125,9 @@ class Sources(ExitStack):
         url = matches[0]["article"]["value"]
         if not re.fullmatch(r"https://en\.wikipedia\.org/wiki/[^?#\s]+", url):
             return ""
+        return distributor(self.public_html(url), url)
+
+    def public_html(self, url):
         if os.getenv("CRW_LOCAL") != "1":
             raise ValueError("Local CRW required")
         if self.crw is None:
@@ -141,4 +144,4 @@ class Sources(ExitStack):
         meta = page["metadata"]
         if meta["statusCode"] != 200 or unquote(meta["sourceURL"]) != unquote(url):
             return ""
-        return distributor(page["rawHtml"], url)
+        return page["rawHtml"]

@@ -249,7 +249,7 @@ def _with_retries(call: Callable[[], _T]) -> _T:
 
 
 def _validate_batch(
-    client: AIClient, batch: tuple[FelRelease, ...], instructions: str
+    client: AIClient, batch: tuple[FelRelease, ...], instructions: str, stage="control"
 ) -> list[FelRelease]:
     rows = {
         str(i): {
@@ -259,7 +259,7 @@ def _validate_batch(
         }
         for i, row in enumerate(batch)
     }
-    verdicts = _with_retries(lambda: review_ids(client, instructions, rows))
+    verdicts = _with_retries(lambda: review_ids(client, instructions, rows, stage))
     return [row for i, row in enumerate(batch) if verdicts[str(i)]]
 
 
@@ -305,7 +305,7 @@ def review_opus_releases(
             releases = [
                 row
                 for batch in batched(releases, REVIEW_BATCH_SIZE)
-                for row in _validate_batch(client, batch, instructions)
+                for row in _validate_batch(client, batch, instructions, label)
             ]
             print(
                 f"{label} validation: candidates={count} approved={len(releases)} "

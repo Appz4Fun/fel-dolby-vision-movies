@@ -55,9 +55,19 @@ The daily refresh reads the numbered list in the
 This is the only Reddit source. The numbered post and loaded replies are
 the first leads checked for missing films. Use `Title (YYYY), Title (YYYY)`
 in a reply. Only the numbered post counts toward completeness. Collapsed
-or unloaded comments may be absent. The daily job rotates through up to
-ten missing reply titles and ten missing post titles, looking for matching
-HDEncode UHD reports. The reconciliation artifact includes search outcomes.
+or unloaded comments may be absent. The daily job checks all unresolved films, replies first,
+and searches alternate titles for HDEncode UHD reports. Reviewed film mappings
+in `data/reddit_aliases.json` apply only while their TMDB identity is present
+in the catalog or hold list. Cut discrepancies require manual review.
+The reconciliation artifact includes search outcomes, individual playlist
+checks and title-level decision codes from completed review stages. Reader
+comments with separate playlists are flagged for inspection.
+
+The refresh skips repeat disc searches for matching catalog identities,
+titles and years with existing links and dates. It caches parsed disc
+metadata and qualifying search results separately from the fresh Reddit
+fetch. Local CRW blocks are never cached as misses. Three consecutive
+blocked lookups pause uncached Blu-ray.com searches for that resolver.
 Matching FEL reports go first through the normal extraction and review
 pipeline. A Reddit mention alone never establishes a disc pressing. The refresh first requests a fresh JavaScript render
 of the current post through the runner's fixed-post CRW socket
