@@ -52,9 +52,12 @@ def parse_scores(payload: dict, release: FelRelease) -> dict:
         or payload.get("Type") != OMDB_TYPES[release.media_type]
     ):
         raise RatingsError("OMDb returned a different identity or media type")
+    entries = payload.get("Ratings") or []
+    if not isinstance(entries, list):
+        raise RatingsError("Invalid OMDb ratings")
     ratings = {
         str(item.get("Source")): item.get("Value")
-        for item in payload.get("Ratings") or []
+        for item in entries
         if isinstance(item, dict)
     }
     result = {}

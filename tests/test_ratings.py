@@ -51,6 +51,8 @@ def test_parse_and_join_numeric_scores():
         ],
     )
     assert ratings.parse_scores(data, tv) == {"imdb": 10, "metacritic": 72}
+    with pytest.raises(ratings.RatingsError, match="Invalid OMDb ratings"):
+        ratings.parse_scores(response(Ratings=3), row())
     for wrong in [response(2), data]:
         with pytest.raises(ratings.RatingsError, match="identity"):
             ratings.parse_scores(wrong, row())
@@ -153,6 +155,8 @@ def test_ratings_only_dispatch_is_separate_from_scrape_and_deployment():
     job, scrape = workflow.split("  scrape:\n")
     assert "if: inputs.ratings_only" in job
     assert "contents: read" in job and "path: data/ratings.json" in job
-    assert "!inputs.ratings_only" in scrape.split("steps:")[0]
+    for other in ("scrape", "verify-credits", "verify-reddit"):
+        condition = workflow.split(f"  {other}:\n")[1].splitlines()[0]
+        assert "!inputs.ratings_only" in condition
     assert "git add data/ratings.json" in scrape
     assert "OMDB_API_KEY" not in Path(".github/workflows/deploy-pages.yml").read_text()

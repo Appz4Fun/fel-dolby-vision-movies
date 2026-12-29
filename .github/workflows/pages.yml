@@ -28,7 +28,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: ${{ inputs.verify_credits && 'verify-credits' || inputs.verify_reddit && 'verify-reddit' || 'data-refresh-pr' }}
+  group: ${{ inputs.ratings_only && 'ratings-only' || inputs.verify_credits && 'verify-credits' || inputs.verify_reddit && 'verify-reddit' || 'data-refresh-pr' }}
   cancel-in-progress: false
 
 env:
@@ -327,7 +327,7 @@ jobs:
         run: echo "No refresh PR data changes found; leaving the refresh PR unchanged."
 
   verify-credits:
-    if: github.ref == 'refs/heads/main' && inputs.verify_credits
+    if: github.ref == 'refs/heads/main' && inputs.verify_credits && !inputs.ratings_only
     permissions:
       contents: read
     runs-on: [self-hosted, reddit-scraper]
@@ -349,7 +349,7 @@ jobs:
         run: uv run --with-requirements requirements.txt python scripts/verify_credits.py
 
   verify-reddit:
-    if: inputs.verify_reddit && !inputs.verify_credits
+    if: inputs.verify_reddit && !inputs.verify_credits && !inputs.ratings_only
     permissions:
       contents: read
     runs-on: [self-hosted, reddit-scraper]

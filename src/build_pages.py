@@ -22,7 +22,12 @@ def build_pages(
         release_from_dict(item)
         for item in json.loads(Path(data_path).read_text(encoding="utf-8"))
     ]
-    build_dashboard(releases, output_dir=output_dir, poster_src=poster_src)
+    build_dashboard(
+        releases,
+        output_dir=output_dir,
+        poster_src=poster_src,
+        ratings_path=Path(data_path).with_name("ratings.json"),
+    )
     return len(releases)
 
 
