@@ -34,10 +34,12 @@ function signals(row) {
   return {kinds, report, score, entry, disc, provider};
 }
 function srcControl(row) {
-  const {kinds,report} = signals(row);
+  const {kinds,report,entry} = signals(row);
+  const cuts = (entry.editions || []).map((cut, index) =>
+    ' <button type="button" class="bdinfo" data-cut="'+index+'">'+escapeHtml(cut.title)+' · BDInfo</button>').join('');
   const badges = Array.from(kinds, ([kind,label]) => icon(kind,label)).join('');
   return '<button type="button" class="src-toggle" data-evidence aria-label="Show sources">'+
-    (badges || 'List')+'</button>'+(report ? ' <button type="button" class="bdinfo">BDInfo</button>' : '');
+    (badges || 'List')+'</button>'+(report ? ' <button type="button" class="bdinfo">BDInfo</button>' : '')+cuts;
 }
 function scoreControl(row) {
   const {score,disc} = signals(row);
@@ -56,14 +58,30 @@ document.addEventListener('click', event => {
   if (!button) return;
   const parent = button.closest('[data-idx]');
   const row = (parent.matches('tr') ? currentRows : data)[Number(parent.dataset.idx)];
-  const {report,entry,provider} = signals(row);
+  const primary = signals(row);
+  const cut = primary.entry.editions?.[button.dataset.cut];
+  const entry = cut || primary.entry;
+  const report = cut ? cut.report : primary.report;
+  const provider = cut ? new URL(cut.url).hostname : primary.provider;
   const dialog = document.querySelector('#report');
-  dialog.querySelector('h2').textContent = row.movie_title+' · '+entry.kbps+' kbps';
+  dialog.querySelector('h2').textContent = (cut ? cut.title : row.movie_title)+' · '+entry.kbps+' kbps';
   if (entry.edition) dialog.querySelector('h2').textContent += ' · '+entry.edition;
   dialog.querySelector('a').textContent = provider+' report';
-  dialog.querySelector('a').href = entry.url;
+  dialog.querySelector('a').href = /^https?:\/\//i.test(entry.url) ? entry.url : '';
   const pre = dialog.querySelector('pre');
   pre.replaceChildren();
+  if (cut) {
+    pre.append(cut.note+'\n');
+    for (const [href,label] of [[cut.disc,'Box set'],[cut.comparison,'Playlist comparison']]) {
+      const anchor = document.createElement('a');
+      anchor.href = new URL(href).href;
+      if (anchor.protocol !== 'https:') continue;
+      anchor.textContent = label;
+      anchor.rel = 'noreferrer';
+      anchor.target = '_blank';
+      pre.append(anchor,'\n');
+    }
+  }
   const proof = entry.bitstream ? entry.bitstream.summary+'\n\n' : '';
   for (const line of (proof+report).split('\n')) {
     const el = document.createElement(/HEVC Video\s+\d+ kbps\s+1080p.*Dolby Vision/.test(line) ? 'mark' : 'span');

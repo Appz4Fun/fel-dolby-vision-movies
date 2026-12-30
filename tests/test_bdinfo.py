@@ -496,3 +496,35 @@ def test_dotted_cut_and_question_require_disc_evidence():
         ).title
         == "Example?"
     )
+
+
+def test_coda_requires_matching_disc_label_and_heading():
+    import bdinfo
+
+    title = "The.Godfather.Coda.The.Death.of.Michael.Corleone"
+    label = title + ".1990.2160p.Blu-ray.HEVC.TrueHD.5.1-CHDBits"
+    disc = "MARIO PUZO'S THE GODFATHER, CODA:\nTHE DEATH OF MICHAEL CORLEONE"
+    body = (
+        REPORT.replace("Example", disc)
+        .replace("EXAMPLE_1998_UHD", label)
+        .replace("00002", "00800")
+        .replace("79,882", "57380")
+        .replace("18,041", "6282")
+    )
+    html = f"<h1>[BD]{label} – 89.7 GB</h1><pre>{body}</pre>"
+    record = bdinfo.source_record(html)
+    assert record and disc.replace("\n", " ") in record
+    result = bdinfo.parse(record)
+    assert result == bdinfo.Report(
+        title.replace(".", " "), "1990", "00800.MPLS", 57380, 6282, "23.976"
+    )
+    for bad in (
+        html.replace(title, "The.Godfather.Part.III", 1),
+        html.replace(disc, "THE GODFATHER PART III"),
+        html.replace("Disc Label: " + label, "Disc Label: The.Godfather.Part.III"),
+        html.replace("Disc Label: " + label, ""),
+        html.replace("CHDBits", "UnknownGroup"),
+        html.replace("CHDBits", "CHDBits.REMUX"),
+        html.replace("1990", "1991", 1),
+    ):
+        assert not bdinfo.source_record(bad)

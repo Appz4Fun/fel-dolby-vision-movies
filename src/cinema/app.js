@@ -867,7 +867,12 @@ function fDetail(f) {
  ${f.key === "movie/411" ? '<p class="caution">FEL confirmed for the disc. The review points to the standard French package, but the exact pressing behind the scan is unconfirmed.</p>' : ""}
  ${tableFacts(f, ["movie_title", "fel_confirmed", "evidence", "words", "key", "media_key", "pid", "pic", "poster_path", "rating", "fel_evidence", "bluray_url"])}
  ${Object.keys(f.rating).length ? "<h3>Ratings</h3>" + tableFacts(f.rating, ["media_type"]) : ""}
- <h3>FEL evidence</h3>${tableFacts(f.fel_evidence, ["quote"])}${tableFacts(e, ["report"])}${evidence(f)}
+ <h3>FEL evidence</h3>${tableFacts(f.fel_evidence, ["quote"])}${tableFacts(e, ["report", "editions"])}${evidence(f)}
+ ${(e.editions || []).map((cut) => `<h3>${esc(cut.title)}</h3>
+ <p>${esc(cut.edition)} · ${date(cut.date)} · EL ${fmt(cut.kbps)} kbps</p>
+ <p>${esc(cut.note)}</p>
+ ${link(cut.disc, "Box set")} ${link(cut.url, "HDEncode")} ${link(cut.comparison, "Playlist comparison")}
+ ${report({ evidence: cut })}`).join("")}
  <h3>Retail listings · ${ps.length}</h3><p>Retail references do not establish FEL for other pressings.</p>${ps.map((p) => packageRow(p, true)).join("")}`;
 }
 function pDetail(p) {

@@ -345,3 +345,30 @@ def test_dashboard_shows_and_indexes_distinct_credits(tmp_path: Path):
     assert "double play &amp; co." in html
     assert 'id="distributor"' in html
     assert 'data-product="fel-dv"' in html
+
+
+def test_separate_cut_evidence_has_its_own_report_and_package():
+    import re
+
+    folder = Path(__file__).resolve().parents[1] / "data"
+    records = json.loads((folder / "disc_evidence.json").read_text())
+    sets = json.loads((folder / "retail/sets.json").read_text())
+    rows = {
+        f"{row['media_type']}/{row['tmdb_id']}": row
+        for row in json.loads((folder / "releases.json").read_text())
+    }
+    for key, entry in records.items():
+        for cut in entry.get("editions", []):
+            package = sets[cut["disc"].rstrip("/").split("/")[-1]]
+            assert cut["disc"] == package["url"] != rows[key]["bluray_url"]
+            assert cut["date"] == package["listing_date"]
+            assert cut["upc"] == package["identifiers"]["upc"]
+            assert cut["url"].startswith("https://hdencode.org/bd")
+            assert cut["comparison"].startswith("https://caps-a-holic.com/")
+            report = cut["report"]
+            assert report != entry.get("report") and "Disc Label:" not in report
+            assert report.count("PLAYLIST REPORT:") == 1
+            assert re.findall(
+                r"HEVC Video +(\d+) kbps +1080p .*Dolby Vision", report
+            ) == [str(cut["kbps"])]
+            assert cut["kbps"] > 2100

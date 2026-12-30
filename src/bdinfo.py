@@ -497,7 +497,7 @@ def _disc_words(text: str) -> str:
     return _words(text.replace("&", " and ").replace("™", ""))
 
 
-_GROUP = r"-(?:MTeam|B0MBARDiERS|4KDVS|SURCODE|TMT|BLoz|MONUMENT|HYPERION|PDFL|12GaugeShotgun|MAMA|BlocHEAD|SharpHD|ARiN|RCDiVX|Badboy|FULLBRUTALiTY|Tux|Wh0uR)"
+_GROUP = r"-(?:MTeam|B0MBARDiERS|4KDVS|SURCODE|TMT|BLoz|MONUMENT|HYPERION|PDFL|12GaugeShotgun|MAMA|BlocHEAD|SharpHD|ARiN|RCDiVX|Badboy|FULLBRUTALiTY|Tux|Wh0uR|CHDBits)"
 
 
 def _bound(title: str, year: str, labels: list[str]) -> bool:
@@ -541,6 +541,12 @@ def _bound(title: str, year: str, labels: list[str]) -> bool:
                 label == name[4:] or label.startswith(name[4:] + " ")
             ):
                 label = "the " + label
+                shortened = True
+            elif (name, year) == (
+                "the godfather coda the death of michael corleone",
+                "1990",
+            ) and label == "mario puzos " + name:
+                label = name
                 shortened = True
             elif label.startswith(("marvel studios ", "dr seuss ", "john carpenters ")):
                 label = label.split(" ", 2)[2]
