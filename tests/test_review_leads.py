@@ -107,3 +107,26 @@ def test_other_german_disc_never_uses_default_lookup():
         enrich_releases(rows, None, client=client, api_key="test")
     assert rows[0].additional_characteristics["disc_country"] == "DE"
     assert reconcile_releases([], rows).review_items[0].reason == "ambiguous-edition"
+
+
+def test_reviewed_sheet_leads_are_scoped():
+    tv = parse_google_sheet_releases(
+        "Film,DV Source\nStranger Things,BD FEL",
+        "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432",
+    )
+    movies = parse_always_fel_sheet(
+        "Film,Peak brightness is wrong\nScream,Yes",
+        "https://docs.google.com/spreadsheets/d/1WiD-lECLFdOhCTW8_o9z92_-frsT-CSgo9xPuCcEpmQ/edit?usp=sharing",
+    )
+    catalog = [
+        film("Scream", "1996", "4232", "tt0117571"),
+        film("Scream", "2022", "646385", "tt11245972"),
+    ]
+    result = reconcile_releases(catalog, tv + movies)
+    assert result.merged_count == 2 and not result.review_items
+    assert (
+        reconcile_releases(catalog[:1], movies).review_items[0].reason
+        == "ambiguous-yearless-title"
+    )
+    tv[0].additional_characteristics["season"] = "4"
+    assert reconcile_releases(catalog, tv).review_items[0].reason == "missing-season"

@@ -201,6 +201,7 @@ def test_disc_reports_have_matched_video_and_sources():
     records = json.loads((folder / "disc_evidence.json").read_text())
     assert all(re.fullmatch(r"movie/[1-9]\d*", key) for key in records)
     alternates = {
+        "movie/346648": "https://forum.blu-ray.com/showthread.php?p=14814504#post14814504",
         "movie/701121": "https://github.com/Appz4Fun/fel-dolby-vision-movies/blob/main/docs/bitstreams/701121.md",
         "movie/76600": "https://www.xrel.to/movie-nfo/3049272/",
         "movie/14069": "https://hdduck.com/thread-110115-1-1.html",
@@ -213,6 +214,11 @@ def test_disc_reports_have_matched_video_and_sources():
         assert "://" not in report and "Disc Label:" not in report
         assert report.count("PLAYLIST REPORT:") == 1
         video = report.split("VIDEO:")[1].split("AUDIO:")[0]
+        if key == "movie/346648":
+            # BDInfo 0.5.8.7 labels the UK listing's HDR10 stream as HDR.
+            assert "BDInfo:         0.5.8.7" in report
+            assert "43711 kbps" in video and "/ HDR / BT.2020 /" in video
+            video = video.replace("/ HDR / BT.2020 /", "/ HDR10 / BT.2020 /")
         base = re.search(
             r"HEVC Video\s+(\d+) kbps\s+2160p / ([\d.]+) fps.*HDR10", video
         )

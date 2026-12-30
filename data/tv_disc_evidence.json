@@ -1,0 +1,11 @@
+{
+  "tv/66732/season/3/disc/2": {
+    "title": "Stranger Things: Season 3 Disc 2",
+    "kbps": 7388,
+    "report": "Disc Title:     Stranger Things: Season 3 Disc 2\nDisc Size:      97,012,431,293 bytes\nProtection:     AACS2\nExtras:         Ultra HD\nBDInfo:         0.8.0.0\n\n\nPLAYLIST REPORT:\n\n\nName:                   00006.MPLS\nLength:                 0:58:32.967 (h:m:s.ms)\nSize:                   32,727,335,232 bytes\nTotal Bitrate:          74.53 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\n\nVIDEO:\n\n\nCodec                   Bitrate             Description\n-----                   -------             -----------\nMPEG-H HEVC Video       56748 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020\n* MPEG-H HEVC Video     7388 kbps           1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / Dolby Vision / BT.2020\n\n\nAUDIO:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nDTS-HD Master Audio             English         3741 kbps       5.1 / 48 kHz /  3741 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nLPCM Audio                      English         2304 kbps       2.0 / 48 kHz /  2304 kbps / 24-bit\nDTS Audio                       English         768 kbps        2.0 / 48 kHz /   768 kbps / 24-bit\n\n\nSUBTITLES:\n\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nPresentation Graphics           English         42.436 kbps\nPresentation Graphics           English         0.572 kbps",
+    "url": "https://hdencode.org/bdstranger-things-s03disc2-uhd-bluray-2160p-hevc-dts-hd-ma5-1-mteam-90-3-gb/",
+    "comparison": "https://slow.pics/c/1x1fvqc0",
+    "sample": "https://drive.google.com/file/d/1UvHG4hOLmPxwIRPY2FZc1Wjf7C8JC_pv/view",
+    "sheet": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432#gid=828864432"
+  }
+}

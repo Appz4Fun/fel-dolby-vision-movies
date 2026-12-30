@@ -156,6 +156,29 @@ def _process_candidate(
         and candidate.fel_evidence.evidence_type == "google-sheet-row"
         and candidate.media_type == "tv"
     ):
+        if (
+            candidate.movie_title == "Stranger Things"
+            and candidate.fel_evidence.quote == "Stranger Things | BD FEL"
+            and not (
+                candidate.tmdb_id
+                or candidate.imdb_id
+                or candidate.bluray_url
+                or candidate.release_url
+                or candidate.additional_characteristics
+            )
+        ):
+            # Grade Check C288 and D288 refer only to this disc.
+            path = Path(__file__).resolve().parents[1] / "data/tv_disc_evidence.json"
+            disc = json.loads(path.read_text()).get("tv/66732/season/3/disc/2", {})
+            if (
+                candidate.source_url
+                == candidate.fel_evidence.source_url
+                == disc.get("sheet")
+                and disc.get("kbps") == 7388
+                and "7388 kbps" in disc.get("report", "")
+            ):
+                print("Archived disc: Stranger Things Season 3 Disc 2 (00006.MPLS)")
+                return None, True
         return ReviewItem(candidate, "missing-season"), False
     if (
         candidate.fel_evidence.evidence_type == "google-sheet-list"
@@ -170,6 +193,25 @@ def _process_candidate(
     ):
         title = canonical_title_key(candidate.movie_title)
         if title == "scream":
+            # Both possible films are covered. Do not assign the note to either.
+            if (
+                candidate.source_url
+                == candidate.fel_evidence.source_url
+                == "https://docs.google.com/spreadsheets/d/1WiD-lECLFdOhCTW8_o9z92_-frsT-CSgo9xPuCcEpmQ/edit?usp=sharing"
+                and candidate.fel_evidence.quote == "Scream | Yes"
+                and not candidate.additional_characteristics
+                and {
+                    (r.tmdb_identity, r.imdb_id, _year(r))
+                    for r in catalog
+                    if canonical_title_key(r.movie_title) == title
+                    and r.media_type == "movie"
+                }
+                == {
+                    ("movie/4232", "tt0117571", "1996"),
+                    ("movie/646385", "tt11245972", "2022"),
+                }
+            ):
+                return None, True
             titles = tuple(
                 r.movie_title + " (" + _year(r) + ")"
                 for r in catalog

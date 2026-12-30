@@ -2276,7 +2276,14 @@
     "url": "https://hdencode.org/bdthe-descent-part-2-2009-2160p-complete-uhd-bluray-b0mbardiers-73-7-gb/"
   },
   "movie/346648": {
-    "reddit": "Paddington 2 [2017]"
+    "reddit": "Paddington 2 [2017]",
+    "date": "2018-03-12",
+    "disc": "https://www.blu-ray.com/movies/Paddington-2-4K-Blu-ray/192897/",
+    "edition": "UK · StudioCanal UHD",
+    "kbps": 8125,
+    "url": "https://forum.blu-ray.com/showthread.php?p=14814504#post14814504",
+    "report": "DISC INFO:\nDisc Size:      51,048,588,166 bytes\nProtection:     AACS2\nBD-Java:        Yes\nExtras:         Ultra HD\nBDInfo:         0.5.8.7\n\nPLAYLIST REPORT:\n\nName:                   00800.MPLS\nLength:                 1:43:19.000 (h:m:s.ms)\nSize:                   50,351,130,624 bytes\nTotal Bitrate:          64.98 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description\n-----                   -------             -----------\nMPEG-H HEVC Video       43711 kbps          2160p / 24 fps / 16:9 / Main 10 Profile 5.1 High / 4:2:0 / 10 bits / HDR / BT.2020 /\n* MPEG-H HEVC Video     8125 kbps           1080p / 24 fps / 16:9 / Main 10 Profile 5.1 High / 4:2:0 / 10 bits / Dolby Vision / BT.2020 /\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nDolby Atmos/TrueHD Audio        English         4760 kbps       7.1-Atmos / 48 kHz / 4760 kbps / 24-bit (AC3 Core: 5.1-EX / 48 kHz / 640 kbps)\nDTS-HD Master Audio             English         2212 kbps       5.1 / 48 kHz / 2212 kbps / 16-bit (DTS Core: 5.1 / 48 kHz / 1509 kbps / 16-bit)\nDTS-HD Master Audio             English         1734 kbps       2.0 / 48 kHz / 1734 kbps / 16-bit (DTS Core: 2.0 / 48 kHz / 1509 kbps / 16-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nPresentation Graphics           English         56.467 kbps",
+    "base_mbps": "43.71"
   },
   "movie/3478": {
     "reddit": "Ludwig [1973]"

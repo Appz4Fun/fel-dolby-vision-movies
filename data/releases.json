@@ -15300,10 +15300,12 @@
     "fel_confirmed": true,
     "release_date": "2017-11-09",
     "film_studio": "StudioCanal",
-    "studio": "Warner Bros.",
+    "studio": "StudioCanal",
     "production_company": "StudioCanal",
     "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1"
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1",
+      "DTS-HD MA 2.0"
     ],
     "english_audio": "Yes",
     "additional_characteristics": {
@@ -15318,15 +15320,15 @@
         "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
       ]
     },
-    "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
-    "source_label": "FEL.txt",
+    "source_url": "https://forum.blu-ray.com/showthread.php?p=14814504#post14814504",
+    "source_label": "Blu-ray.com forum",
     "tmdb_id": "346648",
     "media_type": "movie",
     "imdb_id": "tt4468740",
     "poster_path": "data/posters/346648.jpg",
     "release_url": "https://www.themoviedb.org/movie/346648",
-    "bluray_url": "https://www.blu-ray.com/movies/Paddington-2-4K-Blu-ray/380371/",
-    "bluray_release_date": "2025-03-04",
+    "bluray_url": "https://www.blu-ray.com/movies/Paddington-2-4K-Blu-ray/192897/",
+    "bluray_release_date": "2018-03-12",
     "hdr_formats": [
       "Dolby Vision",
       "HDR10"
@@ -15335,10 +15337,10 @@
       "English"
     ],
     "fel_evidence": {
-      "source_url": "https://forum.blu-ray.com/showthread.php?t=276448",
-      "quote": "Paddington 2 (2018) FEL - 8.13 Mb/s",
-      "evidence_type": "list-item",
-      "location": "Unknown"
+      "source_url": "https://forum.blu-ray.com/showthread.php?p=14814504#post14814504",
+      "quote": "Paddington 2 (2017) | BDInfo 00800.MPLS | 2160p HEVC HDR 43711 kbps / 24 fps | 1080p HEVC Dolby Vision EL 8125 kbps / 24 fps",
+      "evidence_type": "bdinfo",
+      "location": "UK · StudioCanal UHD"
     },
     "collected_at": "2026-05-22T12:53:14+00:00"
   },

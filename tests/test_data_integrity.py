@@ -429,3 +429,28 @@ def test_mononoke_full_remux_does_not_certify_a_retail_pressing():
     assert proof["rpu_sha256"] in note
     records = json.loads(Path("data/disc_evidence.json").read_text())
     assert "bitstream" not in records.get("movie/128", {})
+
+
+def test_paddington_uk_and_stranger_things_disc_scope():
+    import json
+    from pathlib import Path
+
+    records = json.loads(Path("data/disc_evidence.json").read_text())
+    uk = records["movie/346648"]
+    (movie,) = [
+        x
+        for x in json.loads(Path("data/releases.json").read_text())
+        if x["tmdb_id"] == "346648"
+    ]
+    assert movie["bluray_url"] == uk["disc"] and uk["disc"].endswith("/192897/")
+    assert movie["bluray_release_date"] == uk["date"] == "2018-03-12"
+    assert movie["studio"] == "StudioCanal"
+    assert "00800.MPLS" in uk["report"] and "8125 kbps" in uk["report"]
+    assert json.loads(Path("data/withheld.json").read_text())["rejected_discs"][
+        "movie/346648"
+    ].endswith("/380371/")
+    disc = json.loads(Path("data/tv_disc_evidence.json").read_text())[
+        "tv/66732/season/3/disc/2"
+    ]
+    assert disc["title"] in disc["report"] and "00006.MPLS" in disc["report"]
+    assert "7388 kbps" in disc["report"]
