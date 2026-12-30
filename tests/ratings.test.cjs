@@ -72,3 +72,39 @@ test("labels distinguish product, shared, variant and missing barcodes", () => {
     "374113": "Compare variants", "302795": "Bundle details", "231565": "Barcode unknown",
   })) assert.equal(retailLabel(index.entries.get(id)), label);
 });
+
+test("Part III exposes the Coda report only through its separate cut control", () => {
+  const records = require("../data/disc_evidence.json");
+  const data = require("../data/releases.json").filter(
+    row => row.media_type === "movie" && String(row.tmdb_id) === "242"
+  );
+  assert.equal(data.length, 1);
+  const cut = records["movie/242"].editions.find(e => e.title.includes("Coda"));
+  let click;
+  let shown = false;
+  const lines = [];
+  const heading = {};
+  const pre = {replaceChildren() {}, append(el) { lines.push(el); }, scrollTo() {}};
+  const dialog = {
+    querySelector: selector => selector === "pre" ? pre : selector === "h2" ? heading : {},
+    showModal() { shown = true; },
+  };
+  const document = {
+    querySelectorAll: () => [], getElementById: () => ({}), querySelector: () => dialog,
+    createElement: tag => ({tag}),
+    addEventListener(name, fn) { if (name === "click") click = fn; },
+  };
+  const script = require("node:fs").readFileSync(require.resolve("../src/signals.js"), "utf8");
+  const view = require("node:vm").runInNewContext(script + "\n({srcControl, signals})", {
+    records, document, data, URL, escapeHtml: String, evidenceUrls: () => []
+  });
+  assert.notEqual(view.signals(data[0]).report, cut.report);
+  const control = view.srcControl(data[0]);
+  const index = control.match(/data-cut="(\d+)">The Godfather, Coda/)[1];
+  const button = {dataset: {cut: index}, closest: () => ({matches: () => false, dataset: {idx: "0"}})};
+  click({target: {closest: () => button}});
+  assert.ok(shown && heading.textContent.startsWith(cut.title));
+  assert.ok(lines.some(el => el.tag === "mark" && el.textContent.includes("6282 kbps")));
+  assert.equal(lines.filter(el => ["span", "mark"].includes(el.tag))
+    .map(el => el.textContent).join(""), cut.report + "\n");
+});
