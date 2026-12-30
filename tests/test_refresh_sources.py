@@ -61,3 +61,26 @@ def test_deterministic_refresh_skips_ai_and_pr_writes():
     ):
         step = workflow.split(f"- name: {name}\n")[1].split("- name:", 1)[0]
         assert "!inputs.deterministic_only" in step.split("env:", 1)[0]
+
+
+def test_keep_unresolved_edition_lookup(tmp_path, monkeypatch):
+    path = tmp_path / "releases.json"
+    base = dict(
+        movie_title="Avatar",
+        tmdb_id="19995",
+        release_date="2009",
+        bluray_url="https://www.blu-ray.com/movies/Avatar-4K-Blu-ray/1/",
+        bluray_release_date="2023-06-20",
+    )
+    path.write_text(json.dumps([base]))
+    monkeypatch.setenv("FEL_DISC_CATALOG", str(path))
+    film = release_from_dict(dict(base, bluray_url=""))
+    special = release_from_dict(
+        dict(
+            base,
+            movie_title="Avatar Special Edition",
+            bluray_url="",
+            bluray_release_date="",
+        )
+    )
+    assert enrich.disc_candidates([film, special]) == [special]

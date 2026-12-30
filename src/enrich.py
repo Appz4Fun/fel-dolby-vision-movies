@@ -358,8 +358,19 @@ def disc_candidates(releases):
     from reconcile import reconcile_releases
 
     base = [release_from_dict(r) for r in json.loads(Path(path).read_text())]
-    preview = reconcile_releases(*_catalog_inputs(base, releases))
+    catalog, eligible = _catalog_inputs(base, releases)
+    preview = reconcile_releases(catalog, eligible)
     keys = {disc_key(r) for r in preview.additions}
+    # A shared film ID can hide a different cut until a disc URL distinguishes it.
+    known = {disc_key(r) for r in catalog}
+    keys.update(
+        disc_key(r)
+        for r in eligible
+        if not r.bluray_url
+        and r.tmdb_identity
+        and disc_key(r) not in known
+        and has_edition_descriptor(r.movie_title)
+    )
     pending = [r for r in releases if disc_key(r) in keys]
     print(
         f"Disc search candidates={len(pending)} after reconciliation of {len(releases)} rows"
