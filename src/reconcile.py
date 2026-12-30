@@ -38,6 +38,25 @@ class _MatchDecision:
     candidate_titles: tuple[str, ...] = ()
 
 
+# The archived CoreELEC list has separate entries 143 and 144. The US UHD
+# listing establishes a possible pressing, not which disc supplied the FEL.
+_REVIEW_DISCS = {
+    (
+        "movie/242",
+        "the godfather part iii coda the death of michael corleone",
+        "1990",
+    ): "https://www.blu-ray.com/movies/The-Godfather-Coda-The-Death-of-Michael-Corleone-4K-Blu-ray/310619/",
+}
+
+
+def review_disc(row: FelRelease) -> str:
+    return (
+        ""
+        if row.bluray_url
+        else _REVIEW_DISCS.get((row.tmdb_identity, *canonical_key(row)), "")
+    )
+
+
 def reconcile_releases(
     existing: Iterable[FelRelease],
     incoming: Iterable[FelRelease],
@@ -92,6 +111,18 @@ def _process_candidate(
     needs human review; merged is True when it was folded into an existing
     catalog row (otherwise it was appended as a new row or sent to review).
     """
+    if url := review_disc(candidate):
+        pending = replace(
+            candidate,
+            additional_characteristics={
+                **candidate.additional_characteristics,
+                "candidate_disc_url": url,
+            },
+        )
+        matches = tuple(
+            r.movie_title for r in catalog if r.tmdb_identity == candidate.tmdb_identity
+        )
+        return ReviewItem(pending, "ambiguous-edition", matches), False
     decision = _match_candidate(candidate, catalog)
     if decision.reason:
         return (

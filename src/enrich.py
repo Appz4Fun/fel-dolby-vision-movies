@@ -350,12 +350,34 @@ def catalog_discs():
     }
 
 
+# Reviewed source spellings and premiere years. These keys only avoid a
+# redundant search on already reconciled rows. Never copy a pressing by ID.
+_DISC_ALIASES = {
+    ("movie/520763", "a quiet place part ii", "2020"): (
+        "a quiet place part ii",
+        "2021",
+    ),
+    ("movie/50619", "twilight breaking dawn part 1", "2011"): (
+        "the twilight saga breaking dawn part 1",
+        "2011",
+    ),
+    ("movie/50620", "twilight breaking dawn part 2", "2012"): (
+        "the twilight saga breaking dawn part 2",
+        "2012",
+    ),
+}
+
+
+def _catalog_disc_key(row):
+    return row.tmdb_identity, canonical_title_key(row.movie_title), row.release_date[:4]
+
+
 def disc_candidates(releases):
     """Preview publication decisions after TMDB resolution, without changing rows."""
     if not (path := os.getenv("FEL_DISC_CATALOG")):
         return releases
     from artifacts import _catalog_inputs
-    from reconcile import reconcile_releases
+    from reconcile import reconcile_releases, review_disc
 
     base = [release_from_dict(r) for r in json.loads(Path(path).read_text())]
     catalog, eligible = _catalog_inputs(base, releases)
@@ -363,12 +385,20 @@ def disc_candidates(releases):
     keys = {disc_key(r) for r in preview.additions}
     # A shared film ID can hide a different cut until a disc URL distinguishes it.
     known = {disc_key(r) for r in catalog}
+    complete = {
+        _catalog_disc_key(r) for r in catalog if r.bluray_url and r.bluray_release_date
+    }
+    covered = {
+        key for key, target in _DISC_ALIASES.items() if (key[0], *target) in complete
+    }
     keys.update(
         disc_key(r)
         for r in eligible
         if not r.bluray_url
         and r.tmdb_identity
         and disc_key(r) not in known
+        and _catalog_disc_key(r) not in covered
+        and not review_disc(r)
         and has_edition_descriptor(r.movie_title)
     )
     pending = [r for r in releases if disc_key(r) in keys]

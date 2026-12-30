@@ -57,14 +57,30 @@ def test_disc_cache(monkeypatch, tmp_path):
         get.side_effect = [
             (url, "<html>Blu-ray.com</html>"),
             (url, "error42"),
-            (url, ""),
-            ValueError(),
         ]
         assert resolver.resolve("one", "2002") is None
         for _ in range(4):
             with pytest.raises(bluray.BlurayBlockedError):
                 resolver.resolve("one", "2002")
-        assert not resolver.cache and get.call_count == 5
+        assert not resolver.cache and get.call_count == 3
+        resolver.cache["cached\x002002"] = {
+            "audio_formats": ["TrueHD"],
+            "distributor": "Test",
+            "url": "https://www.blu-ray.com/movies/Test-4K-Blu-ray/123/",
+        }
+        assert resolver.resolve("cached", "2002").url.endswith("/123/")
+        assert get.call_count == 3
+
+
+def test_incomplete_disc_responses(monkeypatch, tmp_path):
+    monkeypatch.setenv("FEL_DISC_CACHE", str(tmp_path))
+    get = Mock(side_effect=[("", ""), ValueError(), ("", "")])
+    monkeypatch.setattr(bluray.Sources, "public_page", get)
+    with bluray.BlurayResolver(cache_path=tmp_path / "file") as resolver:
+        for _ in range(4):
+            with pytest.raises(bluray.BlurayBlockedError):
+                resolver.resolve("one", "2002")
+        assert not resolver.cache and get.call_count == 3
 
 
 def test_aliases(tmp_path):

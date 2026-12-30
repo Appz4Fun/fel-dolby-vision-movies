@@ -217,6 +217,10 @@ class BlurayBlockedError(httpx.HTTPError):
     pass
 
 
+class BlurayBlockToken(BlurayBlockedError):
+    """Explicit provider refusal. Stop live requests for this resolver."""
+
+
 def disc_get(client, url, *, sources=None, **kwargs):
     root = os.getenv("FEL_DISC_CACHE")
     if not root:
@@ -249,7 +253,7 @@ def _raise_if_blocked(html_text: str) -> None:
     # poisoning the cache. Surfacing it as an httpx error instead means
     # enrichment counts a bluray_failed lookup and nothing is cached.
     if _BLOCK_BODY_RE.fullmatch(html_text.strip()):
-        raise BlurayBlockedError(
+        raise BlurayBlockToken(
             f"blu-ray.com served a block page: {html_text.strip()!r}"
         )
 
@@ -539,11 +543,14 @@ class BlurayResolver:
         if key in self.cache and not _cache_record_expired(self.cache[key]):
             return _details_from_record(self.cache[key])
         if self.blocks >= 3:
-            raise BlurayBlockedError("Disc lookups paused after repeated blocks")
+            raise BlurayBlockedError("Live disc lookups paused after provider block")
         try:
             details = _search_disc(self.client, title, year)
             if details and not details.generic_link:
                 details = fetch_bluray_details(self.client, details.url)
+        except BlurayBlockToken:
+            self.blocks = 3
+            raise
         except BlurayBlockedError:
             self.blocks += 1
             raise
