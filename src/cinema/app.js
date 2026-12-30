@@ -766,6 +766,8 @@ function compare() {
     list = ordered(joins[f.key], [f.pid, 424254, 424252, 423193, 423656]).sort(
       (a, b) => +matches(b) - +matches(a),
     );
+  // Choose the featured default before alphabetizing the title picker.
+  choices.sort(alpha);
   const rows = [
     ["Market", (p) => market(p)],
     ["Disc date", (p) => date(p.listing_date)],
