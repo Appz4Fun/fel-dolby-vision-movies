@@ -145,3 +145,36 @@ def test_disc_cache_replay(tmp_path, monkeypatch):
     base[0]["bluray_release_date"] = ""
     path.write_text(json.dumps(base))
     assert enrich.disc_candidates(rows[:3]) == rows[:3]
+
+
+def test_archived_coda_is_covered_only_by_verified_trilogy_cut(monkeypatch):
+    from pathlib import Path
+    from reconcile import reconcile_releases
+
+    folder = Path(__file__).resolve().parents[1] / "data"
+    base = next(
+        release_from_dict(r)
+        for r in json.loads((folder / "releases.json").read_text())
+        if r["tmdb_id"] == "242" and r["media_type"] == "movie"
+    )
+    before = base.to_dict()
+    row = release_from_dict(
+        dict(
+            movie_title="The Godfather Part III Coda The Death of Michael Corleone",
+            release_date="1990",
+            tmdb_id="242",
+            fel_evidence=dict(
+                source_url="https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523",
+                evidence_type="discourse-list",
+            ),
+        )
+    )
+    result = reconcile_releases([base], [row])
+    assert result.merged_count == 1 and not result.additions and not result.review_items
+    assert [r.to_dict() for r in result.releases] == [before]
+    assert reconcile_releases([], [row]).review_items
+    row.imdb_id = "tt0000001"
+    assert reconcile_releases([base], [row]).review_items
+    row.imdb_id = base.imdb_id
+    monkeypatch.setattr(Path, "read_text", lambda self: "{}")
+    assert reconcile_releases([base], [row]).review_items

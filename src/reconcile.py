@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from itertools import chain
+from pathlib import Path
 
 from merge import (
     canonical_key,
@@ -54,6 +56,31 @@ def review_disc(row: FelRelease) -> str:
         ""
         if row.bluray_url
         else _REVIEW_DISCS.get((row.tmdb_identity, *canonical_key(row)), "")
+    )
+
+
+def _archived_coda_covered(row: FelRelease, catalog: list[FelRelease]) -> bool:
+    # review_disc already matched the film ID, exact cut, year and lack of a
+    # disc URL. Only the archived list lead is covered, never a new pressing.
+    if (
+        row.source_url
+        != "https://web.archive.org/web/20250308162437/https://discourse.coreelec.org/t/list-of-dolby-vision-p7-fel-films/52523"
+        or row.fel_evidence.evidence_type != "discourse-list"
+        or row.tmdb_identity != "movie/242"
+    ):
+        return False
+    matches = [r for r in catalog if r.tmdb_identity == row.tmdb_identity]
+    if len(matches) != 1 or not _ids_are_consistent(row, matches[0]):
+        return False
+    path = Path(__file__).resolve().parents[1] / "data/disc_evidence.json"
+    record = json.loads(path.read_text()).get(row.tmdb_identity, {})
+    return any(
+        cut.get("title") == "The Godfather, Coda: The Death of Michael Corleone"
+        and cut.get("disc")
+        == "https://www.blu-ray.com/movies/The-Godfather-Trilogy-4K-Blu-ray/307780/"
+        and cut.get("kbps") == 6282
+        and "6282 kbps" in cut.get("report", "")
+        for cut in record.get("editions", [])
     )
 
 
@@ -112,6 +139,10 @@ def _process_candidate(
     catalog row (otherwise it was appended as a new row or sent to review).
     """
     if url := review_disc(candidate):
+        if _archived_coda_covered(candidate, catalog):
+            # Count the lead without merging its metadata into Part III.
+            print("Already verified: The Godfather Coda (US trilogy UHD 307780)")
+            return None, True
         pending = replace(
             candidate,
             additional_characteristics={
