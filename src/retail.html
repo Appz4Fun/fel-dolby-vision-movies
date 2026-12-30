@@ -1,0 +1,22 @@
+<dialog id="retail" aria-labelledby="retail-title">
+  <div class="retail-head">
+    <button id="retail-back" hidden>Back</button>
+    <h2 id="retail-title">Retail index</h2>
+    <form method="dialog"><button>Close</button></form>
+  </div>
+  <p class="retail-note">Barcodes identify packages. Different pressings can share a code.
+    Check the FEL catalog for disc evidence.</p>
+  <div id="retail-tools">
+    <input type="search" id="retail-search" aria-label="Search retail packages"
+      placeholder="Title, GTIN, UPC, EAN, JAN, catalog number or listing ID">
+    <select id="retail-kind" aria-label="Package type"></select>
+    <select id="retail-market" aria-label="Market"><option value="">All markets</option></select>
+    <div class="retail-summary">
+      <span id="retail-total" role="status"></span>
+      <span>Download <a href="data/retail/products.json" download>Products</a>
+        · <a href="data/retail/sets.json" download>Sets</a>
+        · <a href="docs/retail.md" download>Guide</a></span>
+    </div>
+  </div>
+  <div id="retail-content" tabindex="-1"></div>
+</dialog>

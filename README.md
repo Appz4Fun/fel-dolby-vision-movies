@@ -19,7 +19,13 @@ releases are found. After that PR is manually merged, the Cloudflare workflow pu
 dashboard linked above. The machine-readable data lives in
 [`data/releases.json`](data/releases.json).
 
-To check the barcode or catalog number on a specific package, see the
+Select a barcode below a title in List or Cards view to inspect the package.
+Use the [retail index](https://fel-dolby-vision-movies.xbmc4lyfe.com/#retail)
+to search all editions by title, listing ID, GTIN, UPC, EAN, JAN or catalog
+number. Select a box to browse its reviewed components, or a component to see
+its boxes. Link directly to a listing with `#retail/` and its product ID.
+
+For the underlying records, see the
 [retail edition guide](docs/retail.md), [product index](data/retail/products.json)
 and [box sets](data/retail/sets.json). These references include alternate
 editions and unconfirmed listings. Use the catalog for FEL evidence.

@@ -9,6 +9,7 @@ from urllib.parse import urlencode
 
 from models import UNKNOWN, FelRelease
 from ratings import eligible, read_cache, scores
+from retail import build_retail
 
 
 RELEASE_GROUP_KEYS = frozenset({"group", "release_group", "release group"})
@@ -36,7 +37,8 @@ def build_dashboard(
 
     (dist / "releases.json").write_text(payload + "\n", encoding="utf-8")
     (dist / "index.html").write_text(
-        _render_html(cards, payload, len(sorted_releases)), encoding="utf-8"
+        _render_html(cards, payload, len(sorted_releases), build_retail(dist)),
+        encoding="utf-8",
     )
 
     poster_source = Path(poster_src)
@@ -226,7 +228,7 @@ Please attach the full BDInfo text from the untouched main feature. Remove priva
       </details>"""
 
 
-def _render_html(cards: str, payload: str, total: int) -> str:
+def _render_html(cards: str, payload: str, total: int, retail: str) -> str:
     script_payload = payload.replace("<", "\\u003c")
     root = Path(__file__).resolve().parent
     records = (
@@ -245,6 +247,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
   <link rel="icon" href="https://appz4fun.xbmc4lyfe.com/assets/glyphs/fel-dv.svg">
   <link rel="stylesheet" href="https://appz4fun.xbmc4lyfe.com/oxide/oxide.css">
   <style>{(root / "dashboard.css").read_text()}</style>
+  <style>{(root / "retail.css").read_text()}</style>
 </head>
 <body>
   <header class="mast">
@@ -253,7 +256,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     <span class="product">Dolby Vision</span>
     <label class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      <input id="filter" type="search" aria-label="Filter releases" placeholder="Search titles, studios, distributors, companies…"><kbd>/</kbd>
+      <input id="filter" type="search" aria-label="Filter releases" placeholder="Search titles, barcodes, catalog numbers, studios…"><kbd>/</kbd>
     </label>
     <a class="source" href="https://github.com/Appz4Fun/fel-dolby-vision-movies">Source ↗</a>
     <button type="button" class="icon-button" id="theme" aria-label="Toggle color theme">
@@ -285,9 +288,15 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     <div class="headline">
       <div><h1>Releases</h1>
       <div class="count" aria-live="polite">{total} confirmed Profile 7 FEL releases</div></div>
+      <div class="catalog-actions">
+      <button id="retail-open" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 1v14M4 1v11M6 1v11M10 1v14M13 1v11M14 1v11M17 1v11M19 1v14"/></svg>
+        Retail index<span id="retail-count"></span>
+      </button>
       <div class="views">
         <button id="view-list" class="active" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12"/></svg>List</button>
         <button id="view-cards" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h4v4h-4z"/></svg>Cards</button>
+      </div>
       </div>
     </div>
     <div class="guide"><div id="guide"></div>
@@ -326,6 +335,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     </div>
     {leads}
     </div>
+    {(root / "retail.html").read_text()}
     <dialog id="report" aria-labelledby="report-title">
       <form method="dialog"><button>Close</button></form>
       <h2 id="report-title"></h2><a rel="noreferrer" target="_blank">BDInfo source</a><pre tabindex="0"></pre>
@@ -340,6 +350,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     <section id="cards">{cards}</section>
   </main>
   </div>
+  <script type="application/json" id="retail-data">{retail}</script>
   <script type="application/json" id="release-data">{script_payload}</script>
   <script>
     const data = JSON.parse(document.getElementById("release-data").textContent);
@@ -460,7 +471,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     }}
     const columns = [
       ["Poster", r => posterThumb(r), "priority-1", r => r.movie_title || ""],
-      ["Movie", r => escapeHtml(r.movie_title || ""), "priority-1"],
+      ["Movie", r => escapeHtml(r.movie_title || "") + retail.button(r), "priority-1", r => r.movie_title || ""],
       ["Release Date", r => escapeHtml(r.release_date || ""), "priority-1", r => dateSort(r.release_date)],
       ["Blu-ray Date", r => escapeHtml(r.bluray_release_date || ""), "priority-2", r => dateSort(r.bluray_release_date)],
       ...ratingFields.map(([label, key, unit]) => [
@@ -482,6 +493,8 @@ def _render_html(cards: str, payload: str, total: int) -> str:
     let currentRows = [];
 
     {(root / "ratings.js").read_text()}
+    {(root / "retail.js").read_text()}
+    {(root / "retail_ui.js").read_text()}
     {(root / "catalog.js").read_text()}
 
     function updateSortControls() {{
@@ -532,6 +545,7 @@ def _render_html(cards: str, payload: str, total: int) -> str:
 
     function applyFilters() {{
       const query = filter.value.trim().toLowerCase();
+      retail.update(query);
       const leads = document.getElementById("unverified");
       if (leads) {{
         let count = 0;

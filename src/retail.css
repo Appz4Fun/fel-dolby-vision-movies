@@ -1,0 +1,82 @@
+.catalog-actions, #retail-open, .retail-head, .retail-summary, .retail-pages {
+  display: flex; align-items: center; gap: 10px;
+}
+.catalog-actions, .headline, .retail-summary { flex-wrap: wrap; gap: 8px; }
+.retail-summary, .retail-pages { justify-content: space-between; }
+#retail-open, #retail button, #retail input, #retail select {
+  font-size: 14px; padding: 7px 12px; background: var(--surface);
+  color: var(--ink); border: 1px solid var(--line-strong); border-radius: 6px;
+}
+#retail-open, #retail button { font-weight: 600; color: var(--accent); }
+#retail-open { gap: 6px; }
+#retail-open span:empty { display: none; }
+#retail-open svg { width: 18px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.retail-chip {
+  display: block; margin-top: 5px; padding: 4px 6px; border: 0; border-radius: 6px;
+  color: var(--accent); background: var(--accent-soft); font: 600 12px/1.4 var(--font-mono, monospace);
+  text-align: left; white-space: nowrap;
+}
+.retail-chip:hover { text-decoration: underline; }
+#retail-open:hover, #retail button:enabled:hover { background: var(--accent-soft); }
+#retail button:disabled { color: var(--muted); cursor: default; }
+#retail {
+  box-sizing: border-box; width: min(94vw, 820px); max-width: none;
+  max-height: 92vh; max-height: 92dvh; padding: 0; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#retail[open] { display: flex; flex-direction: column; }
+#retail::backdrop { background: rgb(0 0 0 / 52%); }
+body:has(#retail[open]) { overflow: hidden; }
+.retail-head { padding: 18px 22px 8px; }
+#retail-title { color: var(--ink); font: 700 21px/1.2 system-ui; margin: 0; letter-spacing: -.02em; }
+.retail-head form { margin: 0 0 0 auto; }
+#retail .retail-note { margin: 0; color: var(--muted); padding: 0 22px 16px; line-height: 1.5; }
+#retail-tools:not([hidden]) {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 10px;
+  padding: 14px 22px; background: var(--paper); border-top: 1px solid var(--line);
+}
+#retail-tools > * { min-width: 0; }
+.retail-summary { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+#retail-content { overflow: auto; overscroll-behavior: contain; border-top: 1px solid var(--line); }
+#retail-content:focus { outline-offset: -3px; }
+#retail-content > :is(p, ul, h3, h4, .retail-meta, .retail-pages, a) {
+  margin: 10px 22px; line-height: 1.5;
+}
+#retail-content > :last-child:not(button) { margin-bottom: 22px; }
+#retail-content .retail-meta, #retail-content h4 { margin-top: 18px; }
+#retail-content h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.015em; }
+#retail-content h4 { font-size: 15px; }
+#retail-content ul { padding-left: 18px; }
+#retail .retail-caution { padding: 10px; border-left: 3px solid var(--amber, currentColor); background: var(--paper); }
+#retail dl {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  margin: 12px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+}
+#retail dl > div { padding: 10px 14px; }
+#retail dt, .retail-meta, #retail .retail-result small { color: var(--muted); font-size: 13px; font-weight: 400; }
+#retail dd, .retail-code { font: 600 14px/1.6 var(--font-mono, monospace); margin: 0; }
+#retail dd { user-select: all; }
+#retail .retail-result {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  text-align: left; padding: 13px 22px; border: none; border-bottom: 1px solid var(--line);
+  border-radius: 0; line-height: 1.5;
+}
+#retail .retail-result strong { display: block; color: var(--ink); }
+.retail-code { white-space: nowrap; font-size: 13px; }
+@media (min-width: 801px) {
+  #list td:nth-child(2) { min-width: 174px; }
+}
+@media (max-width: 740px) {
+  .retail-chip { white-space: normal; }
+  .catalog-actions { width: 100%; justify-content: space-between; }
+  #retail-tools:not([hidden]) { grid-template-columns: 1fr 1fr; }
+  #retail #retail-search { grid-column: 1 / -1; font-size: 16px; }
+  #retail .retail-result { flex-direction: column; align-items: start; gap: 4px; }
+  #retail input, #retail button, #retail select, #retail-open { padding: 8px; }
+  #retail-title { font-size: 17px; }
+}
+@media (max-height: 520px) {
+  #retail[open] { display: block; overflow: auto; }
+  #retail-content { overflow: visible; }
+}

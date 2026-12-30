@@ -55,8 +55,50 @@ def check_layout(page):
     assert page.evaluate("document.documentElement.scrollHeight > innerHeight")
 
 
+def check_retail(page):
+    """Exercise the same index, exact URL links and drill-down used in production."""
+    dialog = page.locator("#retail")
+    content = page.locator("#retail-content")
+    page.locator("#filter").fill("SQEX-20087-8")
+    page.locator('#list [data-package="SQEX-20087-8"]').click()
+    assert "4988601469234" in content.inner_text()
+    assert "JAN" in content.inner_text()
+    assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
+    page.keyboard.press("Escape")
+    page.locator("#view-cards").click()
+    page.locator("#filter").fill("CC3685UHDBD")
+    page.locator('#cards [data-package="384156"]').click()
+    assert "First printing" in content.inner_text()
+    assert "Second printing" in content.inner_text()
+    page.keyboard.press("Escape")
+    page.locator("#filter").fill("0 43396-651623")
+    page.locator("#retail-open").click()
+    content.locator('[data-package="422837"]').click()
+    assert "043396651623" in content.inner_text()
+    assert "Retail reference only" in content.inner_text()
+    page.locator("#retail-back").click()
+    page.locator("#retail-search").fill("Deathstalker")
+    page.locator("#retail-kind").select_option("Box sets")
+    page.locator("#retail-market").select_option("US")
+    content.locator('[data-package="389267"]').click()
+    assert "1000856540" in content.inner_text()
+    content.locator('[data-package="389268"]').click()
+    assert "Available in these boxes" in content.inner_text()
+    page.locator("#retail-back").click()
+    assert "Reviewed components" in content.inner_text()
+    page.locator("#retail-back").click()
+    assert page.locator("#retail-search").input_value() == "Deathstalker"
+    page.keyboard.press("Escape")
+    page.goto(page.url.split("#")[0] + "#retail/231565")
+    content.get_by_text("Barcode unresolved").wait_for()
+    assert "KimchiDVD Type D" in content.inner_text()
+    page.keyboard.press("Escape")
+
+
 if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
-        check_layout(browser.new_page())
+        page = browser.new_page()
+        check_layout(page)
+        check_retail(page)
         browser.close()

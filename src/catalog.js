@@ -58,6 +58,7 @@ for (const [row, card] of cardsByRow) {
   ratings.innerHTML = ratingFields.map(([label, key, unit]) =>
     '<span>' + label + ' <b>' + formatRating(row, key, unit) + '</b></span>').join("");
   card.querySelector(".meta").after(ratings);
+  ratings.insertAdjacentHTML("afterend", retail.button(row));
 }
 function sortCards() {
   data.slice().sort(compareRows).forEach((row, index) => {
@@ -70,7 +71,7 @@ function matches(row) {
     && (!distributor.value || row.studio === distributor.value)
     && (!withReport.checked || reports.has(row))
     && meetsMinimums(row.ratings, minimums)
-    && searchIndex.get(row).includes(filter.value.trim().toLowerCase());
+    && (searchIndex.get(row).includes(filter.value.trim().toLowerCase()) || retail.matches(row));
 }
 function filteredRows() {
   return data.filter(matches);
