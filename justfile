@@ -37,6 +37,15 @@ lint:
     @paths="src"; test ! -d tests || paths="$paths tests"; uv run --with-requirements requirements-dev.txt ruff check $paths
     @paths="src"; test ! -d tests || paths="$paths tests"; uv run --with-requirements requirements-dev.txt ruff format --check $paths
 
+tmdb-bootstrap:
+    uv run --with-requirements requirements.txt python scripts/tmdb_bootstrap.py
+
+tmdb-sync:
+    uv run --with-requirements requirements.txt python -m tmdb_sync
+
+tmdb-sync-dry:
+    uv run --with-requirements requirements.txt python -m tmdb_sync --dry-run
+
 mdblist-sync:
     uv run --with-requirements requirements.txt python -m mdblist_sync
 

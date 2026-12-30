@@ -327,7 +327,7 @@ def _render_html(cards: str, payload: str, total: int, retail: str) -> str:
         <summary>Movie lists</summary>
         <div>
           <a href="https://www.themoviedb.org/list/8744334-dolby-vision-profile-7-fel-blu-rays"
-             rel="noreferrer">TMDB snapshot ↗</a>
+             rel="noreferrer">TMDB list ↗</a>
           <a href="letterboxd.csv" download>Letterboxd CSV ↓</a>
           <a href="imdb.txt" download>IMDb IDs ↓</a>
           <a href="tmdb.json" download>TMDB API JSON ↓</a>

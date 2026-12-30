@@ -80,3 +80,4 @@ def test_render_joins_only_matching_scores_and_exports_distinct_movies(tmp_path)
         'href="https://www.themoviedb.org/list/8744334-dolby-vision-profile-7-fel-blu-rays"'
         in html
     )
+    assert "TMDB list ↗" in html
