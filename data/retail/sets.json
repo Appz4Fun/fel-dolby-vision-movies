@@ -1,0 +1,510 @@
+{
+  "185990": {
+    "title": "Men in Black Trilogy 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Men-in-Black-Trilogy-4K-Blu-ray/185990/",
+    "listing_date": "2017-12-05",
+    "components": [
+      "185991",
+      "185992"
+    ],
+    "evidence": "product_page",
+    "identifiers": {
+      "gtin": "043396507692",
+      "upc": "043396507692"
+    }
+  },
+  "186849": {
+    "title": "Spider-Man Legacy Collection 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Spider-Man-Legacy-Collection-4K-Blu-ray/186849/",
+    "listing_date": "2017-10-17",
+    "components": [
+      "187503",
+      "187504",
+      "187505"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "043396507388",
+      "upc": "043396507388"
+    }
+  },
+  "188951": {
+    "title": "Spider-Man Limited Edition 4K Collection Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Spider-Man-Limited-Edition-4K-Collection-Blu-ray/188951/",
+    "listing_date": "2017-10-17",
+    "components": [
+      "187503",
+      "187504",
+      "187505"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "043396501768",
+      "upc": "043396501768"
+    }
+  },
+  "190037": {
+    "title": "Men in Black Trilogy 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Men-in-Black-Trilogy-4K-Blu-ray/190037/",
+    "listing_date": "2017-12-05",
+    "components": [
+      "185991",
+      "185992"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "043396518087",
+      "upc": "043396518087"
+    }
+  },
+  "206492": {
+    "title": "Bad Boys I & II 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Bad-Boys-I-and-II-4K-Blu-ray/206492/",
+    "listing_date": "2018-09-04",
+    "components": [
+      "206493"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "043396539488",
+      "upc": "043396539488"
+    }
+  },
+  "208512": {
+    "title": "Bad Boys 1 & 2 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Bad-Boys-1-and-2-4K-Blu-ray/208512/",
+    "listing_date": "2018-09-04",
+    "components": [
+      "206493"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "043396540422",
+      "upc": "043396540422"
+    }
+  },
+  "231565": {
+    "title": "Sicario: Day of the Soldado 4K Blu-ray",
+    "market": "KR",
+    "url": "https://www.blu-ray.com/movies/Sicario-Day-of-the-Soldado-4K-Blu-ray/231565/",
+    "listing_date": "2019-03-29",
+    "components": [
+      "231560"
+    ],
+    "evidence": "contents_only"
+  },
+  "262477": {
+    "title": "The Lord of the Rings: The Motion Picture Trilogy 4K Giftset Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/The-Lord-of-the-Rings-The-Motion-Picture-Trilogy-4K-Giftset-Blu-ray/262477/",
+    "listing_date": "2020-12-01",
+    "components": [
+      "262476"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "883929714780",
+      "upc": "883929714780"
+    }
+  },
+  "274254": {
+    "title": "Resident Evil: The Complete Collection 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Resident-Evil-The-Complete-Collection-4K-Blu-ray/274254/",
+    "listing_date": "2020-11-17",
+    "components": [
+      "274255",
+      "274256",
+      "274258"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "043396569683",
+      "upc": "043396569683"
+    }
+  },
+  "278511": {
+    "title": "The Lord of the Rings: The Motion Picture Trilogy 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/The-Lord-of-the-Rings-The-Motion-Picture-Trilogy-4K-Blu-ray/278511/",
+    "listing_date": "2020-12-01",
+    "components": [
+      "262476"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "883929716593",
+      "upc": "883929716593"
+    }
+  },
+  "278517": {
+    "title": "The Lord of the Rings: The Motion Picture Trilogy 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/The-Lord-of-the-Rings-The-Motion-Picture-Trilogy-4K-Blu-ray/278517/",
+    "listing_date": "2020-12-01",
+    "components": [
+      "262476"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "883929704736",
+      "upc": "883929704736"
+    }
+  },
+  "294834": {
+    "title": "Resident Evil : L'Intégrale 4K Blu-ray",
+    "market": "FR",
+    "url": "https://www.blu-ray.com/movies/Resident-Evil--LIntegrale-4K-Blu-ray/294834/",
+    "listing_date": "2021-11-24",
+    "components": [
+      "306763",
+      "306764",
+      "306766"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "3512392129575",
+      "ean": "3512392129575"
+    }
+  },
+  "297743": {
+    "title": "Middle Earth 31-Disc Ultimate Collector's Edition 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Middle-Earth-31-Disc-Ultimate-Collectors-Edition-4K-Blu-ray/297743/",
+    "listing_date": "2021-11-16",
+    "components": [
+      "262476"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "883929704743",
+      "upc": "883929704743"
+    }
+  },
+  "302373": {
+    "title": "François Truffaut-Les Aventures d'Antoine Doinel 4K Blu-ray",
+    "market": "FR",
+    "url": "https://www.blu-ray.com/movies/Francois-Truffaut-Les-Aventures-dAntoine-Doinel-4K-Blu-ray/302373/",
+    "listing_date": "2021-12-01",
+    "components": [
+      "320186"
+    ],
+    "evidence": "retailer_or_label",
+    "identifiers": {
+      "gtin": "3333298301625",
+      "ean": "3333298301625"
+    }
+  },
+  "304432": {
+    "title": "Resident Evil Six Movie Collection 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Resident-Evil-Six-Movie-Collection-4K-Blu-ray/304432/",
+    "listing_date": "2021-09-01",
+    "components": [
+      "274255",
+      "274256",
+      "274258"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "9317731167027",
+      "ean": "9317731167027"
+    }
+  },
+  "305733": {
+    "title": "Spider-Man Trilogy 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Spider-Man-Trilogy-4K-Blu-ray/305733/",
+    "listing_date": "2022-02-08",
+    "components": [
+      "187503",
+      "187504",
+      "187505"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "043396580411",
+      "upc": "043396580411"
+    }
+  },
+  "307776": {
+    "title": "The Godfather Trilogy 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/The-Godfather-Trilogy-4K-Blu-ray/307776/",
+    "listing_date": "2022-03-22",
+    "components": [
+      "307779"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "191329216156",
+      "upc": "191329216156"
+    }
+  },
+  "307780": {
+    "title": "The Godfather Trilogy 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/The-Godfather-Trilogy-4K-Blu-ray/307780/",
+    "listing_date": "2022-03-22",
+    "components": [
+      "307779"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "191329216149",
+      "upc": "191329216149"
+    }
+  },
+  "317291": {
+    "title": "Men in Black Trilogy 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Men-in-Black-Trilogy-4K-Blu-ray/317291/",
+    "listing_date": "2022-07-19",
+    "components": [
+      "185991",
+      "185992"
+    ],
+    "evidence": "retailer_or_label",
+    "identifiers": {
+      "gtin": "043396582422",
+      "upc": "043396582422"
+    }
+  },
+  "320549": {
+    "title": "Resident Evil 1-6 Collection 4K Blu-ray",
+    "market": "DE",
+    "url": "https://www.blu-ray.com/movies/Resident-Evil-1-6-Collection-4K-Blu-ray/320549/",
+    "listing_date": "2022-09-01",
+    "components": [
+      "293834"
+    ],
+    "evidence": "product_page",
+    "identifiers": {
+      "gtin": "4011976352983",
+      "ean": "4011976352983"
+    }
+  },
+  "321142": {
+    "title": "Resident Evil : La Saga 4K Blu-ray",
+    "market": "FR",
+    "url": "https://www.blu-ray.com/movies/Resident-Evil--La-Saga-4K-Blu-ray/321142/",
+    "listing_date": "2022-10-06",
+    "components": [
+      "306763",
+      "306764",
+      "306766"
+    ],
+    "evidence": "product_page",
+    "identifiers": {
+      "gtin": "3512394001268",
+      "ean": "3512394001268"
+    }
+  },
+  "328486": {
+    "title": "Resident Evil : L'Intégrale 4K Blu-ray",
+    "market": "FR",
+    "url": "https://www.blu-ray.com/movies/Resident-Evil--LIntegrale-4K-Blu-ray/328486/",
+    "listing_date": "2021-11-24",
+    "components": [
+      "306763",
+      "306764",
+      "306766"
+    ],
+    "evidence": "product_page",
+    "identifiers": {
+      "gtin": "5051889698869",
+      "ean": "5051889698869"
+    }
+  },
+  "328741": {
+    "title": "Divergente Intégrale 4K : Divergente + Divergente 2 : L'insurection + Divergente 3 : Au-del' du mur 4Ks Blu-ray",
+    "market": "FR",
+    "url": "https://www.blu-ray.com/movies/Divergente-Integrale-4K--Divergente-and-Divergente-2--Linsurection-and-Divergente-3--Au-dela-du-mur-4Ks-Blu-ray/328741/",
+    "listing_date": "2022-11-16",
+    "components": [
+      "360061"
+    ],
+    "evidence": "retailer_or_label",
+    "identifiers": {
+      "gtin": "3475001063731",
+      "ean": "3475001063731"
+    }
+  },
+  "337464": {
+    "title": "Chucky 4-7 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Chucky-4-7-4K-Blu-ray/337464/",
+    "listing_date": "2023-08-29",
+    "components": [
+      "337409"
+    ],
+    "evidence": "contents_only"
+  },
+  "337465": {
+    "title": "Chucky 4-7 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Chucky-4-7-4K-Blu-ray/337465/",
+    "listing_date": "2023-08-29",
+    "components": [
+      "337409"
+    ],
+    "evidence": "contents_only"
+  },
+  "346546": {
+    "title": "Resident Evil: The Complete Collection 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Resident-Evil-The-Complete-Collection-4K-Blu-ray/346546/",
+    "listing_date": "2023-11-21",
+    "components": [
+      "274256",
+      "274258"
+    ],
+    "evidence": "product_page",
+    "identifiers": {
+      "gtin": "043396633872",
+      "upc": "043396633872"
+    }
+  },
+  "380408": {
+    "title": "Middle-Earth: 6-Film Collection 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Middle-Earth-6-Film-Collection-4K-Blu-ray/380408/",
+    "listing_date": "2025-03-18",
+    "components": [
+      "262476"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "883929836963",
+      "upc": "883929836963"
+    }
+  },
+  "389267": {
+    "title": "Deathstalker / Deathstalker II 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Deathstalker-and-Deathstalker-II-4K-Blu-ray/389267/",
+    "listing_date": "2025-08-26",
+    "components": [
+      "389268",
+      "389269"
+    ],
+    "evidence": "artwork",
+    "identifiers": {
+      "gtin": "826663255249",
+      "upc": "826663255249"
+    }
+  },
+  "389409": {
+    "title": "Deathstalker / Deathstalker II 4K Blu-ray",
+    "market": "CA",
+    "url": "https://www.blu-ray.com/movies/Deathstalker-and-Deathstalker-II-4K-Blu-ray/389409/",
+    "listing_date": "2025-08-26",
+    "components": [
+      "389411"
+    ],
+    "evidence": "retailer_or_label",
+    "identifiers": {
+      "gtin": "826663255249",
+      "upc": "826663255249"
+    }
+  },
+  "400795": {
+    "title": "The Luc Besson Collection 4K Blu-ray",
+    "market": "CA",
+    "url": "https://www.blu-ray.com/movies/The-Luc-Besson-Collection-4K-Blu-ray/400795/",
+    "listing_date": "2025-11-11",
+    "components": [
+      "400808"
+    ],
+    "evidence": "retailer_or_label",
+    "identifiers": {
+      "gtin": "043396635555",
+      "upc": "043396635555"
+    }
+  },
+  "403877": {
+    "title": "Resident Evil : L'Intégrale 4K Blu-ray",
+    "market": "FR",
+    "url": "https://www.blu-ray.com/movies/Resident-Evil--LIntegrale-4K-Blu-ray/403877/",
+    "listing_date": "2023-10-03",
+    "components": [
+      "306763",
+      "306764",
+      "306766"
+    ],
+    "evidence": "product_page",
+    "identifiers": {
+      "gtin": "3512394005938",
+      "ean": "3512394005938"
+    }
+  },
+  "406227": {
+    "title": "Tiger on the Beat I & II 4K Blu-ray",
+    "market": "CA",
+    "url": "https://www.blu-ray.com/movies/Tiger-on-the-Beat-I-and-II-4K-Blu-ray/406227/",
+    "listing_date": "2026-04-28",
+    "components": [
+      "405444"
+    ],
+    "evidence": "retailer_or_label",
+    "identifiers": {
+      "gtin": "826663268089",
+      "upc": "826663268089"
+    }
+  },
+  "409694": {
+    "title": "Deathstalker Triple Feature 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/Deathstalker-Triple-Feature-4K-Blu-ray/409694/",
+    "listing_date": "2026-06-30",
+    "components": [
+      "389268",
+      "389269"
+    ],
+    "evidence": "retailer_or_label",
+    "identifiers": {
+      "gtin": "826663269338",
+      "upc": "826663269338"
+    }
+  },
+  "410621": {
+    "title": "Deathstalker 4K Blu-ray",
+    "market": "CA",
+    "url": "https://www.blu-ray.com/movies/Deathstalker-4K-Blu-ray/410621/",
+    "listing_date": "2026-06-30",
+    "components": [
+      "389411"
+    ],
+    "evidence": "contents_only"
+  },
+  "421765": {
+    "title": "The Godfather Trilogy 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/The-Godfather-Trilogy-4K-Blu-ray/421765/",
+    "listing_date": "2026-09-29",
+    "components": [
+      "307779"
+    ],
+    "evidence": "product_page",
+    "identifiers": {
+      "gtin": "843501053201",
+      "upc": "843501053201"
+    }
+  },
+  "423629": {
+    "title": "The Godfather Trilogy 4K Blu-ray",
+    "market": "US",
+    "url": "https://www.blu-ray.com/movies/The-Godfather-Trilogy-4K-Blu-ray/423629/",
+    "listing_date": "2026-09-26",
+    "components": [
+      "307779"
+    ],
+    "evidence": "contents_only"
+  }
+}

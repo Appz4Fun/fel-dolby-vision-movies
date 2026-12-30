@@ -19,6 +19,10 @@ releases are found. After that PR is manually merged, the Cloudflare workflow pu
 dashboard linked above. The machine-readable data lives in
 [`data/releases.json`](data/releases.json).
 
+To check the barcode or catalog number on a specific package, see the
+[retail edition guide](docs/retail.md), [product index](data/retail/products.json)
+and [box sets](data/retail/sets.json). These references include alternate
+editions and unconfirmed listings. Use the catalog for FEL evidence.
 
 The scraper uses 2,100 kbps as a screening threshold. A reviewed Profile 7 FEL disc sample can override that threshold only for its matching BDInfo table. The catalog stores the normalized report digest, sample evidence and retail edition. A different playlist, bitrate or disc label requires fresh verification. See the [bitstream notes](docs/bitstreams/).
 The dashboard separates three credits. **Studio** (`film_studio`) identifies
