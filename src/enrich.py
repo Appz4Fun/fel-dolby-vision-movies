@@ -73,6 +73,9 @@ class _LookupCandidate:
 
 
 _LOOKUP_ALIASES: dict[tuple[str, str], _LookupCandidate] = {
+    ("evil dead", "1981"): _LookupCandidate("The Evil Dead", "1981"),
+    # Festival year in the list, theatrical year in TMDB.
+    ("you re next", "2011"): _LookupCandidate("You're Next", "2013"),
     ("bug", "2006"): _LookupCandidate("Bug", "2007", "Bug"),
     ("burning sea", ""): _LookupCandidate("The Burning Sea", "2021"),
     ("burning sea", "2021"): _LookupCandidate("The Burning Sea", "2021"),
@@ -192,6 +195,11 @@ def _aka_titles_from_quote(quote: str) -> list[str]:
 
 
 def _resolution_candidates(release: FelRelease, year: str) -> list[_LookupCandidate]:
+    if (
+        release.fel_evidence.evidence_type == "google-sheet-row"
+        and release.additional_characteristics.get("disc_country") == "DE"
+    ):
+        return []
     candidates = _lookup_candidates(release.movie_title, year)
     seen = {(candidate.title, candidate.year) for candidate in candidates}
     for aka in _aka_titles_from_quote(release.fel_evidence.quote):
@@ -478,8 +486,17 @@ def enrich_releases(
             # identity keys and the Trakt sync all read the stored field.
             release.media_type = movie.media_type
             release.imdb_id = movie.imdb_id
+            # Blu-ray.com 331763 and IMDb agree. Correct only the known bad
+            # external ID returned for this movie, leaving other conflicts visible.
+            if (
+                release.tmdb_identity,
+                release.movie_title,
+                release_year,
+                release.imdb_id,
+            ) == ("movie/631842", "Knock at the Cabin", "2023", "tt8272064"):
+                release.imdb_id = "tt15679400"
             release.release_url = release_url_for(
-                movie.tmdb_id, movie.imdb_id, movie.media_type
+                movie.tmdb_id, release.imdb_id, movie.media_type
             )
             _record_tmdb_title_pair(release, movie)
             try:

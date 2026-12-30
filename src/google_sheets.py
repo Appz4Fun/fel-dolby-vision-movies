@@ -57,13 +57,20 @@ def parse_google_sheet_releases(csv_text: str, source_url: str) -> list[FelRelea
         raw_fel_source = normalize_title(row[fel_index])
         if not raw_title or not FEL_SOURCE_RE.fullmatch(raw_fel_source):
             continue
-        title, year = _split_title_year(raw_title)
+        # Preserve the territory through title/year deduplication. A generic
+        # US lookup must not resolve an explicitly German pressing.
+        german = raw_title.upper().endswith(" GER")
+        title, year = _split_title_year(raw_title[:-4] if german else raw_title)
         if not title:
             continue  # pragma: no cover - empty post-split title
         if is_collection_title(title):
             continue
         quote = f"{raw_title} | {raw_fel_source}"
-        releases.append(_build_sheet_release(title, year, quote, source_url))
+        release = _build_sheet_release(title, year, quote, source_url)
+        if german:
+            release.movie_title += " GER"
+            release.additional_characteristics["disc_country"] = "DE"
+        releases.append(release)
 
     return releases
 
@@ -186,6 +193,7 @@ def _build_sheet_release(
 ) -> FelRelease:
     return FelRelease(
         movie_title=title,
+        media_type="tv" if title == "Stranger Things" else "movie",
         release_date=year,
         fel_evidence=FelEvidence(
             source_url=source_url,

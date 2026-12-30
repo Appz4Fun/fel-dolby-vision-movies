@@ -51,7 +51,20 @@ _REVIEW_DISCS = {
 }
 
 
+# These yearless sheet names identify films only. Never copy the sheet's
+# brightness notes to a specific pressing or create a new catalog entry.
+_SHEET_FILMS = {
+    "evil dead ii": ("movie/765", "tt0092991", "1987"),
+    "f9": ("movie/385128", "tt5433138", "2021"),
+}
+
+
 def review_disc(row: FelRelease) -> str:
+    if row.fel_evidence.evidence_type == "google-sheet-row" and canonical_key(row) == (
+        "paddington 2 ger",
+        "2017",
+    ):
+        return "https://www.blu-ray.com/movies/Paddington-2-4K-Blu-ray/193791/"
     return (
         ""
         if row.bluray_url
@@ -138,6 +151,40 @@ def _process_candidate(
     needs human review; merged is True when it was folded into an existing
     catalog row (otherwise it was appended as a new row or sent to review).
     """
+    if (
+        not _year(candidate)
+        and candidate.fel_evidence.evidence_type == "google-sheet-row"
+        and candidate.media_type == "tv"
+    ):
+        return ReviewItem(candidate, "missing-season"), False
+    if (
+        candidate.fel_evidence.evidence_type == "google-sheet-list"
+        and candidate.media_type == "movie"
+        and not (
+            _year(candidate)
+            or candidate.tmdb_id
+            or candidate.imdb_id
+            or candidate.bluray_url
+            or candidate.release_url
+        )
+    ):
+        title = canonical_title_key(candidate.movie_title)
+        if title == "scream":
+            titles = tuple(
+                r.movie_title + " (" + _year(r) + ")"
+                for r in catalog
+                if r.media_type == "movie"
+                and canonical_title_key(r.movie_title) == title
+            )
+            return ReviewItem(candidate, "ambiguous-yearless-title", titles), False
+        identity = _SHEET_FILMS.get(title)
+        if identity:
+            matches = [
+                r for r in catalog if (r.tmdb_identity, r.imdb_id, _year(r)) == identity
+            ]
+            if len(matches) == 1:
+                return None, True
+            return ReviewItem(candidate, "missing-year-no-match"), False
     if url := review_disc(candidate):
         if _archived_coda_covered(candidate, catalog):
             # Count the lead without merging its metadata into Part III.
@@ -154,6 +201,11 @@ def _process_candidate(
             r.movie_title for r in catalog if r.tmdb_identity == candidate.tmdb_identity
         )
         return ReviewItem(pending, "ambiguous-edition", matches), False
+    if (
+        candidate.fel_evidence.evidence_type == "google-sheet-row"
+        and candidate.additional_characteristics.get("disc_country") == "DE"
+    ):
+        return ReviewItem(candidate, "ambiguous-edition"), False
     decision = _match_candidate(candidate, catalog)
     if decision.reason:
         return (
