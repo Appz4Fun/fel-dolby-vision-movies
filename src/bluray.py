@@ -235,6 +235,7 @@ def disc_get(client, url, *, sources=None, **kwargs):
             )
     except (CrwError, ValueError, KeyError, TypeError):
         raise BlurayBlockedError("Local CRW unavailable") from None
+    _raise_if_blocked(body or "")
     if not body or "<html" not in body.lower() or "blu-ray.com" not in body.lower():
         raise BlurayBlockedError("Incomplete Blu-ray.com response")
     return httpx.Response(200, text=body, request=httpx.Request("GET", final))

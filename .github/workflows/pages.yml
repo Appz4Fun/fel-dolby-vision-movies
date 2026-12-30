@@ -3,6 +3,10 @@ name: Scrape and Propose Data Refresh
 on:
   workflow_dispatch:
     inputs:
+      deterministic_only:
+        description: Run the daily scraper and cache without AI or refresh PR changes
+        type: boolean
+        default: false
       ratings_only:
         description: Refresh the OMDb snapshot as a review artifact without scraping or publishing
         type: boolean
@@ -87,6 +91,9 @@ jobs:
             --state open \
             --json number \
             --jq '.[0].number // ""')"
+          if [ "${{ inputs.deterministic_only }}" = true ]; then
+            pr_number=""
+          fi
           if [ -n "$pr_number" ]; then
             git fetch origin "$PR_BRANCH:refs/remotes/origin/$PR_BRANCH"
             git checkout -B "$PR_BRANCH" "origin/$PR_BRANCH"
@@ -115,14 +122,31 @@ jobs:
           uv run --with-requirements requirements-dev.txt
           pytest --cov=src --cov-report=term-missing
 
+      - name: Set weekly lookup window
+        id: window
+        run: |
+          echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+          echo "FEL_RETRY_DEFERRED=$(date -u +%u)" >> "$GITHUB_ENV"
+
       - name: Restore parsed public disc records
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        id: discs
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: |
             .cache/fel-discs-v1
             .cache/bluray.json
-          key: fel-discs-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: fel-discs-v1-
+            .cache/tmdb_fel_cleanup.json
+          key: fel-discs-v2-${{ steps.window.outputs.week }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: fel-discs-v2-${{ steps.window.outputs.week }}-
+
+      - name: Count restored public matches
+        run: |
+          python - <<'PYTHON'
+          import json
+          from pathlib import Path
+          path = Path(".cache/tmdb_fel_cleanup.json")
+          print(f"Restored TMDB cache entries={len(json.loads(path.read_text())) if path.exists() else 0}")
+          PYTHON
 
       - name: Run scraper
         env:
@@ -153,6 +177,7 @@ jobs:
           "$RUNNER_TEMP/coreelec-priority-${{ github.run_id }}-${{ github.run_attempt }}.json" "$RUNNER_TEMP/fel-${{ github.run_id }}-${{ github.run_attempt }}"
 
       - name: Run AI discovery and scraping
+        if: ${{ !inputs.deterministic_only }}
         env:
           FEL_DISC_CACHE: .cache/fel-discs-v1
           CRW_LOCAL: "1"
@@ -169,6 +194,31 @@ jobs:
           python -m main ai-scrape --sources data/sources_needs_evidence.txt
           --cache-dir "$RUNNER_TEMP/fel-${{ github.run_id }}-${{ github.run_attempt }}"
           --review-output "$RUNNER_TEMP/ai-reconciliation-review.json"
+
+      - name: Keep only resolved public TMDB matches
+        run: |
+          python - <<'PYTHON'
+          import json
+          from pathlib import Path
+          path = Path(".cache/tmdb_fel_cleanup.json")
+          if path.exists():
+              hits = {k: v for k, v in json.loads(path.read_text()).items() if v and v.get("tmdb_id")}
+              print(f"Resolved TMDB cache entries={len(hits)}")
+              if hits:
+                  path.write_text(json.dumps(hits))
+              else:
+                  path.unlink()
+          PYTHON
+
+      - name: Save parsed public lookup records
+        if: hashFiles('.cache/fel-discs-v1/*.json', '.cache/bluray.json', '.cache/tmdb_fel_cleanup.json') != ''
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            .cache/fel-discs-v1
+            .cache/bluray.json
+            .cache/tmdb_fel_cleanup.json
+          key: ${{ steps.discs.outputs.cache-primary-key }}
 
       - name: Restore public release credits
         id: credit_cache
@@ -276,6 +326,7 @@ jobs:
 
       - name: Update refresh branch and PR
         if: >
+          !inputs.deterministic_only &&
           steps.refresh_changes.outputs.has_tracked_changes == 'true' &&
           steps.release_delta.outputs.pending_release_count != '0'
         env:
@@ -308,6 +359,7 @@ jobs:
 
       - name: Close empty refresh PR
         if: >
+          !inputs.deterministic_only &&
           steps.release_delta.outputs.pending_release_count == '0' &&
           steps.prepare_branch.outputs.pr_number != ''
         env:

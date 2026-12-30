@@ -1,0 +1,6 @@
+# Retry these unvetted sources weekly after repeated HTTP 403 responses.
+# Rabid remains in the catalog with product 397990 and its original evidence.
+https://www.blu-ray.com/movies/Rabid-4K-Blu-ray/397990/
+https://criterionforum.org/forum/viewtopic.php?t=18217
+https://criterionforum.org/forum/viewtopic.php?start=1050&t=18217
+https://criterionforum.org/forum/viewtopic.php?t=18074

@@ -350,6 +350,23 @@ def catalog_discs():
     }
 
 
+def disc_candidates(releases):
+    """Preview publication decisions after TMDB resolution, without changing rows."""
+    if not (path := os.getenv("FEL_DISC_CATALOG")):
+        return releases
+    from artifacts import _catalog_inputs
+    from reconcile import reconcile_releases
+
+    base = [release_from_dict(r) for r in json.loads(Path(path).read_text())]
+    preview = reconcile_releases(*_catalog_inputs(base, releases))
+    keys = {disc_key(r) for r in preview.additions}
+    pending = [r for r in releases if disc_key(r) in keys]
+    print(
+        f"Disc search candidates={len(pending)} after reconciliation of {len(releases)} rows"
+    )
+    return pending
+
+
 def enrich_releases(
     releases: list[FelRelease],
     resolver: MovieResolver,
@@ -464,6 +481,7 @@ def enrich_releases(
                     f"enrich: TMDB detail/poster failed for "
                     f"{release.movie_title!r} (tmdb {movie.tmdb_id}): {exc}"
                 )
+    for release in disc_candidates(releases):
         if bluray_resolver is not None and disc_key(release) not in complete:
             try:
                 details = None

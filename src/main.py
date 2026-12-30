@@ -482,6 +482,14 @@ def _scrape_for_titles(
         return 1
 
     needs_evidence_urls = sources.read_source_urls(source_path)
+    deferred = sources.read_source_urls(source_path.with_name("sources_deferred.txt"))
+    if deferred:
+        if os.getenv("FEL_RETRY_DEFERRED") == "1":
+            needs_evidence_urls = list(dict.fromkeys(needs_evidence_urls + deferred))
+            print(f"Retrying {len(deferred)} restricted sources")
+        else:
+            needs_evidence_urls = [u for u in needs_evidence_urls if u not in deferred]
+            print(f"Deferred {len(deferred)} restricted sources until weekly retry")
     always_fel_urls = sources.read_source_urls(_always_fel_path_for(source_path))
     source_jobs = [
         *[
@@ -531,6 +539,9 @@ def _scrape_for_titles(
                     return 1
                 if scrape_result.error:
                     errors.append((scrape_result.url, scrape_result.error))
+                    print(
+                        f"Source unavailable: {urlparse(scrape_result.url).hostname} ({scrape_result.error})"
+                    )
                     continue
                 fetched_count += 1
                 if scrape_result.url == reddit_source.MASTER_URL:

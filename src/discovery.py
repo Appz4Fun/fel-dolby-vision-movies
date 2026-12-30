@@ -215,6 +215,12 @@ def _filter_candidate_search_results(results: Iterable[SearchResult]) -> list[st
 
 
 def _is_candidate_source(parsed, metadata: str) -> bool:
+    if parsed.hostname == "github.com" and "/releases/tag/" in parsed.path:
+        return False
+    if parsed.hostname in {"avsforum.com", "www.avsforum.com"} and parsed.path.rstrip(
+        "/"
+    ).endswith(".2945964"):
+        return False  # Deleted AVS thread, distinct from 2945968.
     if any(parsed.netloc.lower().endswith(host) for host in BLOCKED_HOSTS):
         return False
     haystack = f"{parsed.netloc} {parsed.path} {parsed.query} {metadata}".replace(
