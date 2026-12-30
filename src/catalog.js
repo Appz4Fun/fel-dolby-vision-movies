@@ -24,7 +24,15 @@ const withReport = document.getElementById("with-report");
 const kinds = document.querySelectorAll("button[data-kind]");
 const cards = [...cardsView.querySelectorAll("[data-card]")];
 const searchIndex = new Map(data.map((row, index) => [row, cards[index].dataset.search]));
-const reports = new Set(data.filter(row => signals(row).report));
+const reports = new Set();
+for (const row of data) {
+  const {entry, report} = signals(row);
+  const cuts = entry.editions || [];
+  if (report || cuts.length) reports.add(row);
+  for (const cut of cuts) {
+    searchIndex.set(row, searchIndex.get(row)+' '+cut.title.toLowerCase());
+  }
+}
 let kind = "all";
 
 for (const label of [...new Set(data.map(row => row.studio).filter(Boolean))].sort()) {
