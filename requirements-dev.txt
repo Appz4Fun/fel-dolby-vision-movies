@@ -1,4 +1,4 @@
--r requirements.txt
+-r requirements-retail.txt
 pytest>=8,<9
 pytest-cov>=5,<7
 respx>=0.21,<1

@@ -40,7 +40,9 @@ def test_only_reviewed_files_and_script_safe_json(tmp_path, monkeypatch):
     monkeypatch.setattr(retail, "ROOT", tmp_path)
     path = tmp_path / "data/retail"
     path.mkdir(parents=True)
-    (path / "products.json").write_text('{"name":"</script>"}')
+    (path / "products.json").write_text(
+        '{"1":{"title":"</script>","url":"https://example.org/new","barcode_status":"unresolved"}}'
+    )
     (path / "sets.json").write_text("{}")
     (path / "private.html").write_text("private")
     (tmp_path / "docs").mkdir()
@@ -48,7 +50,8 @@ def test_only_reviewed_files_and_script_safe_json(tmp_path, monkeypatch):
     dist = tmp_path / "site"
     payload = retail.build_retail(dist)
     assert "<" not in payload
-    assert json.loads(payload)["products"]["name"] == "</script>"
+    assert json.loads(payload)["products"]["1"]["title"] == "</script>"
+    assert json.loads(payload)["notes"]["https://example.org/new"]
     assert not (dist / "data/retail/private.html").exists()
 
 

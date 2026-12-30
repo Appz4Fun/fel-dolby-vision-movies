@@ -1,0 +1,3 @@
+-r requirements.txt
+pillow>=11.3,<14
+zxing-cpp>=2.3,<4

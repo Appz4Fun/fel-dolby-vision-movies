@@ -189,6 +189,14 @@ jobs:
           uv run --with-requirements requirements.txt
           python -m metadata_recovery "$RUNNER_TEMP/base-releases.json" --require-credits
 
+      - name: Collect new retail listings and back covers
+        env:
+          CRW_LOCAL: "1"
+          FEL_CREDIT_CACHE: .cache/fel-credits-v1
+        run: >
+          uv run --with-requirements requirements-retail.txt
+          python -m retail_refresh "$RUNNER_TEMP/base-releases.json"
+
       # Retain verified credits even if another lookup blocked this refresh.
       - name: Save public release credits
         if: >-
@@ -258,6 +266,7 @@ jobs:
       - name: Check refresh branch changes
         id: refresh_changes
         run: |
+          git add data/retail/products.json data/retail/covers
           git add data/releases.json data/posters data/sources_needs_evidence.txt
           if git diff --cached --quiet; then
             echo "has_tracked_changes=false" >> "$GITHUB_OUTPUT"

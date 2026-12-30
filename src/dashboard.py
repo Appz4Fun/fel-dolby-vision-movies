@@ -279,6 +279,7 @@ def _render_html(cards: str, payload: str, total: int, retail: str) -> str:
     </div>
     <div class="resources">
       <h2>Resources</h2>
+      <a href="./#cinema">Cinema and all views</a>
       <a href="https://www.reddit.com/r/CoreElecOS/comments/1j3lgw2/list_of_dolby_vision_p7fel_films/">CoreElec list ↗</a>
       <a href="releases.json" download>Download JSON ↓</a>
     </div>

@@ -70,7 +70,7 @@ def test_render_joins_only_matching_scores_and_exports_distinct_movies(tmp_path)
             {"media_type": "movie", "media_id": 1},
         ]
     }
-    html = (dist / "index.html").read_text()
+    html = (dist / "dashboard.html").read_text()
     assert "omit me" not in html
     for key in ("imdb", "tomatoes", "metacritic"):
         assert f'data-rating="{key}"' in html

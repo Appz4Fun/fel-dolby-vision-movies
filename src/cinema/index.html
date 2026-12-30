@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-product="fel-dv" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>FEL Catalog · Dolby Vision Profile 7</title>
+    <meta
+      name="description"
+      content="Search Dolby Vision FEL releases, examine disc evidence and compare retail editions and packaging."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="oxide.css" />
+    <link rel="stylesheet" href="https://appz4fun.github.io/oxide/oxide.css" />
+    <link rel="stylesheet" href="views.css" />
+  </head>
+  <body>
+    <header>
+      <div class="head wrap">
+        <a class="logo" href="#cinema"
+          ><img alt="" width="35" height="35" src="mark-dark.svg" /><span
+            >FEL <b>Catalog</b></span
+          ></a
+        >
+        <span class="format mono">Dolby Vision <b> / </b> P7</span>
+        <label class="find"
+          ><span data-icon="search"></span
+          ><input
+            id="search"
+            type="search"
+            placeholder="Search titles, barcodes, catalog #…"
+            aria-label="Search titles, barcodes, catalog numbers and evidence"
+            autocomplete="off"
+          /><kbd>/</kbd></label
+        >
+        <a class="quick" href="#retail"
+          ><span data-icon="barcode"></span>Retail index</a
+        >
+        <a class="classic" href="dashboard.html">Classic dashboard</a>
+        <button
+          id="theme"
+          class="icon"
+          title="Switch theme"
+          aria-label="Switch theme"
+        ></button>
+      </div>
+      <nav id="views" aria-label="Catalog views"></nav>
+    </header>
+    <main class="wrap" id="content"></main>
+    <footer class="wrap">
+      <span
+        >FEL Catalog &nbsp; / &nbsp;
+        <a href="releases.json">Download JSON</a></span
+      ><span
+        >Retail listings describe packaging. FEL evidence applies to the
+        individual release.</span
+      >
+    </footer>
+    <dialog id="detail" aria-labelledby="detailName"></dialog>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

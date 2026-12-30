@@ -47,6 +47,11 @@ def build_retail(dist: Path) -> str:
             payload[source.stem] = json.loads(text)
         else:
             payload["notes"] = _notes(text)
+    for product in payload["products"].values():
+        if product.get("barcode_status") == "unresolved":
+            payload["notes"].setdefault(
+                product["url"], [("No unique barcode verified for this edition.", "")]
+            )
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace(
         "<", "\\u003c"
     )

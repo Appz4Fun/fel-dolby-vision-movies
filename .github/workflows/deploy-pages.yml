@@ -35,6 +35,8 @@ jobs:
         with:
           python-version: "3.13"
       - name: Render committed data without scraping
+        env:
+          FEL_CLOUDFLARE: "1"
         run: PYTHONPATH=src python -m build_pages
       - name: Test dashboard sorting and filters
         run: node --test tests/ratings.test.cjs
@@ -57,6 +59,8 @@ jobs:
         with:
           python-version: "3.13"
       - name: Render committed data without scraping
+        env:
+          FEL_CLOUDFLARE: "1"
         run: PYTHONPATH=src python -m build_pages
       - name: Submit site and await publication
         env:
@@ -82,8 +86,14 @@ jobs:
           exit 1
       - name: Verify live HTML over HTTPS
         run: |
-          for delay in 1 2 4 8 16; do
-            if curl -fsS --max-time 15 https://fel-dolby-vision-movies.xbmc4lyfe.com/ | cmp -s - dist/index.html; then exit 0; fi
-            sleep "$delay"
-          done
-          curl -fsS --max-time 15 https://fel-dolby-vision-movies.xbmc4lyfe.com/ | cmp - dist/index.html
+          site=https://fel-dolby-vision-movies.xbmc4lyfe.com
+          verify_asset() {
+            for delay in 1 2 4 8 16; do
+              if curl -fsSL --max-time 30 "$site/$1" | cmp -s - "dist/$2"; then return 0; fi
+              sleep "$delay"
+            done
+            curl -fsSL --max-time 30 "$site/$1" | cmp - "dist/$2"
+          }
+          verify_asset "" index.html
+          verify_asset data.js data.js
+          verify_asset dashboard dashboard.html

@@ -97,6 +97,20 @@ floor of 1,220 always applies.
 
 ## Browsing releases
 
+[Cinema](https://fel-dolby-vision-movies.xbmc4lyfe.com/#cinema) opens the
+catalog. Switch views to browse the same releases by poster, disc or retail
+edition. Search by title, barcode or catalog number. Each view has a shareable
+link. The [classic dashboard](https://fel-dolby-vision-movies.xbmc4lyfe.com/dashboard)
+retains the table, filters and cards.
+
+After checking release evidence, the daily refresh looks up each new disc's
+exact Blu-ray.com listing and back covers. It caches results and proposes
+retail data and cleaned artwork in the same refresh PR. Missing or conflicting
+barcodes stay unresolved. Packaging alone cannot verify FEL. Merging rebuilds
+both interfaces and publishes the new data and images to Cloudflare. Set
+`FEL_CLOUDFLARE=1` for a deployment build to redirect unchanged archived
+posters to their pinned copies. New and changed posters ship with the site.
+
 On desktop, **List** keeps the table inside the window. Scroll within the table
 to browse rows or reach more columns. With the table focused, use **Home** and
 **End** to jump to the first and last rows. On phones and in **Cards** view,

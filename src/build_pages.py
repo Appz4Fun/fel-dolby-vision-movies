@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
+from cinema import build_cinema
 from dashboard import build_dashboard
 from models import release_from_dict
 
@@ -28,6 +30,7 @@ def build_pages(
         poster_src=poster_src,
         ratings_path=Path(data_path).with_name("ratings.json"),
     )
+    build_cinema(Path(output_dir), cloudflare=os.getenv("FEL_CLOUDFLARE") == "1")
     return len(releases)
 
 

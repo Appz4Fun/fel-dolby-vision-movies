@@ -24646,7 +24646,8 @@
     "listing_date": "2026-12-16",
     "identifiers": {
       "gtin": "3701432074412",
-      "ean": "3701432074412"
+      "ean": "3701432074412",
+      "distributor_sku": "3701432074412"
     },
     "barcode_evidence": "edition_review"
   },
