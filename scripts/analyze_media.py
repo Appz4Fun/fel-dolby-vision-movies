@@ -78,6 +78,19 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def _rebrand_input_name(value: object, old_name: str, new_name: str) -> object:
+    if isinstance(value, str):
+        return value.replace(old_name, new_name)
+    if isinstance(value, list):
+        return [_rebrand_input_name(item, old_name, new_name) for item in value]
+    if isinstance(value, dict):
+        return {
+            key: _rebrand_input_name(val, old_name, new_name)
+            for key, val in value.items()
+        }
+    return value
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     if bool(args.media) == bool(args.from_json):
@@ -85,6 +98,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.from_json:
         bundle = json.loads(Path(args.from_json).read_text(encoding="utf-8"))
+        old_name = str(bundle.get("input_name") or "").strip()
+        if args.sanitize_name and old_name and old_name != args.sanitize_name:
+            bundle = _rebrand_input_name(bundle, old_name, args.sanitize_name)
     else:
         with tempfile.TemporaryDirectory() as out_tmp:
             cmd = build_docker_command(

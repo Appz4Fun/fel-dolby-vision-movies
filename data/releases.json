@@ -19044,6 +19044,62 @@
     "collected_at": "2026-05-21T22:38:03.153713+00:00"
   },
   {
+    "movie_title": "Now You See Me",
+    "fel_confirmed": true,
+    "release_date": "2013-05-29",
+    "film_studio": "Summit Entertainment",
+    "studio": "M6 Vidéo",
+    "production_company": "K/O Paper Products",
+    "audio_formats": [
+      "Dolby TrueHD/Atmos 7.1",
+      "DTS-HD MA 5.1"
+    ],
+    "english_audio": "Yes",
+    "additional_characteristics": {
+      "source_urls": [
+        "https://github.com/Appz4Fun/DV-P7-FEL/blob/main/docs/bitstreams/75656.md",
+        "https://github.com/Appz4Fun/DV-P7-FEL/issues/152#issuecomment-8240729845",
+        "https://digitalcine.fr/4k-bluray-dvd/fiche-edition-blu-ray-4k-ultrahd/71335-insaisissables-blu-ray-4k-ultra-hd-blu-ray/",
+        "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
+      ],
+      "bitstream_verification": {
+        "disc": "https://www.blu-ray.com/movies/Now-You-See-Me-4K-Blu-ray/318177/",
+        "summary": "French theatrical UHD · 00002.MPLS → 00000.m2ts · 01:55:21.248. All 954 sampled disc RPUs were Profile 7 FEL. Their raw metadata and enhancement-layer picture payloads match the remux opening. Full remux scan only: 165,944/165,944 FEL RPUs with residuals enabled, 165,727 non-neutral frames, 1080p EL including RPUs averaging 5,673.47 kbps. Full original-disc BDInfo unavailable.",
+        "playlist": "00002.MPLS",
+        "stream": "00000.m2ts",
+        "disc_sample_frames": 954,
+        "remux_frames": 165944,
+        "remux_non_neutral_frames": 165727,
+        "remux_el_bytes": 4908439933,
+        "remux_rpu_sha256": "b6db3a330730b244e1fbfe1d6a7a1376c8a1f9629083aaf218bafa9e6ab515e9"
+      }
+    },
+    "source_url": "https://github.com/Appz4Fun/DV-P7-FEL/blob/main/docs/bitstreams/75656.md",
+    "source_label": "bitstream",
+    "tmdb_id": "75656",
+    "media_type": "movie",
+    "imdb_id": "tt1670345",
+    "poster_path": "data/posters/75656.jpg",
+    "release_url": "https://www.themoviedb.org/movie/75656",
+    "bluray_url": "https://www.blu-ray.com/movies/Now-You-See-Me-4K-Blu-ray/318177/",
+    "bluray_release_date": "2022-07-27",
+    "hdr_formats": [
+      "Dolby Vision",
+      "HDR10"
+    ],
+    "audio_languages": [
+      "English",
+      "French"
+    ],
+    "fel_evidence": {
+      "source_url": "https://github.com/Appz4Fun/DV-P7-FEL/blob/main/docs/bitstreams/75656.md",
+      "quote": "Now You See Me (2013) · French theatrical UHD · 00002.MPLS → 00000.m2ts · 01:55:21.248. All 954 sampled disc RPUs were Profile 7 FEL. Their raw metadata and enhancement-layer picture payloads match the remux opening. Full remux scan only: 165,944/165,944 FEL RPUs with residuals enabled, 165,727 non-neutral frames, 1080p EL including RPUs averaging 5,673.47 kbps. Full original-disc BDInfo unavailable.",
+      "evidence_type": "disc-sample-and-remux",
+      "location": "00002.MPLS / 00000.m2ts / PID 0x1015"
+    },
+    "collected_at": "2026-12-30T19:47:01-06:00"
+  },
+  {
     "movie_title": "Evil Dead",
     "fel_confirmed": true,
     "release_date": "2013-04-05",
