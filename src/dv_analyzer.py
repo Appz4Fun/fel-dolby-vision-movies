@@ -123,9 +123,13 @@ def _normalize_tools_metadata(raw_tools: dict[str, Any]) -> dict[str, dict[str, 
         meta = raw_tools.get(key)
         if not isinstance(meta, dict):
             continue
+        repo = str(meta.get("repo") or "").strip()
+        repo = re.sub(r"^https?://github\.com/", "", repo, flags=re.IGNORECASE).strip(
+            "/"
+        )
         normalized[key] = {
             "version": str(meta.get("version") or "").strip(),
-            "repo": str(meta.get("repo") or "").strip(),
+            "repo": repo,
             "branch": str(meta.get("branch") or "").strip(),
             "commit": str(meta.get("commit") or "").strip(),
         }

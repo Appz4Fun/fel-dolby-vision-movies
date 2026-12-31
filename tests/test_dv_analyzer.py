@@ -164,11 +164,16 @@ def test_build_docker_command_for_file_and_bdmv_dir(tmp_path: Path):
 
 
 def test_normalize_analyzer_bundle_iso_and_mkv_variants():
+    iso_bundle = _sample_bundle(include_bdinfo=True)
+    iso_bundle["provenance"]["tools"]["bdinfo"]["repo"] = (
+        "https://github.com/UniqProject/BDInfo/"
+    )
     iso_record = normalize_analyzer_bundle(
-        _sample_bundle(include_bdinfo=True),
+        iso_bundle,
         identity="movie/1",
         bluray_url="https://www.blu-ray.com/movies/Example/1/",
     )
+    assert iso_record["provenance"]["tools"]["bdinfo"]["repo"] == "UniqProject/BDInfo"
     assert iso_record["bdinfo"]["available"] is True
     assert iso_record["bdinfo"]["summary"]["el_bitrate_kbps"] == 6120
     assert iso_record["ffprobe"]["available"] is True
