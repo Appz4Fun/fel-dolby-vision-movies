@@ -282,7 +282,6 @@ def test_disc_leads_are_searchable_but_separate_from_confirmed_releases(tmp_path
         "Cold Storage (2026)": ("407005", "4020628653910"),
         "Divergent (2014)": ("291777", "8031179986552"),
         "Lone Survivor (2013)": ("318169", "3475001063403"),
-        "Now You See Me (2013)": ("318177", "3475001063410"),
         "Princess Mononoke (1997)": ("410504", "WDUG-1196"),
     }
     leads = page.select("#unverified .disc-lead")

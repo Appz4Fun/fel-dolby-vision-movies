@@ -42,7 +42,6 @@ PRESSING_REVIEW = {
     "movie/262500": ("Insurgent", "google-sheet-row"),
     "movie/157350": ("Divergent", "google-sheet-row"),
     "movie/193756": ("Lone Survivor", "google-sheet-row"),
-    "movie/75656": ("Now You See Me", "google-sheet-row"),
     "movie/18501": ("Gamer", "fel-list"),
     "movie/9665": ("Glory", "discourse-list"),
     "movie/292674": ("Detective Story", "letterboxd-list"),
@@ -454,3 +453,32 @@ def test_paddington_uk_and_stranger_things_disc_scope():
     ]
     assert disc["title"] in disc["report"] and "00006.MPLS" in disc["report"]
     assert "7388 kbps" in disc["report"]
+
+
+def test_now_you_see_me_french_theatrical_evidence():
+    from artifacts import _catalog_inputs
+
+    rows = json.loads(Path("data/releases.json").read_text())
+    (film,) = [
+        release_from_dict(r)
+        for r in rows
+        if r["tmdb_id"] == "75656" and r["media_type"] == "movie"
+    ]
+    assert film.fel_confirmed and film.imdb_id == "tt1670345"
+    assert _catalog_inputs([film], []) == ([film], [])
+    product = json.loads(Path("data/retail/products.json").read_text())["318177"]
+    assert film.bluray_url == product["url"]
+    assert film.bluray_release_date == product["listing_date"] == "2022-07-27"
+    assert (
+        product["market"] == "FR" and product["identifiers"]["ean"] == "3475001063410"
+    )
+    assert film.audio_languages == ["English", "French"]
+    assert film.studio == "M6 Vidéo" and Path(film.poster_path).is_file()
+    proof = film.additional_characteristics["bitstream_verification"]
+    assert proof["disc"] == film.bluray_url
+    assert proof["disc_sample_frames"] == 954
+    assert proof["remux_frames"] == 165944
+    assert proof["remux_non_neutral_frames"] == 165727
+    assert film.source_url.endswith("/docs/bitstreams/75656.md")
+    assert proof["remux_rpu_sha256"] in Path("docs/bitstreams/75656.md").read_text()
+    assert "Full remux scan only" in film.fel_evidence.quote

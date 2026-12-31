@@ -842,62 +842,6 @@
         "collected_at": "2026-05-22T23:06:02+00:00"
       }
     },
-    "movie/75656": {
-      "disc_lead": {
-        "country": "France",
-        "label": "M6 Vidéo · Insaisissables",
-        "ean": "3475001063410",
-        "date": "2022-07-27",
-        "url": "https://www.blu-ray.com/movies/Now-You-See-Me-4K-Blu-ray/318177/",
-        "playlist": "00002.MPLS",
-        "runtime": "1:55:21",
-        "el_kbps": 5675,
-        "report_url": "https://hdduck.com/thread-96413-1-1.html",
-        "note": "The modified copy runs 115 minutes, but the listing says 128. Which cut is on the UHD, theatrical or extended?"
-      },
-      "reason": "One single-stream report. French listing matches the named French FEL source. Modified theatrical copy has a large DV layer. Need the untouched French pressing.",
-      "shared_source": true,
-      "release": {
-        "movie_title": "Now You See Me",
-        "fel_confirmed": false,
-        "release_date": "2013-05-29",
-        "studio": "Summit Entertainment",
-        "audio_formats": [
-          "Dolby TrueHD/Atmos 7.1",
-          "DD 5.1"
-        ],
-        "english_audio": "Yes",
-        "additional_characteristics": {
-          "source_urls": [
-            "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432"
-          ]
-        },
-        "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-        "source_label": "google-sheet",
-        "tmdb_id": "75656",
-        "media_type": "movie",
-        "imdb_id": "tt1670345",
-        "poster_path": "data/posters/75656.jpg",
-        "release_url": "https://www.themoviedb.org/movie/75656",
-        "bluray_url": "https://www.blu-ray.com/movies/Now-You-See-Me-4K-Blu-ray/318177/",
-        "bluray_release_date": "2022-07-27",
-        "hdr_formats": [
-          "Dolby Vision",
-          "HDR10"
-        ],
-        "audio_languages": [
-          "English",
-          "Spanish"
-        ],
-        "fel_evidence": {
-          "source_url": "https://docs.google.com/spreadsheets/d/15i0a84uiBtWiHZ5CXZZ7wygLFXwYOd84/edit?gid=828864432",
-          "quote": "Spreadsheet row lists \"Now.You.See.Me.2013 FRA\" with \"BD-FEL\" and the FEL-to-P8 conversion warning.",
-          "evidence_type": "google-sheet-row",
-          "location": "Unknown"
-        },
-        "collected_at": "2026-05-22T23:06:02+00:00"
-      }
-    },
     "movie/18501": {
       "reason": "UK report at 94 kbps is MEL range. Other report shows a single stream. Existing forum citation is for WALL·E.",
       "shared_source": true,
