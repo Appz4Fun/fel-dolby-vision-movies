@@ -159,12 +159,13 @@ function buildFixtureDb() {
             residuals_enabled_frames: 165944,
             hevc_sha256: "hevc123",
             rpu_sha256: "rpu123",
+            el_sha256: "<img src=x onerror=alert(2)>",
             rpu_summary_raw: "Summary:\n  Frames: 165944\n  Profile: 7 (FEL)",
             residual_check: {
               decoded_frames: 165944,
               non_neutral_frames: 165727,
               neutral_frames: 217,
-              neutral_sample_value: 512,
+              neutral_sample_value: "<script>alert(3)</script>",
             },
           },
         },
@@ -394,6 +395,67 @@ test("signal and compare views inline raw ffprobe, mediainfo, bdinfo, image, and
   assert.ok(compareHtml.includes('class="techlab"'));
   assert.ok(compareHtml.includes("FFPROBE_RAW_LINE"));
   assert.ok(compareHtml.includes("MEDIAINFO_RAW_LINE"));
+  assert.ok(compareHtml.includes("&lt;img src=x onerror=alert(2)&gt;"));
+  assert.ok(compareHtml.includes("&lt;script&gt;alert(3)&lt;/script&gt;"));
+  assert.ok(!compareHtml.includes("<img src=x onerror=alert(2)>"));
+  assert.ok(!compareHtml.includes("<script>alert(3)</script>"));
+});
+
+test("searching provenance tag matches retail and collections, and legacy BDInfo keeps legacy attribution", () => {
+  const app = createHarness("#retail");
+  app.els["#search"].value = "2026-12-31-nightly";
+  app.render();
+  assert.ok(app.els["#content"].innerHTML.includes("Now You See Me"));
+  assert.ok(app.els["#content"].innerHTML.includes("318177"));
+
+  app.location.hash = "#collections";
+  app.pop();
+  app.els["#search"].value = "2026-12-31-nightly";
+  app.render();
+  assert.ok(app.els["#content"].innerHTML.includes("Magician Box Set"));
+
+  // Coexisting MKV analysis + legacy BDInfo report attributes the BDInfo panel to the legacy report.
+  const hybridHtml = app.renderTechLab({
+    key: "movie/99",
+    media_type: "movie",
+    movie_title: "Hybrid Report Film",
+    evidence: {
+      kbps: 5000,
+      report: "BDInfo: 0.7.5.5\n1080p / Dolby Vision",
+      url: "https://example.test/legacy",
+    },
+    analysis: {
+      input_name: "film.mkv",
+      input_kind: "mkv",
+      provenance: {
+        image: "xbmc4lyfe/dv-analyzer",
+        image_tag: "2026-12-31-nightly",
+        tools: {
+          bdinfo: {
+            version: "0.8.0.1",
+            repo: "UniqProject/BDInfo",
+            branch: "dev",
+            commit: "c27439014d11262c4202062954b3702666671f74",
+          },
+        },
+      },
+      ffprobe: { available: false, raw: "", note: "ffprobe unavailable" },
+      mediainfo: { available: false, raw: "", note: "mediainfo unavailable" },
+      bdinfo: { available: false, raw: "", note: "mkv input" },
+    },
+  });
+  assert.ok(hybridHtml.includes("<code>0.7.5.5</code> · legacy report"));
+  assert.ok(
+    !hybridHtml
+      .split('data-techpanel="bdinfo"')[1]
+      .split('data-techpanel="provenance"')[0]
+      .includes("0.8.0.1"),
+  );
+  // Unavailable ffprobe panel omits Copy raw button.
+  const ffSegment = hybridHtml
+    .split('data-techpanel="ffprobe"')[1]
+    .split('data-techpanel="mediainfo"')[0];
+  assert.ok(!ffSegment.includes("data-copy-raw"));
 });
 
 test("deep-link ?tab= opens requested raw panel and lightbox exposes tool pills", () => {

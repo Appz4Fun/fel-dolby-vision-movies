@@ -185,3 +185,22 @@ def test_cinema_attaches_dv_analyzer_and_tv_disc_evidence(tmp_path, monkeypatch)
     )
     assert "analysis" not in by_title["Game of Thrones: The Complete Seventh Season"]
     assert by_title["Stranger Things: Season 3"]["tv_discs"][0]["kbps"] == 7388
+
+    # Differing bluray_url on a by_identity record must not leak across editions.
+    (evidence_dir / "movie-75656.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "identity": "movie/75656",
+                "bluray_url": "https://www.blu-ray.com/movies/Different-Edition/999999/",
+                "provenance": {"image": "xbmc4lyfe/dv-analyzer", "image_tag": "t"},
+                "ffprobe": {"available": True, "raw": "ok"},
+                "mediainfo": {"available": True, "raw": "ok"},
+                "bdinfo": {"available": False, "raw": ""},
+            }
+        ),
+        encoding="utf-8",
+    )
+    films_mismatch = cinema._films(dist, products)
+    by_title_mismatch = {f["movie_title"]: f for f in films_mismatch}
+    assert "analysis" not in by_title_mismatch["Now You See Me"]

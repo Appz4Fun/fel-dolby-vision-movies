@@ -4,6 +4,9 @@
     "config:recommended",
     ":dependencyDashboard"
   ],
+  "enabledManagers": [
+    "custom.regex"
+  ],
   "timezone": "America/Chicago",
   "labels": [
     "renovate"

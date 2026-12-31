@@ -40,13 +40,13 @@ jobs:
             -e RENOVATE_REPOSITORIES \
             -e RENOVATE_TOKEN \
             -e RENOVATE_GIT_AUTHOR \
-            ghcr.io/renovatebot/renovate:45.60.0
+            ghcr.io/renovatebot/renovate:45.60.0@sha256:41acf06e72381aa83a26a8d0f05e5ed37da539b159cc986fadf60bf106280767
 
       - name: Trigger CI on open Renovate PRs
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for branch in $(gh pr list --repo "${{ github.repository }}" --base main --label renovate --json headRefName --jq '.[].headRefName'); do
+          for branch in $(gh pr list --repo "${{ github.repository }}" --base main --label renovate --json headRefName,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .headRefName'); do
             gh workflow run ci.yml --repo "${{ github.repository }}" --ref "$branch"
             gh workflow run deploy-pages.yml --repo "${{ github.repository }}" --ref "$branch"
           done

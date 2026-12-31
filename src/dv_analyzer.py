@@ -69,8 +69,9 @@ def build_docker_command(
     image_digest: str | None = None,
 ) -> list[str]:
     """Build the multi-arch docker run command for analyzing an MKV, BDMV, or ISO."""
-    source = Path(media_path)
-    out = Path(output_dir)
+    source = Path(media_path).resolve()
+    out = Path(output_dir).resolve()
+    resolved_temp = Path(temp_dir).resolve() if temp_dir is not None else None
     if source.is_dir():
         host_mount = source
         container_target = "/data"
@@ -87,8 +88,8 @@ def build_docker_command(
         "-v",
         f"{out}:/out",
     ]
-    if temp_dir is not None:
-        cmd.extend(["-v", f"{Path(temp_dir)}:/worktmp"])
+    if resolved_temp is not None:
+        cmd.extend(["-v", f"{resolved_temp}:/worktmp"])
 
     cmd.extend(
         [
@@ -137,13 +138,16 @@ def _normalize_tool_output(
     if not isinstance(entry, dict):
         return {"available": False, "raw": "", "note": fallback_note}
     raw = str(entry.get("raw") or "").strip()
-    returncode = int(entry.get("returncode", 0 if raw else 1))
+    rc_val = entry.get("returncode")
+    returncode = (0 if raw else 1) if rc_val is None else int(rc_val)
     out: dict[str, Any] = {
         "available": returncode == 0 and bool(raw),
         "raw": raw,
     }
     if not out["available"]:
-        out["note"] = str(entry.get("stderr") or fallback_note).strip()
+        out["note"] = str(
+            entry.get("stderr") or entry.get("note") or fallback_note
+        ).strip()
     if isinstance(entry.get("summary"), dict):
         out["summary"] = entry["summary"]
     return out

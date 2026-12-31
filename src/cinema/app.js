@@ -120,18 +120,6 @@ const ordered = (list, ids, get = (x) => x.id) => {
     .sort((a, b) => (map.get(get(a)) ?? 999) - (map.get(get(b)) ?? 999));
 };
 const print = (p) => JSON.stringify(p);
-const joins = {},
-  extraByPic = {},
-  allArt = [];
-for (const p of products) {
-  for (const key of keys(p)) (joins[key] ??= []).push(p);
-  p.words = norm([
-    print(p),
-    countries[p.market],
-    ...keys(p).map((k) => F[k]?.movie_title),
-    ...(p.components || []).map((id) => db[id]?.title),
-  ]);
-}
 const searchableAnalysis = (a) =>
   a
     ? {
@@ -142,6 +130,22 @@ const searchableAnalysis = (a) =>
         provenance: a.provenance,
       }
     : undefined;
+const joins = {},
+  extraByPic = {},
+  allArt = [];
+for (const p of products) {
+  for (const key of keys(p)) (joins[key] ??= []).push(p);
+  p.words = norm([
+    print(p),
+    countries[p.market],
+    ...keys(p).map((k) => F[k]?.movie_title),
+    ...keys(p).map((k) => print(searchableAnalysis(F[k]?.analysis) || "")),
+    ...(p.components || []).map((id) => db[id]?.title),
+    ...(p.components || []).flatMap((id) =>
+      keys(db[id]).map((k) => print(searchableAnalysis(F[k]?.analysis) || "")),
+    ),
+  ]);
+}
 for (const f of films) {
   const idxObj = { ...f, analysis: searchableAnalysis(f.analysis) };
   f.words =
@@ -405,20 +409,22 @@ function cinema() {
      ["scans", "Raw scans"],
    ],
  )}</div>
- <div class="shelf">${list
-   .filter((x) => selector !== "scans" || hasAnyRaw(x))
-   .sort(
-     selector === "film"
-       ? () => 0
-       : selector === "rating"
-         ? (a, b) => (b.rating.imdb || 0) - (a.rating.imdb || 0)
-         : discSort,
-   )
-   .slice(0, max)
-   .map(cardWrap)
-   .join("")}</div>${more(
-     list.filter((x) => selector !== "scans" || hasAnyRaw(x)).length,
-   )}`;
+ ${(() => {
+   const shelfList = list.filter((x) => selector !== "scans" || hasAnyRaw(x));
+   return shelfList.length
+     ? `<div class="shelf">${shelfList
+         .sort(
+           selector === "film"
+             ? () => 0
+             : selector === "rating"
+               ? (a, b) => (b.rating.imdb || 0) - (a.rating.imdb || 0)
+               : discSort,
+         )
+         .slice(0, max)
+         .map(cardWrap)
+         .join("")}</div>${more(shelfList.length)}`
+     : notFound();
+ })()}`;
 }
 const filmFilters = () =>
   tabs([
@@ -845,10 +851,14 @@ function renderTechLab(f, requestedTab = "") {
           ? "mediainfo"
           : "provenance";
   }
-  const panelHeader = (toolKey, extraTools = []) => {
-    const t = tools[toolKey];
+  const panelHeader = (toolKey, extraTools = [], opts = {}) => {
+    const t = opts.legacyOnly ? null : tools[toolKey];
     const parts = [];
-    if (t) {
+    if (opts.legacyOnly) {
+      parts.push(
+        `<span><strong>${esc(toolKey)}</strong> <code>${esc(legacyBdinfoVer(f) || "legacy")}</code> · legacy report</span>`,
+      );
+    } else if (t) {
       parts.push(
         `<span><strong>${esc(toolKey)}</strong> <code>${esc(t.version || "—")}</code> · <code>${esc(t.branch || "—")}</code> · ${commitLink(t)}</span>`,
       );
@@ -861,30 +871,41 @@ function renderTechLab(f, requestedTab = "") {
         `<span><strong>${esc(toolKey)}</strong> · not yet captured with DV-Analyzer</span>`,
       );
     }
-    for (const k of extraTools) {
-      if (tools[k]) {
-        parts.push(
-          `<span><b>${esc(k)}</b> <code>${esc(tools[k].version || "—")}</code> (${commitLink(tools[k])})</span>`,
-        );
+    if (!opts.legacyOnly) {
+      for (const k of extraTools) {
+        if (tools[k]) {
+          parts.push(
+            `<span><b>${esc(k)}</b> <code>${esc(tools[k].version || "—")}</code> (${commitLink(tools[k])})</span>`,
+          );
+        }
+      }
+      if (prov) {
+        parts.push(`<span>Image <code>${esc(shortImageTag(prov))}</code></span>`);
       }
     }
-    if (prov) {
-      parts.push(`<span>Image <code>${esc(shortImageTag(prov))}</code></span>`);
-    }
-    return `<div class="panelbar"><div>${parts.join("")}</div><button class="outline copybtn" type="button" data-copy-raw="1">${icon("copy", 14)} Copy raw</button></div>`;
+    const copyBtn =
+      opts.hasPre === false
+        ? ""
+        : `<button class="outline copybtn" type="button" data-copy-raw="1">${icon("copy", 14)} Copy raw</button>`;
+    return `<div class="panelbar"><div>${parts.join("")}</div>${copyBtn}</div>`;
   };
-  const ffPanel = `<div class="techpanel" data-techpanel="ffprobe"${activeTab === "ffprobe" ? "" : " hidden"}>${panelHeader("ffprobe", ["ffmpeg"])}${
-    hasToolRaw(f, "ffprobe")
+  const hasFf = hasToolRaw(f, "ffprobe");
+  const hasMi = hasToolRaw(f, "mediainfo");
+  const ffPanel = `<div class="techpanel" data-techpanel="ffprobe"${activeTab === "ffprobe" ? "" : " hidden"}>${panelHeader("ffprobe", ["ffmpeg"], { hasPre: hasFf })}${
+    hasFf
       ? `<pre class="rawpre">${esc(a.ffprobe.raw)}</pre>`
       : `<p class="caution">${esc(a?.ffprobe?.note || "Raw ffprobe output requires running xbmc4lyfe/dv-analyzer on the release media.")}</p>`
   }</div>`;
-  const miPanel = `<div class="techpanel" data-techpanel="mediainfo"${activeTab === "mediainfo" ? "" : " hidden"}>${panelHeader("mediainfo", ["mediainfolib", "zenlib"])}${
-    hasToolRaw(f, "mediainfo")
+  const miPanel = `<div class="techpanel" data-techpanel="mediainfo"${activeTab === "mediainfo" ? "" : " hidden"}>${panelHeader("mediainfo", ["mediainfolib", "zenlib"], { hasPre: hasMi })}${
+    hasMi
       ? `<pre class="rawpre">${esc(a.mediainfo.raw)}</pre>`
       : `<p class="caution">${esc(a?.mediainfo?.note || "Raw MediaInfo output requires running xbmc4lyfe/dv-analyzer on the release media.")}</p>`
   }</div>`;
+  const bdFromAnalyzer = Boolean(a?.bdinfo?.available && a.bdinfo.raw);
+  const bdIsLegacy =
+    !bdFromAnalyzer && Boolean(f.evidence?.report || f.tv_discs?.length);
   let bdBody = "";
-  if (a?.bdinfo?.available && a.bdinfo.raw) {
+  if (bdFromAnalyzer) {
     bdBody = formatBdinfoPre(a.bdinfo.raw);
   } else if (f.evidence?.report) {
     bdBody = `${f.evidence.url ? `<p>${link(f.evidence.url, "BDInfo source")}</p>` : ""}${formatBdinfoPre(f.evidence.report)}`;
@@ -898,16 +919,16 @@ function renderTechLab(f, requestedTab = "") {
   } else {
     bdBody = `<p class="caution">${esc(a?.bdinfo?.note || "No BDInfo report recorded for this release.")}</p>`;
   }
-  const bdPanel = `<div class="techpanel" data-techpanel="bdinfo"${activeTab === "bdinfo" ? "" : " hidden"}>${panelHeader("bdinfo")}${bdBody}</div>`;
+  const bdPanel = `<div class="techpanel" data-techpanel="bdinfo"${activeTab === "bdinfo" ? "" : " hidden"}>${panelHeader("bdinfo", [], { legacyOnly: bdIsLegacy, hasPre: bdFromAnalyzer || bdIsLegacy })}${bdBody}</div>`;
   let doviPanel = "";
   if (a?.dovi_tool) {
     const dv = a.dovi_tool;
     const rc = dv.residual_check || {};
     const dvStats =
       dv.status === "ok"
-        ? `<dl><div><dt>FEL / MEL frames</dt><dd><code>${fmt(dv.fel_frames)} FEL · ${fmt(dv.mel_frames)} MEL (${fmt(dv.residuals_enabled_frames)}/${fmt(dv.total_rpus)} residuals enabled)</code></dd></div><div><dt>Residual decode</dt><dd><code>${rc.decoded_frames != null ? `${fmt(rc.non_neutral_frames)} non-neutral · ${fmt(rc.neutral_frames)} neutral (${fmt(rc.decoded_frames)} decoded, value ${rc.neutral_sample_value})` : "Not decoded"}</code></dd></div><div><dt>HEVC SHA-256</dt><dd><code>${esc(dv.hevc_sha256 || "—")}</code></dd></div><div><dt>RPU / EL SHA-256</dt><dd><code>${esc(dv.rpu_sha256 || "—")}${dv.el_sha256 ? ` · ${dv.el_sha256}` : ""}</code></dd></div></dl>`
+        ? `<dl><div><dt>FEL / MEL frames</dt><dd><code>${fmt(dv.fel_frames)} FEL · ${fmt(dv.mel_frames)} MEL (${fmt(dv.residuals_enabled_frames)}/${fmt(dv.total_rpus)} residuals enabled)</code></dd></div><div><dt>Residual decode</dt><dd><code>${rc.decoded_frames != null ? `${fmt(rc.non_neutral_frames)} non-neutral · ${fmt(rc.neutral_frames)} neutral (${fmt(rc.decoded_frames)} decoded, value ${esc(rc.neutral_sample_value)})` : "Not decoded"}</code></dd></div><div><dt>HEVC SHA-256</dt><dd><code>${esc(dv.hevc_sha256 || "—")}</code></dd></div><div><dt>RPU / EL SHA-256</dt><dd><code>${esc(dv.rpu_sha256 || "—")}${dv.el_sha256 ? ` · ${esc(dv.el_sha256)}` : ""}</code></dd></div></dl>`
         : "";
-    doviPanel = `<div class="techpanel" data-techpanel="dovi_tool"${activeTab === "dovi_tool" ? "" : " hidden"}>${panelHeader("dovi_tool")}${dvStats}${
+    doviPanel = `<div class="techpanel" data-techpanel="dovi_tool"${activeTab === "dovi_tool" ? "" : " hidden"}>${panelHeader("dovi_tool", [], { hasPre: Boolean(dv.rpu_summary_raw) })}${dvStats}${
       dv.rpu_summary_raw
         ? `<pre class="rawpre">${esc(dv.rpu_summary_raw)}</pre>`
         : `<p class="caution">${esc(dv.reason || dv.raw || "No RPU summary recorded.")}</p>`
@@ -1415,14 +1436,24 @@ document.addEventListener("click", (event) => {
   }
   if (d.copyRaw) {
     const panel = b.closest("[data-techpanel]");
-    const pre = panel?.querySelector("pre");
-    if (pre && typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(pre.textContent || "").then(() => {
-        b.textContent = "Copied";
-        setTimeout(() => {
-          b.innerHTML = `${icon("copy", 14)} Copy raw`;
-        }, 1200);
-      });
+    const text = panel
+      ? Array.from(panel.querySelectorAll("pre"), (el) => el.textContent || "")
+          .join("\n\n")
+      : "";
+    if (
+      text &&
+      typeof navigator !== "undefined" &&
+      navigator.clipboard?.writeText
+    ) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          b.textContent = "Copied";
+          setTimeout(() => {
+            b.innerHTML = `${icon("copy", 14)} Copy raw`;
+          }, 1200);
+        })
+        .catch(() => {});
     }
     return;
   }

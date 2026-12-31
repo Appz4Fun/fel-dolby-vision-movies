@@ -232,3 +232,83 @@ def test_evidence_slug_and_save_and_load_index(tmp_path: Path):
     )
     assert "tv/1399/season/8" in loaded["by_season"]
     assert "movie/75656" in loaded["by_identity"]
+
+
+def test_relative_paths_null_returncode_renormalization_and_cli(
+    tmp_path: Path, monkeypatch
+):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "rel.mkv").write_bytes(b"0")
+    (tmp_path / "bdmv_dir").mkdir()
+    cmd_file = build_docker_command("rel.mkv", "out_dir", temp_dir="work_tmp")
+    assert f"{tmp_path.resolve()}:/data:ro" in cmd_file
+    assert f"{(tmp_path / 'out_dir').resolve()}:/out" in cmd_file
+    assert f"{(tmp_path / 'work_tmp').resolve()}:/worktmp" in cmd_file
+    cmd_dir = build_docker_command("bdmv_dir", "out_dir")
+    assert f"{(tmp_path / 'bdmv_dir').resolve()}:/data:ro" in cmd_dir
+    assert "--sanitize-name" in cmd_dir and "bdmv_dir" in cmd_dir
+
+    # Preserve existing note & handle returncode=None on re-normalization.
+    normalized = normalize_analyzer_bundle(_sample_bundle(include_bdinfo=False))
+    normalized["ffprobe"]["returncode"] = None
+    renormalized = normalize_analyzer_bundle(normalized, identity="movie/99")
+    assert renormalized["bdinfo"]["available"] is False
+    assert "input is mkv" in renormalized["bdinfo"]["note"]
+    assert renormalized["ffprobe"]["available"] is True
+
+    # Test scripts/analyze_media.py CLI wrapper with --from-json, --media, and error path.
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "analyze_media",
+        Path(__file__).resolve().parents[1] / "scripts/analyze_media.py",
+    )
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+
+    src_json = tmp_path / "bundle.json"
+    src_json.write_text(json.dumps(_sample_bundle(include_bdinfo=False)))
+    ev_dir = tmp_path / "ev"
+    assert (
+        mod.main(
+            [
+                "--identity",
+                "movie/75656",
+                "--from-json",
+                str(src_json),
+                "--evidence-dir",
+                str(ev_dir),
+            ]
+        )
+        == 0
+    )
+    assert (ev_dir / "movie-75656.json").is_file()
+
+    def fake_run(cmd, check=False):
+        out_idx = cmd.index("-o") if "-o" in cmd else cmd.index("--output-dir")
+        _ = out_idx
+        out_mount = [a for a in cmd if isinstance(a, str) and a.endswith(":/out")][0]
+        host_out = Path(out_mount[:-5])
+        (host_out / "evidence.json").write_text(
+            json.dumps(_sample_bundle(include_bdinfo=True))
+        )
+
+    monkeypatch.setattr(mod.subprocess, "run", fake_run)
+    assert (
+        mod.main(
+            [
+                "--identity",
+                "movie/411",
+                "--media",
+                str(tmp_path / "rel.mkv"),
+                "--evidence-dir",
+                str(ev_dir),
+            ]
+        )
+        == 0
+    )
+    assert (ev_dir / "movie-411.json").is_file()
+
+    with pytest.raises(SystemExit):
+        mod.main(["--identity", "movie/1"])

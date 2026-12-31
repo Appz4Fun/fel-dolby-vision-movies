@@ -64,6 +64,11 @@ def _films(dist, products):
             if matching_keys:
                 film["tv_discs"] = [{"key": k, **tv_discs[k]} for k in matching_keys]
         url_key = (film.get("bluray_url") or "").rstrip("/")
+        identity_match = analysis_idx["by_identity"].get(media) if unique else None
+        if identity_match:
+            rec_url = str(identity_match.get("bluray_url") or "").rstrip("/")
+            if url_key and rec_url and rec_url != url_key:
+                identity_match = None
         analysis = (
             (analysis_idx["by_url"].get(url_key) if url_key else None)
             or (
@@ -74,7 +79,7 @@ def _films(dist, products):
                 if season_key
                 else None
             )
-            or (analysis_idx["by_identity"].get(media) if unique else None)
+            or identity_match
         )
         if analysis:
             film["analysis"] = analysis

@@ -224,6 +224,7 @@ def test_renovate_config_and_workflow_track_pinned_dv_analyzer_tag():
     import re
 
     config = json.loads(Path("renovate.json").read_text(encoding="utf-8"))
+    assert config["enabledManagers"] == ["custom.regex"]
     managers = config["customManagers"]
     assert len(managers) == 1
     manager = managers[0]
@@ -245,7 +246,8 @@ def test_renovate_config_and_workflow_track_pinned_dv_analyzer_tag():
         'cron: "30 7 * * *"',
         "workflow_dispatch:",
         "3d3c42e5aac5ba805825da76410c181273ba90b1",
-        "ghcr.io/renovatebot/renovate:",
+        "ghcr.io/renovatebot/renovate:45.60.0@sha256:",
+        "select(.isCrossRepository | not)",
         "gh workflow run ci.yml",
         "gh workflow run deploy-pages.yml",
     ):

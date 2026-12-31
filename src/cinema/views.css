@@ -1346,7 +1346,7 @@ blockquote {
   .day {
     padding: 7px;
   }
-  .day.has .calbtn:only-child span {
+  .day.has .calentry:only-child .calbtn span {
     display: none;
   }
   .lab {
