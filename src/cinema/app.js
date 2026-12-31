@@ -18,6 +18,7 @@ const paths = {
   check: "M4 12l5 5L20 6",
   zoom: "M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M7 10h6m-3-3v6",
   disc: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M6 12a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6",
+  copy: "M9 9h10v10H9zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1",
 };
 const icon = (k, size = 18) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
@@ -119,6 +120,16 @@ const ordered = (list, ids, get = (x) => x.id) => {
     .sort((a, b) => (map.get(get(a)) ?? 999) - (map.get(get(b)) ?? 999));
 };
 const print = (p) => JSON.stringify(p);
+const searchableAnalysis = (a) =>
+  a
+    ? {
+        input_name: a.input_name,
+        input_kind: a.input_kind,
+        analyzed_at: a.analyzed_at,
+        note: a.note,
+        provenance: a.provenance,
+      }
+    : undefined;
 const joins = {},
   extraByPic = {},
   allArt = [];
@@ -128,11 +139,17 @@ for (const p of products) {
     print(p),
     countries[p.market],
     ...keys(p).map((k) => F[k]?.movie_title),
+    ...keys(p).map((k) => print(searchableAnalysis(F[k]?.analysis) || "")),
     ...(p.components || []).map((id) => db[id]?.title),
+    ...(p.components || []).flatMap((id) =>
+      keys(db[id]).map((k) => print(searchableAnalysis(F[k]?.analysis) || "")),
+    ),
   ]);
 }
 for (const f of films) {
-  f.words = norm(print(f)) + (joins[f.key] || []).map((p) => p.words).join(" ");
+  const idxObj = { ...f, analysis: searchableAnalysis(f.analysis) };
+  f.words =
+    norm(print(idxObj)) + (joins[f.key] || []).map((p) => p.words).join(" ");
 }
 const seen = new Set();
 for (const f of films)
@@ -198,9 +215,125 @@ let mode,
 const matches = (x) => words.every((w) => x.words.includes(w)),
   matchesF = () => films.filter(matches),
   matchesP = () => products.filter(matches);
-const openAttr = (kind, id) => `data-open="${kind}:${esc(id)}"`,
-  fattr = (f) => openAttr("f", f.key),
+const openAttr = (kind, id, tab = "") =>
+    `data-open="${kind}:${esc(id)}"${tab ? ` data-tab="${esc(tab)}"` : ""}`,
+  fattr = (f, tab = "") => openAttr("f", f.key, tab),
   pattr = (p) => openAttr("p", p.id);
+const techToolOrder = [
+  ["bdinfo", "BDInfo"],
+  ["mediainfo", "MediaInfo"],
+  ["mediainfolib", "MediaInfoLib"],
+  ["zenlib", "ZenLib"],
+  ["ffmpeg", "FFmpeg"],
+  ["ffprobe", "ffprobe"],
+  ["dovi_tool", "dovi_tool"],
+];
+const bdinfoText = (f) =>
+  f?.analysis?.bdinfo?.raw ||
+  f?.evidence?.report ||
+  f?.tv_discs?.[0]?.report ||
+  "";
+const hasToolRaw = (f, tab) => {
+  if (!f) return false;
+  if (tab === "ffprobe")
+    return Boolean(f.analysis?.ffprobe?.available && f.analysis?.ffprobe?.raw);
+  if (tab === "mediainfo")
+    return Boolean(
+      f.analysis?.mediainfo?.available && f.analysis?.mediainfo?.raw,
+    );
+  if (tab === "bdinfo") return Boolean(bdinfoText(f));
+  if (tab === "dovi_tool") return f.analysis?.dovi_tool?.status === "ok";
+  if (tab === "provenance") return Boolean(f.analysis?.provenance);
+  return false;
+};
+const hasAnyRaw = (f) =>
+  Boolean(f && (f.analysis || f.evidence?.report || f.tv_discs?.length));
+const filmForRaw = (p) =>
+  keys(p)
+    .map((k) => F[k])
+    .find(hasAnyRaw) || null;
+const legacyBdinfoVer = (f) =>
+  (f?.evidence?.report || f?.tv_discs?.[0]?.report || "")
+    .match(/^BDInfo:\s*([^\r\n]+)/im)?.[1]
+    ?.trim() || "";
+const commitLink = (tool) => {
+  const repo = String(tool?.repo || "").trim();
+  const commit = String(tool?.commit || "").trim();
+  if (!commit) return "—";
+  if (
+    /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(repo) &&
+    /^[0-9a-f]{7,40}$/i.test(commit)
+  ) {
+    return `<a class="commitlink" href="https://github.com/${esc(repo)}/commit/${esc(commit)}" target="_blank" rel="noreferrer"><code>${esc(commit)}</code> ${icon("link", 12)}</a>`;
+  }
+  return `<code>${esc(commit)}</code>`;
+};
+const shortImageTag = (prov) =>
+  prov?.image_tag
+    ? `${prov.image || "xbmc4lyfe/dv-analyzer"}:${prov.image_tag}`
+    : prov?.image || "";
+const elBitrateKbps = (f) => {
+  if (f?.evidence?.kbps) return f.evidence.kbps;
+  if (f?.tv_discs?.[0]?.kbps) return f.tv_discs[0].kbps;
+  if (f?.analysis?.bdinfo?.summary?.el_bitrate_kbps)
+    return f.analysis.bdinfo.summary.el_bitrate_kbps;
+  const elBytes = f?.analysis?.dovi_tool?.el_bytes;
+  const secs = Number(f?.analysis?.ffprobe?.json?.format?.duration || 0);
+  if (elBytes && secs > 0) return Math.round((elBytes * 8) / secs / 1000);
+  return 0;
+};
+function toolPills(f, compact = false) {
+  if (!hasAnyRaw(f)) return "";
+  const prov = f.analysis?.provenance;
+  const legacyVer = legacyBdinfoVer(f);
+  const pill = (tab, label, active) =>
+    `<button class="toolpill ${active ? "avail" : "muted-pill"}" ${fattr(f, tab)} title="View ${esc(label)} output for ${esc(f.movie_title)}">${esc(label)}</button>`;
+  const items = [
+    pill("ffprobe", "ffprobe", hasToolRaw(f, "ffprobe")),
+    pill("mediainfo", "MediaInfo", hasToolRaw(f, "mediainfo")),
+    pill("bdinfo", "BDInfo", hasToolRaw(f, "bdinfo")),
+  ];
+  if (hasToolRaw(f, "dovi_tool")) {
+    items.push(pill("dovi_tool", "dovi_tool", true));
+  }
+  const provLabel = prov
+    ? compact
+      ? prov.image_tag || "Commits"
+      : `${shortImageTag(prov)} · Commits`
+    : compact
+      ? legacyVer
+        ? `BDInfo ${legacyVer}`
+        : "Source"
+      : legacyVer
+        ? `BDInfo ${legacyVer} · Commits`
+        : "Provenance";
+  const provTitle = prov
+    ? `${shortImageTag(prov)} (${prov.image_digest || prov.arch || ""})`
+    : "Report provenance";
+  items.push(
+    `<button class="toolpill prov" ${fattr(f, "provenance")} title="${esc(provTitle)}">${esc(provLabel)}</button>`,
+  );
+  return `<div class="toolpills${compact ? " compact" : ""}">${items.join("")}</div>`;
+}
+function provSummaryLine(f) {
+  const prov = f.analysis?.provenance;
+  if (!prov) {
+    const legacyVer = legacyBdinfoVer(f);
+    return legacyVer
+      ? `<div class="provline"><span>Legacy report: <code>BDInfo ${esc(legacyVer)}</code> (pre-container capture)</span></div>`
+      : "";
+  }
+  const tools = prov.tools || {};
+  const bits = ["bdinfo", "mediainfo", "ffprobe", "dovi_tool"]
+    .map((k) => {
+      const t = tools[k];
+      if (!t?.version && !t?.commit) return "";
+      const c = t.commit ? ` (${commitLink(t)})` : "";
+      return `<span><b>${esc(k)}</b> <code>${esc(t.version || "—")}</code>${c}</span>`;
+    })
+    .filter(Boolean);
+  return `<div class="provline"><span>Image: <code>${esc(shortImageTag(prov))}</code>${prov.image_digest ? ` · <code>${esc(prov.image_digest)}</code>` : ""}</span>${bits.join("")}</div>`;
+}
 const img = (src, alt, cls = "") =>
   `<img loading="lazy" decoding="async" class="${cls}" alt="${esc(alt)}" src="${esc(src)}">`;
 const poster = (f, cls = "poster") =>
@@ -238,6 +371,10 @@ const captions = (f) =>
   `<strong>${esc(f.movie_title)}</strong><small>${year(f)} &nbsp;·&nbsp; ${esc(f.film_studio || f.studio)}</small>`;
 const card = (f) =>
   `<button class="card" ${fattr(f)}>${poster(f)}${captions(f)}</button>`;
+const cardWrap = (f) =>
+  hasAnyRaw(f)
+    ? `<div class="cardwrap">${card(f)}${toolPills(f, true)}</div>`
+    : card(f);
 const alpha = (a, b) => a.movie_title.localeCompare(b.movie_title),
   discSort = (a, b) =>
     (b.bluray_release_date || "").localeCompare(a.bluray_release_date || "");
@@ -256,6 +393,7 @@ function cinema() {
  <div class="copy"><div class="kicker">${icon("disc", 16)} &nbsp; ${words.length ? "Search results" : "In the spotlight"} &nbsp; / &nbsp; ${pad(ix + 1)} of ${pad(picks.length)}</div>
  <h1 class="${f.movie_title.length > 14 ? "long" : ""}">${esc(f.movie_title)}</h1><div class="by">${year(f)}<i></i>${esc(f.film_studio)}<i></i>${esc(f.rating.imdb ? "IMDb " + f.rating.imdb.toFixed(1) : "Ultra HD")}</div>
  <div class="by tags">${badge("Dolby Vision FEL")}${badge("4K UHD")}${f.audio_formats?.length ? badge(f.audio_formats[0]) : ""}</div>
+ ${hasAnyRaw(f) ? `<div class="hero-tools">${toolPills(f)}${provSummaryLine(f)}</div>` : ""}
  <div class="by"><button class="filled" ${fattr(f)}>Explore release ${icon("arrow")}</button>${picks.length > 1 ? arrows() : ""}</div></div>
  <div class="fan">${stack
    .map((i) => {
@@ -268,19 +406,25 @@ function cinema() {
      ["", "Newest discs"],
      ["film", "Newest films"],
      ["rating", "Top rated"],
+     ["scans", "Raw scans"],
    ],
  )}</div>
- <div class="shelf">${list
-   .sort(
-     selector === "film"
-       ? () => 0
-       : selector === "rating"
-         ? (a, b) => (b.rating.imdb || 0) - (a.rating.imdb || 0)
-         : discSort,
-   )
-   .slice(0, max)
-   .map(card)
-   .join("")}</div>${more(list.length)}`;
+ ${(() => {
+   const shelfList = list.filter((x) => selector !== "scans" || hasAnyRaw(x));
+   return shelfList.length
+     ? `<div class="shelf">${shelfList
+         .sort(
+           selector === "film"
+             ? () => 0
+             : selector === "rating"
+               ? (a, b) => (b.rating.imdb || 0) - (a.rating.imdb || 0)
+               : discSort,
+         )
+         .slice(0, max)
+         .map(cardWrap)
+         .join("")}</div>${more(shelfList.length)}`
+     : notFound();
+ })()}`;
 }
 const filmFilters = () =>
   tabs([
@@ -288,12 +432,17 @@ const filmFilters = () =>
     ["movie", "Movies"],
     ["tv", "TV"],
     ["report", "BDInfo"],
+    ["scans", "Raw scans"],
   ]);
 const filtered = () =>
   matchesF().filter(
     (f) =>
       !selector ||
-      (selector === "report" ? f.evidence.report : selector === f.media_type),
+      (selector === "report"
+        ? Boolean(bdinfoText(f))
+        : selector === "scans"
+          ? hasAnyRaw(f)
+          : selector === f.media_type),
   );
 function ledger() {
   const l = filtered(),
@@ -307,6 +456,7 @@ function ledger() {
       ["sound", "Audio"],
       ["rate", "IMDb"],
       ["el", "EL kb/s"],
+      ["tools", "Raw outputs"],
     ];
   const values = (f) => [
     f.movie_title,
@@ -317,7 +467,12 @@ function ledger() {
     f.studio,
     f.audio_formats?.[0],
     f.rating.imdb,
-    f.evidence.kbps,
+    elBitrateKbps(f),
+    f.analysis
+      ? `2_${shortImageTag(f.analysis.provenance)}`
+      : hasAnyRaw(f)
+        ? "1_bdinfo"
+        : "",
   ];
   if (order) {
     let i = cols.findIndex((c) => c[0] === order.replace("-", ""));
@@ -337,7 +492,7 @@ function ledger() {
   return (
     heading(
       "Release ledger",
-      `${fmt(l.length)} catalog records &nbsp; / &nbsp; ${l.filter((f) => f.evidence.report).length} full BDInfo reports`,
+      `${fmt(l.length)} catalog records &nbsp; / &nbsp; ${l.filter((f) => Boolean(bdinfoText(f))).length} BDInfo &nbsp; · &nbsp; ${l.filter((f) => hasToolRaw(f, "ffprobe")).length} DV-Analyzer`,
       filmFilters(),
     ) +
     (!l.length
@@ -347,15 +502,15 @@ function ledger() {
    .slice(0, max)
    .map(
      (f) =>
-       `<tr data-open="f:${f.key}"><td><button class="by" ${fattr(f)}>${poster(f)}<strong>${esc(f.movie_title)}</strong></button></td>${values(
+       `<tr data-open="f:${esc(f.key)}"><td><button class="by" ${fattr(f)}>${poster(f)}<strong>${esc(f.movie_title)}</strong></button></td>${values(
          f,
        )
-         .slice(1)
+         .slice(1, 9)
          .map(
            (x, i) =>
              `<td>${i === 2 && x ? flag(x) + " " : ""}${i === 7 && x ? badge(fmt(x), "good") : esc(x || "—")}</td>`,
          )
-         .join("")}</tr>`,
+         .join("")}<td>${hasAnyRaw(f) ? toolPills(f, true) : "—"}</td></tr>`,
    )
    .join("")}</tbody></table></div>${more(l.length)}`)
   );
@@ -363,7 +518,11 @@ function ledger() {
 function wall() {
   const l = gridfilms
     .filter(matches)
-    .filter((f) => !selector || f.media_type === selector);
+    .filter(
+      (f) =>
+        !selector ||
+        (selector === "scans" ? hasAnyRaw(f) : f.media_type === selector),
+    );
   return (
     heading(
       "Poster wall",
@@ -372,6 +531,7 @@ function wall() {
         ["", "All"],
         ["movie", "Movies"],
         ["tv", "TV"],
+        ["scans", "Raw scans"],
       ]) +
         `<label class="row">Size <input id="tile" aria-label="Poster size" type="range" min="85" max="265" value="${tile}"></label>`,
     ) +
@@ -380,7 +540,7 @@ function wall() {
           .slice(0, max)
           .map(
             (f) =>
-              `<button ${fattr(f)} title="${esc(f.movie_title)}">${poster(f)}<span>${captions(f)}</span></button>`,
+              `<div class="walltile"><button class="wallbtn" ${fattr(f)} title="${esc(f.movie_title)}">${poster(f)}<span>${captions(f)}</span></button>${hasAnyRaw(f) ? toolPills(f, true) : ""}</div>`,
           )
           .join("")}</div>${more(l.length)}`
       : notFound())
@@ -430,7 +590,7 @@ function calendar() {
     ) + arrows(),
   );
   if (!m)
-    return top + '<div class="shelf">' + list.map(card).join("") + "</div>";
+    return top + '<div class="shelf">' + list.map(cardWrap).join("") + "</div>";
   let n = new Date(y, m, 0).getDate(),
     offset = (new Date(y, m - 1, 1).getDay() + 6) % 7;
   return (
@@ -442,7 +602,7 @@ function calendar() {
           on = list.filter((f) => +f.bluray_release_date.slice(-2) === day);
         return day < 1 || day > n
           ? '<div class="outside"></div>'
-          : `<div class="day ${on.length ? "has" : ""}"><div>${pad(day)}${on.length ? `<small>${on.length} disc${on.length === 1 ? "" : "s"}</small>` : ""}</div><section>${on.map((f) => `<button ${fattr(f)} title="${esc(f.movie_title)}">${poster(f)}<span>${esc(f.movie_title)}</span></button>`).join("")}</section></div>`;
+          : `<div class="day ${on.length ? "has" : ""}"><div>${pad(day)}${on.length ? `<small>${on.length} disc${on.length === 1 ? "" : "s"}</small>` : ""}</div><section>${on.map((f) => `<div class="calentry"><button class="calbtn" ${fattr(f)} title="${esc(f.movie_title)}">${poster(f)}<span>${esc(f.movie_title)}</span></button>${hasAnyRaw(f) ? toolPills(f, true) : ""}</div>`).join("")}</section></div>`;
       },
     ).join("")}</section>`
   );
@@ -463,14 +623,23 @@ const market = (p) =>
 const family = (p) => [p, ...group(p)];
 function collections() {
   let l = ordered(
-    matchesP().filter((p) => p.components && (!focus || focus === p.market)),
+    matchesP().filter(
+      (p) =>
+        p.components &&
+        (!focus || focus === p.market) &&
+        (selector !== "scans" ||
+          family(p).some((item) => Boolean(filmForRaw(item)))),
+    ),
     [294834, 409694, 307776, 190037, 262477, 188951, 206492, 305733],
   );
   return (
     heading(
       "Box sets",
       `${l.length} packages &nbsp; · &nbsp; Outer barcodes and individually indexed discs`,
-      marketSelect(),
+      tabs([
+        ["", "All sets"],
+        ["scans", "With raw scans"],
+      ]) + marketSelect(),
     ) +
     (!l.length
       ? notFound()
@@ -488,6 +657,11 @@ function collections() {
                   .flatMap(pics)
                   .map((s) => photo(s)),
               );
+            const setFilms = uniq(
+              family(p).flatMap((item) => keys(item)),
+            )
+              .map((k) => F[k])
+              .filter(hasAnyRaw);
             return `<article class="set"><button ${pattr(p)} class="deck">${
               art.length
                 ? art
@@ -501,11 +675,12 @@ function collections() {
             }</button><div class="setbody">
  <div class="between">${market(p)}<small>${esc(p.listing_date?.slice(0, 4))}</small></div><button class="name" ${pattr(p)}>${esc(title(p))}</button>
  <div class="between"><code>${esc(gtin(p) || "Code pending")}</code>${badge(p.components.length + " indexed")}</div>
+ ${setFilms.length ? `<div class="setscans">${setFilms.map((rf) => `<div class="setscanrow"><small>${esc(rf.movie_title)}</small>${toolPills(rf, true)}</div>`).join("")}</div>` : ""}
  <div class="tracks">${group(p)
-   .map(
-     (x, i) =>
-       `<button ${pattr(x)}><small>${pad(i + 1)}</small><span>${esc(title(x))}</span>${icon("next", 13)}</button>`,
-   )
+   .map((x, i) => {
+     const rf = filmForRaw(x);
+     return `<div class="trackrow"><button class="trackbtn" ${pattr(x)}><small>${pad(i + 1)}</small><span>${esc(title(x))}</span>${icon("next", 13)}</button>${rf ? toolPills(rf, true) : ""}</div>`;
+   })
    .join("")}</div></div></article>`;
           })
           .join("")}</div>`)
@@ -579,16 +754,18 @@ function retail() {
           sets: p.components,
           codes: cat(p),
           needs: !gtin(p),
+          scans: filmForRaw(p),
         }[selector]),
   );
   return (
     heading(
       "Retail index",
-      `${fmt(l.length)} listings • ${fmt(l.filter(gtin).length)} individual barcodes • ${fmt(l.filter(cat).length)} catalog numbers`,
+      `${fmt(l.length)} listings • ${fmt(l.filter(gtin).length)} individual barcodes • ${fmt(l.filter(filmForRaw).length)} linked raw scans`,
       marketSelect(),
     ) +
     `<div class="sectionbar">${tabs([
       ["", "All listings"],
+      ["scans", "With raw scans"],
       ["photos", "With pictures"],
       ["codes", "Catalog no."],
       ["sets", "Box sets"],
@@ -614,14 +791,17 @@ function retail() {
                 : () => 0,
           )
           .slice(0, max)
-          .map((p) => packageRow(p))
+          .map((p) => {
+            const rf = filmForRaw(p);
+            return `<div class="retailitem">${packageRow(p)}${rf ? `<div class="retailtools">${toolPills(rf, true)}${provSummaryLine(rf)}</div>` : ""}</div>`;
+          })
           .join("")}</div>${more(l.length)}`
       : notFound())
   );
 }
-const report = (f) =>
-  f.evidence.report
-    ? `<pre>${f.evidence.report
+const formatBdinfoPre = (txt) =>
+  txt
+    ? `<pre class="rawpre">${txt
         .split("\n")
         .map((s) =>
           /1080[pi]/i.test(s) && /dolby vision|dvhe|HEVC/i.test(s)
@@ -630,49 +810,207 @@ const report = (f) =>
         )
         .join("\n")}</pre>`
     : "";
-const evidence = (f) =>
-  `<blockquote>${esc(f.fel_evidence?.quote || "No excerpt recorded.")}</blockquote>${report(f)}`;
+const report = (f) => formatBdinfoPre(f.evidence?.report || "");
+function renderProvenanceTable(f) {
+  const prov = f.analysis?.provenance;
+  if (!prov) {
+    const legacyVer = legacyBdinfoVer(f);
+    return `<dl><div><dt>Capture method</dt><dd>Legacy BDInfo scan (pre-container capture)</dd></div><div><dt>BDInfo version</dt><dd><code>${esc(legacyVer || "Recorded in report")}</code></dd></div>${f.evidence?.url ? `<div><dt>Source</dt><dd>${link(f.evidence.url, f.evidence.url)}</dd></div>` : ""}</dl>`;
+  }
+  const tools = prov.tools || {};
+  return `<dl><div><dt>Docker image</dt><dd><code>${esc(shortImageTag(prov))}</code></dd></div><div><dt>Image digest</dt><dd><code>${esc(prov.image_digest || "—")}</code></dd></div><div><dt>Container built</dt><dd><code>${esc(prov.built_at || "—")}</code></dd></div><div><dt>Analyzed at</dt><dd><code>${esc(f.analysis.analyzed_at || "—")}</code></dd></div><div><dt>Sanitized input</dt><dd><code>${esc(f.analysis.input_name || "—")}</code> (${esc(f.analysis.input_kind || "—")})</dd></div><div><dt>Architecture</dt><dd><code>${esc(prov.arch || "—")}</code></dd></div></dl>
+ <div class="provwrap"><table class="provtable"><thead><tr><th>Tool</th><th>Version</th><th>Branch</th><th>Exact git commit</th></tr></thead><tbody>${techToolOrder
+   .map(([key, label]) => {
+     const t = tools[key] || {};
+     if (!t.version && !t.commit) return "";
+     return `<tr><td><strong>${esc(label)}</strong></td><td><code>${esc(t.version || "—")}</code></td><td><code>${esc(t.branch || "—")}</code></td><td>${commitLink(t)}</td></tr>`;
+   })
+   .join("")}</tbody></table></div>`;
+}
+function renderTechLab(f, requestedTab = "") {
+  if (!hasAnyRaw(f)) return "";
+  const a = f.analysis;
+  const prov = a?.provenance;
+  const tools = prov?.tools || {};
+  const validTabs = ["ffprobe", "mediainfo", "bdinfo", "dovi_tool", "provenance"];
+  const tabDefs = [
+    ["ffprobe", "ffprobe"],
+    ["mediainfo", "MediaInfo"],
+    ["bdinfo", "BDInfo"],
+    ...(a?.dovi_tool ? [["dovi_tool", "dovi_tool"]] : []),
+    ["provenance", "Image & commits"],
+  ];
+  let activeTab = validTabs.includes(requestedTab) ? requestedTab : "";
+  if (activeTab === "dovi_tool" && !a?.dovi_tool) activeTab = "";
+  if (!activeTab) {
+    activeTab = hasToolRaw(f, "ffprobe")
+      ? "ffprobe"
+      : hasToolRaw(f, "bdinfo")
+        ? "bdinfo"
+        : hasToolRaw(f, "mediainfo")
+          ? "mediainfo"
+          : "provenance";
+  }
+  const panelHeader = (toolKey, extraTools = [], opts = {}) => {
+    const t = opts.legacyOnly ? null : tools[toolKey];
+    const parts = [];
+    if (opts.legacyOnly) {
+      parts.push(
+        `<span><strong>${esc(toolKey)}</strong> <code>${esc(legacyBdinfoVer(f) || "legacy")}</code> · legacy report</span>`,
+      );
+    } else if (t) {
+      parts.push(
+        `<span><strong>${esc(toolKey)}</strong> <code>${esc(t.version || "—")}</code> · <code>${esc(t.branch || "—")}</code> · ${commitLink(t)}</span>`,
+      );
+    } else if (toolKey === "bdinfo" && legacyBdinfoVer(f)) {
+      parts.push(
+        `<span><strong>bdinfo</strong> <code>${esc(legacyBdinfoVer(f))}</code> · legacy report</span>`,
+      );
+    } else {
+      parts.push(
+        `<span><strong>${esc(toolKey)}</strong> · not yet captured with DV-Analyzer</span>`,
+      );
+    }
+    if (!opts.legacyOnly) {
+      for (const k of extraTools) {
+        if (tools[k]) {
+          parts.push(
+            `<span><b>${esc(k)}</b> <code>${esc(tools[k].version || "—")}</code> (${commitLink(tools[k])})</span>`,
+          );
+        }
+      }
+      if (prov) {
+        parts.push(`<span>Image <code>${esc(shortImageTag(prov))}</code></span>`);
+      }
+    }
+    const copyBtn =
+      opts.hasPre === false
+        ? ""
+        : `<button class="outline copybtn" type="button" data-copy-raw="1">${icon("copy", 14)} Copy raw</button>`;
+    return `<div class="panelbar"><div>${parts.join("")}</div>${copyBtn}</div>`;
+  };
+  const hasFf = hasToolRaw(f, "ffprobe");
+  const hasMi = hasToolRaw(f, "mediainfo");
+  const ffPanel = `<div class="techpanel" data-techpanel="ffprobe"${activeTab === "ffprobe" ? "" : " hidden"}>${panelHeader("ffprobe", ["ffmpeg"], { hasPre: hasFf })}${
+    hasFf
+      ? `<pre class="rawpre">${esc(a.ffprobe.raw)}</pre>`
+      : `<p class="caution">${esc(a?.ffprobe?.note || "Raw ffprobe output requires running xbmc4lyfe/dv-analyzer on the release media.")}</p>`
+  }</div>`;
+  const miPanel = `<div class="techpanel" data-techpanel="mediainfo"${activeTab === "mediainfo" ? "" : " hidden"}>${panelHeader("mediainfo", ["mediainfolib", "zenlib"], { hasPre: hasMi })}${
+    hasMi
+      ? `<pre class="rawpre">${esc(a.mediainfo.raw)}</pre>`
+      : `<p class="caution">${esc(a?.mediainfo?.note || "Raw MediaInfo output requires running xbmc4lyfe/dv-analyzer on the release media.")}</p>`
+  }</div>`;
+  const bdFromAnalyzer = Boolean(a?.bdinfo?.available && a.bdinfo.raw);
+  const bdIsLegacy =
+    !bdFromAnalyzer && Boolean(f.evidence?.report || f.tv_discs?.length);
+  let bdBody = "";
+  if (bdFromAnalyzer) {
+    bdBody = formatBdinfoPre(a.bdinfo.raw);
+  } else if (f.evidence?.report) {
+    bdBody = `${f.evidence.url ? `<p>${link(f.evidence.url, "BDInfo source")}</p>` : ""}${formatBdinfoPre(f.evidence.report)}`;
+  } else if (f.tv_discs?.length) {
+    bdBody = f.tv_discs
+      .map(
+        (d) =>
+          `<div class="tvdisc"><h4>${esc(d.title || d.key)}</h4><p>${link(d.url, "BDInfo source")} ${link(d.comparison, "Comparison")} ${link(d.sample, "Sample")}</p>${formatBdinfoPre(d.report)}</div>`,
+      )
+      .join("");
+  } else {
+    bdBody = `<p class="caution">${esc(a?.bdinfo?.note || "No BDInfo report recorded for this release.")}</p>`;
+  }
+  const bdPanel = `<div class="techpanel" data-techpanel="bdinfo"${activeTab === "bdinfo" ? "" : " hidden"}>${panelHeader("bdinfo", [], { legacyOnly: bdIsLegacy, hasPre: bdFromAnalyzer || bdIsLegacy })}${bdBody}</div>`;
+  let doviPanel = "";
+  if (a?.dovi_tool) {
+    const dv = a.dovi_tool;
+    const rc = dv.residual_check || {};
+    const dvStats =
+      dv.status === "ok"
+        ? `<dl><div><dt>FEL / MEL frames</dt><dd><code>${fmt(dv.fel_frames)} FEL · ${fmt(dv.mel_frames)} MEL (${fmt(dv.residuals_enabled_frames)}/${fmt(dv.total_rpus)} residuals enabled)</code></dd></div><div><dt>Residual decode</dt><dd><code>${rc.decoded_frames != null ? `${fmt(rc.non_neutral_frames)} non-neutral · ${fmt(rc.neutral_frames)} neutral (${fmt(rc.decoded_frames)} decoded, value ${esc(rc.neutral_sample_value)})` : "Not decoded"}</code></dd></div><div><dt>HEVC SHA-256</dt><dd><code>${esc(dv.hevc_sha256 || "—")}</code></dd></div><div><dt>RPU / EL SHA-256</dt><dd><code>${esc(dv.rpu_sha256 || "—")}${dv.el_sha256 ? ` · ${esc(dv.el_sha256)}` : ""}</code></dd></div></dl>`
+        : "";
+    doviPanel = `<div class="techpanel" data-techpanel="dovi_tool"${activeTab === "dovi_tool" ? "" : " hidden"}>${panelHeader("dovi_tool", [], { hasPre: Boolean(dv.rpu_summary_raw) })}${dvStats}${
+      dv.rpu_summary_raw
+        ? `<pre class="rawpre">${esc(dv.rpu_summary_raw)}</pre>`
+        : `<p class="caution">${esc(dv.reason || dv.raw || "No RPU summary recorded.")}</p>`
+    }</div>`;
+  }
+  const provPanel = `<div class="techpanel" data-techpanel="provenance"${activeTab === "provenance" ? "" : " hidden"}>${renderProvenanceTable(f)}</div>`;
+  return `<section class="techlab"><div class="techprov"><div class="between"><strong>Technical evidence &amp; tool provenance</strong>${prov ? badge(shortImageTag(prov), "good") : badge("Legacy BDInfo", "note")}</div>${a?.note ? `<p class="technote">${esc(a.note)}</p>` : ""}</div>
+ <div class="techtabs" role="tablist" aria-label="Raw inspection tools">${tabDefs.map(([k, lbl]) => `<button type="button" role="tab" data-techtab="${k}" aria-selected="${activeTab === k}">${esc(lbl)}</button>`).join("")}</div>
+ ${ffPanel}${miPanel}${bdPanel}${doviPanel}${provPanel}</section>`;
+}
 function signal() {
   const known = ordered(
-    matchesF().filter((f) => f.evidence.report),
-    [411, 1465063, 977942, 1165366, 1108427, 1423191],
+    matchesF()
+      .filter(hasAnyRaw)
+      .filter((f) =>
+        selector === "analyzer"
+          ? Boolean(f.analysis)
+          : selector === "bdinfo"
+            ? Boolean(bdinfoText(f))
+            : true,
+      ),
+    [75656, 411, 1465063, 977942, 1165366, 1108427, 1423191],
     (f) => f.tmdb_id,
   );
   if (order)
     known.sort((a, b) =>
-      order === "el" ? b.evidence.kbps - a.evidence.kbps : alpha(a, b),
+      order === "el"
+        ? elBitrateKbps(b) - elBitrateKbps(a)
+        : alpha(a, b),
     );
+  const filterTabs = tabs([
+    ["", "All scans"],
+    ["analyzer", "DV-Analyzer"],
+    ["bdinfo", "BDInfo"],
+  ]);
   if (!known.length)
-    return heading("Signal lab", "Full BDInfo reports") + notFound();
+    return (
+      heading(
+        "Signal lab",
+        "Raw BDInfo, MediaInfo, ffprobe & dovi_tool reports",
+        filterTabs,
+      ) + notFound()
+    );
   const current = known.find((f) => f.key === focus) || known[0],
-    e = current.evidence;
+    e = current.evidence || {},
+    kbps = elBitrateKbps(current);
   return (
     heading(
       "Signal lab",
-      fmt(known.length) + " BDInfo reports  ·  Dolby Vision enhancement layer",
-      select(
-        "order",
-        [
-          ["", "Featured"],
-          ["el", "Highest bitrate"],
-          ["title", "Title A–Z"],
-        ],
-        order,
-        "Sort reports",
-      ),
+      `${fmt(known.length)} raw scans · ${fmt(known.filter((x) => Boolean(x.analysis)).length)} full DV-Analyzer bundles`,
+      filterTabs +
+        select(
+          "order",
+          [
+            ["", "Featured"],
+            ["el", "Highest EL bitrate"],
+            ["title", "Title A–Z"],
+          ],
+          order,
+          "Sort reports",
+        ),
     ) +
-    `<section class="lab"><div class="queue">${known.map((f, i) => `<button class="queueitem" aria-pressed="${f === current}" data-focus="${f.key}">${poster(f)}<div><strong>${esc(f.movie_title)}</strong><span class="meter"><i style="width:${Math.min(f.evidence.kbps / 200, 100)}%"></i></span></div><code>${(f.evidence.kbps / 1000).toFixed(2)}</code></button>`).join("")}</div>
+    `<section class="lab"><div class="queue">${known.map((f) => {
+      const k = elBitrateKbps(f);
+      return `<button class="queueitem" aria-pressed="${f === current}" data-focus="${esc(f.key)}">${poster(f)}<div><strong>${esc(f.movie_title)}</strong><span class="meter"><i style="width:${k ? Math.min(k / 200, 100) : 28}%"></i></span></div><code>${k ? (k / 1000).toFixed(2) : f.analysis ? "DV-A" : "—"}</code></button>`;
+    }).join("")}</div>
  <article class="monitor"><div class="monitorhead">${poster(current)}<div><span class="kicker">${year(current)} &nbsp; / &nbsp; ${esc(current.studio)}</span><h2>${esc(current.movie_title)}</h2>
  <button class="plain" ${fattr(current)}>Release details ${icon("arrow", 16)}</button></div></div>
  <div class="stats">${[
-   ["EL bitrate", fmt(e.kbps) + " kbps"],
+   ["EL bitrate", kbps ? fmt(kbps) + " kbps" : "See raw tab"],
    ["Disc date", date(current.bluray_release_date)],
-   ["Playlist", e.report.match(/\d+\.mpls/i)?.[0] || "—"],
+   [
+     "Playlist / container",
+     bdinfoText(current).match(/\d+\.mpls/i)?.[0] ||
+       current.analysis?.input_kind?.toUpperCase() ||
+       "—",
+   ],
  ]
-   .map(([n, v]) => `<div><small>${n}</small><b>${v}</b></div>`)
+   .map(([n, v]) => `<div><small>${n}</small><b>${esc(v)}</b></div>`)
    .join("")}</div>
  ${current.key === "movie/411" ? '<div class="caution">French FEL disc confirmed. The scan does not identify the packaging.</div>' : ""}
- <div class="sectionbar"><h3>BDInfo</h3>${link(e.url || current.source_url, "View source")}</div>${report(current)}</article></section>`
+ ${renderTechLab(current)}</article></section>`
   );
 }
 function atlas() {
@@ -691,19 +1029,20 @@ function atlas() {
     .slice()
     .sort(
       (a, b) =>
+        +Boolean(filmForRaw(b)) - +Boolean(filmForRaw(a)) ||
         +!!film(b) - +!!film(a) ||
         (b.listing_date || "").localeCompare(a.listing_date || ""),
     );
   return `<div class="atlas"><aside><h2>Market atlas</h2><p>${ms.length} markets · ${fmt(l.length)} listings</p>${ms.map(([m, l]) => `<button data-focus="${m}" aria-pressed="${m === k}">${flag(m)}<b>${esc(countries[m] || m)}</b><code>${fmt(l.length)}</code></button>`).join("")}</aside><section>
  <div class="region"><div class="kicker">Regional collection &nbsp;/&nbsp; ${k}</div><h1>${esc(countries[k] || k)}</h1>
- <div class="by">${fmt(ps.length)} listings <i></i> ${fmt(ps.filter(gtin).length)} barcodes <i></i> ${fmt(ps.flatMap(pics).length)} photos</div><div class="countrymark">${k}</div></div>
- <div class="sectionbar"><h2>Local editions</h2>${badge("By disc date")}</div>
+ <div class="by">${fmt(ps.length)} listings <i></i> ${fmt(ps.filter(gtin).length)} barcodes <i></i> ${fmt(ps.flatMap(pics).length)} photos <i></i> ${fmt(ps.filter(filmForRaw).length)} raw scans</div><div class="countrymark">${k}</div></div>
+ <div class="sectionbar"><h2>Local editions</h2>${badge("By raw scan & disc date")}</div>
  <div class="editions">${list
    .slice(0, max)
-   .map(
-     (p) =>
-       `<button class="card" ${pattr(p)}>${film(p) ? poster(film(p)) : retailPic(p)}<strong>${esc(title(p))}</strong><small>${date(p.listing_date)}<br>${p.id === "424254" ? "Standard · " : /steelbook/i.test(p.edition) ? "SteelBook · " : ""}#${p.id}</small></button>`,
-   )
+   .map((p) => {
+     const rf = filmForRaw(p);
+     return `<div class="editionwrap"><button class="card" ${pattr(p)}>${film(p) ? poster(film(p)) : retailPic(p)}<strong>${esc(title(p))}</strong><small>${date(p.listing_date)}<br>${p.id === "424254" ? "Standard · " : /steelbook/i.test(p.edition) ? "SteelBook · " : ""}#${p.id}</small></button>${rf ? toolPills(rf, true) : ""}</div>`;
+   })
    .join("")}</div>${more(list.length)}</section></div>`;
 }
 function artCard(x) {
@@ -720,10 +1059,13 @@ function artCard(x) {
     : x.type;
   return `<button class="art" ${attr}><div>${x.s ? photo(x.s) : img((x.x ? artRoot : "") + "posters/" + x.pic, name)}<span>${icon("zoom")}</span></div><strong>${esc(name)}</strong><small>${esc(sub)}</small></button>`;
 }
+const artRawFilm = (x) =>
+  x.f && hasAnyRaw(x.f) ? x.f : x.p ? filmForRaw(x.p) : null;
 let artOrder = [];
 function gallery() {
   const types = [
     ["", "All pictures"],
+    ["scans", "With raw scans"],
     ["Poster", "Posters"],
     ["Back cover", "Back covers"],
     ["Slipcover back", "Slipcovers"],
@@ -735,6 +1077,7 @@ function gallery() {
   artOrder = picks.filter(
     (x) =>
       !selector ||
+      (selector === "scans" && Boolean(artRawFilm(x))) ||
       (selector === "Poster" && x.pic) ||
       x.type === selector ||
       (selector === "loose" && x.s && !x.p),
@@ -747,14 +1090,20 @@ function gallery() {
     ) +
     `<div class="sectionbar">${tabs(types)}${artOrder.length > max ? '<button class="outline" data-action="all">Show all ' + fmt(artOrder.length) + "</button>" : ""}</div>` +
     (artOrder.length
-      ? `<div class="gallery" style="--tile:${tile}px">${artOrder.slice(0, max).map(artCard).join("")}</div>${more(artOrder.length)}`
+      ? `<div class="gallery" style="--tile:${tile}px">${artOrder
+          .slice(0, max)
+          .map((x) => {
+            const rf = artRawFilm(x);
+            return `<div class="artwrap">${artCard(x)}${rf ? toolPills(rf, true) : ""}</div>`;
+          })
+          .join("")}</div>${more(artOrder.length)}`
       : notFound())
   );
 }
 function compare() {
   const choices = ordered(
     matchesF().filter((f) => joins[f.key]?.length),
-    [411, 976893, 1034541, 313369],
+    [75656, 411, 976893, 1034541, 313369],
     (f) => f.tmdb_id,
   );
   if (!choices.length)
@@ -804,9 +1153,10 @@ function compare() {
         "Compare title",
       ),
     ) +
-    `<section class="comparehead"><button ${fattr(f)}>${poster(f)}</button><div><div class="kicker">${year(f)} &nbsp; / &nbsp; ${esc(f.studio)}</div><h2>${esc(f.movie_title)}</h2><p>${f.key === "movie/411" ? "The review points to the French standard edition. The FEL scan does not distinguish it from the SteelBook." : "A catalog link applies to the listed package. Other editions may use a different disc."}</p></div><button ${fattr(f)} class="outline">Evidence ${icon("arrow")}</button></section>
+    `<section class="comparehead"><button ${fattr(f)}>${poster(f)}</button><div><div class="kicker">${year(f)} &nbsp; / &nbsp; ${esc(f.studio)}</div><h2>${esc(f.movie_title)}</h2><p>${f.key === "movie/411" ? "The review points to the French standard edition. The FEL scan does not distinguish it from the SteelBook." : "A catalog link applies to the listed package. Other editions may use a different disc."}</p>${hasAnyRaw(f) ? toolPills(f) : ""}</div><button ${fattr(f)} class="outline">Evidence ${icon("arrow")}</button></section>
  <div class="matrix"><table><thead><tr><th>Package</th>${list.map((p, i) => `<th><button ${pattr(p)}>${pad(i + 1)} &nbsp; ${p.id === "424254" ? "Standard" : /steelbook/i.test(p.edition) ? "SteelBook" : p.components ? "Box set" : esc(p.market + " · " + p.id)} ${icon("arrow", 15)}</button></th>`).join("")}</tr></thead>
- <tbody>${rows.map(([label, display]) => `<tr><th>${label}</th>${list.map((p) => `<td>${display(p)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+ <tbody>${rows.map(([label, display]) => `<tr><th>${label}</th>${list.map((p) => `<td>${display(p)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+ ${hasAnyRaw(f) ? renderTechLab(f) : '<p class="muted" style="margin-top:18px">No raw ffprobe, MediaInfo, or BDInfo scan has been attached to this title yet.</p>'}`
   );
 }
 
@@ -859,7 +1209,7 @@ const photosRow = (p) =>
         )
         .join("")}</div>`
     : "";
-function fDetail(f) {
+function fDetail(f, requestedTab = "") {
   const ps = (joins[f.key] || [])
       .slice()
       .sort((a, b) => +(b.id === f.pid) - +(a.id === f.pid)),
@@ -867,21 +1217,28 @@ function fDetail(f) {
   return `<section class="summary"><button ${openAttr("pic", f.pic)}>${poster(f)}</button><div><div class="kicker">${year(f)} &nbsp; / &nbsp; ${esc(f.media_type)} &nbsp; / &nbsp; Profile 7 FEL</div><h2 id="detailName">${esc(f.movie_title)}</h2><p>${esc(f.film_studio)} &nbsp; · &nbsp; ${date(f.bluray_release_date)} on Blu-ray</p>
  <div class="by">${link(f.bluray_url, "Blu-ray.com")}${link(f.source_url, "Evidence")}${f.imdb_id ? link("https://www.imdb.com/title/" + f.imdb_id + "/", "IMDb") : ""}${link("https://www.themoviedb.org/" + f.media_key, "TMDB")}</div></div></section>
  ${f.key === "movie/411" ? '<p class="caution">FEL confirmed for the disc. The review points to the standard French package, but the exact pressing behind the scan is unconfirmed.</p>' : ""}
- ${tableFacts(f, ["movie_title", "fel_confirmed", "evidence", "words", "key", "media_key", "pid", "pic", "poster_path", "rating", "fel_evidence", "bluray_url"])}
+ ${tableFacts(f, ["movie_title", "fel_confirmed", "evidence", "analysis", "tv_discs", "words", "key", "media_key", "pid", "pic", "poster_path", "rating", "fel_evidence", "bluray_url"])}
  ${Object.keys(f.rating).length ? "<h3>Ratings</h3>" + tableFacts(f.rating, ["media_type"]) : ""}
- <h3>FEL evidence</h3>${tableFacts(f.fel_evidence, ["quote"])}${tableFacts(e, ["report", "editions"])}${evidence(f)}
- ${(e.editions || []).map((cut) => `<h3>${esc(cut.title)}</h3>
+ <h3>FEL evidence</h3>${tableFacts(f.fel_evidence, ["quote"])}${tableFacts(e, ["report", "editions"])}<blockquote>${esc(f.fel_evidence?.quote || "No excerpt recorded.")}</blockquote>
+ ${renderTechLab(f, requestedTab)}
+ ${(e.editions || [])
+   .map(
+     (cut) => `<h3>${esc(cut.title)}</h3>
  <p>${esc(cut.edition)} · ${date(cut.date)} · EL ${fmt(cut.kbps)} kbps</p>
  <p>${esc(cut.note)}</p>
  ${link(cut.disc, "Box set")} ${link(cut.url, "HDEncode")} ${link(cut.comparison, "Playlist comparison")}
- ${report({ evidence: cut })}`).join("")}
+ ${report({ evidence: cut })}`,
+   )
+   .join("")}
  <h3>Retail listings · ${ps.length}</h3><p>Retail references do not establish FEL for other pressings.</p>${ps.map((p) => packageRow(p, true)).join("")}`;
 }
 function pDetail(p) {
   let f = film(p);
+  const rf = filmForRaw(p);
   return `<section class="summary">${f ? `<button ${fattr(f)}>${poster(f)}</button>` : ""}<div><div class="kicker">${market(p)} &nbsp; / &nbsp; ${esc(productStatus(p))}</div><h2 id="detailName">${esc(p.title)}</h2><p>${esc(p.edition)}</p>${link(p.url, "Retail listing " + p.id)}</div></section>
  <div class="retailfacts">${gtin(p) ? `<div class="barcode">${bars(gtin(p))}<code>${esc(gtin(p))}</code></div>` : ""}${tableFacts(ids(p))}</div>
  ${photosRow(p)}
+ ${rf ? `<h3>Raw tool outputs &amp; provenance</h3>${toolPills(rf)}${provSummaryLine(rf)}` : ""}
  ${tableFacts(p, ["words", "id", "photos", "primary", "related", "components", "parents", "identifiers", "title", "edition", "url", "notes"])}
  ${p.notes?.map(([n, u]) => `<p>${link(u, n) || esc(n)}</p>`).join("") || ""}
  ${
@@ -912,6 +1269,7 @@ function large(type, id) {
     p = s ? db[s.pid] : null,
     f = !s ? films.find((x) => x.pic === id) : null,
     x = extraByPic[id];
+  const rf = f && hasAnyRaw(f) ? f : p ? filmForRaw(p) : null;
   const name = s ? (p ? title(p) : s.label) : f?.movie_title || x.title;
   const source = s
     ? s.full || artRoot + "originals/" + id + ".jpg"
@@ -930,7 +1288,7 @@ function large(type, id) {
   );
   return `<section class="lightbox"><div class="bigpic"><button id="zoom" aria-label="Toggle full size">${img(source, name)}</button></div>
  <div class="imgfoot"><div><strong id="detailName">${esc(name)}</strong><small>${s ? esc(s.kind + " · " + (p ? p.market + " · " + p.id : "Unlinked reference") + (s.w ? " · " + s.w + " × " + s.h : "")) : f ? "Movie or TV poster" : "Archive poster · outside the current catalog"}</small></div>
- <div class="row">${p || f ? `<button ${p ? pattr(p) : fattr(f)} class="outline">Details ${icon("arrow")}</button>` : ""}<button class="icon" title="Zoom" aria-label="Zoom" data-action="zoom">${icon("zoom")}</button>${context.length > 1 ? arrows() : ""}</div></div></section>`;
+ <div class="row">${rf ? toolPills(rf, true) : ""}${p || f ? `<button ${p ? pattr(p) : fattr(f)} class="outline">Details ${icon("arrow")}</button>` : ""}<button class="icon" title="Zoom" aria-label="Zoom" data-action="zoom">${icon("zoom")}</button>${context.length > 1 ? arrows() : ""}</div></div></section>`;
 }
 const layouts = [
   cinema,
@@ -975,10 +1333,12 @@ function reset() {
   active = 0;
   tile = mode === "gallery" ? 180 : 132;
 }
-const baseHash = () => location.hash.split("/")[0] || "#cinema";
+const baseHash = () => location.hash.split("?")[0].split("/")[0] || "#cinema";
 let depth = 0;
 function pop() {
-  let [v, k, ...rest] = location.hash.slice(1).split("/");
+  const [hashPath, hashQuery = ""] = location.hash.slice(1).split("?");
+  let [v, k, ...rest] = hashPath.split("/");
+  const requestedTab = new URLSearchParams(hashQuery).get("tab") || "";
   if (v === "retail" && k && !rest.length && Object.hasOwn(db, k)) {
     rest = [k];
     k = "p";
@@ -1019,18 +1379,19 @@ function pop() {
     `<div class="closebar">${depth > 1 ? `<button data-action="back" class="plain">${icon("back")} Back</button>` : "<span></span>"}<button class="icon" data-action="close" aria-label="Close details">${icon("close")}</button></div>` +
     (art
       ? large(k, id)
-      : `<div class="body">${k === "f" ? fDetail(F[id]) : pDetail(db[id])}</div>`);
+      : `<div class="body">${k === "f" ? fDetail(F[id], requestedTab) : pDetail(db[id])}</div>`);
   if (!detail.open) detail.showModal();
   document.body.classList.add("locked");
   detail.scrollTop = 0;
   detail.querySelector('[data-action="close"]').focus({ preventScroll: true });
 }
-function show(token, replace = false) {
+function show(token, replace = false, tab = "") {
   const [kind, id] = token.split(":");
+  const suffix = tab ? `?tab=${encodeURIComponent(tab)}` : "";
   history[replace ? "replaceState" : "pushState"](
     { depth: replace ? Math.max(1, depth) : depth + 1 },
     "",
-    baseHash() + "/" + kind + "/" + id,
+    baseHash() + "/" + kind + "/" + id + suffix,
   );
   pop();
 }
@@ -1058,8 +1419,46 @@ document.addEventListener("click", (event) => {
   const b = event.target.closest("button,[data-open]");
   if (!b) return;
   const d = b.dataset;
+  if (d.techtab) {
+    const lab = b.closest(".techlab");
+    if (lab) {
+      lab.querySelectorAll("[data-techtab]").forEach((t) => {
+        t.setAttribute(
+          "aria-selected",
+          String(t.dataset.techtab === d.techtab),
+        );
+      });
+      lab.querySelectorAll("[data-techpanel]").forEach((p) => {
+        p.hidden = p.dataset.techpanel !== d.techtab;
+      });
+    }
+    return;
+  }
+  if (d.copyRaw) {
+    const panel = b.closest("[data-techpanel]");
+    const text = panel
+      ? Array.from(panel.querySelectorAll("pre"), (el) => el.textContent || "")
+          .join("\n\n")
+      : "";
+    if (
+      text &&
+      typeof navigator !== "undefined" &&
+      navigator.clipboard?.writeText
+    ) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          b.textContent = "Copied";
+          setTimeout(() => {
+            b.innerHTML = `${icon("copy", 14)} Copy raw`;
+          }, 1200);
+        })
+        .catch(() => {});
+    }
+    return;
+  }
   if (d.open) {
-    show(d.open);
+    show(d.open, false, d.tab || "");
     return;
   }
   if (b.id === "theme") {

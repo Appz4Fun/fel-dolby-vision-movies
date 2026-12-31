@@ -217,3 +217,38 @@ def test_historical_replay_is_manual_pinned_and_cache_only():
     assert "scripts/historical_replay.py evidence/scripts/inputs.json" in workflow
     for forbidden in ("secrets.", "--live", "actions/cache", "API_KEY"):
         assert forbidden not in workflow
+
+
+def test_renovate_config_and_workflow_track_pinned_dv_analyzer_tag():
+    import json
+    import re
+
+    config = json.loads(Path("renovate.json").read_text(encoding="utf-8"))
+    assert config["enabledManagers"] == ["custom.regex"]
+    managers = config["customManagers"]
+    assert len(managers) == 1
+    manager = managers[0]
+    assert manager["customType"] == "regex"
+
+    python_pattern = manager["matchStrings"][0].replace("(?<", "(?P<")
+    src_text = Path("src/dv_analyzer.py").read_text(encoding="utf-8")
+    match = re.search(python_pattern, src_text)
+    assert match is not None
+    assert match.group("datasource") == "docker"
+    assert match.group("depName") == "xbmc4lyfe/dv-analyzer"
+    assert re.fullmatch(
+        r"\d{4}-\d{2}-\d{2}-nightly",
+        match.group("currentValue"),
+    )
+
+    workflow = Path(".github/workflows/renovate.yml").read_text(encoding="utf-8")
+    for marker in (
+        'cron: "30 7 * * *"',
+        "workflow_dispatch:",
+        "3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "ghcr.io/renovatebot/renovate:45.60.0@sha256:",
+        "select(.isCrossRepository | not)",
+        "gh workflow run ci.yml",
+        "gh workflow run deploy-pages.yml",
+    ):
+        assert marker in workflow, f"missing: {marker!r}"

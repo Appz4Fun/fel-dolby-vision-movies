@@ -72,3 +72,135 @@ def test_new_covers_only_for_matching_listings(tmp_path, monkeypatch):
     scans = list(cinema._new_scans(tmp_path, {"12": {}}))
     assert [scan["id"] for scan in scans] == ["12_back", "12_slipback"]
     assert all((tmp_path / scan["full"]).read_bytes() == b"fixture" for scan in scans)
+
+
+def test_cinema_attaches_dv_analyzer_and_tv_disc_evidence(tmp_path, monkeypatch):
+    monkeypatch.setattr(cinema, "ROOT", tmp_path)
+    (tmp_path / "data").mkdir(parents=True)
+    (tmp_path / "data/disc_evidence.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "data/tv_disc_evidence.json").write_text(
+        json.dumps(
+            {
+                "tv/66732/season/3/disc/2": {
+                    "title": "Stranger Things: Season 3 Disc 2",
+                    "kbps": 7388,
+                    "report": "BDInfo: 0.8.0.0\nPLAYLIST REPORT:\n",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    evidence_dir = tmp_path / "data/evidence"
+    evidence_dir.mkdir(parents=True)
+    (evidence_dir / "movie-75656.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "identity": "movie/75656",
+                "bluray_url": "https://www.blu-ray.com/movies/Now-You-See-Me-4K-Blu-ray/318177/",
+                "input_name": "nysm.mkv",
+                "input_kind": "mkv",
+                "provenance": {
+                    "image": "xbmc4lyfe/dv-analyzer",
+                    "image_tag": "2026-12-31-nightly",
+                    "tools": {},
+                },
+                "ffprobe": {"available": True, "raw": "[STREAM]"},
+                "mediainfo": {"available": True, "raw": "General"},
+                "bdinfo": {"available": False, "raw": "", "note": "MKV input"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (evidence_dir / "tv-1399-season-8.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "identity": "tv/1399/season/8",
+                "season_key": "tv/1399/season/8",
+                "input_name": "got-s8.iso",
+                "input_kind": "iso",
+                "provenance": {
+                    "image": "xbmc4lyfe/dv-analyzer",
+                    "image_tag": "2026-12-31-nightly",
+                    "tools": {},
+                },
+                "ffprobe": {"available": True, "raw": "[STREAM]"},
+                "mediainfo": {"available": True, "raw": "General"},
+                "bdinfo": {"available": True, "raw": "BDInfo: 0.8.0.1"},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "releases.json").write_text(
+        json.dumps(
+            [
+                {
+                    "movie_title": "Now You See Me",
+                    "media_type": "movie",
+                    "tmdb_id": "75656",
+                    "bluray_url": "https://www.blu-ray.com/movies/Now-You-See-Me-4K-Blu-ray/318177/",
+                    "ratings": {},
+                },
+                {
+                    "movie_title": "Game of Thrones: The Complete Eighth Season",
+                    "media_type": "tv",
+                    "tmdb_id": "1399",
+                    "bluray_url": "",
+                    "ratings": {},
+                },
+                {
+                    "movie_title": "Game of Thrones: The Complete Seventh Season",
+                    "media_type": "tv",
+                    "tmdb_id": "1399",
+                    "bluray_url": "",
+                    "ratings": {},
+                },
+                {
+                    "movie_title": "Stranger Things: Season 3",
+                    "media_type": "tv",
+                    "tmdb_id": "66732",
+                    "bluray_url": "",
+                    "ratings": {},
+                },
+            ]
+        ),
+        encoding="utf-8",
+    )
+    products = {
+        "318177": {
+            "url": "https://www.blu-ray.com/movies/Now-You-See-Me-4K-Blu-ray/318177/"
+        }
+    }
+
+    films = cinema._films(dist, products)
+    by_title = {f["movie_title"]: f for f in films}
+    assert by_title["Now You See Me"]["analysis"]["identity"] == "movie/75656"
+    assert (
+        by_title["Game of Thrones: The Complete Eighth Season"]["analysis"]["identity"]
+        == "tv/1399/season/8"
+    )
+    assert "analysis" not in by_title["Game of Thrones: The Complete Seventh Season"]
+    assert by_title["Stranger Things: Season 3"]["tv_discs"][0]["kbps"] == 7388
+
+    # Differing bluray_url on a by_identity record must not leak across editions.
+    (evidence_dir / "movie-75656.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "identity": "movie/75656",
+                "bluray_url": "https://www.blu-ray.com/movies/Different-Edition/999999/",
+                "provenance": {"image": "xbmc4lyfe/dv-analyzer", "image_tag": "t"},
+                "ffprobe": {"available": True, "raw": "ok"},
+                "mediainfo": {"available": True, "raw": "ok"},
+                "bdinfo": {"available": False, "raw": ""},
+            }
+        ),
+        encoding="utf-8",
+    )
+    films_mismatch = cinema._films(dist, products)
+    by_title_mismatch = {f["movie_title"]: f for f in films_mismatch}
+    assert "analysis" not in by_title_mismatch["Now You See Me"]
