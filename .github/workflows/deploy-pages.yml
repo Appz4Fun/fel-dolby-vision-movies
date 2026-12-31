@@ -38,8 +38,8 @@ jobs:
         env:
           FEL_CLOUDFLARE: "1"
         run: PYTHONPATH=src python -m build_pages
-      - name: Test dashboard sorting and filters
-        run: node --test tests/ratings.test.cjs
+      - name: Test dashboard sorting, filters, and all 10 catalog views
+        run: node --test tests/ratings.test.cjs tests/cinema.test.cjs
       - name: Check upload
         run: npx --yes wrangler@4.177.0 deploy --dry-run
 
