@@ -1,0 +1,52 @@
+name: Renovate
+
+on:
+  schedule:
+    # Run nightly after DV-Analyzer's 06:00 UTC multi-arch publish completes.
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    runs-on: [self-hosted, home-linux-small]
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run Renovate
+        env:
+          LOG_LEVEL: info
+          RENOVATE_PLATFORM: github
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RENOVATE_GIT_AUTHOR: "github-actions[bot] <github-actions[bot]@users.noreply.github.com>"
+        run: |
+          docker run --rm \
+            -e LOG_LEVEL \
+            -e RENOVATE_PLATFORM \
+            -e RENOVATE_REPOSITORIES \
+            -e RENOVATE_TOKEN \
+            -e RENOVATE_GIT_AUTHOR \
+            ghcr.io/renovatebot/renovate:45.60.0
+
+      - name: Trigger CI on open Renovate PRs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for branch in $(gh pr list --repo "${{ github.repository }}" --base main --label renovate --json headRefName --jq '.[].headRefName'); do
+            gh workflow run ci.yml --repo "${{ github.repository }}" --ref "$branch"
+            gh workflow run deploy-pages.yml --repo "${{ github.repository }}" --ref "$branch"
+          done

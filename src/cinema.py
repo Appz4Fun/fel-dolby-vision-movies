@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 import shutil
 
+from dv_analyzer import load_evidence_index
+from merge import season_identity
 from retail import ROOT, _notes
 
 ART = "https://d7c0c5f2.fel-catalog-art.pages.dev/"
@@ -37,6 +39,9 @@ def _films(dist, products):
     films = _read(dist / "releases.json")
     ids = {p["url"].rstrip("/"): k for k, p in products.items()}
     evidence = _read(ROOT / "data/disc_evidence.json")
+    analysis_idx = load_evidence_index(ROOT / "data/evidence")
+    tv_discs_path = ROOT / "data/tv_disc_evidence.json"
+    tv_discs = _read(tv_discs_path) if tv_discs_path.is_file() else {}
     for film in films:
         film["media_key"] = f"{film['media_type']}/{film['tmdb_id']}"
         film["pid"] = ids.get((film.get("bluray_url") or "").rstrip("/"))
@@ -47,6 +52,32 @@ def _films(dist, products):
         # A series ID alone cannot attribute a disc report to one of its seasons.
         film["key"] = media if unique else f"{media}@{i}"
         film["evidence"] = evidence.get(media, {}) if unique else {}
+        season_key = ""
+        if film["media_type"] == "tv" and film["tmdb_id"]:
+            sid = season_identity(film.get("movie_title") or "")
+            if sid and sid.isdigit():
+                season_key = f"{media}/season/{sid}"
+        if season_key:
+            matching_keys = sorted(
+                k for k in tv_discs if k.startswith(f"{season_key}/disc/")
+            )
+            if matching_keys:
+                film["tv_discs"] = [{"key": k, **tv_discs[k]} for k in matching_keys]
+        url_key = (film.get("bluray_url") or "").rstrip("/")
+        analysis = (
+            (analysis_idx["by_url"].get(url_key) if url_key else None)
+            or (
+                (
+                    analysis_idx["by_season"].get(season_key)
+                    or analysis_idx["by_identity"].get(season_key)
+                )
+                if season_key
+                else None
+            )
+            or (analysis_idx["by_identity"].get(media) if unique else None)
+        )
+        if analysis:
+            film["analysis"] = analysis
         film["rating"] = film.pop("ratings") or {}
         film["pic"] = Path(film.get("poster_path") or "").name
         if pid:

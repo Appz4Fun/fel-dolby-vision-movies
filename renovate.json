@@ -1,0 +1,37 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard"
+  ],
+  "timezone": "America/Chicago",
+  "labels": [
+    "renovate"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track pinned nightly xbmc4lyfe/dv-analyzer Docker image tags",
+      "managerFilePatterns": [
+        "/^src/dv_analyzer\\.py$/",
+        "/^scripts/.+\\.py$/"
+      ],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s+\\w+\\s*=\\s*\"[^\":]+:(?<currentValue>\\d{4}-\\d{2}-\\d{2}-nightly)\""
+      ],
+      "versioningTemplate": "regex:^(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})-nightly$"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchPackageNames": [
+        "xbmc4lyfe/dv-analyzer"
+      ],
+      "schedule": [
+        "at any time"
+      ],
+      "pinDigests": false,
+      "automerge": false
+    }
+  ]
+}
