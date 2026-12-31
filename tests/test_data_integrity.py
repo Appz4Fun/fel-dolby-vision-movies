@@ -457,6 +457,7 @@ def test_paddington_uk_and_stranger_things_disc_scope():
 
 def test_now_you_see_me_french_theatrical_evidence():
     from artifacts import _catalog_inputs
+    from dv_analyzer import load_evidence_index
 
     rows = json.loads(Path("data/releases.json").read_text())
     (film,) = [
@@ -482,3 +483,15 @@ def test_now_you_see_me_french_theatrical_evidence():
     assert film.source_url.endswith("/docs/bitstreams/75656.md")
     assert proof["remux_rpu_sha256"] in Path("docs/bitstreams/75656.md").read_text()
     assert "Full remux scan only" in film.fel_evidence.quote
+
+    ev_text = Path("data/evidence/movie-75656.json").read_text(encoding="utf-8")
+    assert "Flights" not in ev_text
+    idx = load_evidence_index()
+    bundle = idx["by_identity"]["movie/75656"]
+    assert bundle["bluray_url"] == film.bluray_url
+    assert bundle["ffprobe"]["available"] and bundle["mediainfo"]["available"]
+    assert bundle["dovi_tool"]["fel_frames"] == 165944
+    assert bundle["dovi_tool"]["residual_check"]["non_neutral_frames"] == 165727
+    assert all(
+        not t["repo"].startswith("http") for t in bundle["provenance"]["tools"].values()
+    )
