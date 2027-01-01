@@ -221,26 +221,30 @@ Within authorization, own delivery through verification, closure and reporting.
    the problem, implementation, design choices, validation, compatibility,
    limitations and risks. Include relevant measurements and visual demos
    or screenshots for UI changes.
-9. **Review alongside CI when practical.** Request Codex review unless
-   automatic review already covers the push. Avoid duplicates. Wait for
-   completion and verify the reviewed SHA against the latest remote head.
-   Self-review, silence and timeouts never satisfy independent review.
-   - Only if Codex is demonstrably unavailable, malfunctioning or out of
-     tokens, use a fresh independent cleanroom reviewer. Provide the original
-     issue and acceptance criteria without implementation conclusions.
-     Require the reviewer to read applicable instructions, the full diff,
-     surrounding code and tests, assess correctness and regressions independently
-     and report actionable findings. Record the fallback reason and results
-     in the PR.
+9. **Request Codex review alongside CI.** Verify the published head.
+   Unless automatic review or an existing request covers that commit,
+   comment `@codex review` on the PR. Wait for an explicit clean result
+   on this revision. If Codex acknowledges the request, allow it to finish.
+   Silence, self-review and timeouts never count as approval.
+   - If Codex reports exhausted quota, is unavailable or gives no response
+     for about a minute, start a fresh clean-room reviewer subagent in the
+     current harness. Use a new reviewer for each fallback pass.
+   - Give the reviewer the original requirements, base and head commits
+     without the author's conclusions. Require independent inspection of
+     repository instructions, the full diff, surrounding code and tests.
+     Record the fallback reason, reviewed SHA and findings or explicit
+     clean result on the PR. Address late Codex feedback too.
 10. **Answer every human and automated comment individually.** Investigate
     each finding. For valid issues fix, add applicable regression coverage,
     rerun affected checks, commit and push, then reply directly explaining
     the resolution. For false positives verify behavior and reply with
     evidence. Resolve each resolvable thread only after addressing it.
     Acknowledge general comments, including those without a resolve button.
-11. **Repeat after every push.** Verify the remote head, obtain fresh review
-    and repeat the response and correction cycle until the current revision
-    is independently reviewed and all findings addressed.
+11. **Repeat after every push.** Summarize fixes and validation on the PR.
+    Request `@codex review` again for the new head under step 9. While
+    quota is exhausted, go directly to a fresh clean-room reviewer.
+    Repeat until the latest head has a clean independent review and no
+    outstanding findings. Required GitHub approvals still apply.
 
 ### 12–16. Integrate, verify and close
 
@@ -255,8 +259,9 @@ Within authorization, own delivery through verification, closure and reporting.
     exactly the reviewed and validated commit, all feedback addressed and
     answered, applicable threads resolved, CI/CD green, protections met and
     required approvals present.
-14. **Squash and merge** into main on GitHub via the UI, API or CLI with a
-    meaningful title and description. Never squash locally, push a local
+14. **Squash and merge** into main on GitHub using `gh` with a
+    meaningful title and description. Pin the reviewed SHA with
+    `--match-head-commit`. Never squash locally, push a local
     merge to main or use administrative overrides. Verify GitHub reports
     the PR merged.
 15. **Verify delivery.** Record the squash SHA, fetch remote main and verify
@@ -264,10 +269,11 @@ Within authorization, own delivery through verification, closure and reporting.
     CI/CD to success. Investigate and fix failures through this workflow.
     Verify actual deployment before claiming it. Never trigger additional
     deployments outside scope.
-16. **Close the issue** after verification. Post what changed, root cause
+16. **Comment on each linked issue** after verification. Post what changed, root cause
     if applicable, how it works, test results, behavior or performance
-    improvements, merged PR link, squash SHA and follow-ups. Close and
-    verify closed status. Always comment and verify even after auto-close.
+    improvements, merged PR link, squash SHA and follow-ups. Close each
+    completed issue and verify closed status. Keep partially addressed
+    issues open and list remaining acceptance criteria. Always comment and verify even after auto-close.
 
 ### 17. Definition of Done
 
