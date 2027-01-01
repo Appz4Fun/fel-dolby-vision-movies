@@ -16382,54 +16382,6 @@
     "collected_at": "2026-05-22T12:37:17+00:00"
   },
   {
-    "movie_title": "Westworld: Season 1",
-    "fel_confirmed": true,
-    "release_date": "2016-10-02",
-    "film_studio": "HBO",
-    "studio": "Warner Bros.",
-    "production_company": "HBO Entertainment",
-    "audio_formats": [
-      "Dolby TrueHD/Atmos 7.1",
-      "DD 5.1"
-    ],
-    "english_audio": "Yes",
-    "additional_characteristics": {
-      "dv_classification": "FEL – Flat",
-      "dv_cm": "2.9",
-      "bitstream_verification": "Westworld Season 1 UHD · all 10 episode streams across 3 discs. dovi_tool 2.3.4 verified Profile 7 FEL on all 891,932 RPUs (CM 2.9). All decoded enhancement samples neutral at 512. FEL – Flat, no added picture detail. EL 119–120 kbps. Retail package unconfirmed."
-    },
-    "source_url": "https://github.com/Appz4Fun/DV-P7-FEL/issues/137#issuecomment-8258472970",
-    "source_label": "disc-bitstream",
-    "tmdb_id": "63247",
-    "media_type": "tv",
-    "imdb_id": "tt0475784",
-    "poster_path": "",
-    "release_url": "https://www.themoviedb.org/tv/63247/season/1",
-    "bluray_url": "",
-    "bluray_release_date": "",
-    "hdr_formats": [
-      "Dolby Vision",
-      "HDR10"
-    ],
-    "audio_languages": [
-      "English",
-      "Czech",
-      "French",
-      "German",
-      "Italian",
-      "Polish",
-      "Portuguese",
-      "Spanish"
-    ],
-    "fel_evidence": {
-      "source_url": "https://github.com/Appz4Fun/DV-P7-FEL/issues/137#issuecomment-8258472970",
-      "quote": "Westworld Season 1 UHD · all 10 episode streams across 3 discs. dovi_tool 2.3.4 verified Profile 7 FEL on all 891,932 RPUs (CM 2.9). All decoded enhancement samples neutral at 512. FEL – Flat, no added picture detail. EL 119–120 kbps. Retail package unconfirmed.",
-      "evidence_type": "disc-bitstream",
-      "location": "Season 1 discs 1–3"
-    },
-    "collected_at": "2027-01-01T06:34:54.432359+00:00"
-  },
-  {
     "movie_title": "Snowden",
     "fel_confirmed": true,
     "release_date": "2016-09-15",

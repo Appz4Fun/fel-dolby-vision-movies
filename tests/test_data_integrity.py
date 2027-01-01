@@ -495,3 +495,26 @@ def test_now_you_see_me_french_theatrical_evidence():
     assert all(
         not t["repo"].startswith("http") for t in bundle["provenance"]["tools"].values()
     )
+
+
+def test_unbound_tv_scans_stay_out_of_confirmed_seasons():
+    from merge import season_identity
+
+    def identity(row):
+        return row["media_type"], row["tmdb_id"], season_identity(row["movie_title"])
+
+    confirmed = {
+        identity(row) for row in json.loads(Path("data/releases.json").read_text())
+    }
+    scans = json.loads(Path("data/unverified_tv.json").read_text())
+    for row in scans:
+        assert not row["fel_confirmed"] and not row["bluray_url"]
+        assert identity(row) not in confirmed
+        assert identity(row)[2]
+    (season,) = [r for r in scans if identity(r) == ("tv", "63247", "1")]
+    assert len(season["tv_discs"]) == 3
+    clips = [s for d in season["tv_discs"] for s in d["streams"]]
+    assert len(clips) == 10
+    assert sum(c["fel_frames"] for c in clips) == 891932
+    assert all(c["mel_frames"] == c["non_neutral_frames"] == 0 for c in clips)
+    assert all(119 <= c["el_kbps"] <= 120 for c in clips)
