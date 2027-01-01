@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "identity": "movie/1288059",
+  "input_name": "I.Want.Your.Sex.2026.UHD.iso",
+  "input_kind": "iso",
+  "analyzed_at": "2027-01-01T21:51:01Z",
+  "provenance": {
+    "image": "xbmc4lyfe/dv-analyzer",
+    "image_tag": "2027-01-01-nightly",
+    "image_digest": "sha256:d384d0a492ffad8ba753a317df4a6a1206bb1ec0674451e8476ef0f6a7a0f994",
+    "built_at": "2027-01-01T14:14:19Z",
+    "arch": "x86_64",
+    "tools": {
+      "bdinfo": {
+        "version": "0.8.0.1",
+        "repo": "UniqProject/BDInfo",
+        "branch": "dev",
+        "commit": "c27439014d11262c4202062954b3702666671f74"
+      },
+      "mediainfo": {
+        "version": "26.12",
+        "repo": "MediaArea/MediaInfo",
+        "branch": "master",
+        "commit": "e0ccfec27981e982d8e34313f087eaec71bf39e7"
+      },
+      "mediainfolib": {
+        "version": "26.12",
+        "repo": "MediaArea/MediaInfoLib",
+        "branch": "master",
+        "commit": "3648167d0285e3f18968e257b0190667e068b878"
+      },
+      "zenlib": {
+        "version": "0.4.42",
+        "repo": "MediaArea/ZenLib",
+        "branch": "master",
+        "commit": "ee449fb1f906ff64304ad5ad7676dceb0a9c6862"
+      },
+      "ffmpeg": {
+        "version": "git-2027-01-01-0b184ef",
+        "repo": "FFmpeg/FFmpeg",
+        "branch": "master",
+        "commit": "0b184efe5abe673ad2cb6b94414303e340e1b7d9"
+      },
+      "ffprobe": {
+        "version": "git-2027-01-01-0b184ef",
+        "repo": "FFmpeg/FFmpeg",
+        "branch": "master",
+        "commit": "0b184efe5abe673ad2cb6b94414303e340e1b7d9"
+      },
+      "dovi_tool": {
+        "version": "dovi_tool 9752fa9",
+        "repo": "quietvoid/dovi_tool",
+        "branch": "main",
+        "commit": "9752fa9dc11c5536c24ae683f869c2e058a823d3"
+      }
+    }
+  },
+  "bdinfo": {
+    "available": true,
+    "raw": "Disc Title:     I Want Your Sex - Ultra HD Blu-ray™\nDisc Label:     I_WANT_YOUR_SEX_UHD\nDisc Size:      63,027,863,089 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.1\n\nNotes:          \n\nBDINFO HOME:\n  Cinema Squid (old)\n    http:www.cinemasquid.com/blu-ray/tools/bdinfo\n  UniqProject GitHub (new)\n    https:github.com/UniqProject/BDInfo\n\nINCLUDES FORUMS REPORT FOR:\n  AVS Forum Blu-ray Audio and Video Specifications Thread\n    http:www.avsforum.com/avs-vb/showthread.php?t=1155731\n\n\n\"********************\\\nPLAYLIST: 00000.MPLS\n\"********************\\\n\n<--- BEGIN FORUMS PASTE --->\n[code]\n                                                                                                                      Total        Video                                                                           \nTitle                                                           Codec   Length    Movie Size        Disc Size         Bitrate      Bitrate      Main Audio Track                          Secondary Audio Track    \n-----                                                           ------  -------   --------------    ----------------  -----------  -----------  ------------------                        ---------------------    \n00000.MPLS                                                      HEVC    01:30:13  61,173,258,240    63,027,863,089    90.40 Mbps   67.17 Mbps   Dolby Atmos 7.1 3179 kbps (48kHz/24-bit)  DTS-HD Master 5.1 3417 kbps (48kHz/24-bit)\n[/code]\n\n[code]\nDISC INFO:\nDisc Title:     I Want Your Sex - Ultra HD Blu-ray™\nDisc Label:     I_WANT_YOUR_SEX_UHD\nDisc Size:      63,027,863,089 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.1\n\nPLAYLIST REPORT:\n\nName:           00000.MPLS\nLength:         01:30:13.574 (h:m:s.ms)\nSize:           61,173,258,240 bytes\nTotal Bitrate:  90.40 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n---------------         -------------       -----------     \nMPEG-H HEVC Video       67173 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 1021 cd / m2 / Maximum Frame-Average Light Level: 413 cd/m2\n* MPEG-H HEVC Video     7520 kbps (10.07%)  1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n---------------                 -------------   -------------   -----------     \nDolby TrueHD/Atmos Audio        English          3179 kbps      7.1+11 objects / 48 kHz /  2731 kbps / 24-bit (AC3 Core: 5.1 / 48 kHz /   448 kbps / DN -30dB)\nDTS-HD Master Audio             English          3417 kbps      5.1 / 48 kHz /  3417 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nDTS-HD Master Audio             Spanish          3727 kbps      5.1 / 48 kHz /  3727 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n---------------                 -------------   -------------   -----------     \nPresentation Graphics           English         99.25 kbps      1920x1080 / 1905 Captions\nPresentation Graphics           Spanish          1.83 kbps      1920x1080 / 33 Forced Captions\n\nFILES:\n\nName            Time In         Length          Size            Total Bitrate   \n--------------- -------------   -------------   -------------   -------------   \n00000.M2TS      0:00:00.000     1:30:13.574     61,173,258,240  90,400 kbps     \n\nCHAPTERS:\n\nNumber          Time In         Length          Avg Video Rate  Max 1-Sec Rate  Max 1-Sec Time  Max 5-Sec Rate  Max 5-Sec Time  Max 10Sec Rate  Max 10Sec Time  Avg Frame Size  Max Frame Size  Max Frame Time  \n------          -------------   -------------   --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  \n1               0:00:00.000     0:06:52.412     52,851 kbps     142,448 kbps    00:05:59.859    95,031 kbps     00:01:22.082    87,165 kbps     00:01:22.665    275,510 bytes   1,634,706 bytes 00:06:35.228    \n2               0:06:52.412     0:08:09.488     66,189 kbps     140,223 kbps    00:10:15.197    94,990 kbps     00:08:45.524    88,117 kbps     00:12:01.512    345,079 bytes   1,506,709 bytes 00:10:15.614    \n3               0:15:01.900     0:06:13.373     52,382 kbps     135,618 kbps    00:18:48.001    94,442 kbps     00:18:57.511    87,595 kbps     00:17:43.228    273,094 bytes   1,674,748 bytes 00:15:32.139    \n4               0:21:15.274     0:06:42.402     69,544 kbps     139,826 kbps    00:26:26.376    95,720 kbps     00:25:46.419    88,385 kbps     00:26:07.649    362,571 bytes   1,474,303 bytes 00:22:33.351    \n5               0:27:57.676     0:06:45.404     77,336 kbps     127,724 kbps    00:31:15.039    93,818 kbps     00:29:56.795    88,310 kbps     00:29:38.943    403,195 bytes   1,371,979 bytes 00:33:38.015    \n6               0:34:43.081     0:08:57.537     70,300 kbps     143,079 kbps    00:36:34.358    93,680 kbps     00:38:16.669    87,526 kbps     00:35:45.017    366,514 bytes   1,411,743 bytes 00:36:13.171    \n7               0:43:40.618     0:08:05.484     62,256 kbps     140,519 kbps    00:44:07.519    93,685 kbps     00:46:37.878    88,309 kbps     00:51:00.974    324,576 bytes   1,747,243 bytes 00:44:07.853    \n8               0:51:46.103     0:08:10.489     79,594 kbps     143,168 kbps    00:58:29.797    91,021 kbps     00:58:59.410    87,671 kbps     00:51:57.989    414,969 bytes   1,530,232 bytes 00:59:55.800    \n9               0:59:56.593     0:10:10.609     71,801 kbps     129,881 kbps    01:05:00.062    95,416 kbps     01:04:59.687    88,761 kbps     01:02:55.354    374,338 bytes   1,460,364 bytes 01:10:07.202    \n10              1:10:07.202     0:07:44.463     72,570 kbps     141,157 kbps    01:16:24.454    94,172 kbps     01:15:55.425    88,257 kbps     01:17:03.201    378,345 bytes   1,476,780 bytes 01:17:34.858    \n11              1:17:51.666     0:10:03.603     65,338 kbps     149,454 kbps    01:21:55.493    95,853 kbps     01:21:40.395    87,844 kbps     01:23:58.616    340,643 bytes   1,502,482 bytes 01:27:06.846    \n12              1:27:55.270     0:02:18.304     47,127 kbps     128,772 kbps    01:29:05.715    92,528 kbps     01:28:53.328    87,353 kbps     01:29:44.754    245,771 bytes   1,472,726 bytes 01:28:23.298    \n\nSTREAM DIAGNOSTICS:\n\nFile            PID             Type            Codec           Language                Seconds                     Bitrate                  Bytes        Packets       \n----------      -------------   -----           ----------      -------------           --------------          ---------------         --------------  -----------     \n00000.M2TS      4113 (0x1011)   0x24            HEVC                                    5413.533                 67,174 kbps            45,456,048,569  247,120,367     \n00000.M2TS      4117 (0x1015)   0x24            HEVC                                    5413.533                  7,520 kbps             5,088,951,876   27,733,920     \n00000.M2TS      4352 (0x1100)   0x83            Atmos           eng (English)           5413.533                  3,179 kbps             2,150,935,380   15,230,019     \n00000.M2TS      4353 (0x1101)   0x86            DTS-HD MA       eng (English)           5413.533                  3,417 kbps             2,312,277,336   13,408,822     \n00000.M2TS      4354 (0x1102)   0x86            DTS-HD MA       spa (Spanish)           5413.533                  3,727 kbps             2,522,164,344   14,550,722     \n00000.M2TS      4768 (0x12A0)   0x90            PGS             eng (English)           5413.533                     99 kbps                67,158,731      378,743     \n00000.M2TS      4769 (0x12A1)   0x90            PGS             spa (Spanish)           5413.533                      2 kbps                 1,241,018        6,946     \n\n[/code]\n<---- END FORUMS PASTE ---->\n\nQUICK SUMMARY:\n\nDisc Title:     I Want Your Sex - Ultra HD Blu-ray™\nDisc Label:     I_WANT_YOUR_SEX_UHD\nDisc Size:      63,027,863,089 bytes\nProtection:     AACS2\nPlaylist:       00000.MPLS\nSize:           61,173,258,240 bytes\nLength:         01:30:13.574\nTotal Bitrate:  90.40 Mbps\nVideo:          MPEG-H HEVC Video / 67173 kbps / 2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 1021 cd / m2 / Maximum Frame-Average Light Level: 413 cd/m2\n* Video:        MPEG-H HEVC Video / 7520 kbps (10.07%) / 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2\nAudio:          English / Dolby TrueHD/Atmos Audio / 7.1+11 objects / 48 kHz /  2731 kbps / 24-bit (AC3 Core: 5.1 / 48 kHz /   448 kbps / DN -30dB)\nAudio:          English / DTS-HD Master Audio / 5.1 / 48 kHz /  3417 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nAudio:          Spanish / DTS-HD Master Audio / 5.1 / 48 kHz /  3727 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)\nSubtitle:       English / 99.25 kbps\nSubtitle:       Spanish / 1.83 kbps",
+    "summary": {
+      "input": "I.Want.Your.Sex.2026.UHD.iso",
+      "version": "0.8.0.1",
+      "disc_title": "I Want Your Sex - Ultra HD Blu-ray™",
+      "disc_label": "I_WANT_YOUR_SEX_UHD",
+      "disc_size": 63027863089,
+      "protection": "AACS2",
+      "is_uhd": true,
+      "is_3d": false,
+      "is_50hz": false,
+      "selected_playlist": "00000.MPLS",
+      "selected_playlists": [
+        "00000.MPLS"
+      ],
+      "all_playlists": [
+        {
+          "name": "00000.MPLS",
+          "length_seconds": 5413.575,
+          "is_valid": true,
+          "total_size": 61173258240
+        },
+        {
+          "name": "00203.MPLS",
+          "length_seconds": 602.769,
+          "is_valid": true,
+          "total_size": 0
+        },
+        {
+          "name": "00300.MPLS",
+          "length_seconds": 27.319,
+          "is_valid": true,
+          "total_size": 0
+        },
+        {
+          "name": "00202.MPLS",
+          "length_seconds": 19.686,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00201.MPLS",
+          "length_seconds": 11.303,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00209.MPLS",
+          "length_seconds": 9,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00205.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00301.MPLS",
+          "length_seconds": 7.174,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00101.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00208.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00001.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00002.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00003.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00004.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00005.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00006.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00204.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00206.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00207.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        }
+      ],
+      "clips": [
+        {
+          "name": "00000.M2TS",
+          "stream_file": "00000.M2TS",
+          "length_seconds": 5413.575,
+          "packet_size": 61173258240,
+          "is_dependent_view": false
+        }
+      ],
+      "video_streams": [
+        {
+          "pid": "0x1011",
+          "codec": "MPEG-H HEVC Video",
+          "bitrate_bps": 67173430,
+          "bitrate_kbps": 67173,
+          "is_hidden": false,
+          "is_dolby_vision": false,
+          "description": "2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 1021 cd / m2 / Maximum Frame-Average Light Level: 413 cd/m2"
+        },
+        {
+          "pid": "0x1015",
+          "codec": "MPEG-H HEVC Video",
+          "bitrate_bps": 7520283,
+          "bitrate_kbps": 7520,
+          "is_hidden": true,
+          "is_dolby_vision": true,
+          "description": "1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2"
+        }
+      ],
+      "audio_streams": [
+        {
+          "pid": "0x1100",
+          "codec": "Dolby TrueHD/Atmos Audio",
+          "language": "English",
+          "language_code": "eng",
+          "bitrate_kbps": 3179,
+          "is_hidden": false,
+          "description": "7.1+11 objects / 48 kHz /  2731 kbps / 24-bit (AC3 Core: 5.1 / 48 kHz /   448 kbps / DN -30dB)"
+        },
+        {
+          "pid": "0x1101",
+          "codec": "DTS-HD Master Audio",
+          "language": "English",
+          "language_code": "eng",
+          "bitrate_kbps": 3417,
+          "is_hidden": false,
+          "description": "5.1 / 48 kHz /  3417 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)"
+        },
+        {
+          "pid": "0x1102",
+          "codec": "DTS-HD Master Audio",
+          "language": "Spanish",
+          "language_code": "spa",
+          "bitrate_kbps": 3727,
+          "is_hidden": false,
+          "description": "5.1 / 48 kHz /  3727 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)"
+        }
+      ],
+      "warnings": [],
+      "file_errors": []
+    }
+  },
+  "mediainfo": {
+    "available": true,
+    "raw": "General\nID                                       : 0 (0x0)\nComplete name                            : I.Want.Your.Sex.2026.UHD.iso/BDMV/STREAM/00000.M2TS\nFormat                                   : BDAV\nFormat/Info                              : Blu-ray Video\nFile size                                : 57.0 GiB\nDuration                                 : 1 h 30 min\nOverall bit rate mode                    : Variable\nOverall bit rate                         : 90.4 Mb/s\nMaximum Overall bit rate                 : 109 Mb/s\nFrame rate                               : 23.976 FPS\n\nVideo\nID                                       : 4113 (0x1011) / 4117 (0x1015)\nMenu ID                                  : 1 (0x1)\nFormat                                   : HEVC\nFormat/Info                              : High Efficiency Video Coding\nFormat profile                           : Main 10@L5.1@High\nHDR format                               : Dolby Vision, Profile 7.6, dvhe.07.06, BL+FEL+RPU, no metadata compression, Blu-ray compatible / SMPTE ST 2086, HDR10 compatible\nCodec ID                                 : 36\nDuration                                 : 1 h 30 min\nBit rate mode                            : Variable\nMaximum bit rate                         : 81.0 Mb/s\nWidth                                    : 3 840 pixels\nHeight                                   : 2 160 pixels\nDisplay aspect ratio                     : 16:9\nFrame rate                               : 23.976 (23976/1000) FPS\nStandard                                 : NTSC\nColor space                              : YUV\nChroma subsampling                       : 4:2:0 (Type 2)\nBit depth                                : 10 bits\nScan type                                : Progressive\nColor range                              : Limited\nColor primaries                          : BT.2020\nTransfer characteristics                 : PQ\nMatrix coefficients                      : BT.2020 non-constant\nMastering display color primaries        : BT.2020\nMastering display luminance              : min: 0.0001 cd/m2, max: 1000 cd/m2\nMaximum Content Light Level              : 1 021 cd/m2\nMaximum Frame-Average Light Level        : 413 cd/m2\nDolby Vision                             : Yes\n Profile                                 : 7\n Enhancement layer                       : FEL\n Bit depth                               : 10 (BL) / 10 (EL) / 12 bits (VDR)\n Base layer color range                  : Limited\n CM version                              : 4.0\n DM version                              : 4.0\n CM 2.9 targets                          : 100-nit, BT.709, BT.1886, Full / 600-nit / 1000-nit\n CM 4.0 targets                          : 100-nit, BT.709, BT.1886, Full\n MaxCLL (Level 6)                        : 1 021 cd/m2\n MaxFALL (Level 6)                       : 413 cd/m2\n Active area                             : top: 42, bottom: 42, left: 0, right: 0\n Active display aspect ratio             : 1.928\n Content type                            : Movies\n White point                             : 6504K, D65\n\nAudio #1\nID                                       : 4352 (0x1100)\nMenu ID                                  : 1 (0x1)\nFormat                                   : MLP FBA AC-3 16-ch\nFormat/Info                              : Meridian Lossless Packing FBA with 16-channel presentation\nCommercial name                          : Dolby TrueHD with Dolby Atmos\nMuxing mode                              : Stream extension\nCodec ID                                 : 131\nDuration                                 : 1 h 30 min\nBit rate mode                            : Variable\nMaximum bit rate                         : 4 404 kb/s\nChannel(s)                               : 8 channels\nChannel layout                           : L R C LFE Ls Rs Lb Rb\nSampling rate                            : 48.0 kHz\nFrame rate                               : 31.250 FPS (1536 SPF)\nCompression mode                         : Lossless\nDelay relative to video                  : -1 ms\nService kind                             : Complete Main\nNumber of presentations                  : 4\nNumber of substreams                     : 4\nNumber of dynamic objects                : 11\nBed channel count                        : 1 channel\nBed channel configuration                : LFE\nPresentation #1                          : 16-ch presentation\n Substream #s                            : 0 + 1 + 2 + 3\n Elements                                : 12\n control_enabled                         : No\n Dialog Normalization                    : -31 dB\n mixlevel                                : 105 dB\nPresentation #2                          : 8-ch presentation\n Substream #s                            : 0 + 1 + 2\n Channel(s)                              : 8\n Channel layout                          : L R C LFE Ls Rs Lb Rb\n control_enabled                         : No\n Dialog Normalization                    : -31 dB\n mixlevel                                : 105 dB\nPresentation #3                          : 6-ch presentation\n Substream #s                            : 0 + 1\n Channel(s)                              : 6\n Channel layout                          : L R C LFE Ls Rs\n control_enabled                         : No\n Dialog Normalization                    : -31 dB\n mixlevel                                : 105 dB\nPresentation #4                          : 2-ch presentation\n Substream #s                            : 0\n Channel(s)                              : 2\n Channel layout                          : L R\n Type                                    : Stereo\n control_enabled                         : Yes\n Dialog Normalization                    : -37 dB\n mixlevel                                : 99 dB\nDialog Normalization                     : -30 dB\ncompr                                    : 0.53 dB\ndynrng                                   : 0.78 dB\ncmixlev                                  : -3.0 dB\nsurmixlev                                : -3 dB\ndmixmod                                  : Lo/Ro\nltrtcmixlev                              : -3.0 dB\nltrtsurmixlev                            : -3.0 dB\nlorocmixlev                              : -3.0 dB\nlorosurmixlev                            : -3.0 dB\ndialnorm_Average                         : -30 dB\ndialnorm_Minimum                         : -30 dB\ndialnorm_Maximum                         : -30 dB\n\nAudio #2\nID                                       : 4353 (0x1101)\nMenu ID                                  : 1 (0x1)\nFormat                                   : DTS XLL\nFormat/Info                              : Digital Theater Systems\nCommercial name                          : DTS-HD Master Audio\nMuxing mode                              : Stream extension\nCodec ID                                 : 134\nDuration                                 : 1 h 30 min\nBit rate mode                            : Variable\nChannel(s)                               : 6 channels\nChannel layout                           : C L R Ls Rs LFE\nSampling rate                            : 48.0 kHz\nFrame rate                               : 93.750 FPS (512 SPF)\nBit depth                                : 24 bits\nCompression mode                         : Lossless\nDelay relative to video                  : 0 ms\n\nAudio #3\nID                                       : 4354 (0x1102)\nMenu ID                                  : 1 (0x1)\nFormat                                   : DTS XLL\nFormat/Info                              : Digital Theater Systems\nCommercial name                          : DTS-HD Master Audio\nMuxing mode                              : Stream extension\nCodec ID                                 : 134\nDuration                                 : 1 h 30 min\nBit rate mode                            : Variable\nChannel(s)                               : 6 channels\nChannel layout                           : C L R Ls Rs LFE\nSampling rate                            : 48.0 kHz\nFrame rate                               : 93.750 FPS (512 SPF)\nBit depth                                : 24 bits\nCompression mode                         : Lossless\nDelay relative to video                  : 0 ms\n\nText #1\nID                                       : 4768 (0x12A0)\nMenu ID                                  : 1 (0x1)\nFormat                                   : PGS\nCodec ID                                 : 144\n\nText #2\nID                                       : 4769 (0x12A1)\nMenu ID                                  : 1 (0x1)\nFormat                                   : PGS\nCodec ID                                 : 144"
+  },
+  "ffprobe": {
+    "available": true,
+    "raw": "[STREAM]\nindex=0\ncodec_name=hevc\ncodec_long_name=H.265 / HEVC (High Efficiency Video Coding)\nprofile=Main 10\nlevel=153\ncodec_type=video\ncodec_tag_string=HDMV\ncodec_tag=0x564d4448\nmime_codec_string=hvc1.2.4.H153.90\nwidth=3840\nheight=2160\ncoded_width=3840\ncoded_height=2160\nhas_b_frames=2\nsample_aspect_ratio=1:1\ndisplay_aspect_ratio=16:9\npix_fmt=yuv420p10le\ncolor_range=tv\ncolor_space=bt2020nc\ncolor_transfer=smpte2084\ncolor_primaries=bt2020\nchroma_location=topleft\nfield_order=unknown\nview_ids_available=\nview_pos_available=\nts_id=0\nts_packetsize=192\nid=0x1011\nr_frame_rate=24000/1001\navg_frame_rate=24000/1001\ntime_base=1/90000\nstart_pts=377820000\nstart_time=4198.000000\nduration_ts=N/A\nduration=N/A\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nextradata_size=105\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=hevc\ncodec_long_name=H.265 / HEVC (High Efficiency Video Coding)\nprofile=Main 10\nlevel=153\ncodec_type=video\ncodec_tag_string=HDMV\ncodec_tag=0x564d4448\nmime_codec_string=hvc1.2.4.H153.90\nwidth=1920\nheight=1080\ncoded_width=1920\ncoded_height=1080\nhas_b_frames=2\nsample_aspect_ratio=1:1\ndisplay_aspect_ratio=16:9\npix_fmt=yuv420p10le\ncolor_range=tv\ncolor_space=bt2020nc\ncolor_transfer=smpte2084\ncolor_primaries=bt2020\nchroma_location=topleft\nfield_order=unknown\nview_ids_available=\nview_pos_available=\nts_id=0\nts_packetsize=192\nid=0x1015\nr_frame_rate=24000/1001\navg_frame_rate=24000/1001\ntime_base=1/90000\nstart_pts=377820000\nstart_time=4198.000000\nduration_ts=N/A\nduration=N/A\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nextradata_size=103\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=2\ncodec_name=truehd\ncodec_long_name=TrueHD\nprofile=Dolby TrueHD + Dolby Atmos\nlevel=-99\ncodec_type=audio\ncodec_tag_string=AC-3\ncodec_tag=0x332d4341\nsample_fmt=s32\nsample_rate=48000\nchannels=8\nchannel_layout=7.1\nbits_per_sample=0\ninitial_padding=0\nseek_preroll=0\nts_id=0\nts_packetsize=192\nid=0x1100\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=377819940\nstart_time=4197.999333\nduration_ts=487221825\nduration=5413.575833\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=24\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=3\ncodec_name=ac3\ncodec_long_name=ATSC A/52A (AC-3)\nprofile=unknown\nlevel=-99\ncodec_type=audio\ncodec_tag_string=AC-3\ncodec_tag=0x332d4341\nmime_codec_string=ac-3\nsample_fmt=fltp\nsample_rate=48000\nchannels=6\nchannel_layout=5.1(side)\nbits_per_sample=0\ninitial_padding=0\nseek_preroll=256\ndmix_mode=0\nltrt_cmixlev=0.000000\nltrt_surmixlev=0.000000\nloro_cmixlev=0.000000\nloro_surmixlev=0.000000\nts_id=0\nts_packetsize=192\nid=0x1100\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=377819940\nstart_time=4197.999333\nduration_ts=487224000\nduration=5413.600000\nbit_rate=448000\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=4\ncodec_name=dts\ncodec_long_name=DCA (DTS Coherent Acoustics)\nprofile=DTS-HD MA\nlevel=-99\ncodec_type=audio\ncodec_tag_string=[134][0][0][0]\ncodec_tag=0x0086\nsample_fmt=s32p\nsample_rate=48000\nchannels=6\nchannel_layout=5.1(side)\nbits_per_sample=0\ninitial_padding=0\nseek_preroll=8192\nts_id=0\nts_packetsize=192\nid=0x1101\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=377820000\nstart_time=4198.000000\nduration_ts=487222080\nduration=5413.578667\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=24\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=5\ncodec_name=dts\ncodec_long_name=DCA (DTS Coherent Acoustics)\nprofile=DTS-HD MA\nlevel=-99\ncodec_type=audio\ncodec_tag_string=[134][0][0][0]\ncodec_tag=0x0086\nsample_fmt=s32p\nsample_rate=48000\nchannels=6\nchannel_layout=5.1(side)\nbits_per_sample=0\ninitial_padding=0\nseek_preroll=8192\nts_id=0\nts_packetsize=192\nid=0x1102\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=377820000\nstart_time=4198.000000\nduration_ts=487221120\nduration=5413.568000\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=24\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=6\ncodec_name=hdmv_pgs_subtitle\ncodec_long_name=HDMV Presentation Graphic Stream subtitles\nprofile=unknown\nlevel=-99\ncodec_type=subtitle\ncodec_tag_string=[144][0][0][0]\ncodec_tag=0x0090\nwidth=N/A\nheight=N/A\nts_id=0\nts_packetsize=192\nid=0x12a0\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=377819940\nstart_time=4197.999333\nduration_ts=487224000\nduration=5413.600000\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=7\ncodec_name=hdmv_pgs_subtitle\ncodec_long_name=HDMV Presentation Graphic Stream subtitles\nprofile=unknown\nlevel=-99\ncodec_type=subtitle\ncodec_tag_string=[144][0][0][0]\ncodec_tag=0x0090\nwidth=N/A\nheight=N/A\nts_id=0\nts_packetsize=192\nid=0x12a1\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=377819940\nstart_time=4197.999333\nduration_ts=487224000\nduration=5413.600000\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[FORMAT]\nfilename=I.Want.Your.Sex.2026.UHD.iso/BDMV/STREAM/00000.M2TS\nnb_streams=8\nnb_programs=1\nnb_stream_groups=1\nformat_name=mpegts\nformat_long_name=MPEG-TS (MPEG-2 Transport Stream)\nstart_time=4197.999333\nduration=5413.600000\nsize=61173258240\nbit_rate=90399376\nprobe_score=50\n[/FORMAT]"
+  },
+  "dovi_tool": {
+    "status": "ok",
+    "source_stream": "0:v:1",
+    "hevc_sha256": "7859139c6d0c9ede849e9b3a1a6afd524ec4bdce040de308a1cdfaced34ee5bc",
+    "rpu_sha256": "d99201353b028b7b88d83068adbefdafa1a635cab1d18eba343125db02881ee3",
+    "rpu_summary_raw": "Parsing RPU file...\n\nSummary:\n  Frames: 129796\n  Profile: 7 (FEL)\n  DM version: 2 (CM v4.0)\n  Scene/shot count: 1063\n  RPU mastering display: 0.0001/1000 nits\n  RPU content light level (L1): MaxCLL: 1002.84 nits, MaxFALL: 143.25 nits\n  L6 metadata: Mastering display: 0.0001/1000 nits. MaxCLL: 1021 nits, MaxFALL: 413 nits\n  L5 offsets: top=42, bottom=42, left=0, right=0\n  L2 trims: 100 nits, 600 nits, 1000 nits\n  L8 trims: 100 nits\n  L9 MDP: BT.2020\n",
+    "total_rpus": 129796,
+    "base_frames": 129796,
+    "fel_frames": 129796,
+    "mel_frames": 0,
+    "residuals_enabled_frames": 129796,
+    "rpu_classification_counts": {
+      "profile=7|el_type=FEL|disable_residual_flag=False": 129796
+    },
+    "el_bytes": 5088951876,
+    "el_sha256": "4f2e06be81015c759ec94255d9d9577a0f1704082c21b3048c0864b634774748",
+    "residual_check": {
+      "decoded_frames": 129796,
+      "non_neutral_frames": 129605,
+      "neutral_frames": 191,
+      "neutral_sample_value": 512,
+      "pixel_format": "yuv420p10le",
+      "width": 1920,
+      "height": 1080,
+      "ffmpeg_errors": ""
+    },
+    "complete_stream": true,
+    "classification": "FEL – Active"
+  },
+  "note": "The scanned UHD ISO and archived report agree on disc size, playlist 00000.MPLS, duration and 7,520 kbps enhancement layer. BDInfo 0.8.0.1 reports 61,173,258,240 playlist bytes, 4,608 more than the archive. The classification applies to this scan. Exact retail packaging remains unconfirmed."
+}
