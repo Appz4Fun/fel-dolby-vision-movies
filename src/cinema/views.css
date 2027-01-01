@@ -587,7 +587,7 @@ input[type="range"] {
   margin-top: 2px;
 }
 .wall .wallbtn:is(:hover, :focus-visible) span,
-.art:hover span {
+.art:hover > div > span {
   opacity: 1;
 }
 .wall .wallbtn:hover img,
@@ -701,7 +701,7 @@ td strong {
 }
 .day section {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(34px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 5px;
 }
 .day img {
@@ -716,18 +716,19 @@ td strong {
   min-width: 0;
 }
 .day .calbtn {
+  flex-wrap: wrap;
   position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.day .calbtn span {
+.day .calbtn > span:not(.dv-mini) {
   display: none;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.26;
 }
-.day .calentry:only-child .calbtn span {
+.day .calentry:only-child .calbtn > span:not(.dv-mini) {
   display: block;
 }
 .day .calbtn:hover img {
@@ -867,7 +868,7 @@ td strong {
   font-size: 13px;
   color: var(--muted);
 }
-.description span {
+.description > span:not(.dv-mini) {
   display: -webkit-box;
   overflow: hidden;
   -webkit-line-clamp: 2;
@@ -1089,7 +1090,7 @@ mark {
   min-height: 0;
   border-radius: 0;
 }
-.art span {
+.art > div > span {
   position: absolute;
   right: 10px;
   bottom: 10px;
@@ -1346,7 +1347,7 @@ blockquote {
   .day {
     padding: 7px;
   }
-  .day.has .calentry:only-child .calbtn span {
+  .day.has .calentry:only-child .calbtn > span:not(.dv-mini) {
     display: none;
   }
   .lab {
@@ -1622,7 +1623,7 @@ blockquote {
     flex: 1;
     gap: 9px;
   }
-  .day .calbtn span {
+  .day .calbtn > span:not(.dv-mini) {
     display: block;
     font-size: 14px;
   }
@@ -1740,7 +1741,7 @@ blockquote {
 }
 
 @media (max-width: 670px) {
-  .day .calentry:only-child .calbtn span {
+  .day .calentry:only-child .calbtn > span:not(.dv-mini) {
     display: block;
   }
   .head .find input {

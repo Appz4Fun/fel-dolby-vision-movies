@@ -1,6 +1,6 @@
 .dv-chip {
   display:inline-block; white-space:nowrap; flex:none; vertical-align:middle;
-  padding:3px 7px; border-radius:6px; font:700 12px/1.25 system-ui;
+  padding:5px 9px; border-radius:6px; font:700 14px/1.25 system-ui;
   text-transform:none; letter-spacing:normal; background:var(--dv-bg); color:var(--dv-ink);
 }
 /* Both themes supply these semantic pairs. Mixed combines two states. */
@@ -20,4 +20,18 @@
 .dv-detail {display:grid;grid-template-columns:auto 1fr;gap:10px 20px;padding:16px 0;font-size:14px;line-height:1.6}
 .deck .dv-chip,.stack .dv-chip {position:absolute;left:4px;bottom:4px}
 .tracks .trackbtn span {min-width:0;overflow-wrap:anywhere}
-.day .calbtn .dv-chip {font-size:10px;padding:2px 3px}
+
+.dv-mini {display:grid;gap:4px;margin:6px 0;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.dv-mini em {font:500 12px/1.45 system-ui}
+.dv-mini .dv-video {min-width:0;line-height:1.5}
+.dv-mini .dv-chip {display:table;margin-bottom:4px}
+.summary .dv-chip,.dv-detail .dv-chip,.copy .tags .dv-chip,.comparehead .dv-chip {
+  padding:7px 12px;font-size:18px
+}
+.tracks .trackbtn {flex-wrap:wrap}
+.trackbtn .dv-mini {order:1;flex-basis:100%}
+.day .calbtn .dv-mini {flex-basis:100%}
+.day .calbtn .dv-chip {font-size:12px;padding:4px}
+.copy .tags .tag {white-space:normal}
+
+.cardwrap .card {width:100%;overflow-wrap:anywhere}

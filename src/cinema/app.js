@@ -117,6 +117,11 @@ const measured = p => {
   const f = p?.primary?.length === 1 && F[p.primary[0]];
   return f && f.pid === p.id && f.key !== "movie/411" ? f : null;
 };
+// A complete remux does not confer its activity on a retail package.
+const editionAV = p => {
+  const f = measured(p);
+  return f?.analysis?.input_kind === "mkv" ? {...f, analysis:null} : f;
+};
 const pics = (p) => (p?.photos || []).map((id) => scans[id]);
 const ordered = (list, ids, get = (x) => x.id) => {
   let map = new Map(ids.map((id, i) => [String(id), i]));
@@ -371,7 +376,7 @@ const badge = (x, c = "") => `<span class="tag ${c}">${esc(x)}</span>`;
 const arrows = () =>
   `<div class="row"><button class="icon" aria-label="Previous" data-action="prev">${icon("back")}</button><button class="icon" aria-label="Next" data-action="next">${icon("next")}</button></div>`;
 const captions = (f) =>
-  `<strong>${esc(f.movie_title)}</strong>${AV.badge(f)}<small>${year(f)} &nbsp;·&nbsp; ${esc(f.film_studio || f.studio)}</small>`;
+  `<strong>${esc(f.movie_title)}</strong>${AV.compact(f)}<small>${year(f)} &nbsp;·&nbsp; ${esc(f.film_studio || f.studio)}</small>`;
 const card = (f) =>
   `<button class="card" ${fattr(f)}>${poster(f)}${captions(f)}</button>`;
 const cardWrap = (f) =>
@@ -395,7 +400,7 @@ function cinema() {
   return `<section class="hero"><div class="haze" style="background-image:${f.pic ? `url('posters/${encodeURIComponent(f.pic)}')` : "none"}"></div>
  <div class="copy"><div class="kicker">${icon("disc", 16)} &nbsp; ${words.length ? "Search results" : "In the spotlight"} &nbsp; / &nbsp; ${pad(ix + 1)} of ${pad(picks.length)}</div>
  <h1 class="${f.movie_title.length > 14 ? "long" : ""}">${esc(f.movie_title)}</h1><div class="by">${year(f)}<i></i>${esc(f.film_studio)}<i></i>${esc(f.rating.imdb ? "IMDb " + f.rating.imdb.toFixed(1) : "Ultra HD")}</div>
- <div class="by tags">${AV.video(f)}${badge("4K UHD")}${f.audio_formats?.length ? badge(AV.audio(f)) : ""}</div>
+ <div class="by tags">${badge("4K UHD")}${AV.video(f)}${f.audio_formats?.length ? badge(AV.audio(f)) : ""}</div>
  ${hasAnyRaw(f) ? `<div class="hero-tools">${toolPills(f)}${provSummaryLine(f)}</div>` : ""}
  <div class="by"><button class="filled" ${fattr(f)}>Explore release ${icon("arrow")}</button>${picks.length > 1 ? arrows() : ""}</div></div>
  <div class="fan">${stack
@@ -607,7 +612,7 @@ function calendar() {
           on = list.filter((f) => +f.bluray_release_date.slice(-2) === day);
         return day < 1 || day > n
           ? '<div class="outside"></div>'
-          : `<div class="day ${on.length ? "has" : ""}"><div>${pad(day)}${on.length ? `<small>${on.length} disc${on.length === 1 ? "" : "s"}</small>` : ""}</div><section>${on.map((f) => `<div class="calentry"><button class="calbtn" ${fattr(f)} title="${esc(f.movie_title)}">${poster(f)}<span>${esc(f.movie_title)}</span>${AV.badge(f)}</button>${hasAnyRaw(f) ? toolPills(f, true) : ""}</div>`).join("")}</section></div>`;
+          : `<div class="day ${on.length ? "has" : ""}"><div>${pad(day)}${on.length ? `<small>${on.length} disc${on.length === 1 ? "" : "s"}</small>` : ""}</div><section>${on.map((f) => `<div class="calentry"><button class="calbtn" ${fattr(f)} title="${esc(f.movie_title)}">${poster(f)}<span>${esc(f.movie_title)}</span>${AV.compact(f)}</button>${hasAnyRaw(f) ? toolPills(f, true) : ""}</div>`).join("")}</section></div>`;
       },
     ).join("")}</section>`
   );
@@ -684,7 +689,7 @@ function collections() {
  <div class="tracks">${group(p)
    .map((x, i) => {
      const rf = filmForRaw(x);
-     return `<div class="trackrow"><button class="trackbtn" ${pattr(x)}><small>${pad(i + 1)}</small><span>${esc(title(x))}</span>${AV.badge(measured(x))}${icon("next", 13)}</button>${rf ? toolPills(rf, true) : ""}</div>`;
+     return `<div class="trackrow"><button class="trackbtn" ${pattr(x)}><small>${pad(i + 1)}</small><span>${esc(title(x))}</span>${AV.compact(editionAV(x))}${icon("next", 13)}</button>${rf ? toolPills(rf, true) : ""}</div>`;
    })
    .join("")}</div></div></article>`;
           })
@@ -740,7 +745,7 @@ const packageRow = (
   p,
   mini = false,
 ) => `<button class="retailrow ${mini ? "mini" : ""}" ${pattr(p)}><div class="pair">${film(p) ? poster(film(p)) : ""}${pics(p).length ? photo(pics(p)[0]) : !film(p) ? retailPic(p) : ""}</div>
- <div class="description"><strong>${esc(title(p))}</strong>${AV.badge(measured(p))}<span>${esc(p.edition || p.set_title || productStatus(p))}</span><small>${esc(p.id)} &nbsp; · &nbsp; ${esc(productStatus(p))}</small></div>
+ <div class="description"><strong>${esc(title(p))}</strong>${AV.compact(editionAV(p))}<span>${esc(p.edition || p.set_title || productStatus(p))}</span><small>${esc(p.id)} &nbsp; · &nbsp; ${esc(productStatus(p))}</small></div>
  <div class="place">${market(p)}<span>${date(p.listing_date)}</span></div><div class="cat"><small>Catalog no.</small><code>${esc(cat(p) || "—")}</code></div>
  <div class="barcode">${gtin(p) ? bars(gtin(p)) + `<code>${esc(gtin(p))}</code>` : badge(p.set_identifiers ? "On outer box" : "No barcode", "note")}</div>${icon("next")}</button>`;
 function retail() {
@@ -918,7 +923,7 @@ function renderTechLab(f, requestedTab = "") {
     bdBody = f.tv_discs
       .map(
         (d) =>
-          `<div class="tvdisc"><h4>${esc(d.title || d.key)} ${AV.badge(f)}</h4><p>${link(d.url, "BDInfo source")} ${link(d.comparison, "Comparison")} ${link(d.sample, "Sample")}</p>${formatBdinfoPre(d.report)}</div>`,
+          `<div class="tvdisc"><h4>${esc(d.title || d.key)} ${AV.compact(f)}</h4><p>${link(d.url, "BDInfo source")} ${link(d.comparison, "Comparison")} ${link(d.sample, "Sample")}</p>${formatBdinfoPre(d.report)}</div>`,
       )
       .join("");
   } else {
@@ -998,9 +1003,9 @@ function signal() {
     ) +
     `<section class="lab"><div class="queue">${known.map((f) => {
       const k = elBitrateKbps(f);
-      return `<button class="queueitem" aria-pressed="${f === current}" data-focus="${esc(f.key)}">${poster(f)}<div><strong>${esc(f.movie_title)}</strong>${AV.badge(f)}<span class="meter"><i style="width:${k ? Math.min(k / 200, 100) : 28}%"></i></span></div><code>${k ? (k / 1000).toFixed(2) : f.analysis ? "DV-A" : "—"}</code></button>`;
+      return `<button class="queueitem" aria-pressed="${f === current}" data-focus="${esc(f.key)}">${poster(f)}<div><strong>${esc(f.movie_title)}</strong>${AV.compact(f)}${AV.signal(f)}</div><code>${k ? (k / 1000).toFixed(2) : f.analysis ? "DV-A" : "—"}</code></button>`;
     }).join("")}</div>
- <article class="monitor"><div class="monitorhead">${poster(current)}<div><span class="kicker">${year(current)} &nbsp; / &nbsp; ${esc(current.studio)}</span><h2>${esc(current.movie_title)}</h2>${AV.detail(current)}
+ <article class="monitor"><div class="monitorhead">${poster(current)}<div><span class="kicker">${year(current)} &nbsp; / &nbsp; ${esc(current.studio)}</span><h2>${esc(current.movie_title)}</h2>${AV.detail(current)}${AV.signal(current)}
  <button class="plain" ${fattr(current)}>Release details ${icon("arrow", 16)}</button></div></div>
  <div class="stats">${[
    ["EL bitrate", kbps ? fmt(kbps) + " kbps" : "See raw tab"],
@@ -1046,7 +1051,7 @@ function atlas() {
    .slice(0, max)
    .map((p) => {
      const rf = filmForRaw(p);
-     return `<div class="editionwrap"><button class="card" ${pattr(p)}>${film(p) ? poster(film(p)) : retailPic(p)}<strong>${esc(title(p))}</strong>${AV.badge(measured(p))}<small>${date(p.listing_date)}<br>${p.id === "424254" ? "Standard · " : /steelbook/i.test(p.edition) ? "SteelBook · " : ""}#${p.id}</small></button>${rf ? toolPills(rf, true) : ""}</div>`;
+     return `<div class="editionwrap"><button class="card" ${pattr(p)}>${film(p) ? poster(film(p)) : retailPic(p)}<strong>${esc(title(p))}</strong>${AV.compact(editionAV(p))}<small>${date(p.listing_date)}<br>${p.id === "424254" ? "Standard · " : /steelbook/i.test(p.edition) ? "SteelBook · " : ""}#${p.id}</small></button>${rf ? toolPills(rf, true) : ""}</div>`;
    })
    .join("")}</div>${more(list.length)}</section></div>`;
 }
@@ -1062,7 +1067,7 @@ function artCard(x) {
       ? x.type + " · " + x.p.market
       : "Unlinked reference"
     : x.type;
-  return `<button class="art" ${attr}><div>${x.s ? photo(x.s) : img((x.x ? artRoot : "") + "posters/" + x.pic, name)}<span>${icon("zoom")}</span></div><strong>${esc(name)}</strong>${AV.badge(x.p ? measured(x.p) : x.f)}<small>${esc(sub)}</small></button>`;
+  return `<button class="art" ${attr}><div>${x.s ? photo(x.s) : img((x.x ? artRoot : "") + "posters/" + x.pic, name)}<span>${icon("zoom")}</span></div><strong>${esc(name)}</strong>${AV.compact(x.p ? editionAV(x.p) : x.f)}<small>${esc(sub)}</small></button>`;
 }
 const artRawFilm = (x) =>
   x.f && hasAnyRaw(x.f) ? x.f : x.p ? filmForRaw(x.p) : null;
@@ -1124,8 +1129,8 @@ function compare() {
   choices.sort(alpha);
   const rows = [
     ["Market", (p) => market(p)],
-    ["Video", (p) => AV.video(measured(p))],
-    ["Audio", (p) => AV.audio(measured(p))],
+    ["Video", (p) => AV.video(editionAV(p))],
+    ["Audio", (p) => AV.audio(editionAV(p))],
     ["Disc date", (p) => date(p.listing_date)],
     [
       "Barcode",
@@ -1160,7 +1165,7 @@ function compare() {
         "Compare title",
       ),
     ) +
-    `<section class="comparehead"><button ${fattr(f)}>${poster(f)}</button><div><div class="kicker">${year(f)} &nbsp; / &nbsp; ${esc(f.studio)}</div><h2>${esc(f.movie_title)}</h2>${AV.badge(f)}<p>${f.key === "movie/411" ? "The review points to the French standard edition. The FEL scan does not distinguish it from the SteelBook." : "A catalog link applies to the listed package. Other editions may use a different disc."}</p>${hasAnyRaw(f) ? toolPills(f) : ""}</div><button ${fattr(f)} class="outline">Evidence ${icon("arrow")}</button></section>
+    `<section class="comparehead"><button ${fattr(f)}>${poster(f)}</button><div><div class="kicker">${year(f)} &nbsp; / &nbsp; ${esc(f.studio)}</div><h2>${esc(f.movie_title)}</h2>${AV.compact(f)}<p>${f.key === "movie/411" ? "The review points to the French standard edition. The FEL scan does not distinguish it from the SteelBook." : "A catalog link applies to the listed package. Other editions may use a different disc."}</p>${hasAnyRaw(f) ? toolPills(f) : ""}</div><button ${fattr(f)} class="outline">Evidence ${icon("arrow")}</button></section>
  <div class="matrix"><table><thead><tr><th>Package</th>${list.map((p, i) => `<th><button ${pattr(p)}>${pad(i + 1)} &nbsp; ${p.id === "424254" ? "Standard" : /steelbook/i.test(p.edition) ? "SteelBook" : p.components ? "Box set" : esc(p.market + " · " + p.id)} ${icon("arrow", 15)}</button></th>`).join("")}</tr></thead>
  <tbody>${rows.map(([label, display]) => `<tr><th>${label}</th>${list.map((p) => `<td>${display(p)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
  ${hasAnyRaw(f) ? renderTechLab(f) : '<p class="muted" style="margin-top:18px">No raw ffprobe, MediaInfo, or BDInfo scan has been attached to this title yet.</p>'}`
@@ -1243,7 +1248,7 @@ function pDetail(p) {
   let f = film(p);
   const rf = filmForRaw(p);
   return `<section class="summary">${f ? `<button ${fattr(f)}>${poster(f)}</button>` : ""}<div><div class="kicker">${market(p)} &nbsp; / &nbsp; ${esc(productStatus(p))}</div><h2 id="detailName">${esc(p.title)}</h2><p>${esc(p.edition)}</p>${link(p.url, "Retail listing " + p.id)}</div></section>
- ${AV.detail(measured(p))}<div class="retailfacts">${gtin(p) ? `<div class="barcode">${bars(gtin(p))}<code>${esc(gtin(p))}</code></div>` : ""}${tableFacts(ids(p))}</div>
+ ${AV.detail(editionAV(p))}<div class="retailfacts">${gtin(p) ? `<div class="barcode">${bars(gtin(p))}<code>${esc(gtin(p))}</code></div>` : ""}${tableFacts(ids(p))}</div>
  ${photosRow(p)}
  ${rf ? `<h3>Raw tool outputs &amp; provenance</h3>${toolPills(rf)}${provSummaryLine(rf)}` : ""}
  ${tableFacts(p, ["words", "id", "photos", "primary", "related", "components", "parents", "identifiers", "title", "edition", "url", "notes"])}
@@ -1263,7 +1268,7 @@ function pDetail(p) {
        keys(p)
          .map(
            (k) =>
-             `<button class="plain" ${fattr(F[k])}>${esc(F[k].movie_title)} ${AV.badge(F[k])} ${icon("arrow")}</button>`,
+             `<button class="plain" ${fattr(F[k])}>${esc(F[k].movie_title)} ${AV.compact(F[k])} ${icon("arrow")}</button>`,
          )
          .join("")
      : ""

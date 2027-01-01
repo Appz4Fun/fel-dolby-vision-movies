@@ -167,7 +167,19 @@ def build_cinema(dist: Path, *, cloudflare=False):
                 "analysis": {
                     "input_kind": packet.get("input_kind"),
                     "dovi_tool": {
-                        k: dv.get(k) for k in ("classification", "rpu_summary_raw")
+                        k: dv.get(k)
+                        for k in (
+                            "classification",
+                            "rpu_summary_raw",
+                            "status",
+                            "complete_stream",
+                            "rpu_sha256",
+                            "total_rpus",
+                            "fel_frames",
+                            "mel_frames",
+                            "residuals_enabled_frames",
+                            "residual_check",
+                        )
                     },
                     **compact,
                 },

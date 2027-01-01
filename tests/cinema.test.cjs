@@ -542,3 +542,26 @@ test("badge colors resolve through Oxide in light and dark themes", () => {
     assert.ok(new Set([...oxide.matchAll(new RegExp("--"+token+": (#[a-f0-9]+)", "g"))].map(m=>m[1])).size >= 2);
   }
 });
+
+test("Signal keeps full remux coverage separate from sampled disc evidence", () => {
+  const av = vm.runInNewContext(fs.readFileSync("src/av.js", "utf8") + "\nAV");
+  const rows = JSON.parse(fs.readFileSync("data/releases.json", "utf8"));
+  const film = rows.find(f => f.movie_title === "Now You See Me");
+  film.analysis = JSON.parse(fs.readFileSync("data/evidence/movie-75656.json", "utf8"));
+  assert.match(av.signal(film), /100% · remux scanned · disc sample only \(954 frames\)/);
+  assert.match(av.compact(film), /FEL – Active.*remux.*Audio · TrueHD/);
+  for (const patch of [{rpu_sha256:""}, {total_rpus:954}, {complete_stream:false},
+                       {status:"failed"}, {residual_check:{}}, {classification:"Unverified"}]) {
+    const copy = structuredClone(film);
+    Object.assign(copy.analysis.dovi_tool, patch);
+    assert.doesNotMatch(av.signal(copy), /100%/);
+    assert.equal(av.status(copy), "Unverified");
+  }
+  const tv = rows.find(f => f.movie_title === "Westworld: Season 1");
+  tv.tv_discs = Object.entries(JSON.parse(fs.readFileSync("data/tv_disc_evidence.json","utf8")))
+    .filter(([key]) => key.startsWith("tv/63247/season/1/disc/"))
+    .map(([key,d]) => ({key, ...d}));
+  assert.match(av.signal(tv), /100% · season/);
+  tv.tv_discs[0].streams.pop();
+  assert.doesNotMatch(av.signal(tv), /100%/);
+});
