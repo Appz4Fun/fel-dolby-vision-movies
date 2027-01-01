@@ -497,23 +497,31 @@ def test_now_you_see_me_french_theatrical_evidence():
     )
 
 
-def test_unbound_tv_scans_stay_out_of_confirmed_seasons():
-    from merge import season_identity
+def test_westworld_flat_exception_is_limited_to_documented_streams():
+    import hashlib
 
-    def identity(row):
-        return row["media_type"], row["tmdb_id"], season_identity(row["movie_title"])
-
-    confirmed = {
-        identity(row) for row in json.loads(Path("data/releases.json").read_text())
-    }
-    scans = json.loads(Path("data/unverified_tv.json").read_text())
-    for row in scans:
-        assert not row["fel_confirmed"] and not row["bluray_url"]
-        assert identity(row) not in confirmed
-        assert identity(row)[2]
-    (season,) = [r for r in scans if identity(r) == ("tv", "63247", "1")]
-    assert len(season["tv_discs"]) == 3
-    clips = [s for d in season["tv_discs"] for s in d["streams"]]
+    rows = json.loads(Path("data/releases.json").read_text())
+    (season,) = [
+        r
+        for r in rows
+        if r.get("media_type") == "tv"
+        and r["tmdb_id"] == "63247"
+        and r["movie_title"] == "Westworld: Season 1"
+    ]
+    assert (
+        season["fel_confirmed"]
+        and not season["bluray_url"]
+        and not season["bluray_release_date"]
+    )
+    assert season["additional_characteristics"]["dv_classification"] == "FEL – Flat"
+    evidence = json.loads(Path("data/tv_disc_evidence.json").read_text())
+    proof = Path("docs/bitstreams/westworld-s1.md").read_text()
+    clips = []
+    for i in range(1, 4):
+        disc = evidence[f"tv/63247/season/1/disc/{i}"]
+        assert hashlib.sha256(disc["report"].encode()).hexdigest() in proof
+        assert len({c["clip"] for c in disc["streams"]}) == len(disc["streams"])
+        clips.extend(disc["streams"])
     assert len(clips) == 10
     assert sum(c["fel_frames"] for c in clips) == 891932
     assert all(c["mel_frames"] == c["non_neutral_frames"] == 0 for c in clips)
