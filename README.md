@@ -32,3 +32,12 @@ package does not inherit the result. DV P7 means Dolby Vision Profile 7.
 CM identifies content mapping. BL identifies the encoded base layer, including
 its rate in Mb/s and depth in bits. Audio labels show the format and channel
 layout when known, for example TrueHD/Atmos 7.1, DD+/Atmos 5.1 or DTS-HD MA 5.1.
+
+### Comparing disc posting sizes
+
+Recovery files can make two postings of the same disc look very different.
+The evidence worker uses src/fleet_size.py to subtract recognized PAR2
+files before comparing candidates. It keeps estimates above 96% and below
+122% of the archived disc size when known, then at least 80% of the largest
+remaining payload. Storage planning still uses the full posting size.
+These checks cannot establish a disc match or a Dolby Vision classification.
