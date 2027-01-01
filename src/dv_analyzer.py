@@ -8,7 +8,7 @@ import re
 from typing import Any
 
 # renovate: datasource=docker depName=xbmc4lyfe/dv-analyzer
-DV_ANALYZER_IMAGE = "xbmc4lyfe/dv-analyzer:2026-12-31-nightly"
+DV_ANALYZER_IMAGE = "xbmc4lyfe/dv-analyzer:2027-01-01-nightly"
 
 DEFAULT_EVIDENCE_DIR = Path(__file__).resolve().parents[1] / "data/evidence"
 
