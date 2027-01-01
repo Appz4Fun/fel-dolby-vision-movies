@@ -495,7 +495,7 @@ def _render_html(cards: str, payload: str, total: int, retail: str) -> str:
       ["Disc distributor", r => escapeHtml(r.studio || ""), "priority-4"],
       ["Production company", r => escapeHtml(r.production_company || ""), "priority-4"],
       ["Video", r => AV.video(catalogAV(r)), "priority-1", r => AV.status(r)],
-      ["Audio", r => AV.audio(r), "priority-3"],
+      ["Audio", r => AV.audio(r), "priority-1"],
       ["Language", r => escapeHtml((r.audio_languages || []).join(", ")), "priority-5"],
       ["HDR", r => escapeHtml((r.hdr_formats || []).join(", ")), "priority-4"],
       ["BR Link", r => link(r.bluray_url, "BR"), "priority-1"],

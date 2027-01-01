@@ -8,6 +8,12 @@ In [Edition comparison](https://fel-dolby-vision-movies.xbmc4lyfe.com/#compare),
 
 ### Reading the video and audio badges
 
+Cinema shows the activity badge beside the audio format. Open the release
+for video and audio details. Signal shows **100%** for a complete verified
+scan of the named stream, remux or season. A remux can have a full scan
+while the original disc has only a sample. Other retail editions need their
+own evidence. An unknown percentage means coverage has yet to be established.
+
 Open **How Dolby Vision works** above any view. Think of the extra picture
 layer as a clear sheet over a drawing. It can carry small corrections.
 
