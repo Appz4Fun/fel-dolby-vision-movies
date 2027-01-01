@@ -3,13 +3,16 @@
   padding:3px 7px; border-radius:6px; font:700 12px/1.25 system-ui;
   text-transform:none; letter-spacing:normal; background:var(--dv-bg); color:var(--dv-ink);
 }
-.dv-active {--dv-bg:#d3f5e4;--dv-ink:#10543c}
-.dv-sparse {--dv-bg:#fff1af;--dv-ink:#644700}
-.dv-flat {--dv-bg:#ffe0c7;--dv-ink:#843600}
-.dv-mel {--dv-bg:#dcecff;--dv-ink:#1b4676}
-.dv-mixed {--dv-bg:#ede2ff;--dv-ink:#542e83}
-.dv-unknown {--dv-bg:#ebe9e6;--dv-ink:#514d49}
-[data-theme=dark] .dv-chip {background:var(--dv-ink);color:var(--dv-bg)}
+/* Both themes supply these semantic pairs. Mixed combines two states. */
+.dv-active {--dv-bg:var(--patina-soft);--dv-ink:var(--patina)}
+.dv-sparse {--dv-bg:var(--amber-soft);--dv-ink:var(--amber)}
+.dv-flat {--dv-bg:var(--ember-soft);--dv-ink:var(--ember)}
+.dv-mel {--dv-bg:var(--steel-soft);--dv-ink:var(--steel)}
+.dv-mixed {
+  --dv-bg:color-mix(in oklch,var(--steel-soft),var(--ember-soft));
+  --dv-ink:color-mix(in oklch,var(--steel),var(--ember));
+}
+.dv-unknown {--dv-bg:var(--sunken);--dv-ink:var(--muted)}
 .dv-guide {font: 13px/1.6 system-ui; margin:0 0 14px}
 .dv-guide summary {cursor:pointer;font-weight:600;line-height:2.1}
 .dv-guide>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}

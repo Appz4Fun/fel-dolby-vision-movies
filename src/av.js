@@ -30,8 +30,14 @@ const AV = (() => {
   const audio = f => escape([...new Set((f?.audio_formats || []).map(sound))].join(" · ") || "—");
   function video(f) {
     const dv = scan(f);
-    const report = f?.evidence?.report || f?.tv_discs?.map(d => d.report).join("\n") || "";
-    const track = dv && f.analysis.ffprobe?.json?.streams?.find(s => s.codec_type === "video" && s.height >= 2160);
+    // Import preserves ffprobe's text output. Keep each stream separate so
+    // audio or enhancement-layer fields cannot leak into the base track.
+    const raw = key => f?.analysis?.input_kind !== "mkv" && f?.analysis?.[key]?.available
+      ? f.analysis[key].raw : "";
+    const report = raw("bdinfo") || f?.evidence?.report || f?.tv_discs?.map(d => d.report).join("\n") || "";
+    const track = [...raw("ffprobe").matchAll(/\[STREAM\]([\s\S]*?)\[\/STREAM\]/g)]
+      .map(m => Object.fromEntries(m[1].trim().split(/\r?\n/).map(line => line.split("="))))
+      .find(s => s.codec_type === "video" && Number(s.height) >= 2160);
     const lines = report.match(/^.*HEVC Video.*2160p.*$/gim) || [];
     const rates = lines.map(l => Number(l.match(/([\d,]+)\s*kbps/i)?.[1]?.replaceAll(",","")) / 1000).filter(Boolean);
     if (!rates.length && Number(track?.bit_rate) > 0) rates.push(Number(track.bit_rate)/1e6);

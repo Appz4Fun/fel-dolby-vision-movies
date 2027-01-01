@@ -517,3 +517,28 @@ test("activity requires evidence and stays specific to the disc", () => {
   assert.equal(av.audio({audio_formats: ["Dolby TrueHD/Atmos 7.1", "Dolby Digital Plus Atmos 5.1", "DTS: X", "DTS HD: MA"]}),
     "TrueHD/Atmos 7.1 · DD+/Atmos 5.1 · DTS:X · DTS-HD MA");
 });
+
+test("normalized scans select the 2160p stream and ignore failed or remux evidence", () => {
+  const av = vm.runInNewContext(fs.readFileSync("src/av.js", "utf8") + "\nAV");
+  const analysis = {input_kind:"bdmv", ffprobe:{available:true, raw:
+    "[STREAM]\ncodec_type=video\nheight=1080\nbit_rate=120000\n[/STREAM]\n"+
+    "[STREAM]\ncodec_type=video\nheight=2160\npix_fmt=yuv420p10le\nbit_rate=43120000\n[/STREAM]"}};
+  assert.match(av.video({analysis}), /43\.12 Mb\/s.*10bit BL/);
+  analysis.bdinfo = {available:true,raw:"HEVC Video 45300 kbps 2160p / 12 bits"};
+  assert.match(av.video({analysis}), /45\.30 Mb\/s BL.*12bit BL/);
+  analysis.bdinfo.available = false;
+  assert.match(av.video({analysis}), /43\.12 Mb\/s/);
+  analysis.input_kind = "mkv";
+  assert.doesNotMatch(av.video({analysis}), /Mb\/s|bit BL/);
+});
+
+test("badge colors resolve through Oxide in light and dark themes", () => {
+  const css = fs.readFileSync("src/av.css","utf8");
+  const oxide = fs.readFileSync("src/cinema/oxide.css","utf8");
+  const badges = css.slice(css.indexOf(".dv-active"),css.indexOf(".dv-guide"));
+  assert.doesNotMatch(badges, /#|rgb\(/);
+  for (const token of ["patina","amber","ember","steel","sunken","muted"]) {
+    assert.ok(badges.includes("var(--"+token+")"));
+    assert.ok(new Set([...oxide.matchAll(new RegExp("--"+token+": (#[a-f0-9]+)", "g"))].map(m=>m[1])).size >= 2);
+  }
+});

@@ -149,7 +149,19 @@ def build_cinema(dist: Path, *, cloudflare=False):
     for film in films:
         packet = film.get("analysis") or {}
         dv = packet.get("dovi_tool") or {}
-        streams = ((packet.get("ffprobe") or {}).get("json") or {}).get("streams", [])
+        compact = {}
+        for tool, pattern in (
+            ("bdinfo", r"(?i)^.*HEVC Video.*2160p.*$"),
+            (
+                "ffprobe",
+                r"^(?:\[/?STREAM\]|(?:codec_type|height|pix_fmt|bit_rate)=.*)$",
+            ),
+        ):
+            output = packet.get(tool) or {}
+            compact[tool] = {
+                "available": bool(output.get("available")),
+                "raw": "\n".join(re.findall(pattern, output.get("raw") or "", re.M)),
+            }
         extras.append(
             {
                 "analysis": {
@@ -157,23 +169,7 @@ def build_cinema(dist: Path, *, cloudflare=False):
                     "dovi_tool": {
                         k: dv.get(k) for k in ("classification", "rpu_summary_raw")
                     },
-                    "ffprobe": {
-                        "json": {
-                            "streams": [
-                                {
-                                    k: stream.get(k)
-                                    for k in (
-                                        "codec_type",
-                                        "height",
-                                        "pix_fmt",
-                                        "bit_rate",
-                                    )
-                                }
-                                for stream in streams
-                                if stream.get("codec_type") == "video"
-                            ]
-                        }
-                    },
+                    **compact,
                 },
                 "tv_discs": [
                     {"report": d.get("report")} for d in film.get("tv_discs", [])
