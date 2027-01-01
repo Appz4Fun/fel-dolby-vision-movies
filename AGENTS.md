@@ -94,6 +94,27 @@ change tracked data or queue downloads. Read the recipe and its flags first.
   adjacent titles, false positives, malformed input, audio and output
   artifacts. Use `tests/test_data_integrity.py` for committed catalog checks.
 
+### Dolby Vision Profile 7 classifications
+
+Classify the scanned stream separately from the retail package. Use complete
+scans with one Profile 7 RPU per base frame. For FEL activity, decode the
+entire enhancement layer and count frames with any sample other than the
+10-bit neutral value of 512. The 1% boundary is a project convention.
+
+- **FEL – Active** adds a picture correction on at least 1% of frames.
+- **FEL – Sparse** adds a correction on some frames, fewer than 1%.
+- **FEL – Flat** signals FEL throughout but adds no picture correction.
+- **MEL** signals a minimal layer throughout. Dolby Vision metadata still applies.
+- **Mixed** contains both FEL and MEL frames in the same verified stream.
+- **Unverified** means the scan is incomplete, inconsistent or lacks the
+  evidence needed to choose a class. Never infer activity from bitrate.
+
+For [Westworld Season 1](docs/bitstreams/westworld-s1.md) only, the maintainer
+approved season-level FEL – Flat confirmation for the ten documented streams
+despite the low bitrate and unknown packaging. Keep retail fields empty.
+This exception covers only those scans. Apply the usual edition rules to
+other discs and never transfer the result to a retail listing.
+
 ### Fetch, review and publish
 
 - Preserve public URL validation, address pinning, redirect checks, response
