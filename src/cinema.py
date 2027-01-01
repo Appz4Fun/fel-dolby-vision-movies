@@ -143,7 +143,52 @@ def build_cinema(dist: Path, *, cloudflare=False):
     (dist / "data.js").write_text(
         "const DB=" + encoded.replace("<", "\\u003c") + ";\n", encoding="utf-8"
     )
-    (dist / "index.html").replace(dist / "dashboard.html")
+    # Reuse Cinema's season and pressing checks in Classic. Only copy display
+    # fields, not the full analyzer logs or unrelated audio/subtitle streams.
+    extras = []
+    for film in films:
+        packet = film.get("analysis") or {}
+        dv = packet.get("dovi_tool") or {}
+        streams = ((packet.get("ffprobe") or {}).get("json") or {}).get("streams", [])
+        extras.append(
+            {
+                "analysis": {
+                    "input_kind": packet.get("input_kind"),
+                    "dovi_tool": {
+                        k: dv.get(k) for k in ("classification", "rpu_summary_raw")
+                    },
+                    "ffprobe": {
+                        "json": {
+                            "streams": [
+                                {
+                                    k: stream.get(k)
+                                    for k in (
+                                        "codec_type",
+                                        "height",
+                                        "pix_fmt",
+                                        "bit_rate",
+                                    )
+                                }
+                                for stream in streams
+                                if stream.get("codec_type") == "video"
+                            ]
+                        }
+                    },
+                },
+                "tv_discs": [
+                    {"report": d.get("report")} for d in film.get("tv_discs", [])
+                ],
+            }
+            if packet or film.get("tv_discs")
+            else None
+        )
+    classic = dist / "index.html"
+    inline = json.dumps(extras, ensure_ascii=False).replace("<", "\\u003c")
+    classic.write_text(
+        classic.read_text(encoding="utf-8").replace("/*AV_EXTRAS*/", inline[1:-1]),
+        encoding="utf-8",
+    )
+    classic.replace(dist / "dashboard.html")
     for name in (
         "index.html",
         "app.js",
@@ -154,5 +199,8 @@ def build_cinema(dist: Path, *, cloudflare=False):
         "mark-dark.svg",
     ):
         shutil.copyfile(STATIC / name, dist / name)
+    for name, shared in (("app.js", "av.js"), ("views.css", "av.css")):
+        path = dist / name
+        path.write_text((STATIC.parent / shared).read_text() + "\n" + path.read_text())
     if cloudflare:
         _offload_posters(dist, gallery["posters"])

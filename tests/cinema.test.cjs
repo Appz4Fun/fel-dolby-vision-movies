@@ -309,7 +309,7 @@ function createHarness(initialHash = "#cinema") {
     },
   };
 
-  const script = fs.readFileSync(require.resolve("../src/cinema/app.js"), "utf8");
+  const script = fs.readFileSync(require.resolve("../src/av.js"), "utf8") + fs.readFileSync(require.resolve("../src/cinema/app.js"), "utf8");
   const context = {
     DB: buildFixtureDb(),
     document,
@@ -500,4 +500,20 @@ test("deep-link ?tab= opens requested raw panel and lightbox exposes tool pills"
   assert.equal(tabBtns[1].attrs["aria-selected"], "true");
   assert.equal(panels[0].hidden, true);
   assert.equal(panels[1].hidden, false);
+});
+
+test("activity requires evidence and stays specific to the disc", () => {
+  const av = vm.runInNewContext(fs.readFileSync("src/av.js", "utf8") + "\nAV");
+  for (const classification of ["FEL – Active", "FEL – Sparse", "FEL – Flat", "MEL", "Mixed", "Unverified"]) {
+    const analysis = {input_kind: "iso", dovi_tool: {classification}};
+    assert.equal(av.status({analysis}), classification);
+    assert.ok(av.legend.includes(classification));
+    assert.equal(av.status({analysis: {...analysis, input_kind: "mkv"}}), "Unverified");
+  }
+  assert.equal(av.status(null), "Unverified");
+  const video = av.video({fel_confirmed: true, evidence: {report:
+    "MPEG-H HEVC Video 40120 kbps 2160p / 10 bits\nHEVC Video 5000 kbps 1080p / 10 bits"}});
+  assert.match(video, /Unverified.*DV P7.*FEL listed.*40\.12 Mb\/s BL.*10bit BL/);
+  assert.equal(av.audio({audio_formats: ["Dolby TrueHD/Atmos 7.1", "Dolby Digital Plus Atmos 5.1", "DTS: X", "DTS HD: MA"]}),
+    "TrueHD/Atmos 7.1 · DD+/Atmos 5.1 · DTS:X · DTS-HD MA");
 });

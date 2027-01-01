@@ -5,3 +5,24 @@ Just click the link
 https://fel-dolby-vision-movies.xbmc4lyfe.com/#cinema
 
 In [Edition comparison](https://fel-dolby-vision-movies.xbmc4lyfe.com/#compare), the title menu lists matching releases alphabetically. Use the search bar to narrow the list.
+
+### Reading the video and audio badges
+
+Open **How Dolby Vision works** above any view. Think of the extra picture
+layer as a clear sheet over a drawing. It can carry small corrections.
+
+| Badge | What the scan found |
+| --- | --- |
+| FEL – Active | At least 1 in 100 frames had changes on the sheet. |
+| FEL – Sparse | Some frames had changes, fewer than 1 in 100. |
+| FEL – Flat | The stream signals FEL but the sheet stayed blank throughout. |
+| MEL | Dolby Vision instructions without extra picture detail. |
+| Mixed | Both FEL and MEL occurred in the same stream. |
+| Unverified | Insufficient evidence for this edition or its activity. |
+
+These are catalog labels, not quality ratings. **FEL listed** means the catalog
+has FEL evidence but a full activity scan is still missing. A different retail
+package does not inherit the result. DV P7 means Dolby Vision Profile 7.
+CM identifies content mapping. BL identifies the encoded base layer, including
+its rate in Mb/s and depth in bits. Audio labels show the format and channel
+layout when known, for example TrueHD/Atmos 7.1, DD+/Atmos 5.1 or DTS-HD MA 5.1.
