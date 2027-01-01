@@ -1,0 +1,151 @@
+Disc Title:     MOANA – Ultra HD™
+Disc Label:     input
+Disc Size:      51,910,641,691 bytes
+Protection:     AACS2
+Extras:         Ultra HD, BD-Java
+BDInfo:         0.8.0.1
+
+Notes:          
+
+BDINFO HOME:
+  Cinema Squid (old)
+    http:www.cinemasquid.com/blu-ray/tools/bdinfo
+  UniqProject GitHub (new)
+    https:github.com/UniqProject/BDInfo
+
+INCLUDES FORUMS REPORT FOR:
+  AVS Forum Blu-ray Audio and Video Specifications Thread
+    http:www.avsforum.com/avs-vb/showthread.php?t=1155731
+
+
+"********************\
+PLAYLIST: 00800.MPLS
+"********************\
+
+<--- BEGIN FORUMS PASTE --->
+[code]
+                                                                                                                      Total        Video                                                                           
+Title                                                           Codec   Length    Movie Size        Disc Size         Bitrate      Bitrate      Main Audio Track                          Secondary Audio Track    
+-----                                                           ------  -------   --------------    ----------------  -----------  -----------  ------------------                        ---------------------    
+00800.MPLS                                                      HEVC    01:55:20  50,573,180,928    51,910,641,691    58.46 Mbps   42.43 Mbps   Dolby Atmos 7.1 5379 kbps (48kHz/24-bit)                           
+[/code]
+
+[code]
+DISC INFO:
+Disc Title:     MOANA – Ultra HD™
+Disc Label:     input
+Disc Size:      51,910,641,691 bytes
+Protection:     AACS2
+Extras:         Ultra HD, BD-Java
+BDInfo:         0.8.0.1
+
+PLAYLIST REPORT:
+
+Name:           00800.MPLS
+Length:         01:55:20.288 (h:m:s.ms)
+Size:           50,573,180,928 bytes
+Total Bitrate:  58.46 Mbps
+
+(*) Indicates included stream hidden by this playlist.
+
+VIDEO:
+
+Codec                   Bitrate             Description     
+---------------         -------------       -----------     
+MPEG-H HEVC Video       42426 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 356 cd / m2 / Maximum Frame-Average Light Level: 165 cd/m2
+* MPEG-H HEVC Video     4129 kbps (8.87%)   1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+
+AUDIO:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+Dolby TrueHD/Atmos Audio        English          5379 kbps      7.1+13 objects / 48 kHz /  4739 kbps / 24-bit (AC3 Core: 5.1 / 48 kHz /   640 kbps / DN -27dB)
+Dolby Digital Audio             English           320 kbps      2.0 / 48 kHz /   320 kbps / DN -27dB
+Dolby Digital Plus Audio        French           1024 kbps      7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Core: 5.1-EX / 48 kHz /   576 kbps / DN -27dB)
+Dolby Digital Plus Audio        Spanish          1024 kbps      7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Core: 5.1-EX / 48 kHz /   576 kbps / DN -27dB)
+
+SUBTITLES:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+Presentation Graphics           English         40.71 kbps      1920x1080 / 1780 Captions
+Presentation Graphics           French          29.74 kbps      1920x1080 / 1209 Captions
+Presentation Graphics           Spanish         29.38 kbps      1920x1080 / 1218 Captions
+* Presentation Graphics         English         255.73 kbps     1920x1080 / 4414 Captions
+* Presentation Graphics         French          50.81 kbps      1920x1080 / 2020 Captions
+* Presentation Graphics         Spanish         43.97 kbps      1920x1080 / 1796 Captions
+Presentation Graphics           French           0.33 kbps      1920x1080 / 19 Captions
+
+FILES:
+
+Name            Time In         Length          Size            Total Bitrate   
+--------------- -------------   -------------   -------------   -------------   
+00294.M2TS      0:00:00.000     1:55:20.288     50,573,180,928  58,464 kbps     
+
+CHAPTERS:
+
+Number          Time In         Length          Avg Video Rate  Max 1-Sec Rate  Max 1-Sec Time  Max 5-Sec Rate  Max 5-Sec Time  Max 10Sec Rate  Max 10Sec Time  Avg Frame Size  Max Frame Size  Max Frame Time  
+------          -------------   -------------   --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  
+1               0:00:00.000     0:04:48.204     43,884 kbps     80,109 kbps     00:02:42.453    67,499 kbps     00:02:40.368    62,801 kbps     00:01:55.156    228,757 bytes   1,083,241 bytes 00:02:42.453    
+2               0:04:48.204     0:05:58.149     48,175 kbps     88,548 kbps     00:05:58.524    75,277 kbps     00:05:54.645    65,042 kbps     00:05:49.807    251,163 bytes   1,277,611 bytes 00:09:22.228    
+3               0:10:46.354     0:05:07.390     43,531 kbps     80,496 kbps     00:11:46.080    66,354 kbps     00:11:46.080    65,111 kbps     00:11:45.329    226,950 bytes   1,465,184 bytes 00:12:35.796    
+4               0:15:53.744     0:04:25.348     44,268 kbps     73,358 kbps     00:18:27.940    64,918 kbps     00:19:49.479    59,353 kbps     00:19:47.853    230,795 bytes   1,301,111 bytes 00:18:06.502    
+5               0:20:19.092     0:03:08.897     44,607 kbps     73,493 kbps     00:21:20.070    61,047 kbps     00:22:57.876    56,951 kbps     00:21:13.897    232,560 bytes   985,340 bytes   00:22:32.017    
+6               0:23:27.989     0:08:00.563     41,701 kbps     79,340 kbps     00:27:18.386    67,242 kbps     00:27:31.816    63,112 kbps     00:27:10.503    217,430 bytes   1,348,530 bytes 00:28:12.315    
+7               0:31:28.553     0:05:16.190     38,317 kbps     69,163 kbps     00:33:56.159    52,788 kbps     00:36:39.739    47,690 kbps     00:36:34.358    199,740 bytes   1,254,995 bytes 00:33:56.159    
+8               0:36:44.744     0:03:15.528     41,394 kbps     74,443 kbps     00:37:01.552    56,601 kbps     00:38:23.300    51,915 kbps     00:38:22.717    215,808 bytes   883,934 bytes   00:37:53.980    
+9               0:40:00.272     0:08:44.649     43,677 kbps     72,010 kbps     00:45:35.274    63,024 kbps     00:46:20.235    59,703 kbps     00:46:19.485    227,749 bytes   1,134,120 bytes 00:41:51.008    
+10              0:48:44.921     0:06:47.532     50,458 kbps     85,410 kbps     00:52:46.580    71,742 kbps     00:48:58.644    65,879 kbps     00:55:22.444    263,009 bytes   1,110,983 bytes 00:48:47.174    
+11              0:55:32.454     0:04:39.946     41,804 kbps     70,575 kbps     00:58:34.928    61,036 kbps     00:58:33.134    52,084 kbps     00:58:13.907    218,013 bytes   955,516 bytes   00:58:37.555    
+12              1:00:12.400     0:11:37.154     45,456 kbps     92,508 kbps     01:09:14.191    79,254 kbps     01:09:10.396    71,851 kbps     01:09:07.059    236,960 bytes   1,096,978 bytes 01:01:10.124    
+13              1:11:49.555     0:06:19.420     41,466 kbps     100,614 kbps    01:12:56.497    67,747 kbps     01:17:40.864    63,172 kbps     01:17:34.983    216,182 bytes   1,314,311 bytes 01:17:44.409    
+14              1:18:08.975     0:10:46.771     37,661 kbps     70,161 kbps     01:21:21.918    57,313 kbps     01:21:21.334    51,669 kbps     01:20:18.563    196,347 bytes   941,692 bytes   01:23:46.438    
+15              1:28:55.747     0:11:43.911     45,146 kbps     83,563 kbps     01:39:45.854    73,953 kbps     01:39:42.059    65,367 kbps     01:39:39.348    235,371 bytes   1,294,412 bytes 01:39:09.818    
+16              1:40:39.658     0:04:54.168     45,572 kbps     87,775 kbps     01:42:49.955    73,461 kbps     01:42:03.408    67,004 kbps     01:41:59.613    237,589 bytes   1,238,291 bytes 01:42:46.910    
+17              1:45:33.827     0:09:46.460     30,270 kbps     70,772 kbps     01:45:38.874    62,326 kbps     01:45:38.332    58,602 kbps     01:46:26.004    157,826 bytes   1,303,661 bytes 01:45:42.502    
+
+STREAM DIAGNOSTICS:
+
+File            PID             Type            Codec           Language                Seconds                     Bitrate                  Bytes        Packets       
+----------      -------------   -----           ----------      -------------           --------------          ---------------         --------------  -----------     
+00294.M2TS      4113 (0x1011)   0x24            HEVC                                    6920.247                 42,427 kbps            36,700,418,433  199,555,556     
+00294.M2TS      4117 (0x1015)   0x24            HEVC                                    6920.247                  4,129 kbps             3,571,692,455   19,508,196     
+00294.M2TS      4352 (0x1100)   0x83            Atmos           eng (English)           6920.247                  5,379 kbps             4,653,240,248   30,251,131     
+00294.M2TS      4353 (0x1101)   0x81            AC3             eng (English)           6920.247                    320 kbps               276,812,800    1,730,080     
+00294.M2TS      4354 (0x1102)   0x84            AC3+            fra (French)            6920.247                  1,024 kbps               885,800,960    4,973,980     
+00294.M2TS      4355 (0x1103)   0x84            AC3+            spa (Spanish)           6920.247                  1,024 kbps               885,800,960    4,973,980     
+00294.M2TS      4768 (0x12A0)   0x90            PGS             eng (English)           6920.247                     41 kbps                35,217,407      203,134     
+00294.M2TS      4769 (0x12A1)   0x90            PGS             fra (French)            6920.247                     30 kbps                25,722,307      147,779     
+00294.M2TS      4770 (0x12A2)   0x90            PGS             spa (Spanish)           6920.247                     29 kbps                25,417,979      146,224     
+00294.M2TS      4771 (0x12A3)   0x90            PGS             eng (English)           6920.247                    256 kbps               221,214,883    1,215,499     
+00294.M2TS      4772 (0x12A4)   0x90            PGS             fra (French)            6920.247                     51 kbps                43,954,205      248,040     
+00294.M2TS      4773 (0x12A5)   0x90            PGS             spa (Spanish)           6920.247                     44 kbps                38,037,869      215,091     
+00294.M2TS      4774 (0x12A6)   0x90            PGS             fra (French)            6920.247                      0 kbps                   289,288        1,698     
+
+[/code]
+<---- END FORUMS PASTE ---->
+
+QUICK SUMMARY:
+
+Disc Title:     MOANA – Ultra HD™
+Disc Label:     input
+Disc Size:      51,910,641,691 bytes
+Protection:     AACS2
+Playlist:       00800.MPLS
+Size:           50,573,180,928 bytes
+Length:         01:55:20.288
+Total Bitrate:  58.46 Mbps
+Video:          MPEG-H HEVC Video / 42426 kbps / 2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 356 cd / m2 / Maximum Frame-Average Light Level: 165 cd/m2
+* Video:        MPEG-H HEVC Video / 4129 kbps (8.87%) / 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+Audio:          English / Dolby TrueHD/Atmos Audio / 7.1+13 objects / 48 kHz /  4739 kbps / 24-bit (AC3 Core: 5.1 / 48 kHz /   640 kbps / DN -27dB)
+Audio:          English / Dolby Digital Audio / 2.0 / 48 kHz /   320 kbps / DN -27dB
+Audio:          French / Dolby Digital Plus Audio / 7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Core: 5.1-EX / 48 kHz /   576 kbps / DN -27dB)
+Audio:          Spanish / Dolby Digital Plus Audio / 7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Core: 5.1-EX / 48 kHz /   576 kbps / DN -27dB)
+Subtitle:       English / 40.71 kbps
+Subtitle:       French / 29.74 kbps
+Subtitle:       Spanish / 29.38 kbps
+* Subtitle:     English / 255.73 kbps
+* Subtitle:     French / 50.81 kbps
+* Subtitle:     Spanish / 43.97 kbps
+Subtitle:       French / 0.33 kbps
+

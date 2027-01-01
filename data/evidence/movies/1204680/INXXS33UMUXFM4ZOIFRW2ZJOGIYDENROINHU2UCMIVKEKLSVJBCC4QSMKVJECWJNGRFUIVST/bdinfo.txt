@@ -1,0 +1,118 @@
+Disc Title:     Coyote Vs Acme
+Disc Label:     input
+Disc Size:      62,933,517,227 bytes
+Protection:     AACS2
+Extras:         Ultra HD
+BDInfo:         0.8.0.1
+
+Notes:          
+
+BDINFO HOME:
+  Cinema Squid (old)
+    http:www.cinemasquid.com/blu-ray/tools/bdinfo
+  UniqProject GitHub (new)
+    https:github.com/UniqProject/BDInfo
+
+INCLUDES FORUMS REPORT FOR:
+  AVS Forum Blu-ray Audio and Video Specifications Thread
+    http:www.avsforum.com/avs-vb/showthread.php?t=1155731
+
+
+"********************\
+PLAYLIST: 00000.MPLS
+"********************\
+
+<--- BEGIN FORUMS PASTE --->
+[code]
+                                                                                                                      Total        Video                                                                           
+Title                                                           Codec   Length    Movie Size        Disc Size         Bitrate      Bitrate      Main Audio Track                          Secondary Audio Track    
+-----                                                           ------  -------   --------------    ----------------  -----------  -----------  ------------------                        ---------------------    
+00000.MPLS                                                      HEVC    01:43:06  57,753,274,368    62,933,517,227    74.68 Mbps   52.00 Mbps   LPCM 2.0 2304 kbps (48kHz/24-bit)         DTS-HD Master 5.1 3804 kbps (48kHz/24-bit)
+[/code]
+
+[code]
+DISC INFO:
+Disc Title:     Coyote Vs Acme
+Disc Label:     input
+Disc Size:      62,933,517,227 bytes
+Protection:     AACS2
+Extras:         Ultra HD
+BDInfo:         0.8.0.1
+
+PLAYLIST REPORT:
+
+Name:           00000.MPLS
+Length:         01:43:06.638 (h:m:s.ms)
+Size:           57,753,274,368 bytes
+Total Bitrate:  74.68 Mbps
+
+(*) Indicates included stream hidden by this playlist.
+
+VIDEO:
+
+Codec                   Bitrate             Description     
+---------------         -------------       -----------     
+MPEG-H HEVC Video       51998 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+* MPEG-H HEVC Video     13043 kbps (20.05%) 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+
+AUDIO:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+LPCM Audio                      English          2304 kbps      2.0 / 48 kHz /  2304 kbps / 24-bit
+DTS-HD Master Audio             English          3804 kbps      5.1 / 48 kHz /  3804 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)
+
+SUBTITLES:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+Presentation Graphics           English         46.06 kbps      1920x1080 / 1711 Captions
+
+FILES:
+
+Name            Time In         Length          Size            Total Bitrate   
+--------------- -------------   -------------   -------------   -------------   
+00000.M2TS      0:00:00.000     1:43:06.638     57,753,274,368  74,681 kbps     
+
+CHAPTERS:
+
+Number          Time In         Length          Avg Video Rate  Max 1-Sec Rate  Max 1-Sec Time  Max 5-Sec Rate  Max 5-Sec Time  Max 10Sec Rate  Max 10Sec Time  Avg Frame Size  Max Frame Size  Max Frame Time  
+------          -------------   -------------   --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  
+1               0:00:00.000     0:09:10.258     41,046 kbps     88,369 kbps     00:02:38.700    73,294 kbps     00:02:51.880    71,578 kbps     00:02:51.880    214,077 bytes   1,384,269 bytes 00:03:47.310    
+2               0:09:10.258     0:14:35.875     37,234 kbps     76,634 kbps     00:16:37.454    70,264 kbps     00:16:37.079    65,982 kbps     00:16:33.534    194,121 bytes   1,096,101 bytes 00:13:22.176    
+3               0:23:46.133     0:11:18.677     58,018 kbps     87,137 kbps     00:25:02.792    74,170 kbps     00:30:00.590    72,267 kbps     00:29:59.339    302,477 bytes   1,200,982 bytes 00:29:35.190    
+4               0:35:04.811     0:10:48.356     56,286 kbps     87,216 kbps     00:41:11.510    73,883 kbps     00:41:32.198    72,315 kbps     00:40:46.902    293,335 bytes   1,800,111 bytes 00:37:21.614    
+5               0:45:53.167     0:13:50.037     59,123 kbps     101,892 kbps    00:54:47.242    75,116 kbps     00:48:25.611    72,867 kbps     00:48:24.985    308,300 bytes   1,382,821 bytes 00:48:35.662    
+6               0:59:43.204     0:16:40.541     60,410 kbps     91,153 kbps     01:15:00.537    75,362 kbps     01:12:37.061    72,898 kbps     01:07:31.464    314,913 bytes   1,598,226 bytes 01:09:32.543    
+7               1:16:23.745     0:14:02.299     66,393 kbps     90,503 kbps     01:17:13.503    75,532 kbps     01:25:26.162    72,291 kbps     01:29:23.441    346,193 bytes   1,140,090 bytes 01:28:42.400    
+8               1:30:26.045     0:12:40.593     33,117 kbps     86,642 kbps     01:35:09.370    73,576 kbps     01:33:26.309    72,378 kbps     01:35:09.245    172,626 bytes   1,462,464 bytes 01:32:37.969    
+
+STREAM DIAGNOSTICS:
+
+File            PID             Type            Codec           Language                Seconds                     Bitrate                  Bytes        Packets       
+----------      -------------   -----           ----------      -------------           --------------          ---------------         --------------  -----------     
+00000.M2TS      4113 (0x1011)   0x24            HEVC                                    6186.597                 51,999 kbps            40,211,833,784  218,631,313     
+00000.M2TS      4117 (0x1015)   0x24            HEVC                                    6186.597                 13,043 kbps            10,086,645,388   54,907,309     
+00000.M2TS      4352 (0x1100)   0x80            LPCM            eng (English)           6186.597                  2,310 kbps             1,786,701,632    9,898,624     
+00000.M2TS      4353 (0x1101)   0x86            DTS-HD MA       eng (English)           6186.597                  3,804 kbps             2,941,454,500   16,948,735     
+00000.M2TS      4768 (0x12A0)   0x90            PGS             eng (English)           6186.597                     46 kbps                35,622,995      205,272     
+
+[/code]
+<---- END FORUMS PASTE ---->
+
+QUICK SUMMARY:
+
+Disc Title:     Coyote Vs Acme
+Disc Label:     input
+Disc Size:      62,933,517,227 bytes
+Protection:     AACS2
+Playlist:       00000.MPLS
+Size:           57,753,274,368 bytes
+Length:         01:43:06.638
+Total Bitrate:  74.68 Mbps
+Video:          MPEG-H HEVC Video / 51998 kbps / 2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+* Video:        MPEG-H HEVC Video / 13043 kbps (20.05%) / 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+Audio:          English / LPCM Audio / 2.0 / 48 kHz /  2304 kbps / 24-bit
+Audio:          English / DTS-HD Master Audio / 5.1 / 48 kHz /  3804 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)
+Subtitle:       English / 46.06 kbps
+

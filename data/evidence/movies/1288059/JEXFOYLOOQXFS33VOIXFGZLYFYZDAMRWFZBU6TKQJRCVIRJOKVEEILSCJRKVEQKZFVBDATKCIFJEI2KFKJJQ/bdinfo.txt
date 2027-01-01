@@ -1,0 +1,128 @@
+Disc Title:     I Want Your Sex - Ultra HD Blu-ray™
+Disc Label:     I_WANT_YOUR_SEX_UHD
+Disc Size:      63,027,863,089 bytes
+Protection:     AACS2
+Extras:         Ultra HD, BD-Java
+BDInfo:         0.8.0.1
+
+Notes:          
+
+BDINFO HOME:
+  Cinema Squid (old)
+    http:www.cinemasquid.com/blu-ray/tools/bdinfo
+  UniqProject GitHub (new)
+    https:github.com/UniqProject/BDInfo
+
+INCLUDES FORUMS REPORT FOR:
+  AVS Forum Blu-ray Audio and Video Specifications Thread
+    http:www.avsforum.com/avs-vb/showthread.php?t=1155731
+
+
+"********************\
+PLAYLIST: 00000.MPLS
+"********************\
+
+<--- BEGIN FORUMS PASTE --->
+[code]
+                                                                                                                      Total        Video                                                                           
+Title                                                           Codec   Length    Movie Size        Disc Size         Bitrate      Bitrate      Main Audio Track                          Secondary Audio Track    
+-----                                                           ------  -------   --------------    ----------------  -----------  -----------  ------------------                        ---------------------    
+00000.MPLS                                                      HEVC    01:30:13  61,173,258,240    63,027,863,089    90.40 Mbps   67.17 Mbps   Dolby Atmos 7.1 3179 kbps (48kHz/24-bit)  DTS-HD Master 5.1 3417 kbps (48kHz/24-bit)
+[/code]
+
+[code]
+DISC INFO:
+Disc Title:     I Want Your Sex - Ultra HD Blu-ray™
+Disc Label:     I_WANT_YOUR_SEX_UHD
+Disc Size:      63,027,863,089 bytes
+Protection:     AACS2
+Extras:         Ultra HD, BD-Java
+BDInfo:         0.8.0.1
+
+PLAYLIST REPORT:
+
+Name:           00000.MPLS
+Length:         01:30:13.574 (h:m:s.ms)
+Size:           61,173,258,240 bytes
+Total Bitrate:  90.40 Mbps
+
+(*) Indicates included stream hidden by this playlist.
+
+VIDEO:
+
+Codec                   Bitrate             Description     
+---------------         -------------       -----------     
+MPEG-H HEVC Video       67173 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 1021 cd / m2 / Maximum Frame-Average Light Level: 413 cd/m2
+* MPEG-H HEVC Video     7520 kbps (10.07%)  1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+
+AUDIO:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+Dolby TrueHD/Atmos Audio        English          3179 kbps      7.1+11 objects / 48 kHz /  2731 kbps / 24-bit (AC3 Core: 5.1 / 48 kHz /   448 kbps / DN -30dB)
+DTS-HD Master Audio             English          3417 kbps      5.1 / 48 kHz /  3417 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)
+DTS-HD Master Audio             Spanish          3727 kbps      5.1 / 48 kHz /  3727 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)
+
+SUBTITLES:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+Presentation Graphics           English         99.25 kbps      1920x1080 / 1905 Captions
+Presentation Graphics           Spanish          1.83 kbps      1920x1080 / 33 Forced Captions
+
+FILES:
+
+Name            Time In         Length          Size            Total Bitrate   
+--------------- -------------   -------------   -------------   -------------   
+00000.M2TS      0:00:00.000     1:30:13.574     61,173,258,240  90,400 kbps     
+
+CHAPTERS:
+
+Number          Time In         Length          Avg Video Rate  Max 1-Sec Rate  Max 1-Sec Time  Max 5-Sec Rate  Max 5-Sec Time  Max 10Sec Rate  Max 10Sec Time  Avg Frame Size  Max Frame Size  Max Frame Time  
+------          -------------   -------------   --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  
+1               0:00:00.000     0:06:52.412     52,851 kbps     142,448 kbps    00:05:59.859    95,031 kbps     00:01:22.082    87,165 kbps     00:01:22.665    275,510 bytes   1,634,706 bytes 00:06:35.228    
+2               0:06:52.412     0:08:09.488     66,189 kbps     140,223 kbps    00:10:15.197    94,990 kbps     00:08:45.524    88,117 kbps     00:12:01.512    345,079 bytes   1,506,709 bytes 00:10:15.614    
+3               0:15:01.900     0:06:13.373     52,382 kbps     135,618 kbps    00:18:48.001    94,442 kbps     00:18:57.511    87,595 kbps     00:17:43.228    273,094 bytes   1,674,748 bytes 00:15:32.139    
+4               0:21:15.274     0:06:42.402     69,544 kbps     139,826 kbps    00:26:26.376    95,720 kbps     00:25:46.419    88,385 kbps     00:26:07.649    362,571 bytes   1,474,303 bytes 00:22:33.351    
+5               0:27:57.676     0:06:45.404     77,336 kbps     127,724 kbps    00:31:15.039    93,818 kbps     00:29:56.795    88,310 kbps     00:29:38.943    403,195 bytes   1,371,979 bytes 00:33:38.015    
+6               0:34:43.081     0:08:57.537     70,300 kbps     143,079 kbps    00:36:34.358    93,680 kbps     00:38:16.669    87,526 kbps     00:35:45.017    366,514 bytes   1,411,743 bytes 00:36:13.171    
+7               0:43:40.618     0:08:05.484     62,256 kbps     140,519 kbps    00:44:07.519    93,685 kbps     00:46:37.878    88,309 kbps     00:51:00.974    324,576 bytes   1,747,243 bytes 00:44:07.853    
+8               0:51:46.103     0:08:10.489     79,594 kbps     143,168 kbps    00:58:29.797    91,021 kbps     00:58:59.410    87,671 kbps     00:51:57.989    414,969 bytes   1,530,232 bytes 00:59:55.800    
+9               0:59:56.593     0:10:10.609     71,801 kbps     129,881 kbps    01:05:00.062    95,416 kbps     01:04:59.687    88,761 kbps     01:02:55.354    374,338 bytes   1,460,364 bytes 01:10:07.202    
+10              1:10:07.202     0:07:44.463     72,570 kbps     141,157 kbps    01:16:24.454    94,172 kbps     01:15:55.425    88,257 kbps     01:17:03.201    378,345 bytes   1,476,780 bytes 01:17:34.858    
+11              1:17:51.666     0:10:03.603     65,338 kbps     149,454 kbps    01:21:55.493    95,853 kbps     01:21:40.395    87,844 kbps     01:23:58.616    340,643 bytes   1,502,482 bytes 01:27:06.846    
+12              1:27:55.270     0:02:18.304     47,127 kbps     128,772 kbps    01:29:05.715    92,528 kbps     01:28:53.328    87,353 kbps     01:29:44.754    245,771 bytes   1,472,726 bytes 01:28:23.298    
+
+STREAM DIAGNOSTICS:
+
+File            PID             Type            Codec           Language                Seconds                     Bitrate                  Bytes        Packets       
+----------      -------------   -----           ----------      -------------           --------------          ---------------         --------------  -----------     
+00000.M2TS      4113 (0x1011)   0x24            HEVC                                    5413.533                 67,174 kbps            45,456,048,569  247,120,367     
+00000.M2TS      4117 (0x1015)   0x24            HEVC                                    5413.533                  7,520 kbps             5,088,951,876   27,733,920     
+00000.M2TS      4352 (0x1100)   0x83            Atmos           eng (English)           5413.533                  3,179 kbps             2,150,935,380   15,230,019     
+00000.M2TS      4353 (0x1101)   0x86            DTS-HD MA       eng (English)           5413.533                  3,417 kbps             2,312,277,336   13,408,822     
+00000.M2TS      4354 (0x1102)   0x86            DTS-HD MA       spa (Spanish)           5413.533                  3,727 kbps             2,522,164,344   14,550,722     
+00000.M2TS      4768 (0x12A0)   0x90            PGS             eng (English)           5413.533                     99 kbps                67,158,731      378,743     
+00000.M2TS      4769 (0x12A1)   0x90            PGS             spa (Spanish)           5413.533                      2 kbps                 1,241,018        6,946     
+
+[/code]
+<---- END FORUMS PASTE ---->
+
+QUICK SUMMARY:
+
+Disc Title:     I Want Your Sex - Ultra HD Blu-ray™
+Disc Label:     I_WANT_YOUR_SEX_UHD
+Disc Size:      63,027,863,089 bytes
+Protection:     AACS2
+Playlist:       00000.MPLS
+Size:           61,173,258,240 bytes
+Length:         01:30:13.574
+Total Bitrate:  90.40 Mbps
+Video:          MPEG-H HEVC Video / 67173 kbps / 2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 1021 cd / m2 / Maximum Frame-Average Light Level: 413 cd/m2
+* Video:        MPEG-H HEVC Video / 7520 kbps (10.07%) / 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+Audio:          English / Dolby TrueHD/Atmos Audio / 7.1+11 objects / 48 kHz /  2731 kbps / 24-bit (AC3 Core: 5.1 / 48 kHz /   448 kbps / DN -30dB)
+Audio:          English / DTS-HD Master Audio / 5.1 / 48 kHz /  3417 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)
+Audio:          Spanish / DTS-HD Master Audio / 5.1 / 48 kHz /  3727 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)
+Subtitle:       English / 99.25 kbps
+Subtitle:       Spanish / 1.83 kbps
+

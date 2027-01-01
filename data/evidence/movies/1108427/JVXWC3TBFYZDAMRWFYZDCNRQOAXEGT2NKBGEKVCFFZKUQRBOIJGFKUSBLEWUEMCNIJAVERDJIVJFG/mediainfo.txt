@@ -1,0 +1,260 @@
+General
+ID                                       : 0 (0x0)
+Complete name                            : Moana.2026.2160p.COMPLETE.UHD.BLURAY-B0MBARDiERS (00294.M2TS)
+Format                                   : BDAV
+Format/Info                              : Blu-ray Video
+File size                                : 47.1 GiB
+Duration                                 : 1 h 55 min
+Overall bit rate mode                    : Variable
+Overall bit rate                         : 58.5 Mb/s
+Maximum Overall bit rate                 : 109 Mb/s
+Frame rate                               : 23.976 FPS
+
+Video
+ID                                       : 4113 (0x1011) / 4117 (0x1015)
+Menu ID                                  : 1 (0x1)
+Format                                   : HEVC
+Format/Info                              : High Efficiency Video Coding
+Format profile                           : Main 10@L5.1@High
+HDR format                               : Dolby Vision, Profile 7.6, dvhe.07.06, BL+FEL+RPU, no metadata compression, Blu-ray compatible / SMPTE ST 2086, HDR10 compatible
+Format settings, Slice count             : 8 slices per frame
+Codec ID                                 : 36
+Duration                                 : 1 h 55 min
+Bit rate mode                            : Variable
+Maximum bit rate                         : 87.0 Mb/s
+Width                                    : 3 840 pixels
+Height                                   : 2 160 pixels
+Display aspect ratio                     : 16:9
+Frame rate                               : 23.976 (24000/1001) FPS
+Color space                              : YUV
+Chroma subsampling                       : 4:2:0 (Type 2)
+Bit depth                                : 10 bits
+Scan type                                : Progressive
+Color range                              : Limited
+Color primaries                          : BT.2020
+Transfer characteristics                 : PQ
+Matrix coefficients                      : BT.2020 non-constant
+Mastering display color primaries        : BT.2020
+Mastering display luminance              : min: 0.0001 cd/m2, max: 1000 cd/m2
+Maximum Content Light Level              : 356 cd/m2
+Maximum Frame-Average Light Level        : 165 cd/m2
+Dolby Vision                             : Yes
+ Profile                                 : 7
+ Enhancement layer                       : FEL
+ Bit depth                               : 10 (BL) / 10 (EL) / 12 bits (VDR)
+ Base layer color range                  : Limited
+ CM version                              : 2.9
+ CM 2.9 targets                          : 100-nit / 600-nit / 1000-nit
+ MaxCLL (Level 6)                        : 356 cd/m2
+ MaxFALL (Level 6)                       : 165 cd/m2
+ Active area                             : top: 276, bottom: 276, left: 0, right: 0
+ Active display aspect ratio             : 3.636
+
+Audio #1
+ID                                       : 4352 (0x1100)
+Menu ID                                  : 1 (0x1)
+Format                                   : MLP FBA AC-3 16-ch
+Format/Info                              : Meridian Lossless Packing FBA with 16-channel presentation
+Commercial name                          : Dolby TrueHD with Dolby Atmos
+Muxing mode                              : Stream extension
+Codec ID                                 : 131
+Duration                                 : 1 h 55 min
+Bit rate mode                            : Variable
+Maximum bit rate                         : 7 170 kb/s
+Channel(s)                               : 8 channels
+Channel layout                           : L R C LFE Ls Rs Lb Rb
+Sampling rate                            : 48.0 kHz
+Frame rate                               : 31.250 FPS (1536 SPF)
+Compression mode                         : Lossless
+Delay relative to video                  : 0 ms
+Service kind                             : Complete Main
+Number of presentations                  : 4
+Number of substreams                     : 4
+Number of dynamic objects                : 13
+Bed channel count                        : 1 channel
+Bed channel configuration                : LFE
+Presentation #1                          : 16-ch presentation
+ Substream #s                            : 2 + 3
+ Elements                                : 14
+ control_enabled                         : No
+ Dialog Normalization                    : -27 dB
+ mixlevel                                : 105 dB
+Presentation #2                          : 8-ch presentation
+ Substream #s                            : 2
+ Channel(s)                              : 8
+ Channel layout                          : L R C LFE Ls Rs Lb Rb
+ control_enabled                         : No
+ Dialog Normalization                    : -27 dB
+ mixlevel                                : 105 dB
+Presentation #3                          : 6-ch presentation
+ Substream #s                            : 0 + 1
+ Channel(s)                              : 6
+ Channel layout                          : L R C LFE Ls Rs
+ control_enabled                         : No
+ Dialog Normalization                    : -27 dB
+ mixlevel                                : 105 dB
+Presentation #4                          : 2-ch presentation
+ Substream #s                            : 0
+ Channel(s)                              : 2
+ Channel layout                          : L R
+ Type                                    : Stereo
+ control_enabled                         : No
+ Dialog Normalization                    : -33 dB
+ mixlevel                                : 99 dB
+Dialog Normalization                     : -27 dB
+compr                                    : -0.28 dB
+cmixlev                                  : -3.0 dB
+surmixlev                                : -6 dB
+dmixmod                                  : Lo/Ro
+ltrtcmixlev                              : -3.0 dB
+ltrtsurmixlev                            : -4.5 dB
+lorocmixlev                              : -3.0 dB
+lorosurmixlev                            : -4.5 dB
+dialnorm_Average                         : -27 dB
+dialnorm_Minimum                         : -27 dB
+dialnorm_Maximum                         : -27 dB
+
+Audio #2
+ID                                       : 4353 (0x1101)
+Menu ID                                  : 1 (0x1)
+Format                                   : AC-3
+Format/Info                              : Audio Coding 3
+Commercial name                          : Dolby Digital
+Codec ID                                 : 129
+Duration                                 : 1 h 55 min
+Bit rate mode                            : Constant
+Bit rate                                 : 320 kb/s
+Channel(s)                               : 2 channels
+Channel layout                           : L R
+Sampling rate                            : 48.0 kHz
+Frame rate                               : 31.250 FPS (1536 SPF)
+Compression mode                         : Lossy
+Delay relative to video                  : 0 ms
+Stream size                              : 264 MiB (1%)
+Service kind                             : Complete Main
+Dialog Normalization                     : -27 dB
+compr                                    : -0.28 dB
+dsurmod                                  : Not Dolby Surround encoded
+ltrtcmixlev                              : -3.0 dB
+ltrtsurmixlev                            : -3.0 dB
+lorocmixlev                              : -3.0 dB
+lorosurmixlev                            : -3.0 dB
+dialnorm_Average                         : -27 dB
+dialnorm_Minimum                         : -27 dB
+dialnorm_Maximum                         : -27 dB
+
+Audio #3
+ID                                       : 4354 (0x1102)
+Menu ID                                  : 1 (0x1)
+Format                                   : E-AC-3
+Format/Info                              : Enhanced AC-3
+Commercial name                          : Dolby Digital Plus
+Format profile                           : Blu-ray Disc
+Format settings                          : Dolby Surround EX
+Muxing mode                              : Stream extension
+Codec ID                                 : 132
+Duration                                 : 1 h 55 min
+Bit rate mode                            : Constant
+Bit rate                                 : 1 024 kb/s
+Channel(s)                               : 8 channels
+Channel layout                           : L R C LFE Ls Rs Lb Rb
+Sampling rate                            : 48.0 kHz
+Frame rate                               : 31.250 FPS (1536 SPF)
+Compression mode                         : Lossy
+Delay relative to video                  : 0 ms
+Stream size                              : 845 MiB (2%)
+Service kind                             : Complete Main
+Dialog Normalization                     : -27 dB
+compr                                    : -0.28 dB
+cmixlev                                  : -3.0 dB
+surmixlev                                : -6 dB
+dmixmod                                  : Lo/Ro
+ltrtcmixlev                              : -3.0 dB
+ltrtsurmixlev                            : -4.5 dB
+lorocmixlev                              : -3.0 dB
+lorosurmixlev                            : -4.5 dB
+dialnorm_Average                         : -27 dB
+dialnorm_Minimum                         : -27 dB
+dialnorm_Maximum                         : -27 dB
+
+Audio #4
+ID                                       : 4355 (0x1103)
+Menu ID                                  : 1 (0x1)
+Format                                   : E-AC-3
+Format/Info                              : Enhanced AC-3
+Commercial name                          : Dolby Digital Plus
+Format profile                           : Blu-ray Disc
+Format settings                          : Dolby Surround EX
+Muxing mode                              : Stream extension
+Codec ID                                 : 132
+Duration                                 : 1 h 55 min
+Bit rate mode                            : Constant
+Bit rate                                 : 1 024 kb/s
+Channel(s)                               : 8 channels
+Channel layout                           : L R C LFE Ls Rs Lb Rb
+Sampling rate                            : 48.0 kHz
+Frame rate                               : 31.250 FPS (1536 SPF)
+Compression mode                         : Lossy
+Delay relative to video                  : 0 ms
+Stream size                              : 845 MiB (2%)
+Service kind                             : Complete Main
+Dialog Normalization                     : -27 dB
+compr                                    : -0.28 dB
+cmixlev                                  : -3.0 dB
+surmixlev                                : -6 dB
+dmixmod                                  : Lo/Ro
+ltrtcmixlev                              : -3.0 dB
+ltrtsurmixlev                            : -4.5 dB
+lorocmixlev                              : -3.0 dB
+lorosurmixlev                            : -4.5 dB
+dialnorm_Average                         : -27 dB
+dialnorm_Minimum                         : -27 dB
+dialnorm_Maximum                         : -27 dB
+
+Text #1
+ID                                       : 4768 (0x12A0)
+Menu ID                                  : 1 (0x1)
+Format                                   : PGS
+Codec ID                                 : 144
+Delay relative to video                  : 7 s 340 ms
+
+Text #2
+ID                                       : 4769 (0x12A1)
+Menu ID                                  : 1 (0x1)
+Format                                   : PGS
+Codec ID                                 : 144
+
+Text #3
+ID                                       : 4770 (0x12A2)
+Menu ID                                  : 1 (0x1)
+Format                                   : PGS
+Codec ID                                 : 144
+
+Text #4
+ID                                       : 4771 (0x12A3)
+Menu ID                                  : 1 (0x1)
+Format                                   : PGS
+Codec ID                                 : 144
+Delay relative to video                  : 5 s 5 ms
+
+Text #5
+ID                                       : 4772 (0x12A4)
+Menu ID                                  : 1 (0x1)
+Format                                   : PGS
+Codec ID                                 : 144
+Delay relative to video                  : 5 s 380 ms
+
+Text #6
+ID                                       : 4773 (0x12A5)
+Menu ID                                  : 1 (0x1)
+Format                                   : PGS
+Codec ID                                 : 144
+Delay relative to video                  : 5 s 380 ms
+
+Text #7
+ID                                       : 4774 (0x12A6)
+Menu ID                                  : 1 (0x1)
+Format                                   : PGS
+Codec ID                                 : 144
+
+

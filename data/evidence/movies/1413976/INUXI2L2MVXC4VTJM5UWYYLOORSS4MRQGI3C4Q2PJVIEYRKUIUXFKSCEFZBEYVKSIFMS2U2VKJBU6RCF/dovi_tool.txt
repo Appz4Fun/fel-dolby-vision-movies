@@ -1,0 +1,12 @@
+Parsing RPU file...
+
+Summary:
+  Frames: 127824
+  Profile: 7 (FEL)
+  DM version: 1 (CM v2.9)
+  Scene/shot count: 7
+  RPU mastering display: 0.0001/1000 nits
+  RPU content light level (L1): MaxCLL: 621.58 nits, MaxFALL: 30.75 nits
+  L6 metadata: Mastering display: 0.0001/1000 nits. MaxCLL: 0 nits, MaxFALL: 0 nits
+  L5 offsets: top=276, bottom=277, left=0, right=0
+  L2 trims: 100 nits, 600 nits, 1000 nits

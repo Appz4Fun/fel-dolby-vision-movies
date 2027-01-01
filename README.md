@@ -33,6 +33,25 @@ CM identifies content mapping. BL identifies the encoded base layer, including
 its rate in Mb/s and depth in bits. Audio labels show the format and channel
 layout when known, for example TrueHD/Atmos 7.1, DD+/Atmos 5.1 or DTS-HD MA 5.1.
 
+### Movie scan archive
+
+Browse [movie evidence](data/evidence/movies) by TMDB movie ID, then by exact
+release. Each folder uses uppercase RFC 4648 Base32 of the UTF-8 analyzer input
+name without padding. Case, punctuation and revision tags matter. Base32 is
+reversible and provides no privacy protection.
+
+Open a release README for the reports, tool versions and checksums. Run
+`shasum -a 256 -c SHA256SUMS` inside the folder to verify the files. A report
+documents the scanned input. Check its findings before attributing it to a
+retail package or counting it as FEL.
+
+To archive a checked packet, run
+`PYTHONPATH=src python3 scripts/archive_movie_evidence.py TMDB_ID "/path/to/Exact.Release.Name/Evidence"`.
+Confirm the movie ID and inspect the reports for private data before committing.
+The importer verifies source checksums, extracts the raw Dolby Vision summary
+when needed and refuses to overwrite different evidence. Keep downloads, NZBs,
+credentials and unpack logs private. Check for a matching packet before downloading again.
+
 ### Comparing disc posting sizes
 
 Recovery files can make two postings of the same disc look very different.

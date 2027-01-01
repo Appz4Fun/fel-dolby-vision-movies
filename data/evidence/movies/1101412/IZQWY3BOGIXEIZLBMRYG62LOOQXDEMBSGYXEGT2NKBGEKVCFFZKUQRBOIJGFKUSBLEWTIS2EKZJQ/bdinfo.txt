@@ -1,0 +1,122 @@
+Disc Title:     Fall 2
+Disc Label:     Fall 2
+Disc Size:      73,860,669,098 bytes
+Protection:     AACS2
+Extras:         Ultra HD
+BDInfo:         0.8.0.1
+
+Notes:          
+
+BDINFO HOME:
+  Cinema Squid (old)
+    http:www.cinemasquid.com/blu-ray/tools/bdinfo
+  UniqProject GitHub (new)
+    https:github.com/UniqProject/BDInfo
+
+INCLUDES FORUMS REPORT FOR:
+  AVS Forum Blu-ray Audio and Video Specifications Thread
+    http:www.avsforum.com/avs-vb/showthread.php?t=1155731
+
+
+"********************\
+PLAYLIST: 00000.MPLS
+"********************\
+
+<--- BEGIN FORUMS PASTE --->
+[code]
+                                                                                                                      Total        Video                                                                           
+Title                                                           Codec   Length    Movie Size        Disc Size         Bitrate      Bitrate      Main Audio Track                          Secondary Audio Track    
+-----                                                           ------  -------   --------------    ----------------  -----------  -----------  ------------------                        ---------------------    
+00000.MPLS                                                      HEVC    01:37:07  68,032,432,128    73,860,669,098    93.40 Mbps   67.17 Mbps   DTS-HD Master 5.1 1797 kbps (48kHz/16-bit)LPCM 2.0 1536 kbps (48kHz/16-bit)
+[/code]
+
+[code]
+DISC INFO:
+Disc Title:     Fall 2
+Disc Label:     Fall 2
+Disc Size:      73,860,669,098 bytes
+Protection:     AACS2
+Extras:         Ultra HD
+BDInfo:         0.8.0.1
+
+PLAYLIST REPORT:
+
+Name:           00000.MPLS
+Length:         01:37:07.000 (h:m:s.ms)
+Size:           68,032,432,128 bytes
+Total Bitrate:  93.40 Mbps
+
+(*) Indicates included stream hidden by this playlist.
+
+VIDEO:
+
+Codec                   Bitrate             Description     
+---------------         -------------       -----------     
+MPEG-H HEVC Video       67174 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 999 cd / m2 / Maximum Frame-Average Light Level: 230 cd/m2
+* MPEG-H HEVC Video     16074 kbps (19.31%) 1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+
+AUDIO:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+DTS-HD Master Audio             English          1797 kbps      5.1 / 48 kHz /  1797 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+LPCM Audio                      English          1536 kbps      2.0 / 48 kHz /  1536 kbps / 16-bit
+LPCM Audio                      English          2304 kbps      2.0 / 48 kHz /  2304 kbps / 24-bit
+
+SUBTITLES:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+Presentation Graphics           English         22.34 kbps      1920x1080 / 1236 Captions
+Presentation Graphics           English          0.20 kbps      1920x1080 / 12 Captions
+
+FILES:
+
+Name            Time In         Length          Size            Total Bitrate   
+--------------- -------------   -------------   -------------   -------------   
+00000.M2TS      0:00:00.000     1:37:07.000     68,032,432,128  93,403 kbps     
+
+CHAPTERS:
+
+Number          Time In         Length          Avg Video Rate  Max 1-Sec Rate  Max 1-Sec Time  Max 5-Sec Rate  Max 5-Sec Time  Max 10Sec Rate  Max 10Sec Time  Avg Frame Size  Max Frame Size  Max Frame Time  
+------          -------------   -------------   --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  
+1               0:00:00.000     0:12:49.541     66,699 kbps     103,741 kbps    00:02:08.666    78,235 kbps     00:02:21.125    75,302 kbps     00:11:13.583    347,482 bytes   1,848,586 bytes 00:10:17.416    
+2               0:12:49.541     0:18:27.666     71,265 kbps     111,935 kbps    00:23:41.875    79,904 kbps     00:19:34.000    76,089 kbps     00:26:41.249    371,158 bytes   1,956,543 bytes 00:17:43.666    
+3               0:31:17.208     0:13:16.833     71,045 kbps     107,769 kbps    00:33:30.916    79,656 kbps     00:38:30.375    76,300 kbps     00:33:45.833    370,043 bytes   1,952,694 bytes 00:42:23.875    
+4               0:44:34.041     0:20:30.916     70,129 kbps     105,508 kbps    00:51:10.125    79,186 kbps     01:00:23.750    75,676 kbps     01:04:31.458    365,243 bytes   1,955,942 bytes 01:01:59.625    
+5               1:05:04.958     0:22:08.000     70,834 kbps     113,027 kbps    01:16:51.375    80,106 kbps     01:05:39.916    75,617 kbps     01:05:46.708    368,879 bytes   1,956,879 bytes 01:18:16.541    
+6               1:27:12.958     0:09:54.041     40,661 kbps     104,462 kbps    01:27:34.416    78,556 kbps     01:27:33.416    74,798 kbps     01:28:29.583    211,779 bytes   1,945,650 bytes 01:27:52.666    
+
+STREAM DIAGNOSTICS:
+
+File            PID             Type            Codec           Language                Seconds                     Bitrate                  Bytes        Packets       
+----------      -------------   -----           ----------      -------------           --------------          ---------------         --------------  -----------     
+00000.M2TS      4113 (0x1011)   0x24            HEVC                                    5826.958                 67,174 kbps            48,927,602,897  265,994,670     
+00000.M2TS      4117 (0x1015)   0x24            HEVC                                    5826.958                 16,074 kbps            11,707,546,152   63,711,299     
+00000.M2TS      4352 (0x1100)   0x86            DTS-HD MA       eng (English)           5826.958                  1,797 kbps             1,309,096,880    8,026,664     
+00000.M2TS      4353 (0x1101)   0x80            LPCM            eng (English)           5826.958                  1,542 kbps             1,123,060,000    6,990,000     
+00000.M2TS      4354 (0x1102)   0x80            LPCM            eng (English)           5826.958                  2,310 kbps             1,682,260,000    9,320,000     
+00000.M2TS      4768 (0x12A0)   0x90            PGS             eng (English)           5826.958                     22 kbps                16,275,520       97,104     
+00000.M2TS      4769 (0x12A1)   0x90            PGS             eng (English)           5826.958                      0 kbps                   147,797          873     
+
+[/code]
+<---- END FORUMS PASTE ---->
+
+QUICK SUMMARY:
+
+Disc Title:     Fall 2
+Disc Label:     Fall 2
+Disc Size:      73,860,669,098 bytes
+Protection:     AACS2
+Playlist:       00000.MPLS
+Size:           68,032,432,128 bytes
+Length:         01:37:07.000
+Total Bitrate:  93.40 Mbps
+Video:          MPEG-H HEVC Video / 67174 kbps / 2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 999 cd / m2 / Maximum Frame-Average Light Level: 230 cd/m2
+* Video:        MPEG-H HEVC Video / 16074 kbps (19.31%) / 1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+Audio:          English / DTS-HD Master Audio / 5.1 / 48 kHz /  1797 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+Audio:          English / LPCM Audio / 2.0 / 48 kHz /  1536 kbps / 16-bit
+Audio:          English / LPCM Audio / 2.0 / 48 kHz /  2304 kbps / 24-bit
+Subtitle:       English / 22.34 kbps
+Subtitle:       English / 0.20 kbps
+
