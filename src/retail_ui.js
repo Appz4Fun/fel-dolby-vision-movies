@@ -62,10 +62,14 @@ const retail = (() => {
     return "<dl>" + Object.entries(group).map(([key, value]) =>
       `<div><dt>${esc(labels[key] || key)}</dt><dd>${esc(value)}</dd></div>`).join("") + "</dl>";
   }
+  function editionAV(item) {
+    const rows = data.filter(row => row.bluray_url && row.bluray_url === item.url && row.tmdb_id !== "411");
+    return rows.length === 1 ? catalogAV(rows[0]) : null;
+  }
   function result(item) {
     const extra = item.components ? "Box set" : item.edition;
     return `<button class="retail-result" data-package="${esc(item.id)}">
-      <span><strong>${esc(item.title)}</strong>
+      <span><strong>${esc(item.title)}</strong>${AV.badge(editionAV(item))}
       <small>${esc([item.market, item.listing_date, extra].filter(Boolean).join(" · "))}</small></span>
       <span class="retail-code">${esc(retailLabel(item))} ›</span></button>`;
   }
@@ -74,6 +78,7 @@ const retail = (() => {
     let html = `<div class="retail-meta">${esc(item.region)} (${esc(item.market)}) ·
       ${link(item.url, (item.url.includes("blu-ray.com/") ? "Blu-ray.com #" : "Publisher ") + item.id)}</div>
       <h3>${esc(item.title)}</h3>${item.edition ? `<p>${esc(item.edition)}</p>` : ""}`;
+    html += AV.detail(editionAV(item));
     if (item.releases.length) {
       html += `<p>FEL catalog listing · ${esc(item.releases.join(" / "))}</p>`;
     } else {

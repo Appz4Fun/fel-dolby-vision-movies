@@ -1,0 +1,23 @@
+.dv-chip {
+  display:inline-block; white-space:nowrap; flex:none; vertical-align:middle;
+  padding:3px 7px; border-radius:6px; font:700 12px/1.25 system-ui;
+  text-transform:none; letter-spacing:normal; background:var(--dv-bg); color:var(--dv-ink);
+}
+/* Both themes supply these semantic pairs. Mixed combines two states. */
+.dv-active {--dv-bg:var(--patina-soft);--dv-ink:var(--patina)}
+.dv-sparse {--dv-bg:var(--amber-soft);--dv-ink:var(--amber)}
+.dv-flat {--dv-bg:var(--ember-soft);--dv-ink:var(--ember)}
+.dv-mel {--dv-bg:var(--steel-soft);--dv-ink:var(--steel)}
+.dv-mixed {
+  --dv-bg:color-mix(in oklch,var(--steel-soft),var(--ember-soft));
+  --dv-ink:color-mix(in oklch,var(--steel),var(--ember));
+}
+.dv-unknown {--dv-bg:var(--sunken);--dv-ink:var(--muted)}
+.dv-guide {font: 13px/1.6 system-ui; margin:0 0 14px}
+.dv-guide summary {cursor:pointer;font-weight:600;line-height:2.1}
+.dv-guide>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.dv-video {display:inline-block;white-space:normal;min-width:105px;line-height:1.7;font-size:13px}
+.dv-detail {display:grid;grid-template-columns:auto 1fr;gap:10px 20px;padding:16px 0;font-size:14px;line-height:1.6}
+.deck .dv-chip,.stack .dv-chip {position:absolute;left:4px;bottom:4px}
+.tracks .trackbtn span {min-width:0;overflow-wrap:anywhere}
+.day .calbtn .dv-chip {font-size:10px;padding:2px 3px}

@@ -207,7 +207,7 @@ Please attach the full BDInfo text from the untouched main feature. Remove priva
         original = details.get("tmdb_original_title", "")
         search = escape(f"{title} {edition} {identifier} {original}".lower())
         rows.append(f"""<div class="disc-lead" data-search="{search}">
-          <strong>Unverified</strong>
+          <strong class="dv-chip dv-unknown">Unverified</strong>
           <h2>{escape(title)}</h2>
           <div>{escape(pressing)} · <time>{escape(disc["date"])}</time></div>
           <div><a href="{escape(disc["url"])}" rel="noreferrer">Blu-ray.com</a> · {escape(identifier)}</div>
@@ -247,6 +247,7 @@ def _render_html(cards: str, payload: str, total: int, retail: str) -> str:
   <link rel="icon" href="https://appz4fun.xbmc4lyfe.com/assets/glyphs/fel-dv.svg">
   <link rel="stylesheet" href="https://appz4fun.xbmc4lyfe.com/oxide/oxide.css">
   <style>{(root / "dashboard.css").read_text()}</style>
+  <style>{(root / "av.css").read_text()}</style>
   <style>{(root / "retail.css").read_text()}</style>
 </head>
 <body>
@@ -443,13 +444,25 @@ def _render_html(cards: str, payload: str, total: int, retail: str) -> str:
           `<strong>${{escapeHtml(provenance)}}</strong> — ` +
           `no direct source link.</div>`;
       }}
-      return `<div class="evidence-box">` +
+      return `<div class="evidence-box">` + AV.detail(catalogAV(row)) +
         `<h3>Source evidence${{urls.length ? " (" + urls.length + ")" : ""}}</h3>` +
         (quote ? `<div class="evidence-quote">${{escapeHtml(quote)}}</div>` : "") +
         verification + body +
         `</div>`;
     }}
     const records = {records};
+    {(root / "av.js").read_text()}
+    const avExtras = [/*AV_EXTRAS*/];
+    data.forEach((row, i) => Object.assign(row, avExtras[i]));
+    const catalogAV = row => ({{...row, evidence: row.media_type === "movie" ? records["movie/"+row.tmdb_id] : null}});
+    document.querySelector(".catalog-tools").insertAdjacentHTML("afterbegin", AV.legend);
+    cardsView.querySelectorAll("[data-card]").forEach(card => {{
+      const row = catalogAV(data[Number(card.dataset.idx)]);
+      card.querySelector("h2").insertAdjacentHTML("afterend", AV.video(row));
+      card.querySelectorAll(".badges .badge").forEach((el,i) => {{
+        if (row.audio_formats?.[i]) el.innerHTML = AV.audio({{audio_formats:[row.audio_formats[i]]}});
+      }});
+    }});
     {signals}
     function posterThumb(row) {{
       if (!row.poster_path) {{
@@ -481,7 +494,8 @@ def _render_html(cards: str, payload: str, total: int, retail: str) -> str:
       ["Studio", r => escapeHtml(r.film_studio || ""), "priority-4"],
       ["Disc distributor", r => escapeHtml(r.studio || ""), "priority-4"],
       ["Production company", r => escapeHtml(r.production_company || ""), "priority-4"],
-      ["Audio", r => escapeHtml((r.audio_formats || []).join(", ")), "priority-3"],
+      ["Video", r => AV.video(catalogAV(r)), "priority-1", r => AV.status(r)],
+      ["Audio", r => AV.audio(r), "priority-3"],
       ["Language", r => escapeHtml((r.audio_languages || []).join(", ")), "priority-5"],
       ["HDR", r => escapeHtml((r.hdr_formats || []).join(", ")), "priority-4"],
       ["BR Link", r => link(r.bluray_url, "BR"), "priority-1"],
