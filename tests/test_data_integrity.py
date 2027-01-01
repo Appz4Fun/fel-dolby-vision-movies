@@ -495,3 +495,34 @@ def test_now_you_see_me_french_theatrical_evidence():
     assert all(
         not t["repo"].startswith("http") for t in bundle["provenance"]["tools"].values()
     )
+
+
+def test_westworld_flat_exception_is_limited_to_documented_streams():
+    import hashlib
+
+    rows = json.loads(Path("data/releases.json").read_text())
+    (season,) = [
+        r
+        for r in rows
+        if r.get("media_type") == "tv"
+        and r["tmdb_id"] == "63247"
+        and r["movie_title"] == "Westworld: Season 1"
+    ]
+    assert (
+        season["fel_confirmed"]
+        and not season["bluray_url"]
+        and not season["bluray_release_date"]
+    )
+    assert season["additional_characteristics"]["dv_classification"] == "FEL – Flat"
+    evidence = json.loads(Path("data/tv_disc_evidence.json").read_text())
+    proof = Path("docs/bitstreams/westworld-s1.md").read_text()
+    clips = []
+    for i in range(1, 4):
+        disc = evidence[f"tv/63247/season/1/disc/{i}"]
+        assert hashlib.sha256(disc["report"].encode()).hexdigest() in proof
+        assert len({c["clip"] for c in disc["streams"]}) == len(disc["streams"])
+        clips.extend(disc["streams"])
+    assert len(clips) == 10
+    assert sum(c["fel_frames"] for c in clips) == 891932
+    assert all(c["mel_frames"] == c["non_neutral_frames"] == 0 for c in clips)
+    assert all(119 <= c["el_kbps"] <= 120 for c in clips)
