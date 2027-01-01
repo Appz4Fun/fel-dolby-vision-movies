@@ -1,0 +1,51 @@
+nightly: Pulling from xbmc4lyfe/dv-analyzer
+95e67d9a68c4: Pulling fs layer
+fa0424136894: Pulling fs layer
+43cacc027a65: Pulling fs layer
+140dad38dec7: Pulling fs layer
+f981a3ecd813: Pulling fs layer
+630976b6b58e: Pulling fs layer
+976797670c57: Pulling fs layer
+99a7490d21ad: Pulling fs layer
+712c2d56b537: Pulling fs layer
+ba1225e06c70: Pulling fs layer
+6b2a30ad4880: Pulling fs layer
+0433011d89a7: Pulling fs layer
+cc5ad1d4b855: Pulling fs layer
+7ad9c636a00d: Pulling fs layer
+32d76e20b0f9: Pulling fs layer
+4315f0e7264b: Pulling fs layer
+95e67d9a68c4: Already exists
+630976b6b58e: Download complete
+43cacc027a65: Download complete
+976797670c57: Download complete
+fa0424136894: Download complete
+140dad38dec7: Download complete
+99a7490d21ad: Download complete
+712c2d56b537: Download complete
+6b2a30ad4880: Download complete
+f981a3ecd813: Download complete
+ba1225e06c70: Download complete
+cc5ad1d4b855: Download complete
+0433011d89a7: Download complete
+7ad9c636a00d: Download complete
+32d76e20b0f9: Download complete
+4315f0e7264b: Download complete
+140dad38dec7: Pull complete
+6b2a30ad4880: Pull complete
+7ad9c636a00d: Pull complete
+ba1225e06c70: Pull complete
+43cacc027a65: Pull complete
+f981a3ecd813: Pull complete
+630976b6b58e: Pull complete
+976797670c57: Pull complete
+99a7490d21ad: Pull complete
+712c2d56b537: Pull complete
+0433011d89a7: Pull complete
+cc5ad1d4b855: Pull complete
+4315f0e7264b: Pull complete
+32d76e20b0f9: Pull complete
+fa0424136894: Pull complete
+Digest: sha256:d384d0a492ffad8ba753a317df4a6a1206bb1ec0674451e8476ef0f6a7a0f994
+Status: Downloaded newer image for xbmc4lyfe/dv-analyzer:nightly
+docker.io/xbmc4lyfe/dv-analyzer:nightly

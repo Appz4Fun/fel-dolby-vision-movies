@@ -1,0 +1,2567 @@
+{
+  "schema_version": 1,
+  "input_name": "Moana.2026.2160p.COMPLETE.UHD.BLURAY-B0MBARDiERS",
+  "input_kind": "bdmv",
+  "analyzed_at": "2027-01-01T05:28:29Z",
+  "provenance": {
+    "schema_version": 1,
+    "image": "xbmc4lyfe/dv-analyzer",
+    "image_tag": "2026-12-31-nightly",
+    "built_at": "2026-12-31T23:59:59Z",
+    "arch": "x86_64",
+    "tools": {
+      "bdinfo": {
+        "version": "0.8.0.1",
+        "version_raw": "BDInfo 0.8.0.1",
+        "repo": "UniqProject/BDInfo",
+        "branch": "dev",
+        "commit": "c27439014d11262c4202062954b3702666671f74"
+      },
+      "mediainfo": {
+        "version": "26.12",
+        "version_raw": "MediaInfo Command line, \nMediaInfoLib - v26.12",
+        "repo": "MediaArea/MediaInfo",
+        "branch": "master",
+        "commit": "e0ccfec27981e982d8e34313f087eaec71bf39e7"
+      },
+      "mediainfolib": {
+        "version": "26.12",
+        "repo": "MediaArea/MediaInfoLib",
+        "branch": "master",
+        "commit": "b97149963903940b737787000495c8b90828b647"
+      },
+      "zenlib": {
+        "version": "0.4.42",
+        "repo": "MediaArea/ZenLib",
+        "branch": "master",
+        "commit": "ee449fb1f906ff64304ad5ad7676dceb0a9c6862"
+      },
+      "ffmpeg": {
+        "version": "git-2026-12-31-c6fb622",
+        "version_raw": "ffmpeg version git-2026-12-31-c6fb622 Copyright (c) 2000-2026 the FFmpeg developers",
+        "repo": "FFmpeg/FFmpeg",
+        "branch": "master",
+        "commit": "c6fb622a103b2fa29f2b8535a23d11b9c5da9ca0"
+      },
+      "ffprobe": {
+        "version": "git-2026-12-31-c6fb622",
+        "version_raw": "ffprobe version git-2026-12-31-c6fb622 Copyright (c) 2007-2026 the FFmpeg developers",
+        "repo": "FFmpeg/FFmpeg",
+        "branch": "master",
+        "commit": "c6fb622a103b2fa29f2b8535a23d11b9c5da9ca0"
+      },
+      "dovi_tool": {
+        "version": "dovi_tool 9752fa9",
+        "version_raw": "dovi_tool 9752fa9",
+        "repo": "quietvoid/dovi_tool",
+        "branch": "main",
+        "commit": "9752fa9dc11c5536c24ae683f869c2e058a823d3"
+      }
+    },
+    "image_digest": "sha256:9842222c3f5710499a5f273bce733166005e971a10498b39e6ad4331003ca578"
+  },
+  "bdinfo": {
+    "returncode": 0,
+    "raw": "Disc Title:     MOANA \u2013 Ultra HD\u2122\nDisc Label:     input\nDisc Size:      51,910,641,691 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.1\n\nNotes:          \n\nBDINFO HOME:\n  Cinema Squid (old)\n    http:www.cinemasquid.com/blu-ray/tools/bdinfo\n  UniqProject GitHub (new)\n    https:github.com/UniqProject/BDInfo\n\nINCLUDES FORUMS REPORT FOR:\n  AVS Forum Blu-ray Audio and Video Specifications Thread\n    http:www.avsforum.com/avs-vb/showthread.php?t=1155731\n\n\n\"********************\\\nPLAYLIST: 00800.MPLS\n\"********************\\\n\n<--- BEGIN FORUMS PASTE --->\n[code]\n                                                                                                                      Total        Video                                                                           \nTitle                                                           Codec   Length    Movie Size        Disc Size         Bitrate      Bitrate      Main Audio Track                          Secondary Audio Track    \n-----                                                           ------  -------   --------------    ----------------  -----------  -----------  ------------------                        ---------------------    \n00800.MPLS                                                      HEVC    01:55:20  50,573,180,928    51,910,641,691    58.46 Mbps   42.43 Mbps   Dolby Atmos 7.1 5379 kbps (48kHz/24-bit)                           \n[/code]\n\n[code]\nDISC INFO:\nDisc Title:     MOANA \u2013 Ultra HD\u2122\nDisc Label:     input\nDisc Size:      51,910,641,691 bytes\nProtection:     AACS2\nExtras:         Ultra HD, BD-Java\nBDInfo:         0.8.0.1\n\nPLAYLIST REPORT:\n\nName:           00800.MPLS\nLength:         01:55:20.288 (h:m:s.ms)\nSize:           50,573,180,928 bytes\nTotal Bitrate:  58.46 Mbps\n\n(*) Indicates included stream hidden by this playlist.\n\nVIDEO:\n\nCodec                   Bitrate             Description     \n---------------         -------------       -----------     \nMPEG-H HEVC Video       42426 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 356 cd / m2 / Maximum Frame-Average Light Level: 165 cd/m2\n* MPEG-H HEVC Video     4129 kbps (8.87%)   1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2\n\nAUDIO:\n\nCodec                           Language        Bitrate         Description     \n---------------                 -------------   -------------   -----------     \nDolby TrueHD/Atmos Audio        English          5379 kbps      7.1+13 objects / 48 kHz /  4739 kbps / 24-bit (AC3 Core: 5.1 / 48 kHz /   640 kbps / DN -27dB)\nDolby Digital Audio             English           320 kbps      2.0 / 48 kHz /   320 kbps / DN -27dB\nDolby Digital Plus Audio        French           1024 kbps      7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Core: 5.1-EX / 48 kHz /   576 kbps / DN -27dB)\nDolby Digital Plus Audio        Spanish          1024 kbps      7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Core: 5.1-EX / 48 kHz /   576 kbps / DN -27dB)\n\nSUBTITLES:\n\nCodec                           Language        Bitrate         Description     \n---------------                 -------------   -------------   -----------     \nPresentation Graphics           English         40.71 kbps      1920x1080 / 1780 Captions\nPresentation Graphics           French          29.74 kbps      1920x1080 / 1209 Captions\nPresentation Graphics           Spanish         29.38 kbps      1920x1080 / 1218 Captions\n* Presentation Graphics         English         255.73 kbps     1920x1080 / 4414 Captions\n* Presentation Graphics         French          50.81 kbps      1920x1080 / 2020 Captions\n* Presentation Graphics         Spanish         43.97 kbps      1920x1080 / 1796 Captions\nPresentation Graphics           French           0.33 kbps      1920x1080 / 19 Captions\n\nFILES:\n\nName            Time In         Length          Size            Total Bitrate   \n--------------- -------------   -------------   -------------   -------------   \n00294.M2TS      0:00:00.000     1:55:20.288     50,573,180,928  58,464 kbps     \n\nCHAPTERS:\n\nNumber          Time In         Length          Avg Video Rate  Max 1-Sec Rate  Max 1-Sec Time  Max 5-Sec Rate  Max 5-Sec Time  Max 10Sec Rate  Max 10Sec Time  Avg Frame Size  Max Frame Size  Max Frame Time  \n------          -------------   -------------   --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  \n1               0:00:00.000     0:04:48.204     43,884 kbps     80,109 kbps     00:02:42.453    67,499 kbps     00:02:40.368    62,801 kbps     00:01:55.156    228,757 bytes   1,083,241 bytes 00:02:42.453    \n2               0:04:48.204     0:05:58.149     48,175 kbps     88,548 kbps     00:05:58.524    75,277 kbps     00:05:54.645    65,042 kbps     00:05:49.807    251,163 bytes   1,277,611 bytes 00:09:22.228    \n3               0:10:46.354     0:05:07.390     43,531 kbps     80,496 kbps     00:11:46.080    66,354 kbps     00:11:46.080    65,111 kbps     00:11:45.329    226,950 bytes   1,465,184 bytes 00:12:35.796    \n4               0:15:53.744     0:04:25.348     44,268 kbps     73,358 kbps     00:18:27.940    64,918 kbps     00:19:49.479    59,353 kbps     00:19:47.853    230,795 bytes   1,301,111 bytes 00:18:06.502    \n5               0:20:19.092     0:03:08.897     44,607 kbps     73,493 kbps     00:21:20.070    61,047 kbps     00:22:57.876    56,951 kbps     00:21:13.897    232,560 bytes   985,340 bytes   00:22:32.017    \n6               0:23:27.989     0:08:00.563     41,701 kbps     79,340 kbps     00:27:18.386    67,242 kbps     00:27:31.816    63,112 kbps     00:27:10.503    217,430 bytes   1,348,530 bytes 00:28:12.315    \n7               0:31:28.553     0:05:16.190     38,317 kbps     69,163 kbps     00:33:56.159    52,788 kbps     00:36:39.739    47,690 kbps     00:36:34.358    199,740 bytes   1,254,995 bytes 00:33:56.159    \n8               0:36:44.744     0:03:15.528     41,394 kbps     74,443 kbps     00:37:01.552    56,601 kbps     00:38:23.300    51,915 kbps     00:38:22.717    215,808 bytes   883,934 bytes   00:37:53.980    \n9               0:40:00.272     0:08:44.649     43,677 kbps     72,010 kbps     00:45:35.274    63,024 kbps     00:46:20.235    59,703 kbps     00:46:19.485    227,749 bytes   1,134,120 bytes 00:41:51.008    \n10              0:48:44.921     0:06:47.532     50,458 kbps     85,410 kbps     00:52:46.580    71,742 kbps     00:48:58.644    65,879 kbps     00:55:22.444    263,009 bytes   1,110,983 bytes 00:48:47.174    \n11              0:55:32.454     0:04:39.946     41,804 kbps     70,575 kbps     00:58:34.928    61,036 kbps     00:58:33.134    52,084 kbps     00:58:13.907    218,013 bytes   955,516 bytes   00:58:37.555    \n12              1:00:12.400     0:11:37.154     45,456 kbps     92,508 kbps     01:09:14.191    79,254 kbps     01:09:10.396    71,851 kbps     01:09:07.059    236,960 bytes   1,096,978 bytes 01:01:10.124    \n13              1:11:49.555     0:06:19.420     41,466 kbps     100,614 kbps    01:12:56.497    67,747 kbps     01:17:40.864    63,172 kbps     01:17:34.983    216,182 bytes   1,314,311 bytes 01:17:44.409    \n14              1:18:08.975     0:10:46.771     37,661 kbps     70,161 kbps     01:21:21.918    57,313 kbps     01:21:21.334    51,669 kbps     01:20:18.563    196,347 bytes   941,692 bytes   01:23:46.438    \n15              1:28:55.747     0:11:43.911     45,146 kbps     83,563 kbps     01:39:45.854    73,953 kbps     01:39:42.059    65,367 kbps     01:39:39.348    235,371 bytes   1,294,412 bytes 01:39:09.818    \n16              1:40:39.658     0:04:54.168     45,572 kbps     87,775 kbps     01:42:49.955    73,461 kbps     01:42:03.408    67,004 kbps     01:41:59.613    237,589 bytes   1,238,291 bytes 01:42:46.910    \n17              1:45:33.827     0:09:46.460     30,270 kbps     70,772 kbps     01:45:38.874    62,326 kbps     01:45:38.332    58,602 kbps     01:46:26.004    157,826 bytes   1,303,661 bytes 01:45:42.502    \n\nSTREAM DIAGNOSTICS:\n\nFile            PID             Type            Codec           Language                Seconds                     Bitrate                  Bytes        Packets       \n----------      -------------   -----           ----------      -------------           --------------          ---------------         --------------  -----------     \n00294.M2TS      4113 (0x1011)   0x24            HEVC                                    6920.247                 42,427 kbps            36,700,418,433  199,555,556     \n00294.M2TS      4117 (0x1015)   0x24            HEVC                                    6920.247                  4,129 kbps             3,571,692,455   19,508,196     \n00294.M2TS      4352 (0x1100)   0x83            Atmos           eng (English)           6920.247                  5,379 kbps             4,653,240,248   30,251,131     \n00294.M2TS      4353 (0x1101)   0x81            AC3             eng (English)           6920.247                    320 kbps               276,812,800    1,730,080     \n00294.M2TS      4354 (0x1102)   0x84            AC3+            fra (French)            6920.247                  1,024 kbps               885,800,960    4,973,980     \n00294.M2TS      4355 (0x1103)   0x84            AC3+            spa (Spanish)           6920.247                  1,024 kbps               885,800,960    4,973,980     \n00294.M2TS      4768 (0x12A0)   0x90            PGS             eng (English)           6920.247                     41 kbps                35,217,407      203,134     \n00294.M2TS      4769 (0x12A1)   0x90            PGS             fra (French)            6920.247                     30 kbps                25,722,307      147,779     \n00294.M2TS      4770 (0x12A2)   0x90            PGS             spa (Spanish)           6920.247                     29 kbps                25,417,979      146,224     \n00294.M2TS      4771 (0x12A3)   0x90            PGS             eng (English)           6920.247                    256 kbps               221,214,883    1,215,499     \n00294.M2TS      4772 (0x12A4)   0x90            PGS             fra (French)            6920.247                     51 kbps                43,954,205      248,040     \n00294.M2TS      4773 (0x12A5)   0x90            PGS             spa (Spanish)           6920.247                     44 kbps                38,037,869      215,091     \n00294.M2TS      4774 (0x12A6)   0x90            PGS             fra (French)            6920.247                      0 kbps                   289,288        1,698     \n\n[/code]\n<---- END FORUMS PASTE ---->\n\nQUICK SUMMARY:\n\nDisc Title:     MOANA \u2013 Ultra HD\u2122\nDisc Label:     input\nDisc Size:      51,910,641,691 bytes\nProtection:     AACS2\nPlaylist:       00800.MPLS\nSize:           50,573,180,928 bytes\nLength:         01:55:20.288\nTotal Bitrate:  58.46 Mbps\nVideo:          MPEG-H HEVC Video / 42426 kbps / 2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 356 cd / m2 / Maximum Frame-Average Light Level: 165 cd/m2\n* Video:        MPEG-H HEVC Video / 4129 kbps (8.87%) / 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2\nAudio:          English / Dolby TrueHD/Atmos Audio / 7.1+13 objects / 48 kHz /  4739 kbps / 24-bit (AC3 Core: 5.1 / 48 kHz /   640 kbps / DN -27dB)\nAudio:          English / Dolby Digital Audio / 2.0 / 48 kHz /   320 kbps / DN -27dB\nAudio:          French / Dolby Digital Plus Audio / 7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Core: 5.1-EX / 48 kHz /   576 kbps / DN -27dB)\nAudio:          Spanish / Dolby Digital Plus Audio / 7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Core: 5.1-EX / 48 kHz /   576 kbps / DN -27dB)\nSubtitle:       English / 40.71 kbps\nSubtitle:       French / 29.74 kbps\nSubtitle:       Spanish / 29.38 kbps\n* Subtitle:     English / 255.73 kbps\n* Subtitle:     French / 50.81 kbps\n* Subtitle:     Spanish / 43.97 kbps\nSubtitle:       French / 0.33 kbps\n\n",
+    "summary": {
+      "input": "Moana.2026.2160p.COMPLETE.UHD.BLURAY-B0MBARDiERS",
+      "version": "0.8.0.1",
+      "disc_title": "MOANA \u2013 Ultra HD\u2122",
+      "disc_label": "input",
+      "disc_size": 51910641691,
+      "protection": "AACS2",
+      "is_uhd": true,
+      "is_3d": false,
+      "is_50hz": false,
+      "selected_playlist": "00800.MPLS",
+      "selected_playlists": [
+        "00800.MPLS"
+      ],
+      "all_playlists": [
+        {
+          "name": "00800.MPLS",
+          "length_seconds": 6920.288,
+          "is_valid": true,
+          "total_size": 50573180928
+        },
+        {
+          "name": "00801.MPLS",
+          "length_seconds": 6920.288,
+          "is_valid": true,
+          "total_size": 0
+        },
+        {
+          "name": "01309.MPLS",
+          "length_seconds": 6920.288,
+          "is_valid": true,
+          "total_size": 0
+        },
+        {
+          "name": "01647.MPLS",
+          "length_seconds": 6920.288,
+          "is_valid": true,
+          "total_size": 0
+        },
+        {
+          "name": "00156.MPLS",
+          "length_seconds": 60.686,
+          "is_valid": true,
+          "total_size": 0
+        },
+        {
+          "name": "00157.MPLS",
+          "length_seconds": 60.06,
+          "is_valid": true,
+          "total_size": 0
+        },
+        {
+          "name": "01383.MPLS",
+          "length_seconds": 41.375,
+          "is_valid": true,
+          "total_size": 0
+        },
+        {
+          "name": "01478.MPLS",
+          "length_seconds": 22.022,
+          "is_valid": true,
+          "total_size": 0
+        },
+        {
+          "name": "01476.MPLS",
+          "length_seconds": 20.02,
+          "is_valid": true,
+          "total_size": 0
+        },
+        {
+          "name": "01627.MPLS",
+          "length_seconds": 15075.68,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01648.MPLS",
+          "length_seconds": 1735.275,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01651.MPLS",
+          "length_seconds": 311.102,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01656.MPLS",
+          "length_seconds": 212.629,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01655.MPLS",
+          "length_seconds": 200.909,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01652.MPLS",
+          "length_seconds": 168.585,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01658.MPLS",
+          "length_seconds": 164.998,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01653.MPLS",
+          "length_seconds": 142.976,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01657.MPLS",
+          "length_seconds": 110.61,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01660.MPLS",
+          "length_seconds": 108.9,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01650.MPLS",
+          "length_seconds": 101.601,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01659.MPLS",
+          "length_seconds": 98.974,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01654.MPLS",
+          "length_seconds": 94.886,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01649.MPLS",
+          "length_seconds": 52.135,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01643.MPLS",
+          "length_seconds": 31.031,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01645.MPLS",
+          "length_seconds": 31.031,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01642.MPLS",
+          "length_seconds": 26.026,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01644.MPLS",
+          "length_seconds": 26.026,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01316.MPLS",
+          "length_seconds": 10.01,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01334.MPLS",
+          "length_seconds": 10.01,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01623.MPLS",
+          "length_seconds": 10.01,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01626.MPLS",
+          "length_seconds": 10.01,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01132.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01384.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01385.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01386.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01387.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01388.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01389.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01390.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01391.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01392.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01393.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01394.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01395.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01396.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01397.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01398.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01399.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01404.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01405.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01406.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01407.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01408.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01409.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01410.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01411.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01412.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01413.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01414.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01415.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01416.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01417.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01418.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01419.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01420.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01421.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01422.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01423.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01424.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01425.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01426.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01427.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01428.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01429.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01430.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01431.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01432.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01433.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01434.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01435.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01436.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01437.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01440.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01441.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01442.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01443.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01444.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01445.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01446.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01447.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01448.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01449.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01450.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01451.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01452.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01453.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01454.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01455.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01456.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01457.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01458.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01459.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01460.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01461.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01462.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01463.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01464.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01465.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01466.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01467.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01468.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01469.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01470.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01471.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01472.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01473.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01474.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01475.MPLS",
+          "length_seconds": 8.008,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01133.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01141.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01142.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01143.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01144.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01145.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01146.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01147.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01148.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01149.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01150.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01319.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01320.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01321.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01322.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01323.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01324.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01621.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01622.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01628.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01629.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01630.MPLS",
+          "length_seconds": 7.007,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00004.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "00152.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01135.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01136.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01156.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01157.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01158.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01159.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01160.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01161.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01163.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01314.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01317.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01335.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01336.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01349.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01350.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01351.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01352.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01353.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01354.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01355.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01356.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01357.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01358.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01359.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01360.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01361.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01362.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01363.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01364.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01365.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01366.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01367.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01368.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01369.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01370.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01371.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01372.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01373.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01374.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01375.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01376.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01377.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01378.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01379.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01380.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01381.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01382.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01477.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01617.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01618.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01619.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01624.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01625.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01631.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01632.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01633.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01634.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01635.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01636.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01637.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01638.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01639.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01640.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01641.MPLS",
+          "length_seconds": 5.005,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01661.MPLS",
+          "length_seconds": 3.003,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01129.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01313.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01338.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        },
+        {
+          "name": "01479.MPLS",
+          "length_seconds": 1.001,
+          "is_valid": false,
+          "total_size": 0
+        }
+      ],
+      "clips": [
+        {
+          "name": "00294.M2TS",
+          "stream_file": "00294.M2TS",
+          "length_seconds": 6920.288,
+          "packet_size": 50573180928,
+          "is_dependent_view": false
+        }
+      ],
+      "video_streams": [
+        {
+          "pid": "0x1011",
+          "codec": "MPEG-H HEVC Video",
+          "bitrate_bps": 42426461,
+          "bitrate_kbps": 42426,
+          "is_hidden": false,
+          "is_dolby_vision": false,
+          "description": "2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 356 cd / m2 / Maximum Frame-Average Light Level: 165 cd/m2"
+        },
+        {
+          "pid": "0x1015",
+          "codec": "MPEG-H HEVC Video",
+          "bitrate_bps": 4128952,
+          "bitrate_kbps": 4129,
+          "is_hidden": true,
+          "is_dolby_vision": true,
+          "description": "1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2"
+        }
+      ],
+      "audio_streams": [
+        {
+          "pid": "0x1100",
+          "codec": "Dolby TrueHD/Atmos Audio",
+          "language": "English",
+          "language_code": "eng",
+          "bitrate_kbps": 5379,
+          "is_hidden": false,
+          "description": "7.1+13 objects / 48 kHz /  4739 kbps / 24-bit (AC3 Core: 5.1 / 48 kHz /   640 kbps / DN -27dB)"
+        },
+        {
+          "pid": "0x1101",
+          "codec": "Dolby Digital Audio",
+          "language": "English",
+          "language_code": "eng",
+          "bitrate_kbps": 320,
+          "is_hidden": false,
+          "description": "2.0 / 48 kHz /   320 kbps / DN -27dB"
+        },
+        {
+          "pid": "0x1102",
+          "codec": "Dolby Digital Plus Audio",
+          "language": "French",
+          "language_code": "fra",
+          "bitrate_kbps": 1024,
+          "is_hidden": false,
+          "description": "7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Core: 5.1-EX / 48 kHz /   576 kbps / DN -27dB)"
+        },
+        {
+          "pid": "0x1103",
+          "codec": "Dolby Digital Plus Audio",
+          "language": "Spanish",
+          "language_code": "spa",
+          "bitrate_kbps": 1024,
+          "is_hidden": false,
+          "description": "7.1 / 48 kHz /  1024 kbps / DN -27dB (AC3 Core: 5.1-EX / 48 kHz /   576 kbps / DN -27dB)"
+        }
+      ],
+      "warnings": [],
+      "file_errors": []
+    },
+    "stderr": ""
+  },
+  "mediainfo": {
+    "returncode": 0,
+    "raw": "General\nID                                       : 0 (0x0)\nComplete name                            : Moana.2026.2160p.COMPLETE.UHD.BLURAY-B0MBARDiERS (00294.M2TS)\nFormat                                   : BDAV\nFormat/Info                              : Blu-ray Video\nFile size                                : 47.1 GiB\nDuration                                 : 1 h 55 min\nOverall bit rate mode                    : Variable\nOverall bit rate                         : 58.5 Mb/s\nMaximum Overall bit rate                 : 109 Mb/s\nFrame rate                               : 23.976 FPS\n\nVideo\nID                                       : 4113 (0x1011) / 4117 (0x1015)\nMenu ID                                  : 1 (0x1)\nFormat                                   : HEVC\nFormat/Info                              : High Efficiency Video Coding\nFormat profile                           : Main 10@L5.1@High\nHDR format                               : Dolby Vision, Profile 7.6, dvhe.07.06, BL+FEL+RPU, no metadata compression, Blu-ray compatible / SMPTE ST 2086, HDR10 compatible\nFormat settings, Slice count             : 8 slices per frame\nCodec ID                                 : 36\nDuration                                 : 1 h 55 min\nBit rate mode                            : Variable\nMaximum bit rate                         : 87.0 Mb/s\nWidth                                    : 3 840 pixels\nHeight                                   : 2 160 pixels\nDisplay aspect ratio                     : 16:9\nFrame rate                               : 23.976 (24000/1001) FPS\nColor space                              : YUV\nChroma subsampling                       : 4:2:0 (Type 2)\nBit depth                                : 10 bits\nScan type                                : Progressive\nColor range                              : Limited\nColor primaries                          : BT.2020\nTransfer characteristics                 : PQ\nMatrix coefficients                      : BT.2020 non-constant\nMastering display color primaries        : BT.2020\nMastering display luminance              : min: 0.0001 cd/m2, max: 1000 cd/m2\nMaximum Content Light Level              : 356 cd/m2\nMaximum Frame-Average Light Level        : 165 cd/m2\nDolby Vision                             : Yes\n Profile                                 : 7\n Enhancement layer                       : FEL\n Bit depth                               : 10 (BL) / 10 (EL) / 12 bits (VDR)\n Base layer color range                  : Limited\n CM version                              : 2.9\n CM 2.9 targets                          : 100-nit / 600-nit / 1000-nit\n MaxCLL (Level 6)                        : 356 cd/m2\n MaxFALL (Level 6)                       : 165 cd/m2\n Active area                             : top: 276, bottom: 276, left: 0, right: 0\n Active display aspect ratio             : 3.636\n\nAudio #1\nID                                       : 4352 (0x1100)\nMenu ID                                  : 1 (0x1)\nFormat                                   : MLP FBA AC-3 16-ch\nFormat/Info                              : Meridian Lossless Packing FBA with 16-channel presentation\nCommercial name                          : Dolby TrueHD with Dolby Atmos\nMuxing mode                              : Stream extension\nCodec ID                                 : 131\nDuration                                 : 1 h 55 min\nBit rate mode                            : Variable\nMaximum bit rate                         : 7 170 kb/s\nChannel(s)                               : 8 channels\nChannel layout                           : L R C LFE Ls Rs Lb Rb\nSampling rate                            : 48.0 kHz\nFrame rate                               : 31.250 FPS (1536 SPF)\nCompression mode                         : Lossless\nDelay relative to video                  : 0 ms\nService kind                             : Complete Main\nNumber of presentations                  : 4\nNumber of substreams                     : 4\nNumber of dynamic objects                : 13\nBed channel count                        : 1 channel\nBed channel configuration                : LFE\nPresentation #1                          : 16-ch presentation\n Substream #s                            : 2 + 3\n Elements                                : 14\n control_enabled                         : No\n Dialog Normalization                    : -27 dB\n mixlevel                                : 105 dB\nPresentation #2                          : 8-ch presentation\n Substream #s                            : 2\n Channel(s)                              : 8\n Channel layout                          : L R C LFE Ls Rs Lb Rb\n control_enabled                         : No\n Dialog Normalization                    : -27 dB\n mixlevel                                : 105 dB\nPresentation #3                          : 6-ch presentation\n Substream #s                            : 0 + 1\n Channel(s)                              : 6\n Channel layout                          : L R C LFE Ls Rs\n control_enabled                         : No\n Dialog Normalization                    : -27 dB\n mixlevel                                : 105 dB\nPresentation #4                          : 2-ch presentation\n Substream #s                            : 0\n Channel(s)                              : 2\n Channel layout                          : L R\n Type                                    : Stereo\n control_enabled                         : No\n Dialog Normalization                    : -33 dB\n mixlevel                                : 99 dB\nDialog Normalization                     : -27 dB\ncompr                                    : -0.28 dB\ncmixlev                                  : -3.0 dB\nsurmixlev                                : -6 dB\ndmixmod                                  : Lo/Ro\nltrtcmixlev                              : -3.0 dB\nltrtsurmixlev                            : -4.5 dB\nlorocmixlev                              : -3.0 dB\nlorosurmixlev                            : -4.5 dB\ndialnorm_Average                         : -27 dB\ndialnorm_Minimum                         : -27 dB\ndialnorm_Maximum                         : -27 dB\n\nAudio #2\nID                                       : 4353 (0x1101)\nMenu ID                                  : 1 (0x1)\nFormat                                   : AC-3\nFormat/Info                              : Audio Coding 3\nCommercial name                          : Dolby Digital\nCodec ID                                 : 129\nDuration                                 : 1 h 55 min\nBit rate mode                            : Constant\nBit rate                                 : 320 kb/s\nChannel(s)                               : 2 channels\nChannel layout                           : L R\nSampling rate                            : 48.0 kHz\nFrame rate                               : 31.250 FPS (1536 SPF)\nCompression mode                         : Lossy\nDelay relative to video                  : 0 ms\nStream size                              : 264 MiB (1%)\nService kind                             : Complete Main\nDialog Normalization                     : -27 dB\ncompr                                    : -0.28 dB\ndsurmod                                  : Not Dolby Surround encoded\nltrtcmixlev                              : -3.0 dB\nltrtsurmixlev                            : -3.0 dB\nlorocmixlev                              : -3.0 dB\nlorosurmixlev                            : -3.0 dB\ndialnorm_Average                         : -27 dB\ndialnorm_Minimum                         : -27 dB\ndialnorm_Maximum                         : -27 dB\n\nAudio #3\nID                                       : 4354 (0x1102)\nMenu ID                                  : 1 (0x1)\nFormat                                   : E-AC-3\nFormat/Info                              : Enhanced AC-3\nCommercial name                          : Dolby Digital Plus\nFormat profile                           : Blu-ray Disc\nFormat settings                          : Dolby Surround EX\nMuxing mode                              : Stream extension\nCodec ID                                 : 132\nDuration                                 : 1 h 55 min\nBit rate mode                            : Constant\nBit rate                                 : 1 024 kb/s\nChannel(s)                               : 8 channels\nChannel layout                           : L R C LFE Ls Rs Lb Rb\nSampling rate                            : 48.0 kHz\nFrame rate                               : 31.250 FPS (1536 SPF)\nCompression mode                         : Lossy\nDelay relative to video                  : 0 ms\nStream size                              : 845 MiB (2%)\nService kind                             : Complete Main\nDialog Normalization                     : -27 dB\ncompr                                    : -0.28 dB\ncmixlev                                  : -3.0 dB\nsurmixlev                                : -6 dB\ndmixmod                                  : Lo/Ro\nltrtcmixlev                              : -3.0 dB\nltrtsurmixlev                            : -4.5 dB\nlorocmixlev                              : -3.0 dB\nlorosurmixlev                            : -4.5 dB\ndialnorm_Average                         : -27 dB\ndialnorm_Minimum                         : -27 dB\ndialnorm_Maximum                         : -27 dB\n\nAudio #4\nID                                       : 4355 (0x1103)\nMenu ID                                  : 1 (0x1)\nFormat                                   : E-AC-3\nFormat/Info                              : Enhanced AC-3\nCommercial name                          : Dolby Digital Plus\nFormat profile                           : Blu-ray Disc\nFormat settings                          : Dolby Surround EX\nMuxing mode                              : Stream extension\nCodec ID                                 : 132\nDuration                                 : 1 h 55 min\nBit rate mode                            : Constant\nBit rate                                 : 1 024 kb/s\nChannel(s)                               : 8 channels\nChannel layout                           : L R C LFE Ls Rs Lb Rb\nSampling rate                            : 48.0 kHz\nFrame rate                               : 31.250 FPS (1536 SPF)\nCompression mode                         : Lossy\nDelay relative to video                  : 0 ms\nStream size                              : 845 MiB (2%)\nService kind                             : Complete Main\nDialog Normalization                     : -27 dB\ncompr                                    : -0.28 dB\ncmixlev                                  : -3.0 dB\nsurmixlev                                : -6 dB\ndmixmod                                  : Lo/Ro\nltrtcmixlev                              : -3.0 dB\nltrtsurmixlev                            : -4.5 dB\nlorocmixlev                              : -3.0 dB\nlorosurmixlev                            : -4.5 dB\ndialnorm_Average                         : -27 dB\ndialnorm_Minimum                         : -27 dB\ndialnorm_Maximum                         : -27 dB\n\nText #1\nID                                       : 4768 (0x12A0)\nMenu ID                                  : 1 (0x1)\nFormat                                   : PGS\nCodec ID                                 : 144\nDelay relative to video                  : 7 s 340 ms\n\nText #2\nID                                       : 4769 (0x12A1)\nMenu ID                                  : 1 (0x1)\nFormat                                   : PGS\nCodec ID                                 : 144\n\nText #3\nID                                       : 4770 (0x12A2)\nMenu ID                                  : 1 (0x1)\nFormat                                   : PGS\nCodec ID                                 : 144\n\nText #4\nID                                       : 4771 (0x12A3)\nMenu ID                                  : 1 (0x1)\nFormat                                   : PGS\nCodec ID                                 : 144\nDelay relative to video                  : 5 s 5 ms\n\nText #5\nID                                       : 4772 (0x12A4)\nMenu ID                                  : 1 (0x1)\nFormat                                   : PGS\nCodec ID                                 : 144\nDelay relative to video                  : 5 s 380 ms\n\nText #6\nID                                       : 4773 (0x12A5)\nMenu ID                                  : 1 (0x1)\nFormat                                   : PGS\nCodec ID                                 : 144\nDelay relative to video                  : 5 s 380 ms\n\nText #7\nID                                       : 4774 (0x12A6)\nMenu ID                                  : 1 (0x1)\nFormat                                   : PGS\nCodec ID                                 : 144\n\n\n",
+    "json": {
+      "creatingLibrary": {
+        "name": "MediaInfoLib",
+        "version": "26.12",
+        "url": "https:mediaarea.net/MediaInfo"
+      },
+      "media": {
+        "@ref": "Moana.2026.2160p.COMPLETE.UHD.BLURAY-B0MBARDiERS (00294.M2TS)",
+        "track": [
+          {
+            "@type": "General",
+            "ID": "0",
+            "VideoCount": "1",
+            "AudioCount": "4",
+            "TextCount": "7",
+            "FileExtension": "m2ts",
+            "Format": "BDAV",
+            "FileSize": "50573180928",
+            "Duration": "6920.975513483",
+            "OverallBitRate_Mode": "VBR",
+            "OverallBitRate": "58457864",
+            "OverallBitRate_Maximum": "109000000",
+            "FrameRate": "23.976",
+            "FrameCount": "165921",
+            "File_Created_Date": "2027-01-01 05:03:52 UTC",
+            "File_Created_Date_Local": "2027-01-01 05:03:52",
+            "File_Modified_Date": "2026-10-07 17:53:00 UTC",
+            "File_Modified_Date_Local": "2026-10-07 17:53:00",
+            "extra": {
+              "OverallBitRate_Precision_Min": "58457860",
+              "OverallBitRate_Precision_Max": "58457869"
+            }
+          },
+          {
+            "@type": "Video",
+            "StreamOrder": "0-0",
+            "ID": "4113 / 4117",
+            "MenuID": "1",
+            "Format": "HEVC",
+            "Format_Profile": "Main 10",
+            "Format_Level": "5.1",
+            "Format_Tier": "High",
+            "HDR_Format": "Dolby Vision / SMPTE ST 2086",
+            "HDR_Format_Profile": "dvhe.07 / ",
+            "HDR_Format_Level": "06 / ",
+            "HDR_Format_Settings": "BL+FEL+RPU / ",
+            "HDR_Format_Compression": "None / ",
+            "HDR_Format_Compatibility": "Blu-ray / HDR10",
+            "Format_Settings_SliceCount": "8",
+            "CodecID": "36",
+            "Duration": "6920.288",
+            "BitRate_Mode": "VBR",
+            "BitRate_Maximum": "87000000",
+            "Width": "3840",
+            "Height": "2160",
+            "Sampled_Width": "3840",
+            "Sampled_Height": "2160",
+            "PixelAspectRatio": "1.000",
+            "DisplayAspectRatio": "1.778",
+            "FrameRate": "23.976",
+            "FrameRate_Num": "24000",
+            "FrameRate_Den": "1001",
+            "FrameCount": "165921",
+            "ColorSpace": "YUV",
+            "ChromaSubsampling": "4:2:0",
+            "ChromaSubsampling_Position": "Type 2",
+            "BitDepth": "10",
+            "ScanType": "Progressive",
+            "Delay": "11.650666667",
+            "Delay_Source": "Container",
+            "BufferSize": "87000000 / 87000000",
+            "colour_description_present": "Yes",
+            "colour_description_present_Source": "Stream",
+            "colour_range": "Limited",
+            "colour_range_Source": "Stream",
+            "colour_primaries": "BT.2020",
+            "colour_primaries_Source": "Stream",
+            "transfer_characteristics": "PQ",
+            "transfer_characteristics_Source": "Stream",
+            "matrix_coefficients": "BT.2020 non-constant",
+            "matrix_coefficients_Source": "Stream",
+            "MasteringDisplay_ColorPrimaries": "BT.2020",
+            "MasteringDisplay_ColorPrimaries_Source": "Stream",
+            "MasteringDisplay_Luminance": "min: 0.0001 cd/m2, max: 1000 cd/m2",
+            "MasteringDisplay_Luminance_Source": "Stream",
+            "MasteringDisplay_Luminance_Min": "0.0001",
+            "MasteringDisplay_Luminance_Max": "1000",
+            "MaxCLL": "356",
+            "MaxCLL_Source": "Stream",
+            "MaxFALL": "165",
+            "MaxFALL_Source": "Stream",
+            "extra": {
+              "format_identifier": "HDMV",
+              "DolbyVision": [
+                {
+                  "Profile": "7",
+                  "EnhancementLayer": "FEL",
+                  "BitDepth": "10 (BL) / 10 (EL) / 12 bits (VDR)",
+                  "BaseLayer_ColorRange": "Limited",
+                  "CMVersion": "2.9",
+                  "MasteringDisplay_Diagonal": "42 inches",
+                  "TargetDisplays_CM29": "100-nit / 600-nit / 1000-nit",
+                  "MaxCLL_Level6": "356",
+                  "MaxFALL_Level6": "165",
+                  "ActiveArea": "top: 276, bottom: 276, left: 0, right: 0",
+                  "Active_DisplayAspectRatio": "3.636"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Audio",
+            "@typeorder": "1",
+            "StreamOrder": "0-2",
+            "ID": "4352",
+            "MenuID": "1",
+            "Format": "MLP FBA",
+            "Format_Commercial_IfAny": "Dolby TrueHD with Dolby Atmos",
+            "Format_Settings_Endianness": "Big",
+            "Format_AdditionalFeatures": "AC-3 16-ch",
+            "MuxingMode": "Stream extension",
+            "CodecID": "131",
+            "Duration": "6920.289",
+            "BitRate_Mode": "VBR",
+            "BitRate_Maximum": "7170000",
+            "Channels": "8",
+            "ChannelPositions": "Front: L C R, Side: L R, Back: L R, LFE",
+            "ChannelLayout": "L R C LFE Ls Rs Lb Rb",
+            "SamplesPerFrame": "1536",
+            "SamplingRate": "48000",
+            "SamplingCount": "332173872",
+            "FrameRate": "31.250",
+            "FrameCount": "216259",
+            "Compression_Mode": "Lossless",
+            "Delay": "11.650666667",
+            "Delay_Source": "Container",
+            "Video_Delay": "0.000",
+            "ServiceKind": "CM",
+            "extra": {
+              "NumberOfPresentations": "4",
+              "NumberOfSubstreams": "4",
+              "NumberOfDynamicObjects": "13",
+              "BedChannelCount": "1",
+              "BedChannelConfiguration": "LFE",
+              "Presentation": [
+                {
+                  "LinkedTo_Substream_Pos": "2 + 3",
+                  "Elements": "14",
+                  "control_enabled": "No",
+                  "dialnorm": "-27",
+                  "mixlevel": "105"
+                },
+                {
+                  "LinkedTo_Substream_Pos": "2",
+                  "Channels": "8",
+                  "ChannelLayout": "L R C LFE Ls Rs Lb Rb",
+                  "control_enabled": "No",
+                  "dialnorm": "-27",
+                  "mixlevel": "105"
+                },
+                {
+                  "LinkedTo_Substream_Pos": "0 + 1",
+                  "Channels": "6",
+                  "ChannelLayout": "L R C LFE Ls Rs",
+                  "control_enabled": "No",
+                  "dialnorm": "-27",
+                  "mixlevel": "105"
+                },
+                {
+                  "LinkedTo_Substream_Pos": "0",
+                  "Channels": "2",
+                  "ChannelLayout": "L R",
+                  "Type": "Stereo",
+                  "control_enabled": "No",
+                  "dialnorm": "-33",
+                  "mixlevel": "99"
+                }
+              ],
+              "bsid": "6",
+              "dialnorm": "-27",
+              "compr": "-0.28",
+              "acmod": "7",
+              "lfeon": "1",
+              "cmixlev": "-3.0",
+              "surmixlev": "-6 dB",
+              "dmixmod": "Lo/Ro",
+              "ltrtcmixlev": "-3.0",
+              "ltrtsurmixlev": "-4.5",
+              "lorocmixlev": "-3.0",
+              "lorosurmixlev": "-4.5",
+              "dialnorm_Average": "-27",
+              "dialnorm_Minimum": "-27",
+              "compr_Average": "4.29",
+              "compr_Minimum": "-0.56",
+              "compr_Maximum": "6.02",
+              "compr_Count": "584",
+              "dynrng_Average": "3.21",
+              "dynrng_Minimum": "0.00",
+              "dynrng_Maximum": "6.02",
+              "dynrng_Count": "876",
+              "format_identifier": "AC-3"
+            }
+          },
+          {
+            "@type": "Audio",
+            "@typeorder": "2",
+            "StreamOrder": "0-3",
+            "ID": "4353",
+            "MenuID": "1",
+            "Format": "AC-3",
+            "Format_Commercial_IfAny": "Dolby Digital",
+            "Format_Settings_Endianness": "Big",
+            "CodecID": "129",
+            "Duration": "6920.320",
+            "BitRate_Mode": "CBR",
+            "BitRate": "320000",
+            "Channels": "2",
+            "ChannelPositions": "Front: L R",
+            "ChannelLayout": "L R",
+            "SamplesPerFrame": "1536",
+            "SamplingRate": "48000",
+            "SamplingCount": "332175360",
+            "FrameRate": "31.250",
+            "FrameCount": "216260",
+            "Compression_Mode": "Lossy",
+            "Delay": "11.650666667",
+            "Delay_Source": "Container",
+            "Video_Delay": "0.000",
+            "StreamSize": "276812800",
+            "ServiceKind": "CM",
+            "extra": {
+              "bsid": "6",
+              "dialnorm": "-27",
+              "compr": "-0.28",
+              "dsurmod": "1",
+              "acmod": "2",
+              "lfeon": "0",
+              "ltrtcmixlev": "-3.0",
+              "ltrtsurmixlev": "-3.0",
+              "lorocmixlev": "-3.0",
+              "lorosurmixlev": "-3.0",
+              "dialnorm_Average": "-27",
+              "dialnorm_Minimum": "-27",
+              "compr_Average": "3.02",
+              "compr_Minimum": "0.53",
+              "compr_Maximum": "5.46",
+              "compr_Count": "451",
+              "dynrng_Average": "1.80",
+              "dynrng_Minimum": "0.00",
+              "dynrng_Maximum": "5.46",
+              "dynrng_Count": "834",
+              "format_identifier": "AC-3"
+            }
+          },
+          {
+            "@type": "Audio",
+            "@typeorder": "3",
+            "StreamOrder": "0-4",
+            "ID": "4354",
+            "MenuID": "1",
+            "Format": "AC-3",
+            "Format_Commercial_IfAny": "Dolby Digital Plus",
+            "Format_Profile": "Blu-ray Disc",
+            "Format_Settings_Mode": "Dolby Surround EX",
+            "Format_Settings_Endianness": "Big",
+            "Format_AdditionalFeatures": "Dep",
+            "MuxingMode": "Stream extension",
+            "CodecID": "132",
+            "Duration": "6920.320",
+            "BitRate_Mode": "CBR",
+            "BitRate": "1024000",
+            "Channels": "8",
+            "ChannelPositions": "Front: L C R, Side: L R, Back: L R, LFE",
+            "ChannelLayout": "L R C LFE Ls Rs Lb Rb",
+            "SamplesPerFrame": "1536",
+            "SamplingRate": "48000",
+            "SamplingCount": "332175360",
+            "FrameRate": "31.250",
+            "FrameCount": "216260",
+            "Compression_Mode": "Lossy",
+            "Delay": "11.650666667",
+            "Delay_Source": "Container",
+            "Video_Delay": "0.000",
+            "StreamSize": "885800960",
+            "ServiceKind": "CM",
+            "extra": {
+              "bsid": "16",
+              "dialnorm": "-27",
+              "compr": "-0.28",
+              "acmod": "7 / 5",
+              "lfeon": "1 / 0",
+              "cmixlev": "-3.0",
+              "surmixlev": "-6 dB",
+              "dmixmod": "Lo/Ro",
+              "ltrtcmixlev": "-3.0",
+              "ltrtsurmixlev": "-4.5",
+              "lorocmixlev": "-3.0",
+              "lorosurmixlev": "-4.5",
+              "dialnorm_Average": "-27",
+              "dialnorm_Minimum": "-27",
+              "compr_Average": "4.35",
+              "compr_Minimum": "0.53",
+              "compr_Maximum": "6.02",
+              "compr_Count": "1170",
+              "dynrng_Average": "1.90",
+              "dynrng_Minimum": "0.00",
+              "dynrng_Maximum": "6.02",
+              "dynrng_Count": "1782",
+              "format_identifier": "AC-3"
+            }
+          },
+          {
+            "@type": "Audio",
+            "@typeorder": "4",
+            "StreamOrder": "0-5",
+            "ID": "4355",
+            "MenuID": "1",
+            "Format": "AC-3",
+            "Format_Commercial_IfAny": "Dolby Digital Plus",
+            "Format_Profile": "Blu-ray Disc",
+            "Format_Settings_Mode": "Dolby Surround EX",
+            "Format_Settings_Endianness": "Big",
+            "Format_AdditionalFeatures": "Dep",
+            "MuxingMode": "Stream extension",
+            "CodecID": "132",
+            "Duration": "6920.320",
+            "BitRate_Mode": "CBR",
+            "BitRate": "1024000",
+            "Channels": "8",
+            "ChannelPositions": "Front: L C R, Side: L R, Back: L R, LFE",
+            "ChannelLayout": "L R C LFE Ls Rs Lb Rb",
+            "SamplesPerFrame": "1536",
+            "SamplingRate": "48000",
+            "SamplingCount": "332175360",
+            "FrameRate": "31.250",
+            "FrameCount": "216260",
+            "Compression_Mode": "Lossy",
+            "Delay": "11.650666667",
+            "Delay_Source": "Container",
+            "Video_Delay": "0.000",
+            "StreamSize": "885800960",
+            "ServiceKind": "CM",
+            "extra": {
+              "bsid": "16",
+              "dialnorm": "-27",
+              "compr": "-0.28",
+              "acmod": "7 / 5",
+              "lfeon": "1 / 0",
+              "cmixlev": "-3.0",
+              "surmixlev": "-6 dB",
+              "dmixmod": "Lo/Ro",
+              "ltrtcmixlev": "-3.0",
+              "ltrtsurmixlev": "-4.5",
+              "lorocmixlev": "-3.0",
+              "lorosurmixlev": "-4.5",
+              "dialnorm_Average": "-27",
+              "dialnorm_Minimum": "-27",
+              "compr_Average": "4.30",
+              "compr_Minimum": "-0.56",
+              "compr_Maximum": "6.02",
+              "compr_Count": "1174",
+              "dynrng_Average": "1.90",
+              "dynrng_Minimum": "0.00",
+              "dynrng_Maximum": "6.02",
+              "dynrng_Count": "1764",
+              "format_identifier": "AC-3"
+            }
+          },
+          {
+            "@type": "Text",
+            "@typeorder": "1",
+            "StreamOrder": "0-6",
+            "ID": "4768",
+            "MenuID": "1",
+            "Format": "PGS",
+            "CodecID": "144",
+            "Delay": "18.991333333",
+            "Delay_Source": "Container",
+            "Video_Delay": "7.340"
+          },
+          {
+            "@type": "Text",
+            "@typeorder": "2",
+            "StreamOrder": "0-7",
+            "ID": "4769",
+            "MenuID": "1",
+            "Format": "PGS",
+            "CodecID": "144"
+          },
+          {
+            "@type": "Text",
+            "@typeorder": "3",
+            "StreamOrder": "0-8",
+            "ID": "4770",
+            "MenuID": "1",
+            "Format": "PGS",
+            "CodecID": "144"
+          },
+          {
+            "@type": "Text",
+            "@typeorder": "4",
+            "StreamOrder": "0-9",
+            "ID": "4771",
+            "MenuID": "1",
+            "Format": "PGS",
+            "CodecID": "144",
+            "Delay": "16.655666667",
+            "Delay_Source": "Container",
+            "Video_Delay": "5.005"
+          },
+          {
+            "@type": "Text",
+            "@typeorder": "5",
+            "StreamOrder": "0-10",
+            "ID": "4772",
+            "MenuID": "1",
+            "Format": "PGS",
+            "CodecID": "144",
+            "Delay": "17.031033333",
+            "Delay_Source": "Container",
+            "Video_Delay": "5.380"
+          },
+          {
+            "@type": "Text",
+            "@typeorder": "6",
+            "StreamOrder": "0-11",
+            "ID": "4773",
+            "MenuID": "1",
+            "Format": "PGS",
+            "CodecID": "144",
+            "Delay": "17.031033333",
+            "Delay_Source": "Container",
+            "Video_Delay": "5.380"
+          },
+          {
+            "@type": "Text",
+            "@typeorder": "7",
+            "StreamOrder": "0-12",
+            "ID": "4774",
+            "MenuID": "1",
+            "Format": "PGS",
+            "CodecID": "144"
+          }
+        ]
+      }
+    }
+  },
+  "ffprobe": {
+    "returncode": 0,
+    "raw": "[STREAM]\nindex=0\ncodec_name=hevc\ncodec_long_name=H.265 / HEVC (High Efficiency Video Coding)\nprofile=Main 10\nlevel=153\ncodec_type=video\ncodec_tag_string=HDMV\ncodec_tag=0x564d4448\nmime_codec_string=hvc1.2.4.H153.90\nwidth=3840\nheight=2160\ncoded_width=3840\ncoded_height=2160\nhas_b_frames=1\nsample_aspect_ratio=1:1\ndisplay_aspect_ratio=16:9\npix_fmt=yuv420p10le\ncolor_range=tv\ncolor_space=bt2020nc\ncolor_transfer=smpte2084\ncolor_primaries=bt2020\nchroma_location=topleft\nfield_order=unknown\nview_ids_available=\nview_pos_available=\nts_id=0\nts_packetsize=192\nid=0x1011\nr_frame_rate=24000/1001\navg_frame_rate=24000/1001\ntime_base=1/90000\nstart_pts=1048560\nstart_time=11.650667\nduration_ts=622825953\nduration=6920.288367\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nextradata_size=729\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=hevc\ncodec_long_name=H.265 / HEVC (High Efficiency Video Coding)\nprofile=Main 10\nlevel=153\ncodec_type=video\ncodec_tag_string=HDMV\ncodec_tag=0x564d4448\nmime_codec_string=hvc1.2.4.H153.90\nwidth=1920\nheight=1080\ncoded_width=1920\ncoded_height=1080\nhas_b_frames=1\nsample_aspect_ratio=1:1\ndisplay_aspect_ratio=16:9\npix_fmt=yuv420p10le\ncolor_range=tv\ncolor_space=bt2020nc\ncolor_transfer=smpte2084\ncolor_primaries=bt2020\nchroma_location=topleft\nfield_order=unknown\nview_ids_available=\nview_pos_available=\nts_id=0\nts_packetsize=192\nid=0x1015\nr_frame_rate=24000/1001\navg_frame_rate=24000/1001\ntime_base=1/90000\nstart_pts=1048560\nstart_time=11.650667\nduration_ts=622825953\nduration=6920.288367\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nextradata_size=724\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=2\ncodec_name=truehd\ncodec_long_name=TrueHD\nprofile=Dolby TrueHD + Dolby Atmos\nlevel=-99\ncodec_type=audio\ncodec_tag_string=AC-3\ncodec_tag=0x332d4341\nsample_fmt=s32\nsample_rate=48000\nchannels=8\nchannel_layout=7.1\nbits_per_sample=0\ninitial_padding=0\nseek_preroll=0\nts_id=0\nts_packetsize=192\nid=0x1100\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1048560\nstart_time=11.650667\nduration_ts=622826025\nduration=6920.289167\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=24\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=3\ncodec_name=ac3\ncodec_long_name=ATSC A/52A (AC-3)\nprofile=unknown\nlevel=-99\ncodec_type=audio\ncodec_tag_string=AC-3\ncodec_tag=0x332d4341\nmime_codec_string=ac-3\nsample_fmt=fltp\nsample_rate=48000\nchannels=6\nchannel_layout=5.1(side)\nbits_per_sample=0\ninitial_padding=0\nseek_preroll=256\ndmix_mode=0\nltrt_cmixlev=0.000000\nltrt_surmixlev=0.000000\nloro_cmixlev=0.000000\nloro_surmixlev=0.000000\nts_id=0\nts_packetsize=192\nid=0x1100\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1048560\nstart_time=11.650667\nduration_ts=622828800\nduration=6920.320000\nbit_rate=640000\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=4\ncodec_name=ac3\ncodec_long_name=ATSC A/52A (AC-3)\nprofile=unknown\nlevel=-99\ncodec_type=audio\ncodec_tag_string=AC-3\ncodec_tag=0x332d4341\nmime_codec_string=ac-3\nsample_fmt=fltp\nsample_rate=48000\nchannels=2\nchannel_layout=stereo\nbits_per_sample=0\ninitial_padding=0\nseek_preroll=256\ndmix_mode=0\nltrt_cmixlev=0.000000\nltrt_surmixlev=0.000000\nloro_cmixlev=0.000000\nloro_surmixlev=0.000000\nts_id=0\nts_packetsize=192\nid=0x1101\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1048560\nstart_time=11.650667\nduration_ts=622828800\nduration=6920.320000\nbit_rate=320000\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=5\ncodec_name=eac3\ncodec_long_name=ATSC A/52B (AC-3, E-AC-3)\nprofile=unknown\nlevel=-99\ncodec_type=audio\ncodec_tag_string=AC-3\ncodec_tag=0x332d4341\nmime_codec_string=ec-3\nsample_fmt=fltp\nsample_rate=48000\nchannels=8\nchannel_layout=7.1\nbits_per_sample=0\ninitial_padding=0\nseek_preroll=256\ndmix_mode=0\nltrt_cmixlev=0.000000\nltrt_surmixlev=0.000000\nloro_cmixlev=0.000000\nloro_surmixlev=0.000000\nts_id=0\nts_packetsize=192\nid=0x1102\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1048560\nstart_time=11.650667\nduration_ts=622825920\nduration=6920.288000\nbit_rate=1024000\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=6\ncodec_name=eac3\ncodec_long_name=ATSC A/52B (AC-3, E-AC-3)\nprofile=unknown\nlevel=-99\ncodec_type=audio\ncodec_tag_string=AC-3\ncodec_tag=0x332d4341\nmime_codec_string=ec-3\nsample_fmt=fltp\nsample_rate=48000\nchannels=8\nchannel_layout=7.1\nbits_per_sample=0\ninitial_padding=0\nseek_preroll=256\ndmix_mode=0\nltrt_cmixlev=0.000000\nltrt_surmixlev=0.000000\nloro_cmixlev=0.000000\nloro_surmixlev=0.000000\nts_id=0\nts_packetsize=192\nid=0x1103\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1048560\nstart_time=11.650667\nduration_ts=622825920\nduration=6920.288000\nbit_rate=1024000\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=7\ncodec_name=hdmv_pgs_subtitle\ncodec_long_name=HDMV Presentation Graphic Stream subtitles\nprofile=unknown\nlevel=-99\ncodec_type=subtitle\ncodec_tag_string=[144][0][0][0]\ncodec_tag=0x0090\nwidth=N/A\nheight=N/A\nts_id=0\nts_packetsize=192\nid=0x12a0\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1048560\nstart_time=11.650667\nduration_ts=622828800\nduration=6920.320000\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=8\ncodec_name=hdmv_pgs_subtitle\ncodec_long_name=HDMV Presentation Graphic Stream subtitles\nprofile=unknown\nlevel=-99\ncodec_type=subtitle\ncodec_tag_string=[144][0][0][0]\ncodec_tag=0x0090\nwidth=N/A\nheight=N/A\nts_id=0\nts_packetsize=192\nid=0x12a1\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1048560\nstart_time=11.650667\nduration_ts=622828800\nduration=6920.320000\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=9\ncodec_name=hdmv_pgs_subtitle\ncodec_long_name=HDMV Presentation Graphic Stream subtitles\nprofile=unknown\nlevel=-99\ncodec_type=subtitle\ncodec_tag_string=[144][0][0][0]\ncodec_tag=0x0090\nwidth=N/A\nheight=N/A\nts_id=0\nts_packetsize=192\nid=0x12a2\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1048560\nstart_time=11.650667\nduration_ts=622828800\nduration=6920.320000\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=10\ncodec_name=hdmv_pgs_subtitle\ncodec_long_name=HDMV Presentation Graphic Stream subtitles\nprofile=unknown\nlevel=-99\ncodec_type=subtitle\ncodec_tag_string=[144][0][0][0]\ncodec_tag=0x0090\nwidth=1920\nheight=1080\nts_id=0\nts_packetsize=192\nid=0x12a3\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1499010\nstart_time=16.655667\nduration_ts=N/A\nduration=N/A\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=11\ncodec_name=hdmv_pgs_subtitle\ncodec_long_name=HDMV Presentation Graphic Stream subtitles\nprofile=unknown\nlevel=-99\ncodec_type=subtitle\ncodec_tag_string=[144][0][0][0]\ncodec_tag=0x0090\nwidth=1920\nheight=1080\nts_id=0\nts_packetsize=192\nid=0x12a4\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1532793\nstart_time=17.031033\nduration_ts=N/A\nduration=N/A\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=12\ncodec_name=hdmv_pgs_subtitle\ncodec_long_name=HDMV Presentation Graphic Stream subtitles\nprofile=unknown\nlevel=-99\ncodec_type=subtitle\ncodec_tag_string=[144][0][0][0]\ncodec_tag=0x0090\nwidth=1920\nheight=1080\nts_id=0\nts_packetsize=192\nid=0x12a5\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1532793\nstart_time=17.031033\nduration_ts=N/A\nduration=N/A\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[STREAM]\nindex=13\ncodec_name=hdmv_pgs_subtitle\ncodec_long_name=HDMV Presentation Graphic Stream subtitles\nprofile=unknown\nlevel=-99\ncodec_type=subtitle\ncodec_tag_string=[144][0][0][0]\ncodec_tag=0x0090\nwidth=N/A\nheight=N/A\nts_id=0\nts_packetsize=192\nid=0x12a6\nr_frame_rate=0/0\navg_frame_rate=0/0\ntime_base=1/90000\nstart_pts=1048560\nstart_time=11.650667\nduration_ts=622828800\nduration=6920.320000\nbit_rate=N/A\nmax_bit_rate=N/A\nbits_per_raw_sample=N/A\nnb_frames=N/A\nnb_read_frames=N/A\nnb_read_packets=N/A\nDISPOSITION:default=0\nDISPOSITION:dub=0\nDISPOSITION:original=0\nDISPOSITION:comment=0\nDISPOSITION:lyrics=0\nDISPOSITION:karaoke=0\nDISPOSITION:forced=0\nDISPOSITION:hearing_impaired=0\nDISPOSITION:visual_impaired=0\nDISPOSITION:clean_effects=0\nDISPOSITION:attached_pic=0\nDISPOSITION:timed_thumbnails=0\nDISPOSITION:non_diegetic=0\nDISPOSITION:captions=0\nDISPOSITION:descriptions=0\nDISPOSITION:metadata=0\nDISPOSITION:dependent=0\nDISPOSITION:still_image=0\nDISPOSITION:multilayer=0\n[/STREAM]\n[FORMAT]\nfilename=Moana.2026.2160p.COMPLETE.UHD.BLURAY-B0MBARDiERS (00294.M2TS)\nnb_streams=14\nnb_programs=1\nnb_stream_groups=1\nformat_name=mpegts\nformat_long_name=MPEG-TS (MPEG-2 Transport Stream)\nstart_time=11.650667\nduration=6920.320000\nsize=50573180928\nbit_rate=58463401\nprobe_score=50\n[/FORMAT]\n",
+    "json": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "hevc",
+          "codec_long_name": "H.265 / HEVC (High Efficiency Video Coding)",
+          "profile": "Main 10",
+          "level": 153,
+          "codec_type": "video",
+          "codec_tag_string": "HDMV",
+          "codec_tag": "0x564d4448",
+          "mime_codec_string": "hvc1.2.4.H153.90",
+          "width": 3840,
+          "height": 2160,
+          "coded_width": 3840,
+          "coded_height": 2160,
+          "has_b_frames": 1,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "pix_fmt": "yuv420p10le",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "color_primaries": "bt2020",
+          "chroma_location": "topleft",
+          "view_ids_available": "",
+          "view_pos_available": "",
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x1011",
+          "r_frame_rate": "24000/1001",
+          "avg_frame_rate": "24000/1001",
+          "time_base": "1/90000",
+          "start_pts": 1048560,
+          "start_time": "11.650667",
+          "duration_ts": 622825953,
+          "duration": "6920.288367",
+          "extradata_size": 729,
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 1,
+          "codec_name": "hevc",
+          "codec_long_name": "H.265 / HEVC (High Efficiency Video Coding)",
+          "profile": "Main 10",
+          "level": 153,
+          "codec_type": "video",
+          "codec_tag_string": "HDMV",
+          "codec_tag": "0x564d4448",
+          "mime_codec_string": "hvc1.2.4.H153.90",
+          "width": 1920,
+          "height": 1080,
+          "coded_width": 1920,
+          "coded_height": 1080,
+          "has_b_frames": 1,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "pix_fmt": "yuv420p10le",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "color_primaries": "bt2020",
+          "chroma_location": "topleft",
+          "view_ids_available": "",
+          "view_pos_available": "",
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x1015",
+          "r_frame_rate": "24000/1001",
+          "avg_frame_rate": "24000/1001",
+          "time_base": "1/90000",
+          "start_pts": 1048560,
+          "start_time": "11.650667",
+          "duration_ts": 622825953,
+          "duration": "6920.288367",
+          "extradata_size": 724,
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 2,
+          "codec_name": "truehd",
+          "codec_long_name": "TrueHD",
+          "profile": "Dolby TrueHD + Dolby Atmos",
+          "codec_type": "audio",
+          "codec_tag_string": "AC-3",
+          "codec_tag": "0x332d4341",
+          "sample_fmt": "s32",
+          "sample_rate": "48000",
+          "channels": 8,
+          "channel_layout": "7.1",
+          "bits_per_sample": 0,
+          "initial_padding": 0,
+          "seek_preroll": 0,
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x1100",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1048560,
+          "start_time": "11.650667",
+          "duration_ts": 622826025,
+          "duration": "6920.289167",
+          "bits_per_raw_sample": "24",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 3,
+          "codec_name": "ac3",
+          "codec_long_name": "ATSC A/52A (AC-3)",
+          "codec_type": "audio",
+          "codec_tag_string": "AC-3",
+          "codec_tag": "0x332d4341",
+          "mime_codec_string": "ac-3",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 6,
+          "channel_layout": "5.1(side)",
+          "bits_per_sample": 0,
+          "initial_padding": 0,
+          "seek_preroll": 256,
+          "dmix_mode": "0",
+          "ltrt_cmixlev": "0.000000",
+          "ltrt_surmixlev": "0.000000",
+          "loro_cmixlev": "0.000000",
+          "loro_surmixlev": "0.000000",
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x1100",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1048560,
+          "start_time": "11.650667",
+          "duration_ts": 622828800,
+          "duration": "6920.320000",
+          "bit_rate": "640000",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 4,
+          "codec_name": "ac3",
+          "codec_long_name": "ATSC A/52A (AC-3)",
+          "codec_type": "audio",
+          "codec_tag_string": "AC-3",
+          "codec_tag": "0x332d4341",
+          "mime_codec_string": "ac-3",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "bits_per_sample": 0,
+          "initial_padding": 0,
+          "seek_preroll": 256,
+          "dmix_mode": "0",
+          "ltrt_cmixlev": "0.000000",
+          "ltrt_surmixlev": "0.000000",
+          "loro_cmixlev": "0.000000",
+          "loro_surmixlev": "0.000000",
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x1101",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1048560,
+          "start_time": "11.650667",
+          "duration_ts": 622828800,
+          "duration": "6920.320000",
+          "bit_rate": "320000",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 5,
+          "codec_name": "eac3",
+          "codec_long_name": "ATSC A/52B (AC-3, E-AC-3)",
+          "codec_type": "audio",
+          "codec_tag_string": "AC-3",
+          "codec_tag": "0x332d4341",
+          "mime_codec_string": "ec-3",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 8,
+          "channel_layout": "7.1",
+          "bits_per_sample": 0,
+          "initial_padding": 0,
+          "seek_preroll": 256,
+          "dmix_mode": "0",
+          "ltrt_cmixlev": "0.000000",
+          "ltrt_surmixlev": "0.000000",
+          "loro_cmixlev": "0.000000",
+          "loro_surmixlev": "0.000000",
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x1102",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1048560,
+          "start_time": "11.650667",
+          "duration_ts": 622825920,
+          "duration": "6920.288000",
+          "bit_rate": "1024000",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 6,
+          "codec_name": "eac3",
+          "codec_long_name": "ATSC A/52B (AC-3, E-AC-3)",
+          "codec_type": "audio",
+          "codec_tag_string": "AC-3",
+          "codec_tag": "0x332d4341",
+          "mime_codec_string": "ec-3",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 8,
+          "channel_layout": "7.1",
+          "bits_per_sample": 0,
+          "initial_padding": 0,
+          "seek_preroll": 256,
+          "dmix_mode": "0",
+          "ltrt_cmixlev": "0.000000",
+          "ltrt_surmixlev": "0.000000",
+          "loro_cmixlev": "0.000000",
+          "loro_surmixlev": "0.000000",
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x1103",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1048560,
+          "start_time": "11.650667",
+          "duration_ts": 622825920,
+          "duration": "6920.288000",
+          "bit_rate": "1024000",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 7,
+          "codec_name": "hdmv_pgs_subtitle",
+          "codec_long_name": "HDMV Presentation Graphic Stream subtitles",
+          "codec_type": "subtitle",
+          "codec_tag_string": "[144][0][0][0]",
+          "codec_tag": "0x0090",
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x12a0",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1048560,
+          "start_time": "11.650667",
+          "duration_ts": 622828800,
+          "duration": "6920.320000",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 8,
+          "codec_name": "hdmv_pgs_subtitle",
+          "codec_long_name": "HDMV Presentation Graphic Stream subtitles",
+          "codec_type": "subtitle",
+          "codec_tag_string": "[144][0][0][0]",
+          "codec_tag": "0x0090",
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x12a1",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1048560,
+          "start_time": "11.650667",
+          "duration_ts": 622828800,
+          "duration": "6920.320000",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 9,
+          "codec_name": "hdmv_pgs_subtitle",
+          "codec_long_name": "HDMV Presentation Graphic Stream subtitles",
+          "codec_type": "subtitle",
+          "codec_tag_string": "[144][0][0][0]",
+          "codec_tag": "0x0090",
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x12a2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1048560,
+          "start_time": "11.650667",
+          "duration_ts": 622828800,
+          "duration": "6920.320000",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 10,
+          "codec_name": "hdmv_pgs_subtitle",
+          "codec_long_name": "HDMV Presentation Graphic Stream subtitles",
+          "codec_type": "subtitle",
+          "codec_tag_string": "[144][0][0][0]",
+          "codec_tag": "0x0090",
+          "width": 1920,
+          "height": 1080,
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x12a3",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1499010,
+          "start_time": "16.655667",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 11,
+          "codec_name": "hdmv_pgs_subtitle",
+          "codec_long_name": "HDMV Presentation Graphic Stream subtitles",
+          "codec_type": "subtitle",
+          "codec_tag_string": "[144][0][0][0]",
+          "codec_tag": "0x0090",
+          "width": 1920,
+          "height": 1080,
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x12a4",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1532793,
+          "start_time": "17.031033",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 12,
+          "codec_name": "hdmv_pgs_subtitle",
+          "codec_long_name": "HDMV Presentation Graphic Stream subtitles",
+          "codec_type": "subtitle",
+          "codec_tag_string": "[144][0][0][0]",
+          "codec_tag": "0x0090",
+          "width": 1920,
+          "height": 1080,
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x12a5",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1532793,
+          "start_time": "17.031033",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 13,
+          "codec_name": "hdmv_pgs_subtitle",
+          "codec_long_name": "HDMV Presentation Graphic Stream subtitles",
+          "codec_type": "subtitle",
+          "codec_tag_string": "[144][0][0][0]",
+          "codec_tag": "0x0090",
+          "ts_id": "0",
+          "ts_packetsize": "192",
+          "id": "0x12a6",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/90000",
+          "start_pts": 1048560,
+          "start_time": "11.650667",
+          "duration_ts": 622828800,
+          "duration": "6920.320000",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        }
+      ],
+      "chapters": [],
+      "format": {
+        "filename": "Moana.2026.2160p.COMPLETE.UHD.BLURAY-B0MBARDiERS (00294.M2TS)",
+        "nb_streams": 14,
+        "nb_programs": 1,
+        "nb_stream_groups": 1,
+        "format_name": "mpegts",
+        "format_long_name": "MPEG-TS (MPEG-2 Transport Stream)",
+        "start_time": "11.650667",
+        "duration": "6920.320000",
+        "size": "50573180928",
+        "bit_rate": "58463401",
+        "probe_score": 50
+      }
+    }
+  },
+  "dovi_tool": {
+    "status": "ok",
+    "source_stream": "0:v:1",
+    "hevc_sha256": "8b25029c9b3b397d8fbeb5f730e40dd6301dd82fc1089118598e2cfaf3804267",
+    "rpu_sha256": "219f1e3f3288e7106f6e95f89167bd371100d2a17046d4075b6d9193af5a2561",
+    "rpu_summary_raw": "Parsing RPU file...\n\nSummary:\n  Frames: 165921\n  Profile: 7 (FEL)\n  DM version: 1 (CM v2.9)\n  Scene/shot count: 2285\n  RPU mastering display: 0.0001/1000 nits\n  RPU content light level (L1): MaxCLL: 196.04 nits, MaxFALL: 10.05 nits\n  L6 metadata: Mastering display: 0.0001/1000 nits. MaxCLL: 356 nits, MaxFALL: 165 nits\n  L5 offsets: top=276, bottom=276, left=0, right=0\n  L2 trims: 100 nits, 600 nits, 1000 nits\n",
+    "total_rpus": 165921,
+    "fel_frames": 165921,
+    "mel_frames": 0,
+    "residuals_enabled_frames": 165921,
+    "rpu_classification_counts": {
+      "profile=7|el_type=FEL|disable_residual_flag=False": 165921
+    },
+    "el_bytes": 3571692455,
+    "el_sha256": "0025d654793ec928f4af0a500e77f616e003873ee227a38ce15593373b08a09d",
+    "residual_check": {
+      "decoded_frames": 165921,
+      "non_neutral_frames": 165788,
+      "neutral_frames": 133,
+      "neutral_sample_value": 512,
+      "pixel_format": "yuv420p10le",
+      "width": 1920,
+      "height": 1080,
+      "ffmpeg_errors": ""
+    }
+  }
+}

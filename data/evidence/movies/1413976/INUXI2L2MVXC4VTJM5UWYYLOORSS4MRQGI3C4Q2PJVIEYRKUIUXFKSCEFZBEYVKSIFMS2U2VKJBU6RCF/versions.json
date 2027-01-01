@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "image": "xbmc4lyfe/dv-analyzer",
+  "image_tag": "2027-01-01-nightly",
+  "built_at": "2027-01-01T07:27:46Z",
+  "arch": "x86_64",
+  "tools": {
+    "bdinfo": {
+      "version": "0.8.0.1",
+      "version_raw": "BDInfo 0.8.0.1",
+      "repo": "UniqProject/BDInfo",
+      "branch": "dev",
+      "commit": "c27439014d11262c4202062954b3702666671f74"
+    },
+    "mediainfo": {
+      "version": "26.12",
+      "version_raw": "MediaInfo Command line, \nMediaInfoLib - v26.12",
+      "repo": "MediaArea/MediaInfo",
+      "branch": "master",
+      "commit": "e0ccfec27981e982d8e34313f087eaec71bf39e7"
+    },
+    "mediainfolib": {
+      "version": "26.12",
+      "repo": "MediaArea/MediaInfoLib",
+      "branch": "master",
+      "commit": "b97149963903940b737787000495c8b90828b647"
+    },
+    "zenlib": {
+      "version": "0.4.42",
+      "repo": "MediaArea/ZenLib",
+      "branch": "master",
+      "commit": "ee449fb1f906ff64304ad5ad7676dceb0a9c6862"
+    },
+    "ffmpeg": {
+      "version": "git-2026-12-31-c6fb622",
+      "version_raw": "ffmpeg version git-2026-12-31-c6fb622 Copyright (c) 2000-2026 the FFmpeg developers",
+      "repo": "FFmpeg/FFmpeg",
+      "branch": "master",
+      "commit": "c6fb622a103b2fa29f2b8535a23d11b9c5da9ca0"
+    },
+    "ffprobe": {
+      "version": "git-2026-12-31-c6fb622",
+      "version_raw": "ffprobe version git-2026-12-31-c6fb622 Copyright (c) 2007-2026 the FFmpeg developers",
+      "repo": "FFmpeg/FFmpeg",
+      "branch": "master",
+      "commit": "c6fb622a103b2fa29f2b8535a23d11b9c5da9ca0"
+    },
+    "dovi_tool": {
+      "version": "dovi_tool 9752fa9",
+      "version_raw": "dovi_tool 9752fa9",
+      "repo": "quietvoid/dovi_tool",
+      "branch": "main",
+      "commit": "9752fa9dc11c5536c24ae683f869c2e058a823d3"
+    }
+  }
+}

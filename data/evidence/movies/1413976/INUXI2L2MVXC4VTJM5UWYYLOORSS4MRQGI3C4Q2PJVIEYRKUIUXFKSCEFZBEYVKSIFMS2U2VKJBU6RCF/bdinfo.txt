@@ -1,0 +1,138 @@
+Disc Title:     Citizen Vigilante
+Disc Label:     Citizen Vigilante UHD
+Disc Size:      63,965,656,180 bytes
+Protection:     AACS2
+Extras:         Ultra HD
+BDInfo:         0.8.0.1
+
+Notes:          
+
+BDINFO HOME:
+  Cinema Squid (old)
+    http:www.cinemasquid.com/blu-ray/tools/bdinfo
+  UniqProject GitHub (new)
+    https:github.com/UniqProject/BDInfo
+
+INCLUDES FORUMS REPORT FOR:
+  AVS Forum Blu-ray Audio and Video Specifications Thread
+    http:www.avsforum.com/avs-vb/showthread.php?t=1155731
+
+
+"********************\
+PLAYLIST: 00006.MPLS
+"********************\
+
+<--- BEGIN FORUMS PASTE --->
+[code]
+                                                                                                                      Total        Video                                                                           
+Title                                                           Codec   Length    Movie Size        Disc Size         Bitrate      Bitrate      Main Audio Track                          Secondary Audio Track    
+-----                                                           ------  -------   --------------    ----------------  -----------  -----------  ------------------                        ---------------------    
+00006.MPLS                                                      HEVC    01:28:46  60,087,521,280    63,965,656,180    90.26 Mbps   64.00 Mbps   DTS-HD Master 5.1 1872 kbps (48kHz/16-bit)DTS-HD Master 2.0 910 kbps (48kHz/16-bit)
+[/code]
+
+[code]
+DISC INFO:
+Disc Title:     Citizen Vigilante
+Disc Label:     Citizen Vigilante UHD
+Disc Size:      63,965,656,180 bytes
+Protection:     AACS2
+Extras:         Ultra HD
+BDInfo:         0.8.0.1
+
+PLAYLIST REPORT:
+
+Name:           00006.MPLS
+Length:         01:28:46.000 (h:m:s.ms)
+Size:           60,087,521,280 bytes
+Total Bitrate:  90.26 Mbps
+
+(*) Indicates included stream hidden by this playlist.
+
+VIDEO:
+
+Codec                   Bitrate             Description     
+---------------         -------------       -----------     
+MPEG-H HEVC Video       63998 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+* MPEG-H HEVC Video     16043 kbps (20.04%) 1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+
+AUDIO:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+DTS-HD Master Audio             German           1872 kbps      5.1 / 48 kHz /  1872 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+DTS-HD Master Audio             English          1870 kbps      5.1 / 48 kHz /  1870 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+DTS-HD Master Audio             German            910 kbps      2.0 / 48 kHz /   910 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 16-bit)
+DTS-HD Master Audio             English           880 kbps      2.0 / 48 kHz /   880 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 16-bit)
+
+SUBTITLES:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+Presentation Graphics           German           0.47 kbps      1920x1080 / 15 Captions
+Presentation Graphics           German          22.09 kbps      1920x1080 / 928 Captions
+Presentation Graphics           English         19.83 kbps      1920x1080 / 1008 Captions
+Presentation Graphics           English         23.44 kbps      1920x1080 / 1286 Captions
+
+FILES:
+
+Name            Time In         Length          Size            Total Bitrate   
+--------------- -------------   -------------   -------------   -------------   
+00019.M2TS      0:00:00.000     1:28:46.000     60,087,521,280  90,255 kbps     
+
+CHAPTERS:
+
+Number          Time In         Length          Avg Video Rate  Max 1-Sec Rate  Max 1-Sec Time  Max 5-Sec Rate  Max 5-Sec Time  Max 10Sec Rate  Max 10Sec Time  Avg Frame Size  Max Frame Size  Max Frame Time  
+------          -------------   -------------   --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  
+1               0:00:00.000     0:07:41.291     51,284 kbps     104,737 kbps    00:04:34.124    82,658 kbps     00:04:33.791    78,846 kbps     00:04:34.124    267,080 bytes   1,910,036 bytes 00:03:27.958    
+2               0:07:41.291     0:07:30.541     66,581 kbps     116,604 kbps    00:13:46.458    81,770 kbps     00:09:20.291    79,381 kbps     00:13:37.458    346,774 bytes   1,955,629 bytes 00:10:35.083    
+3               0:15:11.833     0:06:46.500     67,621 kbps     97,760 kbps     00:16:00.458    82,472 kbps     00:18:41.375    79,221 kbps     00:18:36.458    352,195 bytes   1,793,423 bytes 00:19:35.166    
+4               0:21:58.333     0:04:22.166     69,767 kbps     100,887 kbps    00:22:55.458    80,502 kbps     00:23:45.791    78,494 kbps     00:22:20.125    363,370 bytes   1,942,664 bytes 00:22:50.458    
+5               0:26:20.500     0:06:15.333     75,683 kbps     95,826 kbps     00:26:32.124    80,395 kbps     00:27:43.375    78,715 kbps     00:26:32.124    394,182 bytes   1,811,664 bytes 00:31:01.833    
+6               0:32:35.833     0:09:25.000     73,705 kbps     100,513 kbps    00:32:43.458    80,083 kbps     00:38:49.791    78,517 kbps     00:38:44.458    383,882 bytes   1,906,022 bytes 00:39:43.458    
+7               0:42:00.833     0:08:48.291     71,563 kbps     103,514 kbps    00:44:02.458    80,920 kbps     00:44:30.500    78,375 kbps     00:44:25.416    372,723 bytes   1,955,155 bytes 00:45:19.166    
+8               0:50:49.125     0:07:10.166     68,433 kbps     96,079 kbps     00:51:20.125    79,608 kbps     00:51:19.791    78,163 kbps     00:57:00.458    356,420 bytes   1,857,791 bytes 00:56:22.833    
+9               0:57:59.291     0:05:42.000     62,938 kbps     97,958 kbps     01:01:46.458    80,247 kbps     01:02:04.500    78,466 kbps     01:02:54.458    327,800 bytes   1,936,732 bytes 01:01:54.166    
+10              1:03:41.291     0:07:53.583     63,435 kbps     101,402 kbps    01:05:20.458    82,132 kbps     01:05:19.791    78,542 kbps     01:05:36.458    330,390 bytes   1,945,492 bytes 01:04:44.458    
+11              1:11:34.875     0:06:50.666     57,642 kbps     112,881 kbps    01:17:23.750    83,800 kbps     01:15:09.375    79,913 kbps     01:15:07.125    300,220 bytes   1,957,162 bytes 01:17:20.833    
+12              1:18:25.541     0:07:10.666     65,467 kbps     100,014 kbps    01:24:38.458    80,580 kbps     01:24:35.791    78,423 kbps     01:23:10.458    340,972 bytes   1,861,924 bytes 01:23:14.458    
+13              1:25:36.208     0:03:09.791      3,669 kbps      9,730 kbps     01:26:24.833     6,916 kbps     01:26:20.875     6,676 kbps     01:26:17.833     19,114 bytes   392,082 bytes   01:26:24.875    
+
+STREAM DIAGNOSTICS:
+
+File            PID             Type            Codec           Language                Seconds                     Bitrate                  Bytes        Packets       
+----------      -------------   -----           ----------      -------------           --------------          ---------------         --------------  -----------     
+00019.M2TS      4113 (0x1011)   0x24            HEVC                                    5325.958                 63,999 kbps            42,606,862,528  231,636,034     
+00019.M2TS      4117 (0x1015)   0x24            HEVC                                    5325.958                 16,043 kbps            10,680,769,052   58,123,259     
+00019.M2TS      4352 (0x1100)   0x86            DTS-HD MA       deu (German)            5325.958                  1,872 kbps             1,246,320,636    7,610,135     
+00019.M2TS      4353 (0x1101)   0x86            DTS-HD MA       eng (English)           5325.958                  1,870 kbps             1,245,122,812    7,598,579     
+00019.M2TS      4354 (0x1102)   0x86            DTS-HD MA       deu (German)            5325.958                    910 kbps               606,120,572    3,829,257     
+00019.M2TS      4355 (0x1103)   0x86            DTS-HD MA       eng (English)           5325.958                    880 kbps               585,943,144    3,718,604     
+00019.M2TS      4768 (0x12A0)   0x90            PGS             deu (German)            5325.958                      0 kbps                   315,833        1,825     
+00019.M2TS      4769 (0x12A1)   0x90            PGS             deu (German)            5325.958                     22 kbps                14,707,692       86,686     
+00019.M2TS      4770 (0x12A2)   0x90            PGS             eng (English)           5325.958                     20 kbps                13,199,227       79,057     
+00019.M2TS      4771 (0x12A3)   0x90            PGS             eng (English)           5325.958                     23 kbps                15,603,308       94,158     
+
+[/code]
+<---- END FORUMS PASTE ---->
+
+QUICK SUMMARY:
+
+Disc Title:     Citizen Vigilante
+Disc Label:     Citizen Vigilante UHD
+Disc Size:      63,965,656,180 bytes
+Protection:     AACS2
+Playlist:       00006.MPLS
+Size:           60,087,521,280 bytes
+Length:         01:28:46.000
+Total Bitrate:  90.26 Mbps
+Video:          MPEG-H HEVC Video / 63998 kbps / 2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+* Video:        MPEG-H HEVC Video / 16043 kbps (20.04%) / 1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+Audio:          German / DTS-HD Master Audio / 5.1 / 48 kHz /  1872 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+Audio:          English / DTS-HD Master Audio / 5.1 / 48 kHz /  1870 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+Audio:          German / DTS-HD Master Audio / 2.0 / 48 kHz /   910 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 16-bit)
+Audio:          English / DTS-HD Master Audio / 2.0 / 48 kHz /   880 kbps / 16-bit (DTS Core: 2.0 / 48 kHz /   768 kbps / 16-bit)
+Subtitle:       German / 0.47 kbps
+Subtitle:       German / 22.09 kbps
+Subtitle:       English / 19.83 kbps
+Subtitle:       English / 23.44 kbps
+
