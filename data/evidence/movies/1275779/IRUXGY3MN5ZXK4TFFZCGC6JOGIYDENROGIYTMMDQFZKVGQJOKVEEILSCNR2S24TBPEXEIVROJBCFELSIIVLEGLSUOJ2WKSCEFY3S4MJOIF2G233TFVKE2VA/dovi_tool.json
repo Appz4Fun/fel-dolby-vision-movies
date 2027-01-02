@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "source_stream": "0:v:1",
+  "hevc_sha256": "e98c766a58bf839f467b9901485197d8e5684ba79edc7e3865aa600fa32031d1",
+  "rpu_sha256": "be57c62ad957bcfaef4a091b9eb86ea588486faef211bddac0e258a881a9dab6",
+  "rpu_summary_raw": "Parsing RPU file...\n\nSummary:\n  Frames: 209389\n  Profile: 7 (FEL)\n  DM version: 1 (CM v2.9)\n  Scene/shot count: 1422\n  RPU mastering display: 0.0001/1000 nits\n  RPU content light level (L1): MaxCLL: 1000.60 nits, MaxFALL: 92.36 nits\n  L6 metadata: Mastering display: 0.0001/1000 nits. MaxCLL: 266 nits, MaxFALL: 109 nits\n  L5 offsets: top=276, bottom=276, left=0, right=0\n  L2 trims: 100 nits, 600 nits, 1000 nits\n",
+  "total_rpus": 209389,
+  "base_frames": 209389,
+  "fel_frames": 209389,
+  "mel_frames": 0,
+  "residuals_enabled_frames": 209389,
+  "rpu_classification_counts": {
+    "profile=7|el_type=FEL|disable_residual_flag=False": 209389
+  },
+  "el_bytes": 4640680237,
+  "el_sha256": "a9618aafc813af5337d8aba2caf3878c672ceb4a5c7f6ad789b4f825ea925f7a",
+  "residual_check": {
+    "decoded_frames": 209389,
+    "non_neutral_frames": 208921,
+    "neutral_frames": 468,
+    "neutral_sample_value": 512,
+    "pixel_format": "yuv420p10le",
+    "width": 1920,
+    "height": 1080,
+    "ffmpeg_errors": ""
+  },
+  "complete_stream": true,
+  "classification": "FEL \u2013 Active"
+}
