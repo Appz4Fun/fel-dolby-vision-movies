@@ -1,0 +1,120 @@
+Disc Label:     Ghost in the cell
+Disc Size:      57,137,473,500 bytes
+Protection:     AACS2
+Extras:         Ultra HD
+BDInfo:         0.8.0.1
+
+Notes:          
+
+BDINFO HOME:
+  Cinema Squid (old)
+    http:www.cinemasquid.com/blu-ray/tools/bdinfo
+  UniqProject GitHub (new)
+    https:github.com/UniqProject/BDInfo
+
+INCLUDES FORUMS REPORT FOR:
+  AVS Forum Blu-ray Audio and Video Specifications Thread
+    http:www.avsforum.com/avs-vb/showthread.php?t=1155731
+
+
+"********************\
+PLAYLIST: 00001.MPLS
+"********************\
+
+<--- BEGIN FORUMS PASTE --->
+[code]
+                                                                                                                      Total        Video                                                                           
+Title                                                           Codec   Length    Movie Size        Disc Size         Bitrate      Bitrate      Main Audio Track                          Secondary Audio Track    
+-----                                                           ------  -------   --------------    ----------------  -----------  -----------  ------------------                        ---------------------    
+00001.MPLS                                                      HEVC    01:46:24  54,327,453,696    57,137,473,500    68.07 Mbps   55.88 Mbps   Dolby Atmos 7.1 4789 kbps (48kHz/24-bit)  DTS-HD Master 5.1 2448 kbps (48kHz/16-bit)
+[/code]
+
+[code]
+DISC INFO:
+Disc Label:     Ghost in the cell
+Disc Size:      57,137,473,500 bytes
+Protection:     AACS2
+Extras:         Ultra HD
+BDInfo:         0.8.0.1
+
+PLAYLIST REPORT:
+
+Name:           00001.MPLS
+Length:         01:46:24.500 (h:m:s.ms)
+Size:           54,327,453,696 bytes
+Total Bitrate:  68.07 Mbps
+
+(*) Indicates included stream hidden by this playlist.
+
+VIDEO:
+
+Codec                   Bitrate             Description     
+---------------         -------------       -----------     
+MPEG-H HEVC Video       55882 kbps          2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 426 cd / m2 / Maximum Frame-Average Light Level: 210 cd/m2
+* MPEG-H HEVC Video     630 kbps (1.12%)    1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+
+AUDIO:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+Dolby TrueHD/Atmos Audio        Indonesian       4789 kbps      7.1+11 objects / 48 kHz /  4149 kbps / 24-bit (AC3 Core: 5.1-EX / 48 kHz /   640 kbps / DN -31dB)
+DTS-HD Master Audio             Indonesian       2448 kbps      5.1 / 48 kHz /  2448 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+
+SUBTITLES:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+Presentation Graphics           English         38.74 kbps      1920x1080 / 1299 Captions
+Presentation Graphics           French          39.49 kbps      1920x1080 / 1310 Captions
+
+FILES:
+
+Name            Time In         Length          Size            Total Bitrate   
+--------------- -------------   -------------   -------------   -------------   
+00003.M2TS      0:00:00.000     1:46:24.500     54,327,453,696  68,074 kbps     
+
+CHAPTERS:
+
+Number          Time In         Length          Avg Video Rate  Max 1-Sec Rate  Max 1-Sec Time  Max 5-Sec Rate  Max 5-Sec Time  Max 10Sec Rate  Max 10Sec Time  Avg Frame Size  Max Frame Size  Max Frame Time  
+------          -------------   -------------   --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  
+1               0:00:00.000     0:10:54.458     58,048 kbps     114,231 kbps    00:02:28.916    80,693 kbps     00:00:58.125    75,854 kbps     00:00:58.291    302,353 bytes   1,261,328 bytes 00:03:05.000    
+2               0:10:54.458     0:10:11.583     56,157 kbps     113,863 kbps    00:19:43.291    81,342 kbps     00:19:42.916    75,799 kbps     00:19:42.958    292,447 bytes   1,224,565 bytes 00:17:21.000    
+3               0:21:06.041     0:12:33.624     53,773 kbps     117,683 kbps    00:30:36.958    79,557 kbps     00:29:19.666    74,875 kbps     00:31:45.458    280,114 bytes   1,308,693 bytes 00:30:37.000    
+4               0:33:39.666     0:07:55.333     53,890 kbps     112,672 kbps    00:36:27.791    80,617 kbps     00:36:08.791    73,961 kbps     00:37:03.958    280,603 bytes   1,247,929 bytes 00:35:50.000    
+5               0:41:35.000     0:09:30.791     52,044 kbps     103,241 kbps    00:43:01.958    78,961 kbps     00:43:01.125    75,331 kbps     00:50:36.958    271,100 bytes   1,151,248 bytes 00:42:58.000    
+6               0:51:05.791     0:10:15.750     58,829 kbps     117,348 kbps    00:52:25.958    80,447 kbps     00:53:52.166    74,972 kbps     00:52:05.958    306,361 bytes   1,246,914 bytes 00:57:15.000    
+7               1:01:21.541     0:18:53.375     62,428 kbps     119,559 kbps    01:11:41.916    80,280 kbps     01:11:57.916    75,423 kbps     01:11:01.958    325,158 bytes   1,258,610 bytes 01:13:30.000    
+8               1:20:14.916     0:13:27.750     66,717 kbps     112,260 kbps    01:22:26.625    80,099 kbps     01:31:08.125    75,571 kbps     01:28:21.958    347,519 bytes   1,277,488 bytes 01:32:34.000    
+9               1:33:42.666     0:08:31.250     46,061 kbps     108,758 kbps    01:37:47.958    79,120 kbps     01:37:04.125    75,886 kbps     01:37:47.958    239,863 bytes   1,229,498 bytes 01:36:27.000    
+10              1:42:13.916     0:04:10.583     16,679 kbps     97,535 kbps     01:43:37.958    75,605 kbps     01:43:40.875    73,257 kbps     01:43:36.958     86,869 bytes   1,190,748 bytes 01:43:47.000    
+
+STREAM DIAGNOSTICS:
+
+File            PID             Type            Codec           Language                Seconds                     Bitrate                  Bytes        Packets       
+----------      -------------   -----           ----------      -------------           --------------          ---------------         --------------  -----------     
+00003.M2TS      4113 (0x1011)   0x24            HEVC                                    6384.458                 55,882 kbps            44,597,330,927  242,469,234     
+00003.M2TS      4352 (0x1100)   0x83            Atmos           ind (Indonesian)        6384.458                  4,789 kbps             3,821,820,272   25,487,228     
+00003.M2TS      4353 (0x1101)   0x86            DTS-HD MA       ind (Indonesian)        6384.458                  2,448 kbps             1,953,971,360   11,601,172     
+00003.M2TS      4768 (0x12A0)   0x90            PGS             eng (English)           6384.458                     39 kbps                30,919,958      177,188     
+00003.M2TS      4769 (0x12A1)   0x90            PGS             fra (French)            6384.458                     39 kbps                31,518,170      180,615     
+00003.M2TS      4117 (0x1015)   0x24            HEVC                                    6384.458                    630 kbps               503,116,072    2,827,426     
+
+[/code]
+<---- END FORUMS PASTE ---->
+
+QUICK SUMMARY:
+
+Disc Label:     Ghost in the cell
+Disc Size:      57,137,473,500 bytes
+Protection:     AACS2
+Playlist:       00001.MPLS
+Size:           54,327,453,696 bytes
+Length:         01:46:24.500
+Total Bitrate:  68.07 Mbps
+Video:          MPEG-H HEVC Video / 55882 kbps / 2160p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 426 cd / m2 / Maximum Frame-Average Light Level: 210 cd/m2
+* Video:        MPEG-H HEVC Video / 630 kbps (1.12%) / 1080p / 24 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+Audio:          Indonesian / Dolby TrueHD/Atmos Audio / 7.1+11 objects / 48 kHz /  4149 kbps / 24-bit (AC3 Core: 5.1-EX / 48 kHz /   640 kbps / DN -31dB)
+Audio:          Indonesian / DTS-HD Master Audio / 5.1 / 48 kHz /  2448 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+Subtitle:       English / 38.74 kbps
+Subtitle:       French / 39.49 kbps
+
