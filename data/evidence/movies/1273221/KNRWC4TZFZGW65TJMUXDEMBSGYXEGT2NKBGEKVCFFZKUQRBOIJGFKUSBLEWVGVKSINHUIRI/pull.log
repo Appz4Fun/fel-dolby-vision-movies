@@ -1,0 +1,4 @@
+nightly: Pulling from xbmc4lyfe/dv-analyzer
+Digest: sha256:d384d0a492ffad8ba753a317df4a6a1206bb1ec0674451e8476ef0f6a7a0f994
+Status: Image is up to date for xbmc4lyfe/dv-analyzer:nightly
+docker.io/xbmc4lyfe/dv-analyzer:nightly

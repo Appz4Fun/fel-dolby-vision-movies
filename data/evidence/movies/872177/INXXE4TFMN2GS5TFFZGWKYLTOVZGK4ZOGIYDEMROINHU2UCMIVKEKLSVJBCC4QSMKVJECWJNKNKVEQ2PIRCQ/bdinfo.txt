@@ -1,0 +1,125 @@
+Disc Title:     Maximum Security
+Disc Label:     input
+Disc Size:      61,816,108,051 bytes
+Protection:     AACS2
+Extras:         Ultra HD
+BDInfo:         0.8.0.1
+
+Notes:          
+
+BDINFO HOME:
+  Cinema Squid (old)
+    http:www.cinemasquid.com/blu-ray/tools/bdinfo
+  UniqProject GitHub (new)
+    https:github.com/UniqProject/BDInfo
+
+INCLUDES FORUMS REPORT FOR:
+  AVS Forum Blu-ray Audio and Video Specifications Thread
+    http:www.avsforum.com/avs-vb/showthread.php?t=1155731
+
+
+"********************\
+PLAYLIST: 00001.MPLS
+"********************\
+
+<--- BEGIN FORUMS PASTE --->
+[code]
+                                                                                                                      Total        Video                                                                           
+Title                                                           Codec   Length    Movie Size        Disc Size         Bitrate      Bitrate      Main Audio Track                          Secondary Audio Track    
+-----                                                           ------  -------   --------------    ----------------  -----------  -----------  ------------------                        ---------------------    
+00001.MPLS                                                      HEVC    01:46:50  60,243,032,064    61,816,108,051    75.18 Mbps   57.87 Mbps   DTS-HD Master 5.1 1863 kbps (48kHz/16-bit)                         
+[/code]
+
+[code]
+DISC INFO:
+Disc Title:     Maximum Security
+Disc Label:     input
+Disc Size:      61,816,108,051 bytes
+Protection:     AACS2
+Extras:         Ultra HD
+BDInfo:         0.8.0.1
+
+PLAYLIST REPORT:
+
+Name:           00001.MPLS
+Length:         01:46:50.153 (h:m:s.ms)
+Size:           60,243,032,064 bytes
+Total Bitrate:  75.18 Mbps
+
+(*) Indicates included stream hidden by this playlist.
+
+VIDEO:
+
+Codec                   Bitrate             Description     
+---------------         -------------       -----------     
+MPEG-H HEVC Video       57875 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+* MPEG-H HEVC Video     9818 kbps (14.50%)  1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+
+AUDIO:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+DTS-HD Master Audio             German           1863 kbps      5.1 / 48 kHz /  1863 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+DTS-HD Master Audio             English          1899 kbps      5.1 / 48 kHz /  1899 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+
+SUBTITLES:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+Presentation Graphics           German          44.17 kbps      1920x1080 / 1466 Captions
+Presentation Graphics           German           1.13 kbps      1920x1080 / 24 Forced Captions
+
+FILES:
+
+Name            Time In         Length          Size            Total Bitrate   
+--------------- -------------   -------------   -------------   -------------   
+00032.M2TS      0:00:00.000     1:46:50.153     60,243,032,064  75,185 kbps     
+
+CHAPTERS:
+
+Number          Time In         Length          Avg Video Rate  Max 1-Sec Rate  Max 1-Sec Time  Max 5-Sec Rate  Max 5-Sec Time  Max 10Sec Rate  Max 10Sec Time  Avg Frame Size  Max Frame Size  Max Frame Time  
+------          -------------   -------------   --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  
+1               0:00:00.000     0:06:22.256     59,623 kbps     142,930 kbps    00:04:52.875    88,093 kbps     00:04:30.436    81,499 kbps     00:03:55.610    310,812 bytes   1,282,066 bytes 00:04:53.293    
+2               0:06:22.256     0:10:16.115     59,765 kbps     117,122 kbps    00:10:43.809    89,394 kbps     00:12:55.816    82,397 kbps     00:10:04.854    311,585 bytes   1,106,611 bytes 00:15:23.797    
+3               0:16:38.372     0:09:31.946     59,292 kbps     130,988 kbps    00:25:20.894    89,374 kbps     00:24:35.724    82,188 kbps     00:25:09.257    309,123 bytes   1,631,744 bytes 00:23:34.413    
+4               0:26:10.318     0:12:24.910     59,637 kbps     126,045 kbps    00:38:31.851    87,858 kbps     00:34:30.693    82,262 kbps     00:38:25.219    310,920 bytes   1,165,395 bytes 00:38:17.044    
+5               0:38:35.229     0:06:23.383     59,375 kbps     124,678 kbps    00:41:40.789    89,738 kbps     00:41:39.997    80,465 kbps     00:42:55.281    309,556 bytes   1,437,647 bytes 00:41:41.040    
+6               0:44:58.612     0:08:57.578     59,817 kbps     137,752 kbps    00:48:40.709    89,718 kbps     00:48:24.610    81,420 kbps     00:48:40.626    311,857 bytes   1,172,957 bytes 00:49:48.694    
+7               0:53:56.191     0:09:18.266     59,326 kbps     123,115 kbps    01:01:33.815    89,197 kbps     00:58:12.155    82,161 kbps     00:58:23.625    309,299 bytes   1,338,264 bytes 01:00:42.430    
+8               1:03:14.457     0:09:06.128     59,800 kbps     130,179 kbps    01:08:14.632    89,100 kbps     01:09:03.973    81,237 kbps     01:07:24.290    311,769 bytes   1,044,870 bytes 01:08:14.757    
+9               1:12:20.586     0:08:58.412     59,708 kbps     106,118 kbps    01:20:34.538    89,452 kbps     01:18:00.926    82,052 kbps     01:19:08.368    311,290 bytes   991,871 bytes   01:18:04.930    
+10              1:21:18.999     0:08:56.327     59,500 kbps     121,488 kbps    01:29:31.282    88,737 kbps     01:27:54.769    81,746 kbps     01:28:30.263    310,204 bytes   1,588,828 bytes 01:27:39.796    
+11              1:30:15.326     0:07:00.711     59,432 kbps     117,251 kbps    01:36:27.406    86,057 kbps     01:35:59.754    81,609 kbps     01:35:54.457    309,852 bytes   979,666 bytes   01:36:27.656    
+12              1:37:16.038     0:09:34.115     40,543 kbps     137,385 kbps    01:45:51.553    88,254 kbps     01:45:51.553    80,915 kbps     01:38:42.124    211,388 bytes   1,864,614 bytes 01:45:51.887    
+
+STREAM DIAGNOSTICS:
+
+File            PID             Type            Codec           Language                Seconds                     Bitrate                  Bytes        Packets       
+----------      -------------   -----           ----------      -------------           --------------          ---------------         --------------  -----------     
+00032.M2TS      4113 (0x1011)   0x24            HEVC                                    6410.112                 57,875 kbps            46,373,287,609  252,120,834     
+00032.M2TS      4352 (0x1100)   0x86            DTS-HD MA       deu (German)            6410.112                  1,863 kbps             1,492,679,416    9,106,788     
+00032.M2TS      4353 (0x1101)   0x86            DTS-HD MA       eng (English)           6410.112                  1,899 kbps             1,521,267,324    9,268,608     
+00032.M2TS      4768 (0x12A0)   0x90            PGS             deu (German)            6410.112                     44 kbps                35,392,077      203,018     
+00032.M2TS      4769 (0x12A1)   0x90            PGS             deu (German)            6410.112                      1 kbps                   905,729        5,096     
+00032.M2TS      4117 (0x1015)   0x24            HEVC                                    6410.112                  9,818 kbps             7,867,029,363   42,847,952     
+
+[/code]
+<---- END FORUMS PASTE ---->
+
+QUICK SUMMARY:
+
+Disc Title:     Maximum Security
+Disc Label:     input
+Disc Size:      61,816,108,051 bytes
+Protection:     AACS2
+Playlist:       00001.MPLS
+Size:           60,243,032,064 bytes
+Length:         01:46:50.153
+Total Bitrate:  75.18 Mbps
+Video:          MPEG-H HEVC Video / 57875 kbps / 2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+* Video:        MPEG-H HEVC Video / 9818 kbps (14.50%) / 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: BT.2020 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+Audio:          German / DTS-HD Master Audio / 5.1 / 48 kHz /  1863 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+Audio:          English / DTS-HD Master Audio / 5.1 / 48 kHz /  1899 kbps / 16-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 16-bit)
+Subtitle:       German / 44.17 kbps
+Subtitle:       German / 1.13 kbps
+

@@ -1,0 +1,136 @@
+Disc Title:     The Last Airbender
+Disc Label:     The Last Airbender
+Disc Size:      64,381,421,018 bytes
+Protection:     AACS2
+Extras:         Ultra HD, BD-Java
+BDInfo:         0.8.0.1
+
+Notes:          
+
+BDINFO HOME:
+  Cinema Squid (old)
+    http:www.cinemasquid.com/blu-ray/tools/bdinfo
+  UniqProject GitHub (new)
+    https:github.com/UniqProject/BDInfo
+
+INCLUDES FORUMS REPORT FOR:
+  AVS Forum Blu-ray Audio and Video Specifications Thread
+    http:www.avsforum.com/avs-vb/showthread.php?t=1155731
+
+
+"********************\
+PLAYLIST: 00100.MPLS
+"********************\
+
+<--- BEGIN FORUMS PASTE --->
+[code]
+                                                                                                                      Total        Video                                                                           
+Title                                                           Codec   Length    Movie Size        Disc Size         Bitrate      Bitrate      Main Audio Track                          Secondary Audio Track    
+-----                                                           ------  -------   --------------    ----------------  -----------  -----------  ------------------                        ---------------------    
+00100.MPLS                                                      HEVC    01:43:14  63,992,217,600    64,381,421,018    82.64 Mbps   66.60 Mbps   DTS-HD Master 5.1 4263 kbps (48kHz/24-bit)                         
+[/code]
+
+[code]
+DISC INFO:
+Disc Title:     The Last Airbender
+Disc Label:     The Last Airbender
+Disc Size:      64,381,421,018 bytes
+Protection:     AACS2
+Extras:         Ultra HD, BD-Java
+BDInfo:         0.8.0.1
+
+PLAYLIST REPORT:
+
+Name:           00100.MPLS
+Length:         01:43:14.479 (h:m:s.ms)
+Size:           63,992,217,600 bytes
+Total Bitrate:  82.64 Mbps
+
+(*) Indicates included stream hidden by this playlist.
+
+VIDEO:
+
+Codec                   Bitrate             Description     
+---------------         -------------       -----------     
+MPEG-H HEVC Video       66596 kbps          2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 1000 cd / m2 / Maximum Frame-Average Light Level: 374 cd/m2
+* MPEG-H HEVC Video     7479 kbps (10.10%)  1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+
+AUDIO:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+DTS-HD Master Audio             English          4263 kbps      5.1 / 48 kHz /  4263 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)
+Dolby Digital Audio             German            224 kbps      5.1 / 48 kHz /   224 kbps / DN -31dB
+Dolby Digital Audio             French            224 kbps      5.1 / 48 kHz /   224 kbps / DN -31dB
+
+SUBTITLES:
+
+Codec                           Language        Bitrate         Description     
+---------------                 -------------   -------------   -----------     
+Presentation Graphics           English         30.44 kbps      1920x1080 / 981 Captions
+Presentation Graphics           German          26.21 kbps      1920x1080 / 716 Captions
+Presentation Graphics           French          22.18 kbps      1920x1080 / 669 Captions
+Presentation Graphics           German           0.19 kbps      1920x1080 / 8 Captions
+Presentation Graphics           French           0.22 kbps      1920x1080 / 9 Captions
+
+FILES:
+
+Name            Time In         Length          Size            Total Bitrate   
+--------------- -------------   -------------   -------------   -------------   
+00014.M2TS      0:00:00.000     1:43:14.479     63,992,217,600  82,644 kbps     
+
+CHAPTERS:
+
+Number          Time In         Length          Avg Video Rate  Max 1-Sec Rate  Max 1-Sec Time  Max 5-Sec Rate  Max 5-Sec Time  Max 10Sec Rate  Max 10Sec Time  Avg Frame Size  Max Frame Size  Max Frame Time  
+------          -------------   -------------   --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  
+1               0:00:00.000     0:11:46.372     48,071 kbps     107,486 kbps    00:09:41.080    89,520 kbps     00:09:37.076    87,370 kbps     00:09:32.530    250,606 bytes   1,842,852 bytes 00:09:32.321    
+2               0:11:46.372     0:06:22.382     75,287 kbps     108,344 kbps    00:15:29.345    90,920 kbps     00:17:03.439    85,574 kbps     00:15:05.779    392,514 bytes   1,661,588 bytes 00:17:06.984    
+3               0:18:08.754     0:08:26.881     58,031 kbps     125,738 kbps    00:24:20.584    89,626 kbps     00:21:44.177    86,401 kbps     00:21:45.137    302,548 bytes   1,902,158 bytes 00:24:21.209    
+4               0:26:35.635     0:11:30.356     63,353 kbps     102,082 kbps    00:37:44.553    88,137 kbps     00:34:19.682    86,081 kbps     00:30:45.218    330,292 bytes   1,790,118 bytes 00:30:57.897    
+5               0:38:05.992     0:13:05.701     78,326 kbps     115,022 kbps    00:40:09.198    90,154 kbps     00:40:05.194    86,210 kbps     00:50:19.141    408,509 bytes   1,842,501 bytes 00:48:34.703    
+6               0:51:11.693     0:08:46.275     69,722 kbps     102,855 kbps    00:51:36.259    87,420 kbps     00:58:23.583    84,795 kbps     00:53:37.255    363,295 bytes   1,928,197 bytes 00:53:52.187    
+7               0:59:57.969     0:09:08.756     74,544 kbps     100,033 kbps    01:01:39.779    88,915 kbps     01:05:24.587    85,234 kbps     01:06:11.634    388,638 bytes   1,781,717 bytes 01:03:27.094    
+8               1:09:06.725     0:09:40.371     77,096 kbps     109,561 kbps    01:13:34.368    91,084 kbps     01:09:09.603    86,068 kbps     01:11:20.901    401,945 bytes   1,735,713 bytes 01:11:20.901    
+9               1:18:47.097     0:09:24.397     72,501 kbps     112,961 kbps    01:24:03.872    88,296 kbps     01:24:43.787    86,519 kbps     01:18:51.017    377,988 bytes   1,637,383 bytes 01:19:00.944    
+10              1:28:11.494     0:06:52.787     77,242 kbps     109,361 kbps    01:30:52.488    89,908 kbps     01:30:51.195    85,690 kbps     01:30:02.563    402,951 bytes   1,820,629 bytes 01:28:36.769    
+11              1:35:04.281     0:08:10.198     40,680 kbps     95,199 kbps     01:41:50.479    87,400 kbps     01:41:50.104    84,706 kbps     01:41:50.103    211,996 bytes   1,214,492 bytes 01:42:07.830    
+
+STREAM DIAGNOSTICS:
+
+File            PID             Type            Codec           Language                Seconds                     Bitrate                  Bytes        Packets       
+----------      -------------   -----           ----------      -------------           --------------          ---------------         --------------  -----------     
+00014.M2TS      4113 (0x1011)   0x24            HEVC                                    6194.438                 66,596 kbps            51,565,719,597  280,337,333     
+00014.M2TS      4117 (0x1015)   0x24            HEVC                                    6194.438                  7,479 kbps             5,790,741,609   31,559,883     
+00014.M2TS      4352 (0x1100)   0x86            DTS-HD MA       eng (English)           6194.438                  4,263 kbps             3,300,754,360   18,901,735     
+00014.M2TS      4353 (0x1101)   0x81            AC3             deu (German)            6194.438                    224 kbps               173,444,992      967,885     
+00014.M2TS      4354 (0x1102)   0x81            AC3             fra (French)            6194.438                    224 kbps               173,444,992      967,885     
+00014.M2TS      4768 (0x12A0)   0x90            PGS             eng (English)           6194.438                     30 kbps                23,567,067      135,212     
+00014.M2TS      4769 (0x12A1)   0x90            PGS             deu (German)            6194.438                     26 kbps                20,294,034      115,493     
+00014.M2TS      4770 (0x12A2)   0x90            PGS             fra (French)            6194.438                     22 kbps                17,176,752       98,221     
+00014.M2TS      4771 (0x12A3)   0x90            PGS             deu (German)            6194.438                      0 kbps                   147,717          861     
+00014.M2TS      4772 (0x12A4)   0x90            PGS             fra (French)            6194.438                      0 kbps                   169,715          987     
+
+[/code]
+<---- END FORUMS PASTE ---->
+
+QUICK SUMMARY:
+
+Disc Title:     The Last Airbender
+Disc Label:     The Last Airbender
+Disc Size:      64,381,421,018 bytes
+Protection:     AACS2
+Playlist:       00100.MPLS
+Size:           63,992,217,600 bytes
+Length:         01:43:14.479
+Total Bitrate:  82.64 Mbps
+Video:          MPEG-H HEVC Video / 66596 kbps / 2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / HDR10 / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2 / Maximum Content Light Level: 1000 cd / m2 / Maximum Frame-Average Light Level: 374 cd/m2
+* Video:        MPEG-H HEVC Video / 7479 kbps (10.10%) / 1080p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 4:2:0 / 10 bits / 1000nits / Dolby Vision FEL / Limited Range / BT.2020 / PQ / BT.2020 non-constant / Mastering display color primaries: Display P3 / Mastering display luminance: min: 0.0001 cd/m2, max: 1000.0000 cd/m2
+Audio:          English / DTS-HD Master Audio / 5.1 / 48 kHz /  4263 kbps / 24-bit (DTS Core: 5.1 / 48 kHz /  1509 kbps / 24-bit)
+Audio:          German / Dolby Digital Audio / 5.1 / 48 kHz /   224 kbps / DN -31dB
+Audio:          French / Dolby Digital Audio / 5.1 / 48 kHz /   224 kbps / DN -31dB
+Subtitle:       English / 30.44 kbps
+Subtitle:       German / 26.21 kbps
+Subtitle:       French / 22.18 kbps
+Subtitle:       German / 0.19 kbps
+Subtitle:       French / 0.22 kbps
+
